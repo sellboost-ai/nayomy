@@ -1,12 +1,12 @@
 ---
-name: "1mcp-app/agent"
+name: "agent"
 description: "A unified Model Context Protocol server implementation that aggregates multiple MCP servers into one."
 description_tr: "Birden fazla MCP sunucusunu tek bir sunucuda toparlayan, birleşik bir Model Context Protocol sunucu uygulaması."
 category: "Aggregators"
 repo: "1mcp-app/agent"
-stars: 459
+stars: 554
 url: "https://github.com/1mcp-app/agent"
-body_length: 7778
+body_length: 10772
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://docs.1mcp.app"
@@ -217,7 +217,7 @@ Most MCP setups eventually hit two kinds of sprawl:
 
 This page is optimized for AI agent users. The 5-minute outcome is simple: start a real `1mcp serve` runtime, connect your agent with `cli-setup`, then verify the `instructions -> inspect -> run` workflow.
 
-Install 1MCP, add one upstream server, and start the runtime:
+**You — setup:** install 1MCP, add one upstream server, and start the runtime:
 
 ```bash
 npm install -g @1mcp/agent
@@ -225,7 +225,7 @@ npm install -g @1mcp/agent
 1mcp serve
 ```
 
-In a second shell, connect your agent to CLI mode:
+**You — client setup:** in a second shell, connect your agent to CLI mode:
 
 ```bash
 1mcp cli-setup --codex
@@ -233,13 +233,10 @@ In a second shell, connect your agent to CLI mode:
 1mcp cli-setup --claude --scope repo --repo-root .
 ```
 
-Then verify the agent workflow:
+**AI agent — after startup:** follow this workflow, skipping `instructions` if hooks already delivered the current instructions. Keep the runtime above running; you do not need to repeat these agent commands manually. Verify that startup delivers guidance and establishes session ownership. With a named or implicitly discovered local runtime, supported Codex sessions resolve their owner and assigned project automatically. Claude and hosts without automatic owner lookup add their own bootstrap `--project-owner <own-file>` to the commands below; each worker uses its own credential.
 
 ```bash
-# shell 1
-1mcp serve
-
-# shell 2
+# Only if current target guidance is missing or needs refreshing:
 1mcp instructions
 1mcp inspect context7
 1mcp inspect context7/query-docs
@@ -249,6 +246,24 @@ Then verify the agent workflow:
 If you want the full walkthrough (with success criteria and off-ramps), use the [Quick Start guide](https://docs.1mcp.app/guide/quick-start).
 
 For a given agent, choose one mode only. If you switch that agent to CLI mode, remove its old direct MCP configuration first.
+
+## Privacy and Product Usage Telemetry
+
+Product Usage Telemetry is **enabled by default** outside CI and tests, with a notice before first collection. It sends aggregate command/feature counts and coarse platform information with a random, pseudonymous installation ID to 1MCP's first-party collector. It excludes prompts, tool arguments/results, credentials, paths, and arbitrary server/tool names.
+
+To opt out for your local OS-user installation, run `1mcp telemetry disable`; use `1mcp telemetry status` to check the effective policy. `DO_NOT_TRACK=1` also suppresses collection. Remote runtimes follow their owner's settings.
+
+Read [Privacy and Product Usage Telemetry](https://docs.1mcp.app/guide/privacy) ([中文](https://docs.1mcp.app/zh/guide/privacy)) for the complete data scope, local storage, retention policy, and reset limitations.
+
+## Work Across Projects and Worktrees
+
+Use one local runtime across repositories and Git worktrees. After configuring an installed backend with `mcp setup`, the agent selects a checkout on each call:
+
+```bash
+1mcp inspect codegraph --project /absolute/checkout
+```
+
+For the session’s assigned checkout, omit `--project`; explicit overrides do not change that default. Follow [Working Across Projects and Worktrees](https://docs.1mcp.app/guide/worktrees-and-cross-project-sessions) ([中文](https://docs.1mcp.app/zh/guide/worktrees-and-cross-project-sessions)) for setup, project sets, independent workers, optional preparation, and safe cleanup.
 
 ## Why CLI Mode Exists
 
@@ -324,14 +339,18 @@ flowchart LR
     H --> B
 ```
 
-1MCP runs as an aggregated runtime behind `1mcp serve`. Static servers are prepared from startup configuration, template servers are materialized when client context is known, and the runtime can use async loading and lazy loading to reduce startup blocking and tool-surface noise. Instruction aggregation, presets, and notifications sit alongside that runtime rather than outside it.
+1MCP runs as an aggregated runtime behind `1mcp serve`. Static servers are prepared from startup configuration, template servers are materialized when client context is known, and the runtime can use async loading for early HTTP listener availability and lazy loading for a stable tool surface. Instruction aggregation, presets, and notifications sit alongside that runtime rather than outside it.
+
+Lazy loading is an opt-in stable tool-surface compatibility mode. It keeps the backend discovery and invocation surface at `tool_list`, `tool_schema`, and `tool_invoke` so capable agents can discover tools progressively without replacing their MCP tool table. Any explicitly enabled internal management tools remain directly exposed. Lazy loading reduces the initial schema payload, but it does not reduce backend connections or processes, make synchronous startup bind earlier, or repair orphaned proxy processes. See [#392](https://github.com/1mcp-app/agent/issues/392) for the async late-server visibility contract.
 
 ## Core Capabilities
 
 - Unified runtime for many MCP servers behind one `serve` process
 - CLI mode for progressive discovery with `1mcp instructions`, `1mcp inspect <server>`, `1mcp inspect <server>/<tool>`, and `1mcp run <server>/<tool> --args '<json>'`
 - Template servers for per-client or per-session resolution
-- Async loading and lazy loading for faster startup and narrower exposure
+- Opt-in async loading for early HTTP listener availability when clients can reconcile capability changes
+- Opt-in lazy loading for a stable progressive-discovery tool surface and smaller initial schemas
+- Opt-in automatic recovery for owned stdio backends, with health/status visibility and operator restart controls
 - Instruction aggregation across static and template-backed servers
 - Presets, filters, and preset change notifications
 - `proxy` for maximum compatibility with project context and template-server support

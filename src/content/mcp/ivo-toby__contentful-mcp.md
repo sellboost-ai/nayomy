@@ -1,10 +1,10 @@
 ---
-name: "ivo-toby/contentful-mcp"
+name: "contentful-mcp"
 description: "Update, create, delete content, content-models and assets in your Contentful Space"
 description_tr: "Contentful Space'inizde içerik, içerik modellerini ve assetleri güncelleyin, oluşturun ve silin."
 category: "Other Tools and Integrations"
 repo: "ivo-toby/contentful-mcp"
-stars: 60
+stars: 62
 url: "https://github.com/ivo-toby/contentful-mcp"
 body_length: 13228
 license: "MIT"

@@ -4,11 +4,11 @@ description_en: "Set up Claude Code hooks to block dangerous git commands (push,
 description_tr: "Claude Code hooks'ları kullanarak tehlikeli git komutlarını (push, reset --hard, clean, branch -D, vb.) çalıştırılmadan önce engelleyin. Kullanıcılar yıkıcı git işlemlerini önlemek, git güvenlik hooks'ları eklemek veya Claude Code'da git push/reset'i engellemek istediğinde kullanın."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 140637
+stars: 357430
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/misc/git-guardrails-claude-code/SKILL.md"
 path: "skills/misc/git-guardrails-claude-code/SKILL.md"
 is_collection: false
-body_length: 2010
+body_length: 2013
 has_scripts: true
 has_references: false
 has_examples: false
@@ -181,7 +181,7 @@ Add to the appropriate settings file:
 }
 ```
 
-If the settings file already exists, merge the hook into existing `hooks.PreToolUse` array — don't overwrite other settings.
+If the settings file already exists, merge the hook into the existing `hooks.PreToolUse` array. Don't overwrite other settings.
 
 ### 4. Ask about customization
 

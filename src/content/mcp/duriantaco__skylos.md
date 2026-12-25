@@ -1,12 +1,12 @@
 ---
-name: "duriantaco/skylos"
+name: "skylos"
 description: "Dead code detection, security scanning, and code quality analysis for Python, TypeScript, and Go. 98% recall with fewer false positives than Vulture. Includes AI-powered remediation."
 description_tr: "Python, TypeScript ve Go için ölü kod tespiti, güvenlik taraması ve kod kalitesi analizi. %98 recall oranıyla Vulture'den daha az yanlış pozitif sonuç verir. AI destekli düzeltme özellikleri içerir."
 category: "Security"
 repo: "duriantaco/skylos"
-stars: 456
+stars: 970
 url: "https://github.com/duriantaco/skylos"
-body_length: 21016
+body_length: 27834
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://skylos.dev/"
@@ -323,388 +323,454 @@ body_tr: |-
 <div align="center">
     
     <h1>Skylos</h1>
-    <h3>Open-source, local-first checks for dead code, security issues, secrets, quality regressions, and AI-code mistakes before merge.</h3>
-</div>
+    <p><strong>Checks what your coding agent did before you merge.</strong></p>
 
+[![PyPI version](https://img.shields.io/pypi/v/skylos)](https://pypi.org/project/skylos/)
+![PyPI - Python Version](https://img.shields.io/pypi/pyversions/skylos)
 ![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 [![codecov](https://codecov.io/gh/duriantaco/skylos/branch/main/graph/badge.svg)](https://codecov.io/gh/duriantaco/skylos)
-![PyPI - Python Version](https://img.shields.io/pypi/pyversions/skylos)
-[![PyPI version](https://img.shields.io/pypi/v/skylos)](https://pypi.org/project/skylos/)
 ![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oha.skylos-vscode-extension)
-[![Astronomer Trust](https://img.shields.io/badge/Astronomer%20Trust-A-brightgreen?style=flat&logo=github&logoColor=white)](#star-authenticity-audit)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/Ftn9t9tErf)
+[![MCP Toplist](https://mcptoplist.com/badge/io.github.duriantaco%2Fskylos.svg)](https://mcptoplist.com/server/io.github.duriantaco%2Fskylos)
 
-[Website](https://skylos.dev) |
-[Docs](https://docs.skylos.dev) |
-[Repo Map](https://duriantaco.github.io/skylos/repo-map/) |
-[Quick Start](https://docs.skylos.dev/quick-start) |
-[GitHub Action](https://github.com/duriantaco/skylos/blob/HEAD/action.yml) |
-[VS Code Extension](https://github.com/duriantaco/skylos/blob/HEAD/editors/vscode/README.md) |
-[Real-World Results](https://github.com/duriantaco/skylos/blob/HEAD/REAL_WORLD_RESULTS.md) |
-[Benchmarks](https://github.com/duriantaco/skylos/blob/HEAD/BENCHMARK.md) |
-[Roadmap](https://github.com/duriantaco/skylos/blob/HEAD/ROADMAP.md) |
-[Contributing](https://github.com/duriantaco/skylos/blob/HEAD/CONTRIBUTING.md)
+[Command Groups](#command-groups) · [Quick Start](#quick-start) · [Skylos Cloud](#skylos-cloud) · [Docs & Guides](https://github.com/duriantaco/skylos/blob/HEAD/docs/README.md) · [Website](https://skylos.dev) · [VS Code](https://github.com/duriantaco/skylos/blob/HEAD/editors/vscode/README.md) · [Discord](https://discord.gg/Ftn9t9tErf)
 
-**English** | [Deutsch](https://github.com/duriantaco/skylos/blob/HEAD/docs/i18n/README.de.md) | [简体中文](https://github.com/duriantaco/skylos/blob/HEAD/docs/i18n/README.zh-CN.md) | [Translations](https://github.com/duriantaco/skylos/blob/HEAD/docs/i18n/README.md)
+**English** | [Deutsch](https://github.com/duriantaco/skylos/blob/HEAD/docs/i18n/README.de.md) | [简体中文](https://github.com/duriantaco/skylos/blob/HEAD/docs/i18n/README.zh-CN.md)
 
-## What Is Skylos?
+</div>
 
-Skylos is an open-source static analysis CLI for Python, TypeScript,
-JavaScript, Java, Go, Kotlin, PHP, Rust, Dart, C#, Shell, and deployment config. It
-runs locally by default and can also be used as a CI/CD PR gate.
+## What is Skylos?
 
-Use Skylos when you want one command to check a repo or pull request for:
+Skylos is a free, open-source (Apache-2.0) checker for projects where coding agents such as Claude Code, Codex and Cursor write some of the code. It does three jobs:
 
-- dead code and unused files
-- security flaws and dangerous data flows
-- secrets and dependency CVEs
-- CI/CD and edge-device deployment misconfigurations
-- quality regressions such as complexity, duplicate branches, and deep nesting
-- common AI-generated code mistakes, including missing guards, fake helpers,
-  invented package APIs, and impossible dependency versions
-- LLM app risks such as unsafe tool use and missing output validation
+- **Is the agent really done?** `skylos done` runs your tests itself and fails the branch if tests were deleted or skipped, or if code was written only to pass them.
+- **Dead code.** `skylos .` finds functions, classes, imports and variables that nothing uses. It knows most of what frameworks such as Django, FastAPI, Flask and pytest call on their own.
+- **Security.** `skylos . -a` also looks for injection bugs, hard-coded secrets, vulnerable dependencies and packages that don't exist.
 
-## Start In 60 Seconds
+It runs on your machine, inside your agent's loop and as a pull request check. You don't need an account, an API key or an LLM.
+
+## Quick start
 
 ```bash
 pip install skylos
-skylos .
+skylos . -a          # run every check; your code stays on your machine
 ```
 
-The default scan focuses on dead code. Add security, secrets, quality, and
-dependency checks with `-a`:
+---
+
+## Command groups
+
+Skylos has commands for local scanning, coding-agent guardrails, CI gates, release checks, and Skylos Cloud. Everything is split into **8 groups** so you always know where to look:
+
+| # | Group | What it is used for | Key commands | Guide |
+|---:|---|---|---|---|
+| **1** | [**Start Here & Daily Workflow**](#1-start-here--daily-workflow) | Set up a repository once and open one local page for your codebase map, changes, and check runs every day. | `skylos setup`, `skylos open`, `skylos doctor`, `skylos commands`, `skylos tour` | [Tutorial](https://github.com/duriantaco/skylos/blob/HEAD/docs/workflow.md) |
+| **2** | [**Code Scanning, Cleanup & Reports**](#2-code-scanning-cleanup--reports) | Scan code locally for dead code, security flaws, secrets, vulnerable packages, quality issues, import cycles, and tech debt. | `skylos .`, `skylos . -a`, `skylos lint`, `skylos debt`, `skylos report`, `skylos explain`, `skylos graph`, `skylos secrets-history`, `skylos sbom`, `skylos clean`, `skylos cleanup`, `skylos review`, `skylos suite` | [All commands](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#2-code-scanning-cleanup--reports) |
+| **3** | [**Coding Agent Guardrails**](#3-coding-agent-guardrails) | Check Claude Code, Codex, and Cursor while they work, block fake package installs and secret reads, and verify when they say "done". | `skylos agent install-hooks`, `skylos done`, `skylos verify`, `skylos stack`, `skylos hook`, `skylos agent harden`, `skylos agent recap`, `skylos mcp`, `skylos contract`, `skylos provenance` | [Agent hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md) · [Done gate](https://github.com/duriantaco/skylos/blob/HEAD/docs/done-gate.md) |
+| **4** | [**AI Review & AI App Safety**](#4-ai-review--ai-app-safety) | Run optional LLM audits and dead-code reviews, or check guardrails and runtime behavior of AI/LLM apps you build. | `skylos discover`, `skylos defend`, `skylos agent init`, `skylos agent test`, `skylos agent scan`, `skylos agent verify`, `skylos agent audit`, `skylos agent remediate`, `skylos key` | [AI review](https://github.com/duriantaco/skylos/blob/HEAD/docs/ai-review.md) · [AI app safety](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-verification.md) |
+| **5** | [**CI/CD & Pull Request Gates**](#5-cicd--pull-request-gates) | Block failing PRs, post inline review comments, require human approval on risky edits, and check Postgres migrations in CI. | `skylos cicd init`, `skylos cicd gate`, `skylos cicd review`, `skylos cicd annotate`, `skylos cicd risk-review`, `skylos cicd postgres-check` | [First gated PR](https://github.com/duriantaco/skylos/blob/HEAD/docs/first-gated-pr.md) · [CI platforms](https://github.com/duriantaco/skylos/blob/HEAD/docs/ci-platforms.md) |
+| **6** | [**Release, Containers & External Scanners**](#6-release-containers--external-scanners) | Check built GPU artifacts, scan pinned container images, verify signed Cloud verdicts before deploy, and compare other scanners. | `skylos preflight`, `skylos image scan`, `skylos verify-verdict`, `skylos ingest`, `skylos compare` | [Release commands](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#6-release-containers--external-scanners) |
+| **7** | [**Config, Baselines & Utilities**](#7-config-baselines--utilities) | Set up config files, freeze existing debt in a baseline, whitelist symbols, manage rules and cache, or migrate from Sonar. | `skylos init`, `skylos baseline`, `skylos whitelist`, `skylos rules`, `skylos cache`, `skylos badge`, `skylos sonar import`, `skylos feedback` | [All commands](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#7-config-baselines--utilities) |
+| **8** | [**Skylos Cloud (Optional)**](#skylos-cloud) | View scans in a team web dashboard, enforce shared PR gates and policies, track decisions, and generate compliance reports. | `skylos cloud`, `skylos login`, `skylos whoami`, `skylos project`, `skylos sync`, `skylos upload --retry`, `skylos credits` | [Cloud guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/skylos-cloud.md) |
+
+> Need the full command-by-command breakdown? See **[All Commands by Group](https://github.com/duriantaco/skylos/blob/HEAD/docs/commands.md)** or run `skylos commands`.
+
+---
+
+## See it work
+
+A 20-line Flask app scanned with every check (`skylos . -a --format concise`):
+
+```text
+app.py:15  SKY-D211  Possible SQL injection: tainted or string-built query.
+app.py:5  SKY-L012  Import from local module 'billing' requests 'issue_refund', but that name is not defined or re-exported there.
+app.py:8  SKY-S101  Potential stripe secret detected
+requirements.txt:1  SKY-SCA-GHSA-68rp-wp8r-4726  flask@3.1.2: Flask session does not add `Vary: Cookie` header when accessed in some ways
+billing.py:1  SKY-U001  unused function: charge_card
+```
+
+Every finding names the file, line, and rule ID. Security findings include source-to-sink trace paths; `--format json` outputs the full evidence.
+
+---
+
+## 1. Start Here & Daily Workflow
+
+Use two commands for day-to-day work with or without coding agents:
 
 ```bash
-skylos . -a
+skylos setup    # once per repo: connects agent hooks/MCP, tests, PR check, and code map
+skylos open     # every day: opens one local page with your code diagram, change map, and check runs
 ```
 
-Verify a changed file or range before an agent hands it to review:
+Check your installation and active config anytime with `skylos doctor`, or run `skylos tour` for a quick walkthrough. See the [Setup-to-PR Tutorial](https://github.com/duriantaco/skylos/blob/HEAD/docs/workflow.md).
+
+---
+
+## 2. Code Scanning, Cleanup & Reports
+
+No account or LLM required. Everything runs locally:
 
 ```bash
-skylos verify . --file src/app.py --range 40:75 --project-context
+skylos .                         # dead code (fast, default)
+skylos . -a                      # every check: security, secrets, dependencies, quality, AI-code mistakes
+skylos . -a --diff origin/main   # only findings on changed lines
+skylos . --coverage-report coverage.xml --min-new-coverage 80 --diff origin/main --gate
+skylos . --duplication --max-new-duplication 3 --diff origin/main --gate
+skylos . --gate                  # fail the build when local gate limits are exceeded
+skylos . --format pretty         # grouped report with code snippets (also: concise, json, sarif)
+skylos . --tui                   # keyboard-driven terminal triage
+skylos lint                      # local import cycles and configured architecture layers
+skylos debt .                    # technical-debt score and hotspot ranking
+skylos report .                  # write a shareable one-page HTML or Markdown report
+skylos secrets-history .         # scan local Git commit history for leaked credentials
+skylos sbom .                    # export CycloneDX 1.6 or SPDX 2.3 SBOM offline
+skylos clean . --dry-run         # preview Python dead-code removal (--apply writes edits)
+skylos cleanup . --top 5         # prioritized fix queue for you or a coding agent
 ```
 
-Create a project config with thresholds, ignores, template hooks, and vibe
-dictionary extensions:
+Step through saved security traces with `skylos explain REPORT.json --interactive`, explore call graphs with `skylos graph`, or record local triage decisions with `skylos review`. Have custom decorators, plugin folders, or repo-specific conventions? See [Configuration & Repo Conventions](https://github.com/duriantaco/skylos/blob/HEAD/docs/configuration.md) or run `skylos whitelist --suggest`. See [CLI Output Modes](https://github.com/duriantaco/skylos/blob/HEAD/docs/cli-output.md) and [All Commands — Group 2](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#2-code-scanning-cleanup--reports).
+
+### What Skylos catches
+
+| Category | Examples |
+|---|---|
+| AI-code mistakes | Imports of missing functions, invented package APIs, fake/typosquatted packages, impossible versions, unfinished stubs, removed controls |
+| Security flaws | SQL injection, XSS, SSRF, path traversal, command injection, unsafe deserialization, ReDoS |
+| Secrets | API keys, tokens, private credentials, high-entropy strings, leaked secrets in git history |
+| Dependencies | Known CVEs, static reachability (Python, JS/TS, Go, Rust), malicious packages, license policy, offline SBOM |
+| Quality | Complexity, deep nesting, duplicate branches, long functions, inconsistent returns, import cycles |
+| Test coverage | Overall and refactor-aware new-code line coverage from LCOV, Cobertura, JaCoCo, Go `coverprofile`, and OpenCover ([guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/test-coverage.md)) |
+| Code duplication | Multi-language copy-paste detection with overall and refactor-aware new-code limits ([guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/code-duplication.md)) |
+| Dead code | Unused functions, classes, imports, files, and dependencies (framework-aware: FastAPI, Django, Flask, Next.js, React, Laravel, ...) |
+| CI/CD & deployment | Risky GitHub Actions and GitLab CI, Dockerfiles, Docker Compose, systemd, Kubernetes |
+| LLM apps | Unsafe tool use, prompt-injection exposure, missing output validation |
+
+Every rule: [Rules Reference](https://docs.skylos.dev/rules-reference) and [Rule Dictionary](https://github.com/duriantaco/skylos/blob/HEAD/dictionary.md).
+
+---
+
+## 3. Coding Agent Guardrails
+
+Use the [Skylos plugin](https://github.com/duriantaco/skylos/blob/HEAD/plugins/skylos/README.md) with Claude Code, Codex
+or Antigravity to scan a project, review a diff or run the Done check.
+Installing the plugin leaves automatic hooks off.
+
+Stop coding agents from breaking things **while they work** and **before they claim "done"**:
+
+### Real-time agent hooks
 
 ```bash
-skylos init
+skylos agent install-hooks            # Claude Code
+skylos agent install-hooks --codex    # Codex
+skylos agent install-hooks --cursor   # Cursor
 ```
 
-Create a starter local rule pack:
+- **After each edit:** checks changed lines for security bugs, secrets, and AI-code mistakes.
+- **Before a file read:** blocks reading files containing hard-coded secrets.
+- **Before a package install** (`pip`, `uv`, `npm`, `pnpm`, `bun`, `go`, ...): blocks fake or typosquatted packages.
+- **Before a git command:** blocks `--no-verify` and git-hook bypasses.
+- **At stop:** blocks "done" while issues introduced by the agent are still open.
+
+Review what hooks caught with `skylos agent recap`, harden agent permissions with `skylos agent harden`, or expose Skylos tools via `skylos mcp`. See [Agent Hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md).
+
+### Verify the agent is really done
 
 ```bash
-skylos rules init
-skylos rules validate .skylos/rules/local.yml
-skylos rules list --json
-skylos rules list cross --json
-skylos rules list --packs --json
-skylos cache stats
+skylos done --base main
 ```
 
-Generate a GitHub Actions PR gate:
+`skylos done` compares your branch against `main`, runs your test suite itself, writes a receipt to `.skylos/receipts/`, and blocks:
 
-```bash
-skylos cicd init
-git add .github/workflows/skylos.yml
-git commit -m "Add Skylos CI gate"
-git push
-```
+- deleted or skipped tests, and tests left with no asserts
+- loosened test configs or CI steps
+- code that special-cases tests to fake a pass
+- code left without callers (advisory)
 
-Need more commands? Read the [CLI Reference](https://docs.skylos.dev/cli-reference).
+To run this check alone on every pull request, use the [Skylos Done action](https://github.com/duriantaco/skylos-done).
 
-## Common Workflows
-
-| Goal | Command | What You Get | More Detail |
-|:---|:---|:---|:---|
-| First dead-code scan | `skylos .` | Finds unused functions, classes, imports, files, and framework entrypoint mistakes | [Dead code docs](https://docs.skylos.dev/dead-code-detection) |
-| Deterministic cleanup preview | `skylos clean . --dry-run --types import,function --confidence 80` | Shows safe import/function removals before writing; add `--apply` to edit files | [Dead code docs](https://docs.skylos.dev/dead-code-detection) |
-| Security and quality audit | `skylos . -a` | Adds dangerous flow, secrets, dependency, config, and quality checks | [Security docs](https://docs.skylos.dev/security-analysis) |
-| PR gate | `skylos cicd init` | Generates a GitHub Actions workflow with annotations and failure thresholds | [CI/CD guide](https://docs.skylos.dev/ci-cd) |
-| Readable terminal report | `skylos . --format pretty` | Groups findings by file with severity badges, snippets, and copyable `file:line` locations | [CLI output modes](https://github.com/duriantaco/skylos/blob/HEAD/docs/cli-output.md) |
-| Selectable terminal triage | `skylos . --tui` | Opens a keyboard-driven category list, finding list, and detail pane | [CLI output modes](https://github.com/duriantaco/skylos/blob/HEAD/docs/cli-output.md) |
-| IDE/test-script output | `skylos --format concise src/test.py` | Prints only `file:line` findings and exits non-zero when findings exist | [CLI Reference](https://docs.skylos.dev/cli-reference) |
-| In-loop AI-code verification | `skylos verify . --file src/app.py --range 40:75` | Returns narrow JSON for hallucinated helpers, unfinished code, stale references, disabled controls, and API/dependency hallucinations | [AI features](https://docs.skylos.dev/ai-features) |
-| Changed-lines review | `skylos . -a --diff origin/main` | Keeps findings focused on active work instead of legacy debt | [Quality gate docs](https://docs.skylos.dev/quality-gate) |
-| Runtime-assisted dead-code check | `skylos . --trace` | Uses runtime traces to reduce dynamic-code false positives | [Smart tracing](https://docs.skylos.dev/smart-tracing) |
-| Local rule pack | `skylos rules init` | Scaffolds YAML rules for project-specific security and quality checks | [Custom rules](https://docs.skylos.dev/custom-rules) |
-| Security agent quick scan | `skylos agent security-quick .` | One-shot LLM security audit; compatibility alias for `skylos agent scan . --security` | [AI features](https://docs.skylos.dev/ai-features) |
-| Security agent deep scan | `skylos agent security-deep .` | Three-stage security workflow with threat-model context, static threat traces, discovery/validation, and remediation handoff | [AI features](https://docs.skylos.dev/ai-features) |
-| AI-assisted review | `skylos agent scan .` | Static analysis plus optional LLM review and fix suggestions | [AI features](https://docs.skylos.dev/ai-features) |
-| Verification-backed remediation | `skylos agent scan . --fix` | Re-scans fixed security findings and records proof-test metadata for supported fixes | [AI features](https://docs.skylos.dev/ai-features) |
-| MCP agent verification | `verify_change` MCP tool | Lets Claude, Cursor, and other MCP clients verify an edited file/range with the same schema as `skylos verify` | [MCP server](https://docs.skylos.dev/mcp-server) |
-| LLM app defense | `skylos defend .` | Finds missing AI app guardrails mapped to OWASP LLM risks | [AI defense](https://docs.skylos.dev/ai-defense) |
-| Technical debt triage | `skylos debt .` | Ranks hotspots and debt trends | [Technical debt](https://docs.skylos.dev/technical-debt) |
-
-## What Skylos Catches
-
-| Category | Examples | Why It Matters |
-|:---|:---|:---|
-| Dead code | unused functions, classes, imports, package entrypoints, route handlers | reduces maintenance cost without breaking dynamic frameworks |
-| Security flaws | SQL injection, XSS, SSRF, path traversal, command injection, unsafe deserialization | catches exploitable flows before code reaches main |
-| Secrets | API keys, tokens, private credentials, high-entropy strings | prevents credentials from leaking through commits and PRs |
-| CI/CD workflows | GitHub Actions and GitLab CI dangerous triggers, unpinned actions/includes, broad tokens, OIDC misuse, cache poisoning, mutable images | reduces CI/CD supply-chain risk before release jobs run |
-| Edge deployment config | Docker Compose privileged device access, host networking, systemd root services, broad capabilities, missing sandboxing | catches repo-controlled settings that turn app bugs into device compromise |
-| Quality regressions | complexity, deep nesting, duplicate branches, long functions, inconsistent returns | keeps AI-assisted refactors from adding brittle code |
-| AI code mistakes | phantom security calls, missing decorators, unfinished stubs, disabled controls, real packages called with invented APIs, impossible npm/Go versions | catches common hallucinated or incomplete code paths before they reach review |
-| LLM app risks | unsafe tool use, prompt injection exposure, missing output validation, missing rate limits | helps teams ship AI features with guardrails |
-
-See the full [Rules Reference](https://docs.skylos.dev/rules-reference).
-
-## How Skylos Fits
-
-Skylos is not a replacement for every specialized scanner. It is a local-first
-repo and PR checker that puts several common review checks behind one CLI.
-
-- **Framework-aware dead code detection:** FastAPI, Django, Flask, pytest,
-  SQLAlchemy, Next.js, React, package entrypoints, and common plugin patterns.
-- **PR-focused output:** diff scanning, CI thresholds, GitHub annotations, and
-  baselines for existing findings.
-- **Local-first operation:** core static analysis does not require cloud upload
-  or LLM calls.
-- **AI-assisted change review:** checks for removed validation, auth, logging,
-  CSRF, rate limiting, timeouts, real-package API hallucinations, and other
-  guardrails in generated or edited code.
-- **Agent-loop verification:** `skylos verify` and MCP `verify_change` return
-  versioned JSON for only AI-code trust findings, so coding agents can
-  self-correct before a human sees the change.
-- **Verification-backed remediation:** security fixes are checked by re-running
-  analysis, and supported findings can include targeted regression-test proof
-  metadata.
-- **Project-specific rules:** add local YAML rules and extend prompt, credential,
-  sensitive-file, and timeout dictionaries from config.
-- **One command surface:** dead code, security, secrets, dependency, quality,
-  technical debt, agent review, and AI defense commands share the same CLI.
-
-## Install Options
-
-```bash
-# Core static analysis
-pip install skylos
-
-# LLM-powered agent workflows
-pip install "skylos[llm]"
-
-# All published optional extras
-pip install "skylos[all]"
-```
-
-Container image:
-
-```bash
-docker pull ghcr.io/duriantaco/skylos:latest
-docker run --rm -v "$PWD":/work -w /work ghcr.io/duriantaco/skylos:latest . --json --no-provenance
-```
-
-See [Installation](https://docs.skylos.dev/installation) for source installs,
-container usage, and optional dependencies.
-
-## Configure Templates And Vibe Checks
-
-Run `skylos init` to add these sections to `pyproject.toml`:
+Settings are read from `main` so a branch cannot weaken its own check. pytest runs automatically; other runners need one line in `pyproject.toml` or `skylos.toml`:
 
 ```toml
-[tool.skylos.templates]
-# security = ".skylos/templates/security.md"
-# quality = ".skylos/templates/quality.md"
-# security_audit = ".skylos/templates/security_audit.md"
-# review = ".skylos/templates/review.md"
-
-[tool.skylos.vibe]
-extra_phantom_names = ["verify_enterprise_auth"]
-extra_phantom_decorators = ["tenant_admin_required"]
-extra_credential_names = ["tenant_signing_secret"]
-extra_network_timeout_calls = ["vendor_sdk.fetch"]
-
-[tool.skylos.dead_code]
-entrypoints = []
-
-[[tool.skylos.dead_code.entrypoints]]
-type = "method"
-name = ["create", "pre_hook", "post_hook"]
-parent = { name = "Main", base_classes = ["Application"] }
-path = "src/**"
-reason = "project framework lifecycle hook"
-
-[tool.skylos.contribution]
-collect_local_signals = false
-contribute_public_corpus = false
-structural_signatures_only = true
-include_source = false
+[tool.skylos.done]
+test_command = "npm test"
 ```
 
-Template files extend Skylos' built-in prompts; they do not replace the
-JSON-only output contract or untrusted-code safety rules. Vibe dictionary
-extensions let teams teach Skylos about local fake-auth helpers, project
-credential names, sensitive files, and network calls that must set timeouts.
-Dead-code entrypoints let teams mark proprietary framework classes, lifecycle
-methods, and decorator-registered functions as live using precise rules for
-type, name, path, decorators, base classes, and parent classes.
-Rules must include a symbol selector such as `name`, `decorators`,
-`base_classes`, or `parent`; `path` and `module` only narrow the match.
-Contribution signals are off by default; when enabled, Skylos records local
-structural accept/dismiss/learn events under `.skylos/contribution/` without raw
-source.
+Also in this group: `skylos verify` (static AI-code checks, no LLM), `skylos done replay` (prove a test catches a regression), `skylos stack` (verify stacked PRs), and `skylos contract` (project hallucination contracts). See [Done Gate](https://github.com/duriantaco/skylos/blob/HEAD/docs/done-gate.md) and [All Commands — Group 3](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#3-coding-agent-guardrails).
 
-By default Skylos discovers `[tool.skylos]` in `pyproject.toml` by walking up
-from the scan path. To use a dedicated TOML config, pass `--config-file PATH`
-or set `SKYLOS_CONFIG_FILE`; standalone files may use either `[tool.skylos]`
-or top-level `[skylos]`. Synced Skylos Cloud policy keeps its protected
-precedence over repository-controlled config.
+---
+
+## 4. AI Review & AI App Safety
+
+### Check the AI/LLM apps you build (no LLM needed)
+
+```bash
+skylos discover .                            # list LLM calls, agent tools, and prompt sites
+skylos defend .                              # score guardrails (OWASP LLM & Agentic Top 10)
+skylos defend . --fail-on critical           # CI gate
+skylos defend . --format md -o evidence.md   # shareable evidence report
+skylos agent init && skylos agent test       # runtime behavior contract testing for your agent
+```
+
+### Optional LLM-assisted code review (`pip install "skylos[llm]"`)
+
+```bash
+skylos key add                 # store your model provider key locally
+skylos . -a --ai-review        # AI double-check of unused code and Python security findings
+skylos agent scan .            # hybrid static + LLM scan
+skylos agent verify .          # LLM (or --dead-code-review jev) review of dead-code candidates
+skylos agent security-deep .   # staged deep security audit
+skylos agent remediate .       # scan and propose/apply fixes
+```
+
+See [Agent Verification](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-verification.md), [Agent Behavior Testing](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-behavior-testing.md), [AI Review](https://github.com/duriantaco/skylos/blob/HEAD/docs/ai-review.md), and [Dead-Code Review](https://github.com/duriantaco/skylos/blob/HEAD/docs/dead-code-review.md).
+
+---
+
+<a id="cicd"></a>
+
+## 5. CI/CD & Pull Request Gates
+
+Block failing pull requests with no account or token needed:
+
+```bash
+git checkout -b add-skylos-gate
+skylos cicd init --no-upload
+git add .github/workflows/skylos.yml
+git commit -m "Add Skylos pull request gate"
+git push -u origin add-skylos-gate
+```
+
+`skylos cicd init` supports GitHub Actions, GitLab CI, Jenkins, Bitbucket Pipelines, Azure Pipelines, and CircleCI ([all CI platforms](https://github.com/duriantaco/skylos/blob/HEAD/docs/ci-platforms.md)).
+
+- **Default gate:** Always fails on critical security issues, hard-coded secrets, and critical AI-code mistakes; other findings fail above your `[tool.skylos.gate]` limits (read from the base branch so PRs cannot loosen their own gate).
+- **Human sign-off on risky PRs:** Add `--risk-review` (`skylos cicd risk-review`) to require a human approval whenever a PR deletes tests, removes auth checks, changes dependencies, touches migrations, or weakens CI ([Risk Review](https://github.com/duriantaco/skylos/blob/HEAD/docs/risk-review.md)).
+- **Other CI commands:** `skylos cicd gate`, `skylos cicd review` (inline PR comments), `skylos cicd annotate`, and `skylos cicd postgres-check`.
+
+Walkthrough: [Your First Gated PR](https://github.com/duriantaco/skylos/blob/HEAD/docs/first-gated-pr.md).
+
+---
+
+## 6. Release, Containers & External Scanners
+
+Run final checks before shipping artifacts or compare Skylos against existing tools:
+
+```bash
+skylos preflight                                           # check a built GPU artifact against .skylos/gpu-targets.yml
+skylos image scan IMAGE@sha256:<digest> --platform linux/amd64   # scan a pinned container image with Trivy
+skylos verify-verdict bundle.json --require-passed         # verify a signed Skylos Cloud deploy verdict
+skylos ingest trivy --input trivy.json                     # import external Trivy or Claude Security reports
+skylos compare . --against existing.sarif                  # compare Skylos side-by-side with another scanner
+```
+
+See [Verify a Signed Verdict](https://github.com/duriantaco/skylos/blob/HEAD/docs/verify-verdict.md), [Container Image Reports](https://github.com/duriantaco/skylos/blob/HEAD/docs/container-image-reports.md), and [Scanner Comparison](https://github.com/duriantaco/skylos/blob/HEAD/docs/scanner-comparison.md).
+
+---
+
+## 7. Config, Baselines & Utilities
+
+`skylos init` creates a starter config in `pyproject.toml`. Projects without one can use `skylos.toml`:
+
+```toml
+# skylos.toml (use [tool.skylos.*] in pyproject.toml)
+exclude = ["generated", "dist"]
+
+[dead_code]
+# Entrypoints are reachability roots: helpers they call stay live too.
+entrypoint_paths = ["plugins/**/*.py"]
+
+[[dead_code.entrypoints]]
+decorators = ["my_app.task"]
+reason = "registered by internal task runner"
+
+[overrides."tools/cli/**"]
+ignore = ["SKY-D212"]
+reason = "local developer CLI intentionally runs user-selected tools"
+
+[gate]
+max_high = 5
+max_quality = 10
+max_ai_defects = 10
+
+[done]
+test_command = "npm test"
+```
+
+### Handling repo-specific false positives (without tons of inline ignores)
+
+| Situation | Recommended fix |
+|---|---|
+| Burst of findings from one folder, decorator, or class | Run `skylos whitelist --suggest` (or `-a`) to generate 1 config rule |
+| Custom decorators, base classes, or plugin/demo modules | Declare `dead_code.entrypoints`, `entrypoint_paths`, `entrypoint_modules`, or `non_library_dirs` |
+| One folder exempt from a specific rule (e.g. a local CLI) | Add `[tool.skylos.overrides."path/**"]` with `ignore` / `whitelist` and `reason` |
+| Legacy findings on an existing codebase | Run `skylos baseline .` then scan with `--baseline` (or `--diff origin/main`) |
+| 1–3 one-off symbols or lines | `skylos whitelist <name> --reason "..."` or `# skylos: ignore[SKY-D211] why it is safe` |
+
+Full guide with copy-paste examples: **[Configuration & Repo Conventions](https://github.com/duriantaco/skylos/blob/HEAD/docs/configuration.md)**.
+
+- **Other utilities:** `skylos whitelist --show|--suggest`, `skylos rules`, `skylos cache stats|clear`, `skylos badge`, `skylos sonar import` (exclusions, coverage paths, `--quality-gate`, `--issues`), and `skylos feedback`.
+
+---
+
+<a id="skylos-cloud"></a>
+
+## 8. Skylos Cloud (Optional)
+
+[Skylos Cloud](https://skylos.dev) is the optional paid web platform for teams (includes a 14-day Workspace trial with no card and a Free tier). It keeps scan history across branches, enforces shared PR gates and policies, tracks team decisions, and generates compliance evidence.
+
+### Set up in 5 steps (no token to copy)
+
+| Step | Run or do | What happens |
+|---:|---|---|
+| 1 | `skylos cloud` | Opens `skylos.dev` in your browser to sign in and link a project, then scans locally and uploads findings (not your full repo). |
+| 2 | Click the printed `Open:` link | Opens your scan, gate verdict, and issue details at [skylos.dev/dashboard](https://skylos.dev/dashboard). |
+| 3 | `skylos cicd init` | Writes `.github/workflows/skylos.yml` and prints the git commands and GitHub App link. |
+| 4 | Install the GitHub App & merge the PR | Enables verified CI uploads on every PR and push with no secret token to copy. |
+| 5 | `skylos setup` | Marks the Skylos check as required on your default branch so failing PRs cannot merge. |
+
+> Laptop uploads (`skylos cloud`) are saved as **report only** and never block merges; only verified CI scans block PRs and update the official project verdict.
+
+### Skylos Cloud components and how to use them
+
+| Component | What it is for | How to use it |
+|---|---|---|
+| **Home & Projects** | One overview of every repository's gate status, branches, and scan history. | Sign in at [skylos.dev](https://skylos.dev), add repos or run `skylos cloud`, then open any project tab (**Overview**, **Issues**, **Pull requests**, **Scans**). |
+| **Pull Requests & Quality Gate** | Block failing PRs automatically and see exactly what caused a failure, including uncovered lines and duplicate blocks. | Connect CI with `skylos cicd init`. On paid plans, Admins/Owners can approve a logged **Merge anyway** override when needed. |
+| **Issues & "Not Fixing"** | Track open issues across branches, assign owners, and manage approved exceptions with expiry dates. | Open any issue to inspect its trace and copy a **Fix brief**, or click **Not fixing this** to record a reason and expiry date. |
+| **Supply Chain** | Monitor vulnerable dependencies, reachability, license rules, and install risks across repos. | Upload scans via CI or `skylos cloud` and review flagged packages under **Supply chain**. |
+| **AI Oversight** (`Coding agents`, `AI app safety`, `Deep scans`) | Review coding-agent check runs, track LLM app guardrails, and run on-demand AI deep security scans. | Upload `skylos done` / `skylos defend` runs from CI or launch a Deep scan from the dashboard (uses credits). |
+| **Policy & Governance** | Set workspace-wide or per-project blocking rules, new-issue limits, coverage and duplication limits, custom rules, and fix-by deadlines. | Configure under **Policy** (Admins/Owners), import existing Sonar quality gates, and pull rules into your repo with `skylos sync pull`. |
+| **Fixes & Cleanup** | Turn findings into ready-to-paste agent fix briefs, automatic fix PRs, or weekly cleanup PRs. | Copy a **Fix brief** from an issue, or enable automatic fix / weekly cleanup PRs in project settings. |
+| **Audit Evidence & Compliance Reports** | Keep an audit log of gate runs, overrides, and policy changes, and export compliance packets (e.g. SOC 2). | View logs in **Audit evidence**, generate packets in **Compliance reports** (uses credits), or verify signed verdicts with `skylos verify-verdict`. |
+| **Settings, Integrations & Billing** | Manage team roles (Viewer/Member/Admin/Owner), SSO/2FA, tokens, alerts, plans, and credits. | Connect GitHub, Slack, Discord, Jira, or webhooks under **Settings**; manage plans and credits under **Billing** (or check balance with `skylos credits`). |
+
+**Cloud CLI commands:** `skylos cloud`, `skylos login`, `skylos whoami`, `skylos project`, `skylos sync`, `skylos upload --retry`, `skylos credits`.
+
+Full walkthrough: **[Skylos Cloud User Guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/skylos-cloud.md)**.
+
+---
 
 ## Language Support
 
-| Language | Dead Code | Security | Quality | Notes |
-|:---|:---:|:---:|:---:|:---|
-| Python | Yes | Yes | Yes | strongest coverage; framework-aware static analysis and optional tracing |
-| TypeScript / JavaScript | Yes | Yes | Yes | Tree-sitter parsing, package graph reachability, framework conventions |
-| Java | Yes | Yes | Yes | Tree-sitter parsing and structured security-flow analysis |
-| Go | Yes | Partial | Partial | dead-code and selected security benchmark coverage |
-| PHP | Yes | Yes | Partial | PHP parser coverage plus taint-style security sinks and sources |
-| Rust | Yes | Yes | Partial | Rust parser coverage plus security sink/source checks |
-| Dart | Yes | Yes | Partial | Dart parser coverage plus selected security sinks and sources |
-| C# | Yes | Yes | Partial | C# symbol coverage plus selected ASP.NET, process, SQL, HTTP, and file sinks |
-| Shell | No | Yes | Partial | shell-script security checks for command injection, SSRF, and path traversal |
+| Language | Dead code | Security | Quality |
+|---|:---:|:---:|:---:|
+| Python | Yes | Yes | Yes |
+| TypeScript / JavaScript | Yes | Yes | Yes |
+| Java | Yes | Yes | Yes |
+| Go | Yes | Partial | Partial |
+| PHP | Yes | Yes | No |
+| Rust | Experimental | Partial | Partial |
+| Ruby | Partial | Partial | No |
+| Dart | Yes | Partial | No |
+| C# | Partial | Partial | Partial |
+| C++ | Partial | Partial | No |
+| Kotlin | Partial | Partial | No |
+| Swift | Partial | Partial | No |
+| Shell | No | Partial | No |
+| PostgreSQL | Unused CTE chains and unreachable CASE arms | Routine search paths, grants, login roles | Query filters, counts, index migrations, foreign keys |
 
-See [Rules Reference](https://docs.skylos.dev/rules-reference) for rule families
-and scanner scope.
+- Python has the deepest coverage.
+- Go uses the bundled `skylos-go` engine (included in Linux, macOS 12+, and Windows wheels; elsewhere `skylos doctor` prints the build command).
+- PostgreSQL `.sql` checks need `pip install "skylos[postgres]"` and `--quality --danger` (see [PostgreSQL guide](https://github.com/duriantaco/skylos/tree/HEAD/docs/handbook/intro/03-languages.md#checking-postgresql-scripts) and [benchmark](https://github.com/duriantaco/skylos/blob/HEAD/benchmarks/postgresql/README.md)).
+- Dart needs `pip install "skylos[dart]"`.
+- Rust dead-code checks are experimental (`skylos . --confidence 40`); Rust security checks (`--danger`) trace SQL, shell, path, HTML, SSRF, TLS, secrets, and crypto flows (see [Rust coverage benchmark](https://github.com/duriantaco/skylos/blob/HEAD/benchmarks/security/rust_coverage/README.md)).
 
-## Config And Deployment Support
+Full matrix and per-language limits: [Language Support](https://docs.skylos.dev/language-support).
 
-| Surface | Files | Security Scope |
-|:---|:---|:---|
-| GitHub Actions | `.github/workflows/*.yml`, `.github/workflows/*.yaml`, `action.yml`, `action.yaml` | dangerous triggers, token permissions, unpinned actions, template injection, secrets, OIDC, cache, and artifact policy |
-| GitLab CI | `.gitlab-ci.yml` | mutable images, unpinned includes, literal secrets, untrusted eval, Docker-in-Docker, OIDC, cache, timeout, and runner-tag policy |
-| Dockerfile | `Dockerfile`, `Dockerfile.*`, `*.dockerfile` | dangerous `RUN` commands, remote `ADD` without checksum, and literal build `ARG` / `ENV` secrets |
-| Edge Docker Compose | `compose*.yml`, `compose*.yaml`, `docker-compose*.yml`, `docker-compose*.yaml` | privileged containers, broad host device/control mounts, GPU/device runtime, and host networking |
-| Edge systemd | `*.service` | root edge services, mutable `ExecStart` paths, missing sandboxing, broad capabilities, and broad device access |
-
-## Benchmark Snapshot
-
-Skylos has checked-in regression benchmarks for dead code, security, quality,
-and agent review. These are strict regression gates, not broad proof that any
-tool is universally state of the art.
-
-| Suite | Current Skylos Result | Baseline |
-|:---|:---|:---|
-| Dead code regression | 16 cases, TP=36 FP=0 FN=0 TN=59, score 100.0 | Ruff score 62.67; Vulture not installed in latest local rerun |
-| Security regression | 56 cases, TP=35 FP=0 FN=0 TN=23, score 100.0 | Bandit score 47.14 on Python-applicable cases |
-| Quality regression | 13 cases, score 100.0 | regression gate only |
-| Agent review | 25 cases, score 100.0 | regression gate only |
-| AI-code defect regression | curated verifier cases for hallucinated references, package APIs, and dependency versions | run `python scripts/ai_code_defect_benchmark.py` |
-
-Frozen `golden-v0.2` highlights:
-
-| Frozen Suite | Skylos Result | Caveat |
-|:---|:---|:---|
-| Dead code seeded dev | overall score 96.28; TS/JS/Go/Java score 100.0; Python score 93.33 | Python residuals are label-review items |
-| Security seeded dev | overall score 96.52; full recall with one Python `urljoin` false positive | label should be reviewed |
-| OWASP Java security dev | TP=105 FP=0 FN=15 TN=120, score 94.37 | request-wrapper, LDAP, XPath, and property weak-hash gaps remain |
-| Quality seeded dev | TP=1 FP=0 FN=0 TN=1, score 100.0 | one seeded case only |
-
-For methodology, commands, competitor rows, and caveats, see
-[BENCHMARK.md](https://github.com/duriantaco/skylos/blob/HEAD/BENCHMARK.md).
-
-## Project Evidence
-
-Skylos-assisted dead-code cleanup PRs have been merged in
-[Black](https://github.com/psf/black/pull/5041),
-[NetworkX](https://github.com/networkx/networkx/pull/8572),
-[Optuna](https://github.com/optuna/optuna/pull/6547),
-[mitmproxy](https://github.com/mitmproxy/mitmproxy/pull/8136),
-[pypdf](https://github.com/py-pdf/pypdf/pull/3685),
-[beets](https://github.com/beetbox/beets/pull/6473), and
-[Flagsmith](https://github.com/Flagsmith/flagsmith/pull/6953). These are
-accepted cleanup PRs, not project endorsements. See
-[Real-World Results](https://github.com/duriantaco/skylos/blob/HEAD/REAL_WORLD_RESULTS.md).
-
-<a id="star-authenticity-audit"></a>
-
-A local Astronomer scan on April 26, 2026 computed 420 stargazers and returned
-**overall trust: A**. StarGuard also reported **low fake-star risk**.
+---
 
 ## Integrations
 
-| Integration | Link | Purpose |
-|:---|:---|:---|
-| GitHub Action | [GitHub Action](https://github.com/duriantaco/skylos/blob/HEAD/action.yml) | PR gates, annotations, and CI enforcement |
-| VS Code extension | [VS Code extension](https://github.com/duriantaco/skylos/blob/HEAD/editors/vscode/README.md) | in-editor findings and AI-assisted fixes |
-| MCP server | [MCP setup](https://docs.skylos.dev/mcp-server) | expose Skylos scans to AI agents and coding assistants |
-| Docker image | [Installation](https://docs.skylos.dev/installation) | run Skylos without a local Python install |
-| Skylos Cloud | [Cloud workflow](https://docs.skylos.dev/cloud-workflow) | optional upload and dashboard workflows |
+| Integration | What it does |
+|---|---|
+| [GitHub Action](https://github.com/duriantaco/skylos/blob/HEAD/action.yml) | Pull-request gate and optional container-image gate |
+| [GitLab, Bitbucket, Azure, Jenkins, CircleCI](https://github.com/duriantaco/skylos/blob/HEAD/docs/ci-platforms.md) | Pull-request gate for other CI platforms |
+| [Agent hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md) | Real-time checks for Claude Code, Codex, and Cursor |
+| [MCP server](https://docs.skylos.dev/mcp-server) | Exposes Skylos scans as tools for AI assistants |
+| [VS Code extension](https://github.com/duriantaco/skylos/blob/HEAD/editors/vscode/README.md) | Inline findings in your editor |
+| [Skylos Cloud](https://github.com/duriantaco/skylos/blob/HEAD/docs/skylos-cloud.md) | Optional team dashboard, shared gates, policies, and compliance reports |
 
-Generate a GitHub Actions workflow from the CLI:
+---
+
+## Install options
 
 ```bash
-skylos cicd init --upload
-skylos cicd init --upload --scan-path apps/api
+pip install skylos              # core checks
+pip install "skylos[llm]"       # optional LLM review commands
+pip install "skylos[all]"       # every optional extra
 ```
 
-The generated upload workflow uses GitHub OIDC, sends PR head commit/branch
-metadata, and supports monorepo subprojects through `--scan-path`.
+Or run via Docker:
 
-## Documentation Map
+```bash
+docker run --rm -v "$PWD":/work -w /work ghcr.io/duriantaco/skylos:latest . -a
+```
 
-| Need | Read This |
-|:---|:---|
-| Install options, source install, and Docker | [Installation](https://docs.skylos.dev/installation) |
-| First scan and core workflows | [Quick Start](https://docs.skylos.dev/quick-start) |
-| CLI commands, flags, and examples | [CLI Reference](https://docs.skylos.dev/cli-reference) |
-| CLI output modes, pretty reports, and TUI controls | [CLI Output Modes](https://github.com/duriantaco/skylos/blob/HEAD/docs/cli-output.md) |
-| CI setup, PR gates, annotations, and branch protection | [CI/CD](https://docs.skylos.dev/ci-cd) |
-| Dead-code behavior and framework awareness | [Dead Code Detection](https://docs.skylos.dev/dead-code-detection) |
-| Security scanning and taint analysis | [Security Analysis](https://docs.skylos.dev/security-analysis) |
-| Rule ID prefixes and product terminology | [Rule Dictionary](https://github.com/duriantaco/skylos/blob/HEAD/dictionary.md) |
-| Agent scan, verification, remediation, and model setup | [AI Features](https://docs.skylos.dev/ai-features) |
-| AI defense checks and LLM guardrails | [AI Defense](https://docs.skylos.dev/ai-defense) |
-| MCP server setup | [MCP Server](https://docs.skylos.dev/mcp-server) |
-| Real-world merged cleanup PRs | [Real-World Results](https://github.com/duriantaco/skylos/blob/HEAD/REAL_WORLD_RESULTS.md) |
-| Baselines, filtering, suppressions, and whitelists | [Configuration](https://docs.skylos.dev/configuration) |
-| Smart tracing | [Smart Tracing](https://docs.skylos.dev/smart-tracing) |
-| Rule families and language support | [Rules Reference](https://docs.skylos.dev/rules-reference) |
-| Cloud uploads and dashboard flow | [CLI to Dashboard](https://docs.skylos.dev/cloud-workflow) |
-| VS Code extension | [VS Code Extension](https://docs.skylos.dev/vscode) |
-| Benchmarks and methodology | [BENCHMARK.md](https://github.com/duriantaco/skylos/blob/HEAD/BENCHMARK.md) |
-| Security policy | [SECURITY.md](https://github.com/duriantaco/skylos/blob/HEAD/SECURITY.md) |
-| Release process | [RELEASE_WORKFLOW.md](https://github.com/duriantaco/skylos/blob/HEAD/RELEASE_WORKFLOW.md) |
-| Contribution priorities | [ROADMAP.md](https://github.com/duriantaco/skylos/blob/HEAD/ROADMAP.md) |
-| Contributing | [CONTRIBUTING.md](https://github.com/duriantaco/skylos/blob/HEAD/CONTRIBUTING.md) |
+More extras (`verdict`, `dart`, `postgres`) and source installs: [Installation](https://docs.skylos.dev/installation).
 
-## Common Questions
+---
 
-**Does Skylos replace Bandit, Semgrep, CodeQL, or Vulture?**
+## What leaves your machine
 
-No. Skylos can run alongside them. It focuses on framework-aware dead-code
-signal, PR gating, AI-era regression checks, and a combined workflow across
-dead code, security, secrets, and quality.
+- **Nothing goes to Skylos Cloud** unless you run `skylos cloud` or pass `--upload`. A saved login never uploads automatically, and there are no analytics.
+- **Dependency checks** query OSV.dev and public package registries with package names and versions only — never source code.
+- **Optional LLM commands** send code only to the model provider you configure.
 
-**Does Skylos require an LLM?**
+Full list of network calls and how to turn them off: [Privacy and network](https://github.com/duriantaco/skylos/blob/HEAD/docs/privacy-and-network.md).
 
-No. Core static analysis runs locally without API keys. LLM features are
-optional through `skylos[llm]` and agent commands.
+---
 
-**Can I use it only on changed code?**
+## Results
 
-Yes. Use `skylos . -a --diff origin/main` locally or configure CI gates to focus
-on new findings.
+21 Skylos-assisted dead-code cleanup PRs have been merged into 19 open-source repositories, including [Black](https://github.com/psf/black/pull/5041), [NetworkX](https://github.com/networkx/networkx/pull/8572), [Optuna](https://github.com/optuna/optuna/pull/6547), [mitmproxy](https://github.com/mitmproxy/mitmproxy/pull/8136), and [pypdf](https://github.com/py-pdf/pypdf/pull/3685). See [Real-World Results](https://github.com/duriantaco/skylos/blob/HEAD/REAL_WORLD_RESULTS.md) and [BENCHMARK.md](https://github.com/duriantaco/skylos/blob/HEAD/BENCHMARK.md).
 
-**How should I handle intentional dynamic code?**
+---
 
-Use baselines, whitelists, inline suppressions, or runtime tracing. See the
-[configuration docs](https://docs.skylos.dev/configuration) and
-[smart tracing docs](https://docs.skylos.dev/smart-tracing).
+<a id="common-questions"></a>
 
-## Contributing And Support
+## FAQ
 
+**Does Skylos replace Semgrep, CodeQL, Bandit, or Vulture?**
+No — it runs alongside them, adding coding-agent guardrails, framework-aware dead code, and one unified gate across security, secrets, dependencies, and quality.
+
+**Does it need an LLM or account?**
+No. All core checks run locally with no model and no account. LLM review (`skylos[llm]`) and Skylos Cloud are optional.
+
+**Is it free?**
+The CLI is free and open source (Apache-2.0). Skylos Cloud has a free tier and paid plans; see [pricing](https://skylos.dev/pricing).
+
+**Can I scan only what my branch changed?**
+Yes: `skylos . -a --diff origin/main`. Removed security controls (like a deleted auth decorator) are still caught.
+
+**What about dynamically called code?**
+Use inline ignores, a baseline, or `--trace` to record what runs. See [smart tracing](https://docs.skylos.dev/smart-tracing) and the full [FAQ](https://docs.skylos.dev/faq).
+
+---
+
+## Documentation
+
+Browse every guide grouped by topic in **[Docs & Guides](https://github.com/duriantaco/skylos/blob/HEAD/docs/README.md)**, or jump straight to:
+
+- **[All Commands by Group](https://github.com/duriantaco/skylos/blob/HEAD/docs/commands.md)** — every command in all 8 groups
+- **[Setup-to-PR Tutorial](https://github.com/duriantaco/skylos/blob/HEAD/docs/workflow.md)** — `skylos setup` and `skylos open` in practice
+- **[Skylos Cloud Guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/skylos-cloud.md)** — every Cloud component and how to use it
+- **[Agent Hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md)** & **[Done Gate](https://github.com/duriantaco/skylos/blob/HEAD/docs/done-gate.md)** — coding-agent guardrails
+- **[First Gated PR](https://github.com/duriantaco/skylos/blob/HEAD/docs/first-gated-pr.md)** & **[CI Platforms](https://github.com/duriantaco/skylos/blob/HEAD/docs/ci-platforms.md)** — pull-request gates
+- **[Test Coverage](https://github.com/duriantaco/skylos/blob/HEAD/docs/test-coverage.md)** & **[Code Duplication](https://github.com/duriantaco/skylos/blob/HEAD/docs/code-duplication.md)** — refactor-aware coverage and copy-paste gates
+- **[CLI Output Modes](https://github.com/duriantaco/skylos/blob/HEAD/docs/cli-output.md)** — formats, TUI, and exit codes
+- **[Rule Dictionary](https://github.com/duriantaco/skylos/blob/HEAD/dictionary.md)** & **[Rules Reference](https://docs.skylos.dev/rules-reference)** — all `SKY-*` rules
+- **[Privacy & Network](https://github.com/duriantaco/skylos/blob/HEAD/docs/privacy-and-network.md)** — what leaves your machine
+
+---
+
+## Contributing
+
+- Read [CONTRIBUTING.md](https://github.com/duriantaco/skylos/blob/HEAD/CONTRIBUTING.md) before opening a pull request.
+- Report bugs with `skylos feedback` (no account needed) or open a GitHub issue.
 - Report security issues through [SECURITY.md](https://github.com/duriantaco/skylos/blob/HEAD/SECURITY.md).
-- Open bugs and false-positive reports with minimal repros.
-- Check [ROADMAP.md](https://github.com/duriantaco/skylos/blob/HEAD/ROADMAP.md) for useful contribution areas.
-- Read [CONTRIBUTING.md](https://github.com/duriantaco/skylos/blob/HEAD/CONTRIBUTING.md) before sending a pull request.
-- See [QUALITY.md](https://github.com/duriantaco/skylos/blob/HEAD/QUALITY.md) for project quality and gate expectations.
-- Join the [Discord](https://discord.gg/Ftn9t9tErf) for community support.
+- Analyzer changes are regression-tested with [liveness_primer](https://github.com/mcdigman/liveness_primer) ([guide](https://github.com/duriantaco/skylos/blob/HEAD/docs/liveness-primer.md)).
+- Roadmap & community: [ROADMAP.md](https://github.com/duriantaco/skylos/blob/HEAD/ROADMAP.md) · [Discord](https://discord.gg/Ftn9t9tErf).
 
 ## License
 
-Skylos is licensed under the [Apache License 2.0](https://github.com/duriantaco/skylos/tree/HEAD/LICENSE).
+Apache License 2.0. See [LICENSE](https://github.com/duriantaco/skylos/tree/HEAD/LICENSE).
 
 <!-- mcp-name: io.github.duriantaco/skylos -->

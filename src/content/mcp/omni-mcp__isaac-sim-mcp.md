@@ -1,10 +1,10 @@
 ---
-name: "omni-mcp/isaac-sim-mcp"
+name: "isaac-sim-mcp"
 description: "A MCP Server and an extension enables natural language control of NVIDIA Isaac Sim, Lab, OpenUSD and etc."
 description_tr: "NVIDIA Isaac Sim, Lab, OpenUSD ve benzeri araçları doğal dil ile kontrol etmenizi sağlayan bir MCP Server ve extension."
 category: "Art & Culture"
 repo: "omni-mcp/isaac-sim-mcp"
-stars: 176
+stars: 216
 url: "https://github.com/omni-mcp/isaac-sim-mcp"
 body_length: 6971
 license: "MIT"

@@ -4,11 +4,11 @@ description_en: "Use when about to claim work is complete, fixed, or passing, be
 description_tr: "Çalışmanın tamamlandığını, sorunu çözdüğünü veya testleri geçtiğini iddia etmeden önce kullanın - commit yapmadan veya PR oluşturmadan önce verification komutlarını çalıştırıp sonuçları kontrol etmelisiniz; her zaman kanıt iddiadan önce gelir."
 category: "Design"
 repo: "obra/superpowers"
-stars: 235495
+stars: 343670
 url: "https://github.com/obra/superpowers/blob/HEAD/skills/verification-before-completion/SKILL.md"
 path: "skills/verification-before-completion/SKILL.md"
 is_collection: false
-body_length: 3863
+body_length: 3312
 has_scripts: false
 has_references: false
 has_examples: false
@@ -154,8 +154,6 @@ body_tr: |-
 
 ## Overview
 
-Claiming work is complete without verification is dishonesty, not efficiency.
-
 **Core principle:** Evidence before claims, always.
 
 **Violating the letter of this rule is violating the spirit of this rule.**
@@ -252,15 +250,6 @@ Skip any step = lying, not verifying
 ❌ Trust agent report
 ```
 
-## Why This Matters
-
-From 24 failure memories:
-- your human partner said "I don't believe you" - trust broken
-- Undefined functions shipped - would crash
-- Missing requirements shipped - incomplete features
-- Time wasted on false completion → redirect → rework
-- Violates: "Honesty is a core value. If you lie, you'll be replaced."
-
 ## When To Apply
 
 **ALWAYS before:**
@@ -276,11 +265,3 @@ From 24 failure memories:
 - Paraphrases and synonyms
 - Implications of success
 - ANY communication suggesting completion/correctness
-
-## The Bottom Line
-
-**No shortcuts for verification.**
-
-Run the command. Read the output. THEN claim the result.
-
-This is non-negotiable.

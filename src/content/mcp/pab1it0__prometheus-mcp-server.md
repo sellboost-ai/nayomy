@@ -1,12 +1,12 @@
 ---
-name: "pab1it0/prometheus-mcp-server"
+name: "prometheus-mcp-server"
 description: "Query and analyze Prometheus, open-source monitoring system."
 description_tr: "Prometheus açık kaynaklı izleme sistemini sorgulamak ve analiz etmek için kullanılır."
 category: "Databases"
 repo: "pab1it0/prometheus-mcp-server"
-stars: 480
+stars: 528
 url: "https://github.com/pab1it0/prometheus-mcp-server"
-body_length: 8749
+body_length: 8892
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -394,7 +394,7 @@ Deploy to Kubernetes using the Helm chart from the OCI registry:
 ```bash
 helm install prometheus-mcp-server \
   oci://ghcr.io/pab1it0/charts/prometheus-mcp-server \
-  --version 1.0.0 \
+  --version 1.1.1 \
   --set prometheus.url="http://prometheus:9090"
 ```
 
@@ -403,7 +403,7 @@ With authentication:
 ```bash
 helm install prometheus-mcp-server \
   oci://ghcr.io/pab1it0/charts/prometheus-mcp-server \
-  --version 1.0.0 \
+  --version 1.1.1 \
   --set prometheus.url="http://prometheus:9090" \
   --set auth.username="admin" \
   --set auth.password="secret"
@@ -414,7 +414,7 @@ With a custom values file:
 ```bash
 helm install prometheus-mcp-server \
   oci://ghcr.io/pab1it0/charts/prometheus-mcp-server \
-  --version 1.0.0 \
+  --version 1.1.1 \
   -f values.yaml
 ```
 
@@ -452,7 +452,7 @@ See the [chart values](https://github.com/pab1it0/prometheus-mcp-server/blob/HEA
 | `execute_range_query` | Query | Execute a PromQL range query with start time, end time, and step interval |
 | `list_metrics` | Discovery | List all available metrics in Prometheus with pagination and filtering support |
 | `get_metric_metadata` | Discovery | Get metadata for one metric or bulk metadata with optional filtering |
-| `get_targets` | Discovery | Get information about all scrape targets |
+| `get_targets` | Discovery | Get scrape targets, with server-side `state`/`scrape_pool` filtering and optional pagination |
 
 The list of tools is configurable, so you can choose which tools you want to make available to the MCP client. This is useful if you don't use certain functionality or if you don't want to take up too much of the context window.
 
@@ -465,6 +465,7 @@ The list of tools is configurable, so you can choose which tools you want to mak
   - Search metric metadata by name or description in a single call
   - View instant query results
   - View range query results with different step intervals
+  - Open range query results in the Prometheus UI with the same time window and resolution
 - Authentication support
   - Basic auth from environment variables
   - Bearer token auth from environment variables

@@ -1,16 +1,16 @@
 ---
 name: "customer-success-manager"
-description_en: "Monitors customer health, predicts churn risk, and identifies expansion opportunities using weighted scoring models for SaaS customer success. Use when analyzing customer accounts, reviewing retention metrics, scoring at-risk customers, or when the user mentions churn, customer health scores, upsell opportunities, expansion revenue, retention analysis, or customer analytics. Runs three Python CLI "
+description_en: "Use when reviewing customer accounts for health, churn risk or expansion. Scores health with health_score_calculator.py, churn with churn_risk_analyzer.py and upsell with expansion_opportunity_scorer.py."
 description_tr: "Müşteri sağlığını izler, churn riskini tahmin eder ve ağırlıklı puanlama modelleri kullanarak SaaS müşteri başarısı için genişleme fırsatlarını belirler. Müşteri hesaplarını analiz ederken, retention metrikleri gözden geçirirken, risk altındaki müşterileri puanlarken veya kullanıcı churn, customer health scores, upsell fırsatları, expansion revenue, retention analysis ya da customer analytics hakkında bahsettiğinde kullanın. Üç Python CLI çalıştırır."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/customer-success-manager/SKILL.md"
-path: ".gemini/skills/customer-success-manager/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-growth/skills/customer-success-manager/SKILL.md"
+path: "business-growth/skills/customer-success-manager/SKILL.md"
 is_collection: false
 body_length: 8307
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

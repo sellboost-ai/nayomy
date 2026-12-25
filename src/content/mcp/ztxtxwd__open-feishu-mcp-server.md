@@ -1,10 +1,10 @@
 ---
-name: "ztxtxwd/open-feishu-mcp-server"
+name: "open-feishu-mcp-server"
 description: "A Model Context Protocol (MCP) server with built-in Feishu OAuth authentication, supporting remote connections and providing comprehensive Feishu document management tools including block creation, content updates, and advanced features."
 description_tr: "Model Context Protocol (MCP) sunucusu, Feishu OAuth doğrulaması ile entegre olup uzak bağlantıları destekler ve blok oluşturma, içerik güncelleme gibi kapsamlı Feishu belge yönetimi araçları sağlar."
 category: "Communication"
 repo: "ztxtxwd/open-feishu-mcp-server"
-stars: 85
+stars: 87
 url: "https://github.com/ztxtxwd/open-feishu-mcp-server"
 body_length: 5486
 license: "MIT"

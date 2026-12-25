@@ -1,10 +1,10 @@
 ---
-name: "kukapay/crypto-indicators-mcp"
+name: "crypto-indicators-mcp"
 description: "An MCP server providing a range of cryptocurrency technical analysis indicators and strategie."
 description_tr: "MCP sunucusu olarak kripto para teknik analiz göstergeleri ve stratejileri sunar."
 category: "Finance & Fintech"
 repo: "kukapay/crypto-indicators-mcp"
-stars: 126
+stars: 133
 url: "https://github.com/kukapay/crypto-indicators-mcp"
 body_length: 9965
 license: "MIT"

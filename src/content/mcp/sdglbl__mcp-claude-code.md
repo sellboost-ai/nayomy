@@ -4,7 +4,7 @@ description: "An implementation of Claude Code capabilities using MCP, enabling 
 description_tr: "Claude Code yeteneklerini MCP kullanarak uygulayan, yapay zeka destekli kod anlama, değiştirme ve kapsamlı araç desteği ile proje analizi sağlayan bir çözüm."
 category: "Developer Tools"
 repo: "SDGLBL/mcp-claude-code"
-stars: 301
+stars: 303
 url: "https://github.com/SDGLBL/mcp-claude-code"
 body_length: 4988
 license: "MIT"

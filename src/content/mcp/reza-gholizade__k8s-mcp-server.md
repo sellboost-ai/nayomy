@@ -1,12 +1,12 @@
 ---
-name: "reza-gholizade/k8s-mcp-server"
+name: "k8s-mcp-server"
 description: "A Kubernetes Model Context Protocol (MCP) server that provides tools for interacting with Kubernetes clusters through a standardized interface, including API resource discovery, resource management, pod logs, metrics, and events."
 description_tr: "Kubernetes Model Context Protocol (MCP) sunucusu; API kaynak keşfi, kaynak yönetimi, pod logları, metrikler ve olayları içeren standartlaştırılmış bir arayüz aracılığıyla Kubernetes kümelerine etkileşim kurmak için araçlar sunar."
 category: "Cloud Platforms"
 repo: "reza-gholizade/k8s-mcp-server"
-stars: 166
+stars: 191
 url: "https://github.com/reza-gholizade/k8s-mcp-server"
-body_length: 31076
+body_length: 32310
 license: "MIT"
 language: "Go"
 body_tr: |-
@@ -691,7 +691,7 @@ A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/reza-g
 
 3.  **Build the server:**
     ```bash
-    go build -o k8s-mcp-server main.go
+    go build -o k8s-mcp-server .
     ```
 
 ## Usage
@@ -714,37 +714,45 @@ SERVER_MODE=stdio ./k8s-mcp-server
 #### SSE Mode (for web applications)
 This mode starts an HTTP server with Server-Sent Events support.
 
-Default (port 8080):
+HTTP transports require a bearer token and listen on loopback by default:
+
 ```bash
-./k8s-mcp-server --mode sse
+MCP_AUTH_TOKEN="$(openssl rand -hex 32)" ./k8s-mcp-server --mode sse
 ```
 Specify a port:
 ```bash
-./k8s-mcp-server --mode sse --port 9090
+MCP_AUTH_TOKEN="your-random-secret" ./k8s-mcp-server --mode sse --port 9090
 ```
 Or using environment variables:
 ```bash
-SERVER_MODE=sse SERVER_PORT=9090 ./k8s-mcp-server
+SERVER_MODE=sse SERVER_PORT=9090 MCP_AUTH_TOKEN="your-random-secret" ./k8s-mcp-server
 ```
 #### Streamable-HTTP Mode (for web applications)
 This mode starts an HTTP server with streamable-http transport support, following the MCP specification.
 
 Default (port 8080):
 ```bash
-./k8s-mcp-server --mode streamable-http
+MCP_AUTH_TOKEN="your-random-secret" ./k8s-mcp-server --mode streamable-http
 ```
 Specify a port:
 ```bash
-./k8s-mcp-server --mode streamable-http --port 9090
+MCP_AUTH_TOKEN="your-random-secret" ./k8s-mcp-server --mode streamable-http --port 9090
 ```
 Or using environment variables:
 ```bash
-SERVER_MODE=streamable-http SERVER_PORT=9090 ./k8s-mcp-server
+SERVER_MODE=streamable-http SERVER_PORT=9090 MCP_AUTH_TOKEN="your-random-secret" ./k8s-mcp-server
 ```
 
 The server will be available at `http://localhost:8080/mcp` (or your specified port).
 
-If no mode is specified, it defaults to SSE on port 8080.
+If no mode is specified, the server defaults to `stdio`. HTTP modes bind to
+`127.0.0.1` by default. Set `SERVER_HOST=0.0.0.0` (or `--host 0.0.0.0`) only
+when network access is intentional, and send `Authorization: Bearer <token>`
+on every MCP request. Browser clients must also be explicitly allowed with a
+comma-separated `MCP_ALLOWED_ORIGINS` value.
+
+The unauthenticated `/healthz` endpoint is available for container health checks;
+it does not expose MCP functionality.
 
 ### Kubernetes Authentication
 
@@ -1072,6 +1080,13 @@ The Docker image runs as a non-root user (`appuser` with UID 1001) for enhanced 
 - Health checks are enabled to monitor container status
 - The container includes minimal dependencies (ca-certificates and curl only)
 
+SSE and streamable HTTP are fail-closed unless `MCP_AUTH_TOKEN` is set. Never
+publish an HTTP transport without authentication. Prefer `stdio` for local MCP
+clients, use `--read-only` where possible, and grant the server's Kubernetes
+identity only the RBAC permissions it needs. A session ID is not an authentication
+credential. Put remotely accessible deployments behind TLS and an authenticating
+reverse proxy, and configure `MCP_ALLOWED_ORIGINS` for browser-based clients.
+
 #### Making API Calls (SSE/Streamable-HTTP Mode)
 Once the server is running in SSE or streamable-http mode, you can make JSON-RPC calls to its HTTP endpoint:
 ```bash
@@ -1338,12 +1353,12 @@ Creates a new resource or updates an existing one from a JSON manifest.
 }
 ```
 
-#### 10. `createOrUpdateResourceYAML`
+#### 10. `createResourceYAML`
 
 Creates a new resource or updates an existing one from a YAML manifest. This tool is specifically optimized for YAML input and provides better error handling for YAML parsing issues.
 
 **Parameters:**
-- `manifest` (string, required): The YAML manifest of the resource.
+- `yamlManifest` (string, required): The YAML manifest of the resource.
 - `namespace` (string, optional): The namespace in which to create/update the resource. If the manifest contains a namespace, this parameter can be used to override it. If not provided and the manifest doesn't specify one, "default" might be assumed or it might be an error depending on the resource type.
 - `kind` (string, optional): The kind of the resource. If not provided, the kind will be inferred from the YAML manifest.
 
@@ -1354,10 +1369,10 @@ Creates a new resource or updates an existing one from a YAML manifest. This too
   "id": 1,
   "method": "tools/call",
   "params": {
-    "name": "createOrUpdateResourceYAML",
+    "name": "createResourceYAML",
     "arguments": {
       "namespace": "default",
-      "manifest": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: my-new-pod\nspec:\n  containers:\n  - name: nginx\n    image: nginx:latest"
+      "yamlManifest": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: my-new-pod\nspec:\n  containers:\n  - name: nginx\n    image: nginx:latest"
     }
   }
 }
@@ -1499,7 +1514,7 @@ Upgrade an existing Helm release.
 - `releaseName` (string, required): Name of the Helm release
 - `chartName` (string, required): Name or path of the Helm chart
 - `namespace` (string, required): Kubernetes namespace for the release (defaults to "default")
-- `repoURL` (string, required): Helm repository URL
+- `repoURL` (string, optional): Helm repository URL; omit it for local chart paths or charts resolvable from configured repositories
 - `values` (object, required): Values to override in the chart
   **Example:**
 ```json

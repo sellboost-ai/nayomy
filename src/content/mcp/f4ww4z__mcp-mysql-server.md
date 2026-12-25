@@ -4,7 +4,7 @@ description: "Node.js-based MySQL database integration that provides secure MySQ
 description_tr: "Node.js tabanlı MySQL veritabanı entegrasyonu, güvenli MySQL veritabanı işlemleri sağlar."
 category: "Databases"
 repo: "f4ww4z/mcp-mysql-server"
-stars: 162
+stars: 171
 url: "https://github.com/f4ww4z/mcp-mysql-server"
 body_length: 4363
 license: "MIT"

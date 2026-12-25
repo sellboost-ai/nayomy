@@ -1,14 +1,15 @@
 ---
-name: "21st-dev/magic-mcp"
+name: "magic-mcp"
 description: "Create crafted UI components inspired by the best 21st.dev design engineers."
 description_tr: "21st.dev'in en iyi tasarım mühendislerinden ilham alarak özel olarak hazırlanmış UI bileşenleri oluşturun."
 category: "Developer Tools"
 repo: "21st-dev/magic-mcp"
-stars: 5202
+stars: 7249
 url: "https://github.com/21st-dev/magic-mcp"
-body_length: 7943
+body_length: 6404
+license: "ISC"
 language: "TypeScript"
-homepage: "https://21st.dev/magic"
+homepage: "https://21st.dev/mcp"
 body_tr: |-
   # 21st.dev Magic AI Agent
   
@@ -229,220 +230,133 @@ body_tr: |-
   Daha fazla bilgi için [Discord topluluğumuza](https://discord.gg/Qx4rFunHfm) katılın veya [21st.dev/magic](https://21st.dev/magic) ziyaret edin.
 ---
 
-# 21st.dev Magic AI Agent
+<p align="center">
+  <a href="https://21st.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/logo-dark.svg"></picture></a>
+</p>
 
-![MCP Banner](https://21st.dev/magic-agent-og-image.png)
+<p align="center">
+  <a href="https://21st.dev"></a>
+</p>
 
-Magic Component Platform (MCP) is a powerful AI-driven tool that helps developers create beautiful, modern UI components instantly through natural language descriptions. It integrates seamlessly with popular IDEs and provides a streamlined workflow for UI development.
+<h1 align="center">Magic MCP is now the 21st MCP</h1>
 
-## 🌟 Features
+<p align="center"><strong>Give your agent taste</strong></p>
 
-- **AI-Powered UI Generation**: Create UI components by describing them in natural language
-- **Multi-IDE Support**:
-  - [Cursor](https://cursor.com) IDE integration
-  - [Windsurf](https://windsurf.ai) support
-  - [VSCode](https://code.visualstudio.com/) support
-  - [VSCode + Cline](https://cline.bot) integration (Beta)
-- **Modern Component Library**: Access to a vast collection of pre-built, customizable components inspired by [21st.dev](https://21st.dev)
-- **Real-time Preview**: Instantly see your components as you create them
-- **TypeScript Support**: Full TypeScript support for type-safe development
-- **SVGL Integration**: Access to a vast collection of professional brand assets and logos
-- **Component Enhancement**: Improve existing components with advanced features and animations (Coming Soon)
+<p align="center">
+  Your agent finds real interfaces with their code, shows you options
+  and checks the UI it wrote.
+</p>
 
-## 🎯 How It Works
+<p align="center">
+  <a href="https://21st.dev">Open 21st</a> ·
+  <a href="https://21st.dev/docs">Docs</a> ·
+  <a href="https://x.com/i/chat/group_join/g2131617220790821258/8G9mRT8ILp">Community on X</a> ·
+  <a href="https://21st.dev/mcp/support">Support</a>
+</p>
 
-1. **Tell Agent What You Need**
+<p>
+  <a href="https://21st.dev/docs/inspiration">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/inspiration-phone.webp">
+      
+    </picture>
+  </a>
+</p>
 
-   - In your AI Agent's chat, just type `/ui` and describe the component you're looking for
-   - Example: `/ui create a modern navigation bar with responsive design`
+The Magic MCP server (`@21st-dev/magic`) has been replaced by the unified **21st MCP**, installed with the **21st CLI**. Setup is at [21st.dev/mcp](https://21st.dev/mcp). This package remains published as a thin compatibility proxy so old configs keep working.
 
-2. **Let Magic Create It**
-
-   - Your IDE prompts you to use Magic
-   - Magic instantly builds a polished UI component
-   - Components are inspired by 21st.dev's library
-
-3. **Seamless Integration**
-   - Components are automatically added to your project
-   - Start using your new UI components right away
-   - All components are fully customizable
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (Latest LTS version recommended)
-- One of the supported IDEs:
-  - Cursor
-  - Windsurf
-  - VSCode (with Cline extension)
-
-### Installation
-
-1. **Generate API Key**
-
-   - Visit [21st.dev Magic Console](https://21st.dev/magic/console)
-   - Generate a new API key
-
-2. **Choose Installation Method**
-
-#### Method 1: CLI Installation (Recommended)
-
-One command to install and configure MCP for your IDE:
+## Install the 21st MCP (recommended)
 
 ```bash
-npx @21st-dev/cli@latest install <client> --api-key <key>
+npx -y @21st-dev/cli@latest setup
 ```
 
-Supported clients: cursor, windsurf, cline, claude
+One command connects Cursor, Claude Code, Codex and VS Code, and adds canvases and Taste.
 
-#### Method 2: Manual Configuration
+<p>
+  <a href="https://21st.dev/docs/canvas">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/iteration-phone.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/iteration.webp">
+      
+    </picture>
+  </a>
+</p>
 
-If you prefer manual setup, add this to your IDE's MCP config file:
+Or add the server by hand. It is a plain HTTP MCP server:
 
 ```json
 {
   "mcpServers": {
-    "@21st-dev/magic": {
-      "command": "npx",
-      "args": ["-y", "@21st-dev/magic@latest", "API_KEY=\"your-api-key\""]
+    "21st": {
+      "url": "https://21st.dev/api/mcp"
     }
   }
 }
 ```
 
-Config file locations:
+The client opens a 21st.dev sign-in page on first use (OAuth). If your client has no OAuth support, add `"headers": { "x-api-key": "YOUR_21ST_API_KEY" }` to the entry instead.
 
-- Cursor: `~/.cursor/mcp.json`
-- Windsurf: `~/.codeium/windsurf/mcp_config.json`
-- Cline: `~/.cline/mcp_config.json`
-- Claude: `~/.claude/mcp_config.json`
+Get an API key at [21st.dev/mcp](https://21st.dev/mcp).
 
-#### Method 3: VS Code Installation
+> **Old Magic API keys were reset.** Keys issued by the old Magic console no longer work anywhere. Generate a fresh key at [21st.dev/mcp](https://21st.dev/mcp).
 
-For one-click installation, click one of the install buttons below:
+## What this package does now (v0.2.0+)
 
-[![Install with NPX in VS Code](https://img.shields.io/badge/VS_Code-NPM-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=%4021st-dev%2Fmagic&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%4021st-dev%2Fmagic%40latest%22%5D%2C%22env%22%3A%7B%22API_KEY%22%3A%22%24%7Binput%3AapiKey%7D%22%7D%7D&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22apiKey%22%2C%22description%22%3A%2221st.dev+Magic+API+Key%22%2C%22password%22%3Atrue%7D%5D) [![Install with NPX in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-NPM-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=%4021st-dev%2Fmagic&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%4021st-dev%2Fmagic%40latest%22%5D%2C%22env%22%3A%7B%22API_KEY%22%3A%22%24%7Binput%3AapiKey%7D%22%7D%7D&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22apiKey%22%2C%22description%22%3A%2221st.dev+Magic+API+Key%22%2C%22password%22%3Atrue%7D%5D&quality=insiders)
+`npx -y @21st-dev/magic@latest API_KEY="..."` still works: since v0.2.0 it is a small stdio proxy that forwards every MCP message to the 21st MCP server. Existing `mcp.json` entries that reference `@21st-dev/magic` keep working, but they now speak to the same server as the 21st CLI, with the tools available to the authenticated account.
 
-##### Manual VS Code Setup
+The API key is accepted in all the historical forms: positional `API_KEY="..."`, `--API_KEY=...`, `/API_KEY:...`, `-API_KEY ...`, or the `TWENTY_FIRST_API_KEY` / `API_KEY_21ST` environment variables.
 
-First, check the install buttons above for one-click installation. For manual setup:
+## Registry
 
-Add the following JSON block to your User Settings (JSON) file in VS Code. You can do this by pressing `Ctrl + Shift + P` and typing `Preferences: Open User Settings (JSON)`:
+`server.json` mirrors the official `dev.21st/mcp` registry listing. The registry
+version is independent of this compatibility package version.
 
-```json
-{
-  "mcp": {
-    "inputs": [
-      {
-        "type": "promptString",
-        "id": "apiKey",
-        "description": "21st.dev Magic API Key",
-        "password": true
-      }
-    ],
-    "servers": {
-      "@21st-dev/magic": {
-        "command": "npx",
-        "args": ["-y", "@21st-dev/magic@latest"],
-        "env": {
-          "API_KEY": "${input:apiKey}"
-        }
-      }
-    }
-  }
-}
+## Old tool names → new tool names
+
+The 21st MCP still accepts the legacy Magic tool names and translates them, so agents that remember the old names keep working. Prefer the new names:
+
+| Legacy Magic tool | 21st MCP tool |
+| --- | --- |
+| `21st_magic_component_inspiration` | `find` |
+| `logo_search` | `find` with type `logo` (one query per call) |
+
+The builder and refiner names still answer for accounts that have 21st AI. The server also has bookmarks, team libraries, publishing, videos and a UI check. Connect and call `tools/list` to see the main tools, and `more` for the rest.
+
+## Install as a plugin
+
+This repository is also packaged as an agent plugin: the 21st MCP server plus four skills (find, show, draw and check UI, publish, design sync, video). You don't need to wait for any store, because this repo is a marketplace. Add it directly:
+
+```bash
+# Claude Code
+/plugin install 21st --marketplace 21st-dev/magic-mcp
+
+# Grok Build
+grok plugin marketplace add 21st-dev/magic-mcp && grok plugin install 21st --trust
+
+# Codex CLI
+codex plugin marketplace add 21st-dev/magic-mcp    # then install "21st" from /plugins
 ```
 
-Optionally, you can add it to a file called `.vscode/mcp.json` in your workspace:
+No API key to paste: on first use the client opens a 21st.dev sign-in page, you approve it, and it connects.
 
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "apiKey",
-      "description": "21st.dev Magic API Key",
-      "password": true
-    }
-  ],
-  "servers": {
-    "@21st-dev/magic": {
-      "command": "npx",
-      "args": ["-y", "@21st-dev/magic@latest"],
-      "env": {
-        "API_KEY": "${input:apiKey}"
-      }
-    }
-  }
-}
-```
+Store listings:
 
-## ❓ FAQ
+- **Cursor**: install "21st" from the [Cursor Marketplace](https://cursor.com/marketplace) and sign in when Cursor asks.
+- **Claude Code**: the repo carries a `.claude-plugin/` manifest: `/plugin install` it from any marketplace that lists this repo, or load locally with `claude --plugin-dir .`.
 
-### How does Magic AI Agent handle my codebase?
+A client without OAuth support can still connect by adding the server by hand with an `x-api-key` header (free key at [21st.dev/mcp](https://21st.dev/mcp)).
 
-Magic AI Agent only writes or modifies files related to the components it generates. It follows your project's code style and structure, and integrates seamlessly with your existing codebase without affecting other parts of your application.
+## Links
 
-### Can I customize the generated components?
+- 21st MCP setup & API keys: https://21st.dev/mcp
+- 21st CLI on npm: https://www.npmjs.com/package/@21st-dev/cli
+- 21st, find and publish interfaces: https://21st.dev
 
-Yes! All generated components are fully editable and come with well-structured code. You can modify the styling, functionality, and behavior just like any other React component in your codebase.
+## FAQ
 
-### What happens if I run out of generations?
+**Why did my old Magic MCP stop working?**
+The Magic backend (`magic.21st.dev`) was superseded by the unified 21st MCP, and all old API keys were reset for security. Update to a fresh key from [21st.dev/mcp](https://21st.dev/mcp). Your existing `@21st-dev/magic` config will then work again through this compatibility proxy, though we recommend switching to `npx -y @21st-dev/cli@latest setup`.
 
-If you exceed your monthly generation limit, you'll be prompted to upgrade your plan. You can upgrade at any time to continue generating components. Your existing components will remain fully functional.
-
-### How soon do new components get added to 21st.dev's library?
-
-Authors can publish components to 21st.dev at any time, and Magic Agent will have immediate access to them. This means you'll always have access to the latest components and design patterns from the community.
-
-### Is there a limit to component complexity?
-
-Magic AI Agent can handle components of varying complexity, from simple buttons to complex interactive forms. However, for best results, we recommend breaking down very complex UIs into smaller, manageable components.
-
-## 🛠️ Development
-
-### Project Structure
-
-```
-mcp/
-├── app/
-│   └── components/     # Core UI components
-├── types/             # TypeScript type definitions
-├── lib/              # Utility functions
-└── public/           # Static assets
-```
-
-### Key Components
-
-- `IdeInstructions`: Setup instructions for different IDEs
-- `ApiKeySection`: API key management interface
-- `WelcomeOnboarding`: Onboarding flow for new users
-
-## 🤝 Contributing
-
-We welcome contributions! Please join our [Discord community](https://discord.gg/Qx4rFunHfm) and provide feedback to help improve Magic Agent. The source code is available on [GitHub](https://github.com/serafimcloud/21st).
-
-## 👥 Community & Support
-
-- [Discord Community](https://discord.gg/Qx4rFunHfm) - Join our active community
-- [Twitter](https://x.com/serafimcloud) - Follow us for updates
-
-## ⚠️ Beta Notice
-
-Magic Agent is currently in beta. All features are free during this period. We appreciate your feedback and patience as we continue to improve the platform.
-
-## 📝 License
-
-MIT License
-
-## 🙏 Acknowledgments
-
-- Thanks to our beta testers and community members
-- Special thanks to the Cursor, Windsurf, and Cline teams for their collaboration
-- Integration with [21st.dev](https://21st.dev) for component inspiration
-- [SVGL](https://svgl.app) for logo and brand asset integration
-
----
-
-For more information, join our [Discord community](https://discord.gg/Qx4rFunHfm) or visit [21st.dev/magic](https://21st.dev/magic).
+**Is `/ui` still a thing?**
+Use natural language: ask your agent to find components on 21st, or to draw a screen on a 21st canvas. The old `/ui`, `/21` trigger phrases were a convention of the legacy tools' descriptions, not the protocol.

@@ -4,7 +4,7 @@ description: "An MCP server for querying wolfram alpha API."
 description_tr: "Wolfram Alpha API'sini sorgulamak için bir MCP sunucusu."
 category: "Other Tools and Integrations"
 repo: "SecretiveShell/MCP-wolfram-alpha"
-stars: 74
+stars: 76
 url: "https://github.com/SecretiveShell/MCP-wolfram-alpha"
 body_length: 1881
 license: "MIT"

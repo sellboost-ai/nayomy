@@ -1,16 +1,16 @@
 ---
 name: "cro-advisor"
-description_en: "Revenue leadership for B2B SaaS companies. Revenue forecasting, sales model design, pricing strategy, net revenue retention, and sales team scaling. Use when designing the revenue engine, setting quotas, modeling NRR, evaluating pricing, building board forecasts, or when user mentions CRO, chief revenue officer, revenue strategy, sales model, ARR growth, NRR, expansion revenue, churn, pricing stra"
+description_en: "Use for B2B revenue leadership: forecasting, quotas, sales model, NRR and churn, pricing or sales capacity. Forecasts with revenue_forecast_model.py and analyzes churn with churn_analyzer.py."
 description_tr: "B2B SaaS şirketleri için gelir yönetimi çözümü. Gelir tahminlemesi, satış modeli tasarımı, fiyatlandırma stratejisi, net revenue retention ve satış ekibi ölçeklendirmesi konularında yardımcı olur. Revenue engine tasarımı, kota belirleme, NRR modelleme, fiyatlandırma değerlendirmesi, board forecast oluşturma veya CRO, revenue strategy, ARR büyümesi gibi konuları ele aldığında kullanılır."
-category: "Design"
+category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cro-advisor/SKILL.md"
-path: ".gemini/skills/cro-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cro-advisor/SKILL.md"
+path: "c-level-advisor/skills/cro-advisor/SKILL.md"
 is_collection: false
 body_length: 8088
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

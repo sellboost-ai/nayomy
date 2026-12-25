@@ -4,7 +4,7 @@ description: "An MCP server implementation that provides tools for retrieving an
 description_tr: "MCP sunucusu uygulaması, vektör araması aracılığıyla belgeleri alma ve işleme araçları sağlayarak AI asistanlarının yanıtlarını ilgili dokümantasyon bağlamıyla zenginleştirmesine olanak tanır."
 category: "Knowledge & Memory"
 repo: "hannesrudolph/mcp-ragdocs"
-stars: 265
+stars: 263
 url: "https://github.com/hannesrudolph/mcp-ragdocs"
 body_length: 4506
 license: "MIT"

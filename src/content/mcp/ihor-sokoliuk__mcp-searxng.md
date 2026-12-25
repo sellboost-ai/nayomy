@@ -1,12 +1,12 @@
 ---
-name: "ihor-sokoliuk/mcp-searxng"
+name: "mcp-searxng"
 description: "A Model Context Protocol Server for SearXNG"
 description_tr: "SearXNG için bir Model Context Protocol Server"
 category: "Search & Data Extraction"
 repo: "ihor-sokoliuk/mcp-searxng"
-stars: 941
+stars: 1440
 url: "https://github.com/ihor-sokoliuk/mcp-searxng"
-body_length: 12374
+body_length: 16640
 license: "MIT"
 language: "TypeScript"
 homepage: "https://www.npmjs.com/package/mcp-searxng"
@@ -253,7 +253,7 @@ body_tr: |-
 
 # 🔍 SearXNG MCP Server
 
-**Private web search for AI assistants — connect any SearXNG instance to Claude, Cursor, and more.**
+**Privacy-respecting web search for AI assistants — use an operator-controlled or trusted SearXNG instance with Claude, Cursor, and more.**
 
 [![GitHub Stars](https://img.shields.io/github/stars/ihor-sokoliuk/mcp-searxng?style=flat-square&logo=github&label=stars)](https://github.com/ihor-sokoliuk/mcp-searxng/stargazers)
 [![npm version](https://img.shields.io/npm/v/mcp-searxng?style=flat-square&logo=npm)](https://www.npmjs.com/package/mcp-searxng)
@@ -273,7 +273,21 @@ An [MCP server](https://modelcontextprotocol.io/introduction) that integrates th
 
 ## Quick Start
 
-Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
+You need an existing **SearXNG instance with JSON search enabled**. This project
+connects an MCP client to SearXNG; it does not install SearXNG. Use an instance
+you operate or trust. Start with the [self-hosted](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/self-hosted-searxng.md)
+or [public-instance](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/public-searxng-instances.md) guide if needed.
+
+Choose how to connect:
+
+| Your setup | Start here |
+|---|---|
+| Client starts the server locally | Install Node.js 22 or later, then use the NPX example below or your client recipe. |
+| Client starts a Docker container | Use the Docker/STDIO recipe in [Installation](#installation). |
+| You have an independently running HTTP service | Use your client's HTTP recipe with the full `/mcp` URL. |
+| You need to operate an HTTP service | Follow the [HTTP server guide](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/http-server.md). |
+
+For clients using `mcpServers` JSON (such as Claude Desktop), add:
 
 ```json
 {
@@ -281,99 +295,123 @@ Add to your MCP client configuration (e.g. `claude_desktop_config.json`):
     "searxng": {
       "command": "npx",
       "args": ["-y", "mcp-searxng"],
-      "env": {
-        "SEARXNG_URL": "YOUR_SEARXNG_INSTANCE_URL"
-      }
+      "env": { "SEARXNG_URL": "https://search.example.com" }
     }
   }
 }
 ```
 
-Replace `YOUR_SEARXNG_INSTANCE_URL` with the URL of your SearXNG instance (e.g. `https://searxng.example.com`).
+Replace the example URL with your SearXNG base URL. Other clients use different
+configuration shapes: choose [your client recipe](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/client-configurations.md).
+Leave `MCP_HTTP_PORT` unset for local STDIO. Docker also needs environment
+forwarding into the container.
+
+Reload the client, inspect its MCP tool inventory, then ask it to search for
+SearXNG documentation. A simple tool call is
+`searxng_web_search` with `{"query":"SearXNG"}`. Discovery alone does not
+test SearXNG connectivity. If the call fails, start with
+[troubleshooting](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md).
 
 ## Features
 
-- **Web Search**: General queries, news, articles, with pagination.
-- **Structured Search Output**: Choose formatted text or raw SearXNG-shaped JSON with `response_format`.
-- **Direct Answers & Metadata**: Text results surface SearXNG answers, corrections, suggestions, and infoboxes before result lists.
-- **Search Suggestions**: Query autocomplete via SearXNG's `/autocompleter` endpoint.
-- **Instance Capability Discovery**: Inspect configured categories, engines, defaults, locales, and plugins from `/config`.
-- **URL Content Reading**: Advanced content extraction with pagination, section filtering, and heading extraction.
-- **Intelligent Caching**: URL content is cached with TTL (Time-To-Live) to improve performance and reduce redundant requests.
-- **Pagination**: Control which page of results to retrieve.
-- **Time Filtering**: Filter results by time range (day, week, month, year).
-- **Language Selection**: Filter results by preferred language.
-- **Safe Search**: Control content filtering level for search results.
-- **Relevance Filtering**: Filter out low-scoring search results with `min_score`.
+- Search with pagination, filters, direct answers and full or compact text/JSON output.
+- Find images with `categories="images"` and `result_detail="full"`, including available image URLs, thumbnails and resolution.
+- Read HTML, structured text and bounded PDF text; inspect headings or selected sections.
+- Discover instance capabilities and get query suggestions.
+- Optional replica failover/fan-out, HTML fallback, caching, proxies and browser solvers.
+- Local STDIO or Streamable HTTP, with static bearer and optional OAuth protection.
+
+See the [tool guide](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/tools.md) for capabilities and limits,
+[configuration reference](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONFIGURATION.md) for settings, and
+[historical deployment measurements](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/deployment-profiles.md) for
+bounded resource-planning evidence.
 
 ## Why mcp-searxng?
+
+<details>
+<summary>Capability comparison recorded on 2026-07-29</summary>
+
+As of 2026-07-29, the capability comparison below reflects the official
+[Brave MCP](https://github.com/brave/brave-search-mcp-server),
+[Exa MCP](https://github.com/exa-labs/exa-mcp-server), and
+[Firecrawl MCP](https://github.com/mendableai/firecrawl-mcp-server) projects.
+“Pagination” means an exposed page or offset control. “Self-hosted” means the
+search service can run under your control. “Free / No API key” means this MCP
+server does not require a paid search-vendor API key; you still operate or
+select the underlying SearXNG instance.
 
 | | Brave MCP | Exa MCP | Firecrawl MCP | **mcp-searxng** |
 |--|:---------:|:-------:|:-------------:|:---------------:|
 | Web Search | ✓ | ✓ | ✓ | ✓ |
 | Read URL | ✗ | ✓ | ✓ | ✓ |
-| Pagination | ✗ | ✗ | ✓ | ✓ |
+| Pagination | ✓ | ✗ | ✓ | ✓ |
 | Self-hosted | ✗ | ✗ | Partial | ✓ |
-| Privacy | ✗ | ✗ | ✗ | ✓ |
 | Free / No API key | ✗ | ✗ | ✗ | ✓ |
+
+</details>
+
+Privacy depends on the SearXNG deployment. An operator-controlled instance can
+avoid trusting a third-party search operator, while a public instance receives
+the query and may log it. SearXNG and this MCP integration do not by themselves
+provide anonymity.
+
 
 ## How It Works
 
-`mcp-searxng` is a standalone MCP server — a separate Node.js process that your AI assistant connects to for web search. It queries any SearXNG instance via its HTTP JSON API.
+`MCP client → mcp-searxng → SearXNG → search engines`
 
-> **Not a SearXNG plugin:** This project cannot be installed as a native SearXNG plugin. Point it at any existing SearXNG instance by setting `SEARXNG_URL`.
+The client either starts its own STDIO process or connects to an HTTP service.
+`SEARXNG_URL` identifies the SearXNG service, not the MCP endpoint. URL reading
+fetches the selected website directly. A semicolon-separated replica list is
+supported for interchangeable SearXNG deployments; see
+[replica configuration](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONFIGURATION.md#core).
 
-```
-AI Assistant (e.g. Claude)
-        │  MCP protocol
-        ▼
-  mcp-searxng  (this project — Node.js process)
-        │  HTTP JSON API  (SEARXNG_URL)
-        ▼
-  SearXNG instance
-```
+STDIO is the default. Legacy Streamable HTTP sessions are stateful by default:
+clients should send `DELETE /mcp` when finished, then reinitialize if a later
+request receives HTTP 404 for the terminated session. Modern HTTP requests and
+the `MCP_HTTP_STATELESS=true` legacy mode are sessionless; see
+[HTTP transport configuration](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONFIGURATION.md#http-transport).
+
+## Metadata caching
+
+For MCP 2026-07-28, server discovery, resource and template lists, and the
+static usage guide allow public caching for five minutes (`ttlMs: 300000`).
+Configuration reads and the tool list use private scope with `ttlMs: 0`.
+Clients should fetch these again to pick up configuration or changes between
+Lite and full tool schemas. Legacy responses keep their existing shape.
 
 ## Tools
 
-- **searxng_web_search**
-  - Execute web searches with pagination
-  - Inputs:
-    - `query` (string): The search query. This string is passed to external search services.
-    - `pageno` (number, optional): Search page number, starts at 1 (default 1)
-    - `time_range` (string, optional): Filter results by time range - one of: "day", "week", "month", "year" (default: none)
-    - `language` (string, optional): Language code for results (e.g., "en", "fr", "de") or "all" (default: "all")
-    - `safesearch` (number, optional): Safe search filter level (0: None, 1: Moderate, 2: Strict) (default: instance setting)
-    - `min_score` (number, optional): Minimum relevance score from 0.0 to 1.0. Results below this score are filtered out.
-    - `num_results` (number, optional): Maximum number of results to return, from 1 to 20. `SEARXNG_MAX_RESULTS` applies as an operator ceiling.
-    - `categories` (string, optional): Comma-separated SearXNG categories (e.g. `"news"`, `"it,science"`). When live `/config` is available, values are trimmed and normalized case-insensitively to the instance's canonical category names; unknown values are rejected with available categories listed. If `/config` is unavailable, values are forwarded as-is with a warning. Default: SearXNG instance default.
-    - `engines` (string, optional): Comma-separated SearXNG engine names (e.g. `"google,bing,ddg"`, `"semantic scholar"`). When live `/config` is available, values are trimmed and normalized case-insensitively to canonical engine names, including engines disabled by default; unknown values are rejected with available engines listed. If `/config` is unavailable, values are forwarded as-is with a warning.
-    - `response_format` (string, optional): Response format, either `"text"` for formatted agent-readable output or `"json"` for raw SearXNG JSON with filtered/sliced `results`. (default: `"text"`)
+| Tool | Use it to |
+|---|---|
+| `searxng_web_search` | Find sources and refine results |
+| `searxng_search_suggestions` | Complete or refine a query, trying configured replicas in order |
+| `searxng_instance_info` | Inspect categories, engines and defaults |
+| `web_url_read` | Read a known URL as text/Markdown |
+| `reverse_image_search` | Find pages containing an existing image. Supply its public HTTP(S) URL as `image_url`. Enable TinEye on a SearXNG instance or specify another reverse-image engine with `engines`. For images matching a text description, use `searxng_web_search` with `categories: "images"`. |
 
-- **searxng_search_suggestions**
-  - Get autocomplete suggestions for refining search queries
-  - Inputs:
-    - `query` (string): Partial or complete query to autocomplete.
-    - `language` (string, optional): Language code for suggestions (e.g., "en", "fr", "de") or "all" (default: "all")
+Search, suggestions, and instance information also advertise an MCP `outputSchema` and return `structuredContent` alongside their text. Suggestions expose `{ query, suggestions }`. Instance information exposes its capability report, including `available`. Web search returns `{ format: "text", text }` or `{ format: "json", data }`, according to the requested or configured response format. These shapes also apply in Lite mode and on cache hits.
 
-- **searxng_instance_info**
-  - Discover categories, engines, defaults, locales, and plugins exposed by the configured SearXNG instance
-  - Inputs:
-    - `includeEngines` (boolean, optional): Include enabled engine names in the response. (default: false)
-    - `includeDisabled` (boolean, optional): Include disabled engine names when `includeEngines` is true. (default: false)
-    - `category` (string, optional): Filter categories and engines to a single category name.
-    - `refresh` (boolean, optional): Bypass the process cache and fetch fresh `/config` data. (default: false)
+`web_url_read` returns Markdown by default (`response_format: "markdown"`).
+Use `response_format: "json"` to receive MCP text containing
+`{ url, mode, markdown, total_length, returned_length, truncated, hint? }`.
+The mode is `full`, `headings`, `section`, or `range` for a paragraph or character window.
+Lengths count UTF-16 code units in the selected content before and after character
+pagination. When `truncated` is true, use the next `startChar` in `hint` with the same
+selection. Errors and missing selections still return plain explanations.
 
-- **web_url_read**
-  - Read and convert the content from a URL to markdown with advanced content extraction options
-  - Inputs:
-    - `url` (string): The URL to fetch and process
-    - `startChar` (number, optional): Starting character position for content extraction (default: 0)
-    - `maxLength` (number, optional): Maximum number of characters to return
-    - `section` (string, optional): Extract content under a specific heading (searches for heading text)
-    - `paragraphRange` (string, optional): Return specific paragraph ranges (e.g., '1-5', '3', '10-')
-    - `readHeadings` (boolean, optional): Return only a list of headings instead of full content
+The [tool guide](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/tools.md) contains examples and the full parameter
+reference. The optional [research workflow](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/research-workflow.md)
+explains how to inspect sources and cite evidence.
 
 ## Installation
+
+The project-maintained distribution methods are **npm** (including **npx**)
+and **Docker**. Additional package formats, including Nix, can be maintained
+separately by the community.
+
+For NPX and npm installs, Node.js 22 or later is required. The Docker image
+includes its Node.js runtime.
 
 <details>
 <summary>NPM (global install)</summary>
@@ -406,7 +444,7 @@ npm install -g mcp-searxng
 docker pull isokoliuk/mcp-searxng:latest
 ```
 
-Image signatures can be verified with Cosign — see [SECURITY.md](https://github.com/ihor-sokoliuk/mcp-searxng/blob/HEAD/SECURITY.md) for instructions.
+Image signatures can be verified with Cosign — see [SECURITY.md](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/SECURITY.md) for instructions.
 
 ```json
 {
@@ -427,6 +465,13 @@ Image signatures can be verified with Cosign — see [SECURITY.md](https://githu
 ```
 
 To pass additional env vars, add `-e VAR_NAME` to `args` and the variable to `env`.
+For browser-solver integration, pass `FLARESOLVERR_URL`, `BYPARR_URL`, or both
+and make the configured services reachable from this container. Dual mode has
+a fixed FlareSolverr-first order and no automatic reverse failover. Safe rendered
+HTML and explicit Byparr PDF content are read directly; ambiguous content uses
+guarded replay, with bounded failover for eligible read failures. See
+[URL Reader Controls](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONFIGURATION.md#url-reader-controls) for the complete
+behavior and Docker Compose example.
 
 **Build locally:**
 
@@ -449,9 +494,11 @@ services:
     image: isokoliuk/mcp-searxng:latest
     stdin_open: true
     environment:
-      - SEARXNG_URL=YOUR_SEARXNG_INSTANCE_URL
+      - SEARXNG_URL=${SEARXNG_URL:?Set SEARXNG_URL in the environment}
       # Add optional variables as needed — see CONFIGURATION.md
 ```
+
+The tracked Compose file is intentionally STDIO-only and publishes no network ports; MCP clients launch it with an absolute Compose-file path and `docker compose run --rm -T`, not `docker compose up`. The `-T` flag prevents pseudo-TTY allocation so MCP JSON-RPC stays on raw standard input and output. Compose fails before launch unless the MCP client supplies `SEARXNG_URL`.
 
 MCP client config:
 
@@ -459,102 +506,101 @@ MCP client config:
 {
   "mcpServers": {
     "searxng": {
-      "command": "docker-compose",
-      "args": ["run", "--rm", "mcp-searxng"]
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>HTTP Transport</summary>
-
-By default the server uses STDIO. Set `MCP_HTTP_PORT` to enable HTTP mode:
-
-```json
-{
-  "mcpServers": {
-    "searxng-http": {
-      "command": "mcp-searxng",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f", "/absolute/path/to/docker-compose.yml",
+        "run", "--rm", "-T", "mcp-searxng"
+      ],
       "env": {
-        "SEARXNG_URL": "YOUR_SEARXNG_INSTANCE_URL",
-        "MCP_HTTP_PORT": "3000"
+        "SEARXNG_URL": "YOUR_SEARXNG_INSTANCE_URL"
       }
     }
   }
 }
 ```
 
-**Endpoints:** `POST/GET/DELETE /mcp` (MCP protocol), `GET /health` (health check)
+If you previously used the tracked file as an HTTP service on port 8080, put the HTTP settings in an untracked `docker-compose.override.yml`:
 
-**Test it:**
-
-```bash
-MCP_HTTP_PORT=3000 SEARXNG_URL=http://localhost:8080 mcp-searxng
-curl http://localhost:3000/health
+```yaml
+services:
+  mcp-searxng:
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - MCP_HTTP_PORT=8080
+      - MCP_HTTP_HOST=0.0.0.0
 ```
+
+Here `0.0.0.0` is the container-side bind address; the host-side port remains loopback-only. This override has no authentication and is only a temporary single-host migration path. Before adding co-located containers or exposing the service beyond the local machine, follow the hardened [deployment guidance](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/SECURITY.md#deployment-recommendations).
 
 </details>
 
+### HTTP Transport
+
+Run HTTP independently, then connect the client. See the
+[HTTP server guide](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/http-server.md) for local checks, static bearer
+authentication, OAuth requirements and deployment verification.
+
+
 ## Configuration
 
-Set `SEARXNG_URL` to your SearXNG instance URL. All other variables are optional.
+For the default local setup, `SEARXNG_URL` is the required setting. Optional
+modes such as hardened HTTP and OAuth have companion requirements. Use the
+[configuration reference](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONFIGURATION.md) for environment variables,
+defaults, caching, timeouts, proxies, TLS, and limits.
 
-Full environment variable reference: [CONFIGURATION.md](https://github.com/ihor-sokoliuk/mcp-searxng/blob/HEAD/CONFIGURATION.md)
+### Optional MCP OAuth
+
+An HTTP deployment can use OAuth with an external authorization provider.
+See [authentication choices](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/http-server.md#choose-authentication).
+Static bearer authentication protects incoming clients. For upstream access, configure Basic Auth or an [origin-bound API key](https://github.com/ihor-sokoliuk/mcp-searxng/tree/HEAD/CONFIGURATION.md#upstream-api-key).
+
+### Request diagnostics
+
+Modern MCP clients can request log notifications [per request](https://github.com/ihor-sokoliuk/mcp-searxng/tree/HEAD/CONFIGURATION.md#diagnostics).
+Omitting the level keeps that request quiet. Legacy sessions retain their own log level.
 
 ## Troubleshooting
 
+| Symptom | Next check |
+|---|---|
+| Server absent or disconnected | [Client/process startup](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#client-and-process) |
+| HTTP auth, session or proxy error | [HTTP connection](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#http-connection) |
+| Tools appear but search fails | [SearXNG connection](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#search-and-searxng) |
+| Empty, poor or stale results | [Filters, upstream metadata and cache](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#result-quality-and-cache) |
+| URL/PDF failure or timeout | [URL reading](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#url-reading) |
+
 ### 403 Forbidden from SearXNG
 
-Your SearXNG instance likely has JSON format disabled. Edit `settings.yml` (usually `/etc/searxng/settings.yml`):
-
-```yaml
-search:
-  formats:
-    - html
-    - json
-```
-
-Restart SearXNG (`docker restart searxng`) then verify:
-
-```bash
-curl 'http://localhost:8080/search?q=test&format=json'
-```
-
-You should receive a JSON response. If not, confirm the file is correctly mounted and YAML indentation is valid.
-
-See also: [SearXNG settings docs](https://docs.searxng.org/admin/settings/settings.html) · [discussion](https://github.com/searxng/searxng/discussions/1789)
+JSON output may be disabled, or an access-control layer may have denied the
+request. Follow the [direct checks](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/self-hosted-searxng.md#verify-searxng-directly)
+before changing settings. A working browser page does not prove the JSON API works.
 
 ### Can't enable JSON? (HTML fallback)
 
-If you must use a public instance you don't control and it rejects `format=json` (the 403 above), set the opt-in flag instead of editing the server:
+`SEARXNG_HTML_FALLBACK=true` can retry 403/404/non-JSON search responses as HTML.
+Parsing is best-effort and metadata is limited; compact output omits fallback
+markers. Read the [public-instance guidance](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/public-searxng-instances.md#json-rejection-and-html-fallback)
+before enabling it on a service you do not control.
 
-```json
-"SEARXNG_HTML_FALLBACK": "true"
-```
+For a bug report, [collect a minimal reproduction and relevant errors](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/troubleshooting.md#collect-useful-evidence).
 
-A search that gets a `403`/`404` or a non-JSON response is then retried automatically **without** `format=json` and parsed from the regular HTML results page.
+## Documentation
 
-- **On success:** you get normal results (title, URL, snippet). They are marked `sourceFormat: "html"` in JSON mode, and text mode adds the line *"Note: Results parsed from SearXNG HTML fallback; metadata is limited."* Relevance scores and engine names are not available from HTML.
-- **On failure:** parsing is best-effort and varies by the instance's theme/version, so some results may be missed or sparse. If the HTML page itself also fails — still blocked, rate-limited (`429`), auth (`401`), or `5xx` — the **original error is surfaced unchanged**. The fallback only triggers on `403`/`404`/non-JSON, never on auth or network errors.
+[Configure search for useful coverage](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/search-configuration.md)
+with tested upstream settings, specialist engine routes and MCP output controls.
+The [deployment recipe](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/browser-solver-deployment.md)
+includes a private Compose stack and optional browser providers, with dated
+results and known failures.
 
-Enabling JSON on an instance you control (above) remains the recommended setup — the fallback is a compatibility aid, not a replacement.
+[Find a guide by task](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/index.md). These links open current main-branch
+documentation. Unreleased behavior is labeled; consult the matching Git tag
+when investigating an older version.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/ihor-sokoliuk/mcp-searxng/blob/HEAD/CONTRIBUTING.md)
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=ihor-sokoliuk%2Fmcp-searxng&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ihor-sokoliuk/mcp-searxng&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ihor-sokoliuk/mcp-searxng&type=date&legend=top-left" />
-   
- </picture>
-</a>
+See [CONTRIBUTING.md](https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/CONTRIBUTING.md).
 
 ## License
 

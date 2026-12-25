@@ -1,12 +1,12 @@
 ---
-name: "strowk/mcp-k8s-go"
+name: "mcp-k8s-go"
 description: "Kubernetes cluster operations through MCP"
 description_tr: "Kubernetes cluster işlemleri için MCP aracılığıyla yönetim ve kontrol."
 category: "Cloud Platforms"
 repo: "strowk/mcp-k8s-go"
-stars: 382
+stars: 384
 url: "https://github.com/strowk/mcp-k8s-go"
-body_length: 7876
+body_length: 6707
 license: "MIT"
 language: "Go"
 homepage: "https://www.npmjs.com/package/@strowk/mcp-k8s"
@@ -266,7 +266,6 @@ body_tr: |-
 	  <a href="https://github.com/strowk/mcp-k8s-go/actions/workflows/golangci-lint.yaml"></a>
     <br/>
     <a href="https://github.com/strowk/mcp-k8s-go/releases/latest"></a>
-    <a href="https://goreportcard.com/report/github.com/strowk/mcp-k8s-go"></a>
     <a href="https://github.com/strowk/mcp-k8s-go/blob/main/LICENSE"></a>
 </p>
 
@@ -283,6 +282,17 @@ MCP 💬 prompt 🗂️ resource 🤖 tool
 - 🤖 Get Kubernetes events
 - 🤖 Get Kubernetes pod logs
 - 🤖 Run command in Kubernetes pod
+
+## Tested Kubernetes Versions
+
+Integration tests run against these Kubernetes versions:
+
+<!-- TESTED_VERSIONS_START -->
+- v1.34.13
+- v1.35.10
+- v1.36.6
+- v1.37.2
+<!-- TESTED_VERSIONS_END -->
 
 ## Browse With Inspector
 
@@ -308,26 +318,9 @@ To use this MCP server with Claude Desktop (or any other client) you might need 
 
 You have multiple options:
 
-|              | <a href="#using-smithery">Smithery</a> | <a href="#using-mcp-get">mcp-get</a> | <a href="#prebuilt-from-npm">Pre-built NPM</a> | <a href="#from-github-releases">Pre-built in Github</a> | <a href="#building-from-source">From sources</a> | <a href="#using-docker">Using Docker</a> |
-| ------------ | -------------------------------------- | ------------------------------------ | ---------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------- |
-| Claude Setup | Auto                                   | Auto                                 | Manual                                         | Manual                                                  | Manual                                           | Manual                                   |
-| Prerequisite | Node.js                                | Node.js                              | Node.js                                        | None                                                    | Golang                                           | Docker                                   |
-
-### Using Smithery
-
-To install MCP K8S Go for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@strowk/mcp-k8s):
-
-```bash
-npx -y @smithery/cli install @strowk/mcp-k8s --client claude
-```
-
-### Using mcp-get
-
-To install MCP K8S Go for Claude Desktop automatically via [mcp-get](https://mcp-get.com/packages/%40strowk%2Fmcp-k8s):
-
-```bash
-npx @michaellatman/mcp-get@latest install @strowk/mcp-k8s
-```
+|              | <a href="#prebuilt-from-npm">Pre-built NPM</a> | <a href="#from-github-releases">Pre-built in Github</a> | <a href="#building-from-source">From sources</a> | <a href="#using-docker">Using Docker</a> |
+| ------------ | ---------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------- |
+| Prerequisite | Node.js                                        | None                                                    | Golang                                           | Docker                                   |
 
 ### Manually with prebuilt binaries
 

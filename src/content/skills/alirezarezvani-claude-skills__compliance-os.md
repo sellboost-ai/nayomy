@@ -1,16 +1,16 @@
 ---
 name: "compliance-os"
-description_en: "Compliance OS — meta-orchestrator that lets compliance teams CONFIGURE which frameworks apply, COMPUTE cross-framework control overlap, SIMULATE internal audits, and CONSOLIDATE evidence across multiple frameworks. Four decisions: (1) Given a company profile, which of the 12 supported frameworks apply (ISO 27001/13485/42001/14971, EU AI Act, MDR 745, GDPR, SOC 2, FDA QSR, NIST CSF 2.0, NIS2, HIPAA"
+description_en: "Use when running several compliance frameworks at once: which apply, where controls overlap, a mock audit or one evidence checklist. Runs framework_selector.py, cross_framework_mapper.py, audit_simulator.py and evidence_pool_generator.py."
 description_tr: "Compliance OS — compliance ekiplerinin hangi framework'lerin geçerli olduğunu YAPILANDIRMAK, framework'ler arası kontrol örtüşmesini HESAPLAMAK, iç denetimleri SİMÜLE ETMEK ve kanıtları birden fazla framework'de KONSOLİDE ETMEK için tasarlanmış meta-orkestrasyondur. Dört ana karar: (1) Şirket profiline göre desteklenen 12 framework'den (ISO 27001/13485/42001/14971, EU AI Act, MDR 745, GDPR, SOC 2, FDA QSR, NIST CSF 2.0, NIS2, HIPAA) hangisi uygulanır?"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/compliance-os-bundle/SKILL.md"
-path: ".gemini/skills/compliance-os-bundle/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/compliance-os/SKILL.md"
+path: "compliance-os/skills/compliance-os/SKILL.md"
 is_collection: false
-body_length: 11728
-has_scripts: false
-has_references: false
+body_length: 11992
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -222,7 +222,7 @@ Multi-framework compliance program orchestration. **Four decisions, no per-frame
 3. **What does a mock audit produce?** — `audit_simulator.py` generates 8–15 finding scenarios with severity distribution matching IIA expectations + interview questions per control
 4. **What's the unified evidence checklist?** — `evidence_pool_generator.py` consolidates evidence across enabled frameworks; outputs which artefact satisfies which controls across which frameworks
 
-This skill is **NOT** a per-framework deep-dive. The per-framework skills (`ra-qm-team/skills/iso42001-specialist/`, `compliance-team-eu-ai-act/`, `ra-qm-team/skills/gdpr-dsgvo-expert/`, etc.) do the operational work. Compliance OS orchestrates them.
+This skill is **NOT** a per-framework deep-dive. The per-framework skills (`${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/iso42001-specialist/`, `compliance-team-eu-ai-act/`, `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/gdpr-dsgvo-expert/`, etc.) do the operational work. Compliance OS orchestrates them.
 
 This skill is **NOT** a substitute for binding legal advice. Cross-framework mappings reflect published guidance (ISO standards, regulations, EDPB/Commission guidance, IIA / AICPA professional standards). Novel cross-walks should be reviewed with counsel.
 
@@ -381,17 +381,17 @@ python scripts/evidence_pool_generator.py program.json
 
 ## Adjacent Skills
 
-- `ra-qm-team/skills/iso42001-specialist/` — ISO 42001 deep-dive (paired with compliance-team-iso42001 plugin)
-- `ra-qm-team/skills/eu-ai-act-specialist/` — EU AI Act deep-dive (paired with compliance-team-eu-ai-act plugin)
-- `ra-qm-team/skills/information-security-manager-iso27001/` — ISO 27001 ISMS deep-dive
-- `ra-qm-team/skills/quality-manager-qms-iso13485/` — ISO 13485 QMS deep-dive
-- `ra-qm-team/skills/gdpr-dsgvo-expert/` — GDPR deep-dive
-- `ra-qm-team/skills/soc2-compliance/` — SOC 2 deep-dive
-- `ra-qm-team/skills/fda-consultant-specialist/` — FDA QSR deep-dive
-- `ra-qm-team/skills/mdr-745-specialist/` — EU MDR 745 deep-dive
-- `ra-qm-team/skills/risk-management-specialist/` — ISO 14971 deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/iso42001-specialist/` — ISO 42001 deep-dive (paired with compliance-team-iso42001 plugin)
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/eu-ai-act-specialist/` — EU AI Act deep-dive (paired with compliance-team-eu-ai-act plugin)
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/information-security-manager-iso27001/` — ISO 27001 ISMS deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/quality-manager-qms-iso13485/` — ISO 13485 QMS deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/gdpr-dsgvo-expert/` — GDPR deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/soc2-compliance/` — SOC 2 deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/fda-consultant-specialist/` — FDA QSR deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/mdr-745-specialist/` — EU MDR 745 deep-dive
+- `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/risk-management-specialist/` — ISO 14971 deep-dive
 - `c-level-advisor/chief-ai-officer-advisor/` — Executive AI risk decisions (build-vs-buy, model selection)
-- `c-level-advisor/skills/general-counsel-advisor/` — Legal review for novel cases
+- `${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/general-counsel-advisor/` — Legal review for novel cases
 
 ## References
 

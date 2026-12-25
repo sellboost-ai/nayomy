@@ -1,12 +1,12 @@
 ---
-name: "CodeGraphContext/CodeGraphContext"
+name: "CodeGraphContext"
 description: "An MCP server that indexes local code into a graph database to provide context to AI assistants with a graphical code visualizations for humans."
 description_tr: "Yerel kodu bir graf veritabanına indeksleyen ve AI asistanlarına bağlam sağlayan, insanlar için grafik kod görselleştirmeleri sunan bir MCP sunucusu."
 category: "Coding Agents"
 repo: "CodeGraphContext/CodeGraphContext"
-stars: 3790
+stars: 4512
 url: "https://github.com/CodeGraphContext/CodeGraphContext"
-body_length: 20893
+body_length: 18997
 license: "MIT"
 language: "Python"
 homepage: "https://cgc.codes"
@@ -496,9 +496,12 @@ body_tr: |-
 - 🇺🇦 [Українська](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.uk.md)
 - 🇷🇺 [Русский](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.ru-RU.md)
 - 🇯🇵 [日本語](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.ja.md)
-- 🇪🇸 Español (Soon)
+- 🇮🇳 [தமிழ்](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.ta.md)
+- 🇮🇳 [हिन्दी](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.hi.md)
+- 🇪🇸 [Español (parcial)](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.es.md)
+- 🇧🇷 [Português (Brasil)](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/translations/README.pt-BR.md)
 
-🌍 **Help translate CodeGraphContext to your language by raising an issue & PR on [GitHub Issues](https://github.com/Shashankss1205/CodeGraphContext/issues)!**
+🌍 **Help translate CodeGraphContext to your language by raising an issue & PR on [GitHub Issues](https://github.com/CodeGraphContext/CodeGraphContext/issues)!**
 
 <p align="center">
   <br>
@@ -514,11 +517,11 @@ body_tr: |-
     
   </a>
   
-  <a href="https://discord.gg/VCwUdCnn">
+  <a href="https://discord.com/invite/dR4QY32uYQ">
     
   </a>
   <br><br>
-  <a href="https://github.com/CodeGraphContext/CodeGraphContext/stargazers">
+  <a href="https://github.com/CodeGraphContext/CodeGraphContext">
     
   </a>
   <a href="https://github.com/CodeGraphContext/CodeGraphContext/network/members">
@@ -540,10 +543,10 @@ body_tr: |-
   <a href="https://github.com/CodeGraphContext/CodeGraphContext/actions/workflows/e2e-tests.yml">
     
   </a>
-  <a href="http://codegraphcontext.vercel.app/">
+  <a href="https://cgc.codes/">
     
   </a>
-  <a href="https://codegraphcontext.vercel.app/">
+  <a href="https://codegraphcontext.github.io/">
     
   </a>
   <a href="https://youtu.be/KYYSdxhg1xU">
@@ -552,496 +555,285 @@ body_tr: |-
 </p>
 
 
-A powerful **MCP server** and **CLI toolkit** that indexes local code into a graph database to provide context to AI assistants and developers. Use it as a standalone CLI for comprehensive code analysis or connect it to your favorite AI IDE via MCP for AI-powered code understanding.
+CodeGraphContext indexes source code into a property graph of files, symbols, calls, imports, and inheritance. Query it from the **CLI**, connect an AI assistant through **MCP**, or use the **HTTP gateway** and interactive graph viewer.
 
----
+[Website & playground](https://cgc.codes/) · [Documentation](https://codegraphcontext.github.io/) · [CLI reference](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/cli.md) · [MCP tool schemas](https://codegraphcontext.github.io/reference/mcp-catalog/) · [Troubleshooting](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/troubleshooting.md)
 
-## 📍 Quick Navigation
-* [🚀 Quick Start](#-installation--quick-start) 
-* [📋 Prerequisites](#-prerequisites)
-* [🏃 How to Run the Project Locally](#-how-to-run-the-project-locally)
-* [🌐 Supported Programming Languages](#supported-programming-languages) 
-* [🛠️ CLI Toolkit](#for-cli-toolkit-mode) 
-* [🤖 MCP Server](#-for-mcp-server-mode) 
-* [🗄️ Database Options](#database-options)
-* [🔬 SCIP indexing (optional)](#scip-indexing-optional)
+## Quick navigation
 
----
+- [Quick start](#quick-start)
+- [Connect an AI assistant](#connect-an-ai-assistant)
+- [Features and workflows](#features-and-workflows)
+- [Supported languages and formats](#supported-languages-and-formats)
+- [Database options](#database-options)
+- [SCIP indexing](#scip-indexing-optional)
+- [Portable bundles](#portable-bundles)
+- [Visualization and HTTP API](#visualization-and-http-api)
+- [Docker](#docker)
+- [Development and contributing](#development-and-contributing)
 
-## ✨ Experience CGC
+## Quick start
 
+Relate support and the default database policy below require **CodeGraphContext
+0.6.14 or later**. PyPI 0.6.13 does not include Relate; upgrade older installations.
 
-### 👨🏻‍💻 Installation and CLI
-> Install in seconds with pip and unlock a powerful CLI for code graph analysis.
-![Install and unlock the CLI instantly](https://github.com/CodeGraphContext/CodeGraphContext/blob/main/images/install&cli.gif)
-
-
-### 🛠️ Indexing in Seconds
-> The CLI intelligently parses your tree-sitter nodes to build the graph.
-![Indexing using an MCP client](https://github.com/CodeGraphContext/CodeGraphContext/blob/main/images/Indexing.gif)
-
-### 🤖 Powering your AI Assistant
-> Use natural language to query complex call-chains via MCP.
-![Using the MCP server](https://github.com/CodeGraphContext/CodeGraphContext/blob/main/images/Usecase.gif)
-
----
-
-## Project Details
-- **Version:** 0.5.1
-- **Authors:** Shashank Shekhar Singh <shashankshekharsingh1205@gmail.com>
-- **License:** MIT License (See [LICENSE](https://github.com/CodeGraphContext/CodeGraphContext/tree/HEAD/LICENSE) for details)
-- **Website:** [CodeGraphContext](http://codegraphcontext.vercel.app/)
-
----
-
-## 👨‍💻 Maintainer
-**CodeGraphContext** is created and actively maintained by:
-
-**Shashank Shekhar Singh**  
-- 📧 Email: [shashankshekharsingh1205@gmail.com](mailto:shashankshekharsingh1205@gmail.com)
-- 🐙 GitHub: [@Shashankss1205](https://github.com/Shashankss1205)
-- 🔗 LinkedIn: [Shashank Shekhar Singh](https://www.linkedin.com/in/shashank-shekhar-singh-a67282228/)
-- 🌐 Website: [codegraphcontext.vercel.app](https://codegraphcontext.vercel.app/)
-
-*Contributions and feedback are always welcome! Feel free to reach out for questions, suggestions, or collaboration opportunities.*
-
----
-
-## Star History
-[![Star History Chart](https://api.star-history.com/svg?repos=CodeGraphContext/CodeGraphContext&type=Date)](https://www.star-history.com/#CodeGraphContext/CodeGraphContext&Date)
-
----
-
-## Features
--   **Code Indexing:** Analyzes code and builds a knowledge graph of its components.
--   **Relationship Analysis:** Query for callers, callees, class hierarchies, call chains and more.
--   **Pre-indexed Bundles:** Load famous repositories instantly with `.cgc` bundles - no indexing required! ([Learn more](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/bundles.md))
--   **Live File Watching:** Watch directories for changes and automatically update the graph in real-time (`cgc watch`).
--   **Interactive Setup:** A user-friendly command-line wizard for easy setup.
--   **Dual Mode:** Works as a standalone **CLI toolkit** for developers and as an **MCP server** for AI agents.
--   **Multi-Language Support:** Full support for 23 programming languages.
--   **Flexible Database Backend:** FalkorDB Lite (Default), KuzuDB, LadybugDB, FalkorDB Remote, Nornic DB, or Neo4j (all platforms via Docker/native).
-
-
----
-
-## Supported Programming Languages
-
-CodeGraphContext provides comprehensive parsing and analysis for the following languages:
-
-| | Language | | Language | | Language |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 🐍 | **Python** | 📜 | **JavaScript** | 🔷 | **TypeScript** |
-| ☕ | **Java** | 🔵 | **C** | ➕ | **C++** |
-| #️⃣ | **C#** | 🐹 | **Go** | 🦀 | **Rust** |
-| 💎 | **Ruby** | 🐘 | **PHP** | 🍎 | **Swift** |
-| 🎨 | **Kotlin** | 🎯 | **Dart** | 🐪 | **Perl** |
-| 🌙 | **Lua** | 🚀 | **Scala** | λ | **Haskell** |
-| 💧 | **Elixir** | 📜 | **Emacs Lisp (elisp)** | 🌐 | **HTML** |
-| 🎨 | **CSS** | ⚛️ | **TSX** | | |
-
-Each language parser extracts functions, classes, methods, parameters, inheritance relationships, function calls, and imports to build a comprehensive code graph.
-
----
-
-## Database Options
-
-CodeGraphContext supports multiple graph database backends to suit your environment:
-
-| Feature | KuzuDB | LadybugDB | FalkorDB Lite | Neo4j / Nornic DB |
-| :--- | :--- | :--- | :--- | :--- |
-| **Typical default** | Cross-platform fallback when FalkorDB Lite is unavailable | Optional embedded backend | **Default on Unix** (Python 3.12+, when `falkordblite` is installed) | When explicitly configured via `cgc config db` |
-| **Setup** | Zero-config / Embedded | Zero-config / Embedded | Zero-config / In-process | Docker / External |
-| **Platform** | **All (Windows Native, macOS, Linux)** | **All (Windows Native, macOS, Linux)** | Unix-only (Linux/macOS/WSL) | All Platforms |
-| **Use Case** | Desktop, IDE, Local development | Custom research projects | Specialized Unix development | Enterprise, Massive graphs |
-| **Requirement**| `pip install kuzu` | `pip install ladybug` | `pip install falkordblite` | Neo4j Server / Docker / Nornic Cloud |
-| **Speed** | ⚡ Extremely Fast | ⚡ Fast | 🚀 Scalable |
-| **Persistence**| Yes (to disk) | Yes (to disk) | Yes (to disk) |
-
----
-
-## SCIP indexing (optional)
-
-When `SCIP_INDEXER=true` in your CGC config (`~/.codegraphcontext/.env`), some languages use external **SCIP** indexers for more accurate calls and inheritance than Tree-sitter heuristics alone.
-
-**C and C++** use **scip-clang**, which requires a **`compile_commands.json`** file (a [JSON compilation database](https://clang.llvm.org/docs/JSONCompilationDatabase.html)): one entry per translation unit with the real compiler command (include paths, `-D` defines, `-std`, etc.). Without it, scip-clang cannot run; CGC logs a warning and **falls back to Tree-sitter** for that repo. Typical ways to produce the file: **CMake** with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, or wrap your real build with **[Bear](https://github.com/rizsotto/Bear)** (e.g. `bear -- make`). CGC also looks under `build/` and `cmake-build-*/` for that filename.
-
-**C#** uses **scip-dotnet** (Roslyn); you need a normal **`.csproj` / `.sln`** and a successful restore—no `compile_commands.json`.
-
-SCIP is **independent of which graph database** you use (Kuzu, Neo4j, etc.); the same flag applies to all backends.
-
----
-
-## Used By
-
-CodeGraphContext is already being explored by developers and projects for:
-
-- **Static code analysis in AI assistants**
-- **Graph-based visualization of projects**
-- **Dead code and complexity detection**
-
-_If you’re using CodeGraphContext in your project, feel free to open a PR and add it here! 🚀_
-
----
-
-## Dependencies
-
-- `neo4j>=5.15.0`
-- `watchdog>=3.0.0`
-- `stdlibs>=2023.11.18`
-- `typer>=0.9.0`
-- `rich>=13.7.0`
-- `inquirerpy>=0.3.4`
-- `python-dotenv>=1.0.0`
-- `tree-sitter>=0.21.0` (not installed on Python 3.13)
-- `tree-sitter-language-pack>=0.6.0` (not installed on Python 3.13)
-- `pyyaml`
-- `pathspec>=0.12.1`
-- `falkordb>=1.0,<1.6`
-- `falkordblite>=0.7,<0.10` (Unix only, Python 3.12+)
-- `kuzu` (KuzuDB engine)
-- `fastapi>=0.100.0`
-- `uvicorn>=0.22.0`
-- `requests>=2.28.0`
-- `protobuf>=3.20,<3.21`
-
-**Note:** Python 3.10-3.14 is supported.
-
----
-
-### 🚀 Installation & Quick Start
-
-1.  **Install the toolkit:**
-    ```bash
-    pip install codegraphcontext
-    ```
-
-2.  **Troubleshooting (Command not found):**
-    If the `codegraphcontext` command is not found, run this one-line fix:
-    ```bash
-    curl -sSL https://raw.githubusercontent.com/CodeGraphContext/CodeGraphContext/main/scripts/post_install_fix.sh | bash
-    ```
-
-3.  **Database Setup (Automatic):**
-    CodeGraphContext uses an embedded graph database by default.
-    - **FalkorDB Lite:** Default backend.
-    - **KuzuDB:** Cross-platform embedded backend.
-    - **Neo4j:** Run `codegraphcontext neo4j setup` to use an external server.
-
----
-
-## 📋 Prerequisites
-
-Before installing CodeGraphContext, ensure you have:
-
-* Python 3.10 or later
-* pip package manager
-* Git (optional, for cloning repositories)
-
-Verify your Python installation:
+Use **Python 3.10+**. Install in an active virtual environment:
 
 ```bash
-python --version
+pip install --upgrade 'codegraphcontext>=0.6.14'
+cgc version
+cgc doctor
+
+cd /path/to/your/project
+cgc index .
+cgc list
+cgc stats
+cgc find name main
+cgc analyze callers main
 ```
 
----
+Replace `main` with a symbol in your project. `codegraphcontext` and `cgc` are equivalent entry points. For an isolated CLI installation use `pipx install codegraphcontext`; the installed MCP server still launches with `cgc mcp start`. For one-off execution use `uvx codegraphcontext --help`. See the [installation guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/getting-started/installation.md).
 
-## 🚀 Step-by-Step Setup Guide
+A standard install includes and selects **Relate** on Windows and on Python 3.10/3.11. Linux/macOS with Python 3.12+ default to usable **FalkorDB Lite**, with available KuzuDB, LadybugDB, or configured servers as fallbacks. Saved backend selections and existing contexts keep their engine. Run `cgc doctor` to check your environment; see the [default matrix](#database-options) and [selection rules](https://github.com/CodeGraphContext/CodeGraphContext/tree/HEAD/docs/docs/concepts/backends.md#selection-and-fallback-order).
 
-### Step 1: Install CodeGraphContext
+If your shell cannot find `cgc`, check the active environment and its scripts directory (`command -v cgc` on Linux/macOS, `where cgc` in Windows Command Prompt). IDEs may need the executable's absolute path.
+
+## Connect an AI assistant
+
+Run the interactive client setup:
 
 ```bash
-pip install codegraphcontext
+cgc mcp setup
 ```
 
-This command installs CodeGraphContext and all required dependencies.
-
-### Step 2: Verify Installation
+The client normally starts the stdio server itself. Its launch command is:
 
 ```bash
-codegraphcontext --help
+cgc mcp start
 ```
 
-If the command displays the available CLI commands, the installation was successful.
+For clients using an `mcpServers` configuration (such as Cursor or Claude Desktop), merge this entry into the client's existing configuration:
 
-### Step 3: Database Setup
-
-CodeGraphContext automatically uses an embedded database by default, so no additional configuration is required for most users.
-
----
-
-## 🏃 How to Run the Project Locally
-
-### Index a Repository
-
-```bash
-codegraphcontext index .
+```json
+{
+  "mcpServers": {
+    "CodeGraphContext": {
+      "command": "cgc",
+      "args": ["mcp", "start"]
+    }
+  }
+}
 ```
 
-This scans the current project and creates a searchable code graph.
+Use an absolute `command` path if the client cannot find your installation. VS Code and other clients can use different configuration schemas; follow the [MCP setup guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/getting-started/mcp-setup.md) for the correct destination. Database credentials are needed only for the selected server backend.
 
-### View Indexed Repositories
+Try these requests in the connected assistant:
 
-```bash
-codegraphcontext list
-```
+- “Index `/absolute/path/to/project`, wait for the indexing job to finish, and show the repository statistics.”
+- “Find `process_payment` and show its direct callers in this repository.”
+- “Trace the call chain from `main` to `save_record`.”
+- “Watch this repository for changes.”
 
-Displays all repositories currently indexed by CodeGraphContext.
+An indexing job ID acknowledges work; poll `check_job_status` before querying the completed graph. Watchers and jobs belong to their running server. See [MCP workflows](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/mcp.md) and the [generated input schemas](https://codegraphcontext.github.io/reference/mcp-catalog/).
 
-### Analyze Code
+## Features and workflows
 
-```bash
-codegraphcontext analyze dead-code
-```
+| Task | Example |
+| --- | --- |
+| Index or refresh source | `cgc index .`, `cgc update .` |
+| Search symbols and source | `cgc find name MyClass`, `cgc find content payment` |
+| Trace calls | `cgc analyze callers my_function`, `cgc analyze calls my_function` |
+| Trace a call chain | `cgc analyze chain main save_record` |
+| Inspect imports or inheritance | `cgc analyze deps my_module`, `cgc analyze tree BaseController` |
+| Review complexity or unused-code candidates | `cgc analyze complexity --threshold 10`, `cgc analyze dead-code` |
+| Keep an index current | `cgc watch . --sync-on-start` |
+| Generate a scoped report | `cgc report --repo . --output CGC_REPORT.md` |
+| Export a diagram | `cgc diagram . --format mermaid --output architecture.mmd` |
+| Isolate workspaces | `cgc context create my-project`, `cgc index . --context my-project` |
+| Ingest database schemas | `cgc datasource --help` |
+| Explore architectural metrics | `cgc simulate --help` |
 
-Finds potentially unused code in the indexed repository.
+`cgc watch` runs in the foreground; press **Ctrl+C in its terminal** to stop it. Use `--poll` for Docker bind mounts or network filesystems when native events do not arrive. `cgc unwatch` and `cgc watching` cannot manage a separate CLI process; MCP clients use `unwatch_directory` and `list_watched_paths` on the owning server.
 
----
+Tree-sitter extraction and reference resolution vary by language and construct. Dynamic calls can be unresolved, inferred links can be ambiguous, and “dead code” means a candidate without indexed callers. Confirm findings against source and tests. See [operating notes](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/mcp-operating-notes.md).
 
-## ✅ Verify Everything Works
+### Ignoring files
 
-After indexing a repository, run:
+CGC applies default exclusions, `.gitignore`, and `.cgcignore` rules. For example, place this in the repository root:
 
-```bash
-codegraphcontext list
-```
-
-If the command executes successfully and displays indexed repositories, your setup is complete and CodeGraphContext is ready to use.
-
-### For CLI Toolkit Mode
-
-**Start using immediately with CLI commands:**
-```bash
-# Index your current directory
-codegraphcontext index .
-
-# List all indexed repositories
-codegraphcontext list
-
-# Analyze who calls a function
-codegraphcontext analyze callers my_function
-
-# Find complex code
-codegraphcontext analyze complexity --threshold 10
-
-# Find dead code
-codegraphcontext analyze dead-code
-
-# Watch for live changes (optional)
-codegraphcontext watch .
-
-# See all commands
-codegraphcontext help
-```
-
-  **See the full [CLI Commands Guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/CLI_COMPLETE_REFERENCE.md) for all available commands and usage scenarios.**
-
-### 🎨 Premium Interactive Visualization
-CodeGraphContext can generate stunning, interactive knowledge graphs of your code. Unlike static diagrams, these are premium web-based explorers:
-
-- **Premium Aesthetics**: Dark mode, glassmorphism, and modern typography (Outfit/JetBrains Mono).
-- **Interactive Inspection**: Click any node to open a detailed side panel with symbol information, file paths, and context.
-- **Quick Search**: Live-search through the graph to find specific symbols instantly.
-- **Intelligent Layouts**: Force-directed and hierarchical layouts that make complex relationships readable.
-- **Zero-Dependency Viewing**: Standalone HTML files that work in any modern browser.
-
-```bash
-# Visualize function calls
-codegraphcontext analyze calls my_function --viz
-
-# Explore class hierarchies
-codegraphcontext analyze tree MyClass --viz
-
-# Visualize search results
-codegraphcontext find pattern "Auth" --viz
-```
-
-
----
-
-### 🤖 For MCP Server Mode
-
-**Configure your AI assistant to use CodeGraphContext:**
-1.  **Setup:** Run the MCP setup wizard to configure your IDE/AI assistant:
-    
-    ```bash
-    codegraphcontext mcp setup
-    ```
-    
-    The wizard can automatically detect and configure:
-    *   VS Code
-    *   Cursor
-    *   Windsurf
-    *   Zed
-    *   Claude
-    *   Gemini CLI
-    *   ChatGPT Codex
-    *   Cline
-    *   RooCode
-    *   Amazon Q Developer
-    *   Kiro
-    *   Goose
-    *   OpenCode
-
-    Upon successful configuration, `codegraphcontext mcp setup` will generate and place the necessary configuration files:
-    *   It creates an `mcp.json` file in your current directory for reference.
-    *   It stores your database credentials securely in `~/.codegraphcontext/.env`.
-    *   It updates the settings file of your chosen IDE/CLI (e.g., `.claude.json` or VS Code's `settings.json`).
-
-2.  **Start:** Launch the MCP server:    
-    ```bash
-    codegraphcontext mcp start
-    ```
-
-3.  **Use:** Now interact with your codebase through your AI assistant using natural language! See examples below.
-
----
-
-## Ignoring Files (`.cgcignore`)
-
-You can tell CodeGraphContext to ignore specific files and directories by creating a `.cgcignore` file in the root of your project. This file uses the same syntax as `.gitignore`.
-
-**Example `.cgcignore` file:**
-```
-# Ignore build artifacts
-/build/
-/dist/
-
-# Ignore dependencies
-/node_modules/
-/vendor/
-
-# Ignore logs
+```gitignore
+build/
+dist/
+node_modules/
+.venv/
 *.log
 ```
 
+Context-level ignore files and configuration also affect scope. See the [indexing guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/indexing.md).
+
+## Supported languages and formats
+
+The Python indexing pipeline dispatches the following parsers:
+
+| Language / format | Language / format | Language / format |
+| --- | --- | --- |
+| Python (including Jupyter notebooks) | JavaScript | TypeScript |
+| TSX | Java | C |
+| C++ | C# | Go |
+| Rust | Ruby | PHP |
+| Swift | Kotlin | Dart |
+| Perl | Lua | Scala |
+| Haskell | Elixir | Emacs Lisp (`elisp`) |
+| HTML | CSS | Svelte |
+| Vue | Solidity | HCL (Terraform / Terragrunt) |
+
+Build metadata extraction also handles Maven `pom.xml` and Gradle build files. The website's browser parser has its own WASM grammar set and does not provide the full Python/SCIP indexing pipeline. See [language support and extension guidance](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/contributing_languages.md).
+
+**HCL notes:** `.tf`, `.tfvars` and `.hcl` cover Terraform, OpenTofu and Terragrunt. HCL declares
+rather than calls, so it contributes blocks, variables and cross-configuration imports but no
+function calls. See [HCL coverage](https://github.com/CodeGraphContext/CodeGraphContext/tree/HEAD/docs/docs/contributing_languages.md#hcl-limitations-v1).
+
+**Solidity notes:** `.sol` uses Tree-sitter via `tree-sitter-language-pack` (no SCIP). Supports Foundry remappings, modifier invocations, `using Lib for T`, and `emit` / custom-error `revert` as CALLS. See [Solidity coverage](https://github.com/CodeGraphContext/CodeGraphContext/tree/HEAD/docs/docs/contributing_languages.md#solidity-limitations-v1).
+
+**Kotlin notes:** Annotations are recorded on functions and classes as `decorators`, retaining
+their arguments (`@Preview(showBackground = true)`). This makes `find_dead_code`'s
+`exclude_decorated_with` usable on Kotlin and Android codebases — for example excluding
+`Composable`, `Preview`, `Test` and `Provides`. That filter matches on functions, so class-level
+annotations do not affect it. Annotations on interfaces, objects, constructors, parameters and
+properties are not yet recorded.
+
 ---
 
-## MCP Client Configuration
+## Database options
 
-The `codegraphcontext mcp setup` command attempts to automatically configure your IDE/CLI. If you choose not to use the automatic setup, or if your tool is not supported, you can configure it manually.
+Fresh installations and new global, named, or per-repository contexts use these defaults unless a backend is configured:
 
-Add the following server configuration to your client's settings file (e.g., VS Code's `settings.json` or `.claude.json`):
+| Platform | Python 3.10 / 3.11 | Python 3.12+ |
+| --- | --- | --- |
+| Windows | **Relate** | **Relate** |
+| Linux | **Relate** | **FalkorDB Lite** |
+| macOS | **Relate** | **FalkorDB Lite** |
 
-```json
-{
-  "mcpServers": {
-    "CodeGraphContext": {
-      "command": "codegraphcontext",
-      "args": [
-        "mcp",
-        "start"
-      ],
-      "env": {
-        "NEO4J_URI": "YOUR_NEO4J_URI",
-        "NEO4J_USERNAME": "YOUR_NEO4J_USERNAME",
-        "NEO4J_PASSWORD": "YOUR_NEO4J_PASSWORD"
-      },
-      "disabled": false,
-      "alwaysAllow": []
-    }
-  }
-}
+Relate is included in the standard install wherever it is the default. On Linux/macOS with Python 3.12+, install `pip install 'codegraphcontext[relate]'` to opt in. Existing contexts and explicit saved choices, including KuzuDB, are preserved; changing the default does not migrate an existing graph.
+
+| Backend | Identifier | Deployment and availability |
+| --- | --- | --- |
+| Relate | `relate` | Native in-process Cypher graph; default on Windows and Python 3.10/3.11. Optional elsewhere through the `relate` extra. |
+| FalkorDB Lite | `falkordb` | Local worker; typical default on Linux/macOS with Python 3.12+ and a usable `falkordblite` installation. |
+| KuzuDB | `kuzudb` | Local native alternative or fallback where its driver is available. CGC excludes it on macOS/Windows with Python 3.14+. |
+| LadybugDB | `ladybugdb` | Local native property graph; an explicit option or fallback when Kuzu is unavailable. |
+| FalkorDB Remote | `falkordb-remote` | FalkorDB server selected with its host, port, authentication, and graph settings. |
+| Neo4j | `neo4j` | Bolt server; configure an existing instance or run `cgc neo4j setup`. |
+| Nornic DB | `nornic` | Neo4j-compatible Bolt server configured through `NORNIC_*` settings. |
+
+Select a default with `cgc config db <identifier>`. Use root options before the command for a temporary override:
+
+```bash
+cgc --database relate --db-path ./code-graph index ./src
+cgc --database relate --db-path ./code-graph analyze callers my_function
 ```
 
-#### OpenCode Configuration
+Engine storage formats differ; use [bundle migration](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/migrate-between-backends.md) to move an indexed graph. Relate uses a persistent directory, permits one writer with concurrent read-only snapshots, and requires the graph to fit in memory. See the [Relate guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/relate.md), [change-impact example](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/examples/relate_impact/README.md), and [reproducible database timing suite](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/benchmarks/databases/README.md). For KuzuDB/LadybugDB, `CGC_EMBEDDED_BUFFER_POOL_MB` defaults to `4096` MiB; `0` uses the library default. This controls the native buffer pool, not total process memory.
 
-For instructions on installing and configuring MCP servers with OpenCode, see the [OpenCode MCP Guide](https://opencode.ai/docs/ko/mcp-servers/#_top).
+**See it working:** the [narrated Relate demonstration](https://codegraphcontext.github.io/guides/relate-hackathon/) traces a shared function through CGC's own source. The [judge quick start](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/examples/relate_hackathon/README.md) includes the native graph, raw MCP responses, and commands to reproduce the source and persistence checks without an LLM API key.
 
-#### If installed via pipx
+See [Database Backends](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/concepts/backends.md), [Configuration](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/config.md), and [contexts](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/contexts.md) for fallback rules, connection keys, and storage paths. Performance depends on the workload and environment; the backend list is not a speed ranking.
 
-If you installed CodeGraphContext using `pipx`, use the following configuration instead:
-```json
-{
-  "mcpServers": {
-    "CodeGraphContext": {
-      "command": "pipx",
-      "args": [
-        "run",
-        "codegraphcontext",
-        "mcp",
-        "start"
-      ],
-      "env": {
-        "NEO4J_URI": "YOUR_NEO4J_URI",
-        "NEO4J_USERNAME": "YOUR_NEO4J_USERNAME",
-        "NEO4J_PASSWORD": "YOUR_NEO4J_PASSWORD"
-      },
-      "disabled": false,
-      "alwaysAllow": []
-    }
-  }
-}
+## SCIP indexing (optional)
+
+Enable compiler-backed symbol resolution for eligible languages:
+
+```bash
+cgc config set SCIP_INDEXER true
+cgc setup-scip
+cgc index .
 ```
 
----
+External SCIP tools require their own language toolchains. C/C++ use `scip-clang` with a real `compile_commands.json` (for example, generated by CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` or [Bear](https://github.com/rizsotto/Bear)). CGC also searches `build/` and `cmake-build-*/`. If it is missing, CGC warns and falls back to Tree-sitter. C# uses `scip-dotnet` and normal `.csproj`/`.sln` restore requirements. SCIP selection is independent of the graph backend. See the [indexing guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/indexing.md).
 
-## Natural Language Interaction Examples
+## Portable bundles
 
-Once the server is running, you can interact with it through your AI assistant using plain English. Here are some examples of what you can say:
+Share or load an indexed graph without parsing the source again:
 
-### Indexing and Watching Files
+```bash
+cgc bundle export my-project.cgc --repo /path/to/project
+cgc bundle inspect my-project.cgc
+cgc bundle verify my-project.cgc
+cgc bundle import my-project.cgc
 
--   **To index a new project:**
-    -   "Please index the code in the `/path/to/my-project` directory."
-    OR
-    -   "Add the project at `~/dev/my-other-project` to the code graph."
+cgc registry list
+cgc registry search flask
+# Use a name returned by the registry:
+cgc bundle load flask
+```
 
+Import adds to the active graph by default. `--clear` replaces existing graph data and asks for confirmation; use `--yes` only when that replacement is intended. Verification, HMAC signing, password encryption, diffing, merging, and migration are available under `cgc bundle --help`. Availability and age of public bundles depend on the registry; no refresh schedule or fixed load time is guaranteed.
 
--   **To start watching a directory for live changes:**
-    -   "Watch the `/path/to/my-active-project` directory for changes."
-    OR
-    -   "Keep the code graph updated for the project I'm working on at `~/dev/main-app`."
+See the [bundle guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/bundles.md) for supported options and the [public bundle browser](https://cgc.codes/#bundle-registry).
 
-    When you ask to watch a directory, the system performs two actions at once:
-    1.  It kicks off a full scan to index all the code in that directory. This process runs in the background, and you'll receive a `job_id` to track its progress.
-    2.  It begins watching the directory for any file changes to keep the graph updated in real-time.
+## Visualization and HTTP API
 
-    This means you can start by simply telling the system to watch a directory, and it will handle both the initial indexing and the continuous updates automatically.
+```bash
+# Local interactive viewer (default: http://127.0.0.1:8000)
+cgc visualize --repo /path/to/project
 
-### Querying and Understanding Code
+# Visualize results from a specific query
+cgc analyze calls my_function --viz
 
--   **Finding where code is defined:**
-    -   "Where is the `process_payment` function?"
-    -   "Find the `User` class for me."
-    -   "Show me any code related to 'database connection'."
+# HTTP gateway, REST bridge, and MCP Streamable HTTP
+cgc api start --host 127.0.0.1 --port 8080
+```
 
--   **Analyzing relationships and impact:**
-    -   "What other functions call the `get_user_by_id` function?"
-    -   "If I change the `calculate_tax` function, what other parts of the code will be affected?"
-    -   "Show me the inheritance hierarchy for the `BaseController` class."
-    -   "What methods does the `Order` class have?"
+The local viewer and HTTP gateway are separate servers; choose distinct ports if running both. The gateway exposes `/docs`, `/health`, and `/api/v1/mcp`. `CGC_API_KEY` enables API-key authentication. See [visualization](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/visualization.md) and the [HTTP API reference](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/api.md).
 
--   **Exploring dependencies:**
-    -   "Which files import the `requests` library?"
-    -   "Find all implementations of the `render` method."
+The [web playground](https://cgc.codes/explore) can inspect uploaded code or bundles without installing Python. Browser parsing and server-generated bundles have different capabilities; see the [playground guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/playground.md).
 
--   **Advanced Call Chain and Dependency Tracking (Spanning Hundreds of Files):**
-    The CodeGraphContext excels at tracing complex execution flows and dependencies across vast codebases. Leveraging the power of graph databases, it can identify direct and indirect callers and callees, even when a function is called through multiple layers of abstraction or across numerous files. This is invaluable for:
-    -   **Impact Analysis:** Understand the full ripple effect of a change to a core function.
-    -   **Debugging:** Trace the path of execution from an entry point to a specific bug.
-    -   **Code Comprehension:** Grasp how different parts of a large system interact.
+### Optional GCF output
 
-    -   "Show me the full call chain from the `main` function to `process_data`."
-    -   "Find all functions that directly or indirectly call `validate_input`."
-    -   "What are all the functions that `initialize_system` eventually calls?"
-    -   "Trace the dependencies of the `DatabaseManager` module."
+```bash
+pip install "codegraphcontext[gcf]"
+CGC_OUTPUT_FORMAT=gcf cgc mcp start
+```
 
--   **Code Quality and Maintenance:**
-    -   "Is there any dead or unused code in this project?"
-    -   "Calculate the cyclomatic complexity of the `process_data` function in `src/utils.py`."
-    -   "Find the 5 most complex functions in the codebase."
+This enables GCF serialization for stdio tool responses. JSON remains the default and the fallback when the optional encoder is unavailable. Savings vary with the response; HTTP responses use JSON.
 
--   **Repository Management:**
-    -   "List all currently indexed repositories."
-    -   "Delete the indexed repository at `/path/to/old-project`."
+## Docker
 
----
+Persist both the source mount and graph configuration across invocations:
 
-## Contributing
+```bash
+docker run --rm \
+  -v "$(pwd):/workspace" \
+  -v cgc-data:/home/cgc/.codegraphcontext \
+  codegraphcontext/codegraphcontext:latest cgc index .
 
-Contributions are welcome! 🎉  
-Please see our [CONTRIBUTING.md](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/.github/CONTRIBUTING.md) for detailed guidelines.
-If you have ideas for new features, integrations, or improvements, open an [issue](https://github.com/CodeGraphContext/CodeGraphContext/issues) or submit a Pull Request.
+docker run --rm \
+  -v "$(pwd):/workspace" \
+  -v cgc-data:/home/cgc/.codegraphcontext \
+  codegraphcontext/codegraphcontext:latest cgc list
+```
 
-Join discussions and help shape the future of CodeGraphContext.
+The Compose service is named `codegraphcontext`. See the [Docker guide](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/DOCKER.md) for Compose profiles, server connection settings, MCP transport, and image tags.
+
+## Development and contributing
+
+```bash
+git clone https://github.com/CodeGraphContext/CodeGraphContext.git
+cd CodeGraphContext
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cgc --help
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. See [contributing](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/.github/CONTRIBUTING.md), the [code tour](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/guides/onboarding-codebase.md), [testing](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/TESTING.md), and [updating the documentation](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/UPDATING_DOCS.md).
+
+Translations are community maintained and may trail the current English README. The documentation header shows its source version; use `cgc version` for your installed package and [PyPI](https://pypi.org/project/codegraphcontext/) for the published release.
+
+## Maintainer and community
+
+Created and maintained by **Shashank Shekhar Singh**.
+
+- [GitHub](https://github.com/Shashankss1205) · [LinkedIn](https://www.linkedin.com/in/shashank-shekhar-singh-a67282228/) · [Email](mailto:shashankshekharsingh1205@gmail.com)
+- [Discord](https://discord.com/invite/dR4QY32uYQ) · [Issues](https://github.com/CodeGraphContext/CodeGraphContext/issues) · [Demo video](https://youtu.be/KYYSdxhg1xU)
+- [Roadmap](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/roadmap.md) · [MIT License](https://github.com/CodeGraphContext/CodeGraphContext/tree/HEAD/LICENSE)

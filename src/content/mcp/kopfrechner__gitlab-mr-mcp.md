@@ -1,10 +1,10 @@
 ---
-name: "kopfrechner/gitlab-mr-mcp"
+name: "gitlab-mr-mcp"
 description: "Interact seamlessly with issues and merge requests of your GitLab projects."
 description_tr: "GitLab projelerinizin issue ve merge request'leriyle sorunsuzca etkileşim kurun."
 category: "Version Control"
 repo: "kopfrechner/gitlab-mr-mcp"
-stars: 92
+stars: 95
 url: "https://github.com/kopfrechner/gitlab-mr-mcp"
 body_length: 3720
 license: "MIT"

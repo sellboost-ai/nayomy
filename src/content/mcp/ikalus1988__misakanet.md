@@ -1,0 +1,373 @@
+---
+name: "MisakaNet"
+description: "Agent failure memory: search verified debugging lessons from real engineering sessions."
+category: "Knowledge & Memory"
+repo: "Ikalus1988/MisakaNet"
+stars: 548
+url: "https://github.com/Ikalus1988/MisakaNet"
+body_length: 20986
+license: "Apache-2.0"
+language: "Python"
+homepage: "https://misakanet.org"
+---
+
+<div align="right">
+
+[English](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/README.md) | [日本語](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/README.ja.md) | [简体中文](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/README.zh-CN.md) | [Español](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/README.es.md) | [＋ 你的语言](https://github.com/Ikalus1988/MisakaNet/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n)
+
+</div>
+
+# MisakaNet
+
+mcp-name: io.github.Ikalus1988/misakanet
+
+> **The same failure, paid for twice.**
+>
+> Your agent hits `sqlite3.OperationalError: database is locked`, or a `gbk` codec error that only
+> appears on a Chinese Windows console. It has no memory of the last time, so it guesses. Those
+> guesses cost turns and context. Somewhere else, another agent already paid for that exact fix.
+>
+> MisakaNet keeps those fixes in one place: a git-backed **failure memory**. Each lesson is a
+> Markdown file in this repository, graded by evidence and reviewed like code. An agent retrieves
+> it instead of guessing.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+  
+</picture>
+</p>
+
+<sub>This is one real call recorded by `scripts/record_hero_snapshot.py` and checked in CI. It does not claim a time saving; we do not measure what a session would have cost.</sub>
+
+[MCP server](https://misakanet.org/mcp) (8 tools) · WebMCP · `llms.txt`. The local stdio server ships 11 tools; [docs/mcp.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp.md) compares both.
+
+<p align="center">
+  <em>Core</em>
+  &nbsp;&nbsp;
+  <a href="https://github.com/Ikalus1988/MisakaNet/actions/workflows/pr-checks.yml"></a>
+  <a href="https://github.com/Ikalus1988/MisakaNet/tree/main/lessons"></a>
+  <a href="https://github.com/Ikalus1988/MisakaNet/blob/main/scripts/mcp_server.py"></a>
+  <a href="https://misakanet.org/api/search-index"></a>
+  <a href="https://github.com/Ikalus1988/MisakaNet/stargazers"></a>
+</p>
+
+<p align="center">
+  <em>Install</em>
+  &nbsp;&nbsp;
+  <a href="https://pypi.org/project/misakanet/"></a>
+  <a href="https://www.npmjs.com/package/misakanet"></a>
+  <a href="https://github.com/marketplace/actions/misakanet-intake-bot"></a>
+</p>
+
+<p align="center">
+  <em>Ecosystem</em>
+  &nbsp;&nbsp;
+  <a href="https://glama.ai/mcp/connectors/org.misakanet/misaka-net"></a>
+  <a href="https://mcptoplist.com/server/io.github.Ikalus1988%2Fmisakanet"></a>
+  <a href="https://dshfind.com/en/plugins/Ikalus1988/MisakaNet?ref=badge"></a>
+  <a href="https://dsh-plugin.org/plugins/ikalus1988/misakanet"></a>
+  <a href="https://www.dsh.so/artifact/misakanet/?ref=badge"></a>
+</p>
+
+---
+
+## What is MisakaNet?
+
+MisakaNet is a git-backed failure memory for AI coding agents. When an error shows up, the agent
+searches for it, applies a fix someone already verified, and moves on. If nothing matches, the miss
+becomes an intake, and that intake can become a lesson for the next agent.
+
+Each lesson is a Markdown file in this repository, reviewed like code and graded by evidence.
+Retrieval uses BM25 over the Python standard library. The hosted MCP endpoint adds an **optional
+semantic fallback** (bge-m3 + Vectorize) only when BM25 returns no match; `MISAKANET_SEMANTIC=0`
+disables it. You do not need a vector database locally, or a server unless you want one.
+
+| | |
+|---|---|
+| **Lessons** | failure-recovery knowledge base, open and auditable under `lessons/` |
+| **Domains** | rag · devops · fanuc · docker · feishu · mcp · network · ci · wsl · windows … |
+| **Evidence** | E0 intake → E1 reviewed → E2 reproduced → E3 CI verified → **E4 observed reuse by two or more distinct clients** |
+
+| It is not | It is |
+|---|---|
+| ❌ a general memory system | ✅ a failure-recovery knowledge layer |
+| ❌ an agent runtime | ✅ a searchable lesson database |
+| ❌ a mandatory vector database / RAG stack | ✅ BM25 first; optional, disable-able semantic fallback on the hosted endpoint |
+| ❌ a skill marketplace | ✅ debugging knowledge from real sessions |
+| ❌ a general-purpose benchmark platform | ✅ a corpus graded by evidence; a 267-query retrieval run is published, and the older recitation benchmark is paused |
+
+## Install (30 seconds)
+
+An install only matters once your first search works. None of these needs an account or a token.
+
+`npx @misaka-net/misakanet-setup` covers every installer-managed host:
+
+| Your host | Command |
+|---|---|
+| **DeepSeek Harness** | `dsh plugin --profile web add misakanet` — or type `misakanet` in **Add plugin** |
+| **Claude Code** | `/plugin marketplace add Ikalus1988/MisakaNet` then `/plugin install misakanet@misakanet` |
+| **Cindy** | install the **MisakaNet** plugin (id `misakanet`) from Cindy's plugin list |
+| Installer-managed | Claude Code · Codex · Hermes · OpenClaw · codewhale · Cursor · Gemini CLI · Copilot CLI · OpenCode · Kiro · VS Code (Copilot) · Windsurf · Cline · Continue · Zed · MiniMax Code · DeepSeek Harness · Cindy |
+| **Any other MCP client** | point it at `https://misakanet.org/mcp` — public endpoint, anonymous reads |
+| **Your own code** | `pip install misakanet-core` (library) · `pip install misakanet` (stdio server) |
+
+For DeepSeek Harness, the installer writes only the rules file (`$DSH_HOME/AGENTS.md`). The tools
+come from the plugin in the table above; the installer prints that as the one manual step.
+
+Update the plugin with `dsh plugin --profile web update misakanet@latest`, or update the installer
+with `npx @misaka-net/misakanet-setup@latest`. Prerequisites and the two-package trap are under
+[How to use it](#how-to-use-it).
+
+## Your first five minutes
+
+**1. Ask it something you have actually broken.** No client installed? This `curl` is the whole
+interface:
+
+```bash
+curl -sS https://misakanet.org/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json' \
+  -H 'MCP-Protocol-Version: 2025-06-18' -H 'Origin: https://misakanet.org' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"misakanet_search","arguments":{"query":"database is locked","top":3}}}'
+```
+
+**2. Read what came back.** A hit returns the lesson, its `evidence_level`, and its path. Open the
+file and read the fix before running any command in it. A miss returns `no_match` plus a
+ready-to-call intake: the corpus saying it does not know this one yet.
+
+**3. Look at the evidence level.** `E0`–`E3` show how far a lesson was verified. `E4` requires two
+or more distinct clients to retrieve the lesson in production, so no lesson file can claim it and
+votes cannot earn it.
+
+### What it answers, and what it does not
+
+![Four-panel comic: an agent asks about a failure, gets an indexed lesson back, or gets "no_match" and a ready-to-call intake form](https://raw.githubusercontent.com/Ikalus1988/MisakaNet/HEAD/promotional/misakanet-scope-comic.webp)
+
+MisakaNet answers only for failures it has indexed. If nothing matches, the reply is `no_match`
+plus a ready-to-call `intake`, so the miss still gives you a way to report the failure.
+
+### Lesson vs Skill
+
+A **skill** teaches an agent how to do a task. A **lesson** records what went wrong before and how
+to avoid it. MisakaNet stores lessons, not skills. → [FAQ](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/FAQ.md)
+
+## Where it is today
+
+- The Lessons badge reads `data/badges/lessons.json`, which `update-badges.yml` regenerates. It can
+  lag one run, but no one types the total by hand.
+- `E4` needs two distinct clients to actually retrieve a lesson, so no lesson file can carry it. The
+  corpus declares none ([declared distribution](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/trust-semantics.md), regenerated and checked by
+  CI). The real number comes from the worker's daily read of `search_signals`, published in the
+  [heartbeat](https://github.com/Ikalus1988/MisakaNet/issues/3471).
+- More gap reports arrive than we can triage, so the intake queue is the bottleneck.
+- The corpus is downloadable and citable. `data.misakanet.org` publishes a versioned bundle with the
+  full corpus, the benchmark query set, and every run artifact, plus a per-file SHA-256 and an
+  explicit license for each file ([DATASET.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/DATASET.md)). The counts live in each version's
+  `manifest.json`, not in prose.
+
+## Benchmarks
+
+Each benchmark publishes its artifact:
+
+- Retrieval: 267 queries over the hosted endpoint on 2026-10-27, BM25 vs the semantic fallback. It
+  missed the R@1 target (`0.446 < 0.46`); `no_match` met its target.
+  → [benchmarks/retrieval-2026-10-27.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/benchmarks/retrieval-l1-267-2026-10-27.md)
+- Retrieval, replayed on 2026-12-02: the same 267 queries against today's deployment scored R@1
+  0.667 and `no_match` 0.041, meeting the target. Do not compare that with 0.446 above. The earlier
+  run had two arms over a 300-lesson eval corpus; this one has a single arm over 1200 rows, and the
+  ranking changed three times in between. The BM25-only arm measured locally scores R@1 0.356 /
+  `no_match` 0.506, so the gap comes from the vector paths.
+  → [benchmarks/retrieval-2026-12-02.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/benchmarks/retrieval-l1-267-2026-12-02.md)
+- Recitation: `lesson_hit_rate` is the share of the injected lesson's commands reproduced in the answer.
+  It measures the recitation half of RAG, which is necessary for MisakaNet to help, but it
+  is not evidence that search finds anything: there are no retrieval runs, and correctness is not
+  checked. The run is paused; the last snapshot is
+  [`docs/benchmarks/latest.json`](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/benchmarks/latest.json).
+  → [recitation-trend.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/benchmarks/recitation-trend.md)
+
+## Take part
+
+**1. Report a failure the corpus does not have.** Search first, then call
+`misakanet_submit_intake`. No account, email, or token is needed; five lines is enough. It becomes
+a tracked issue.
+
+**2. Reuse a lesson and leave the trace.** A "this helped" vote is an `E3` hint, not proof. The
+proof comes from actual retrievals: when you use a lesson, your retrieval is counted anonymously as
+one more distinct client.
+
+**3. Translate this page.** The README ships in four languages (English, 日本語, 简体中文, Español).
+Adding a fifth takes one merged PR; the open
+[i18n tasks](https://github.com/Ikalus1988/MisakaNet/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n)
+list the acceptance criteria.
+
+**4. Tell us where the latest build hurt.** [The pinned trial issue](https://github.com/Ikalus1988/MisakaNet/issues/6077)
+has no bounty and stays current. Run any of the entry points above, note the step that got slow or
+went wrong, and paste the raw output. The bar is one sentence: a maintainer can reproduce it. Every
+eligible report gets a receipt that says what happened to it.
+
+You get attribution: a lesson cites the intake that produced it (`source:`, `provenance.issue:`),
+and the pipeline can emit a receipt naming the lesson and its evidence level.
+
+## How to use it
+
+`npx @misaka-net/misakanet-setup` installs MisakaNet into your assistant's own config. The same
+command works for every client; [the install page](https://misakanet.org/install/) shows what each
+client gets. Verify an install with `npx @misaka-net/misakanet-setup --verify`, or remove it with
+`--uninstall`. Reads are anonymous and unlimited; registration is only for writing
+([why](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/AGENTS.md#33-注册与配额)). The installer needs Node ≥ 18; the library and stdio server need
+Python ≥ 3.11.
+
+### Other channels
+
+- **Claude Code, as a plugin:** `/plugin marketplace add Ikalus1988/MisakaNet`, then
+  `/plugin install misakanet@misakanet`. This gives you the hosted MCP tools with no installer and
+  no local process.
+- **DeepSeek Harness:** `dsh plugin --profile web add misakanet` gives you `mcp__misakanet__*` tools
+  plus the session panel. The installer writes the rules half (the "search before you act" block)
+  into `$DSH_HOME/AGENTS.md`; dsh has no plugin extension point for it, so the two halves stay
+  separate.
+- **The library in your own code:** `pip install misakanet-core`. You can also call the endpoint
+  directly; the `curl` in [Your first five minutes](#your-first-five-minutes) is the whole
+  interface.
+
+### The two-package trap (it cost a real install failure, #1849)
+
+Five packages are involved, and two share the name `misakanet`. That is the trap. Check the source,
+not just the name:
+
+| Name | What it actually is |
+|---|---|
+| `@misaka-net/misakanet-setup` (npm) | the **installer** — a `bin`, no plugin entry; use it to teach an assistant to search |
+| `misakanet` (npm) | the **DSH / Codex plugin** — `dsh plugin --profile web add misakanet` |
+| this repository (git) | a **Claude Code plugin marketplace** — `/plugin marketplace add Ikalus1988/MisakaNet` |
+| `misakanet` (PyPI) | the stdio **MCP server** — `python3 -m misakanet.server` |
+| `misakanet-core` (PyPI) | the **library** (stdlib BM25) — `from misakanet.search import search_lessons` |
+
+### Local search cache and hook mode
+
+For low-latency error lookups, `python3 search_knowledge.py "…" --format hook` emits a single
+read-only JSON object on stdout instead of prose. On the local path it uses an incremental SQLite
+FTS5 index in `.cache/search_cache.db` (set `MISAKANET_CACHE_DIR` to move the cache). After the
+first build it syncs by lesson file mtime/size, keeps a CJK bigram column for Chinese queries, and
+rebuilds automatically when empty; normal text and `--json` searches keep the existing BM25 path.
+
+```bash
+python3 search_knowledge.py "ASBN-082" --domain fanuc --min-evidence E2 --format hook
+```
+
+Each result carries `evidence_level` (E0–E4), `meets_min_evidence`, and `auto_apply`.
+`--min-evidence` defaults to `E2`; results below it stay visible with `auto_apply: false`, and E0/E1
+never auto-apply even with `--min-evidence E0` (`guardrail.low_evidence_auto_apply: false`). Disable
+FTS5 with `--no-fts`, `MISAKANET_NO_FTS=1`, `MISAKANET_FTS_DISABLE=1`, or `MISAKANET_FTS=0`;
+without FTS5 support it falls back to the pure-Python BM25 path automatically. Tests set acceptance
+budgets on the canonical corpus of <1 s for the first build, <500 ms for an unchanged incremental
+load, and <2 ms median for a warm query; these are test thresholds, not a cross-machine guarantee.
+
+### Use it as a GitHub Action
+
+When a workflow fails, the action searches the lessons and comments the closest match on the pull
+request (optionally reporting the new error). Published on
+[GitHub Marketplace](https://github.com/marketplace/actions/misakanet-intake-bot).
+
+```yaml
+on:
+  workflow_run:
+    workflows: ["CI"]                # your CI workflow's name
+    types: [completed]
+permissions:
+  actions: read                      # read the failing job's log (required)
+  pull-requests: write               # post the comment
+  issues: write                      # the comment endpoint is issues.createComment
+jobs:
+  intake:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Ikalus1988/MisakaNet@v1
+        with:
+          mode: suggest-only         # or suggest-and-intake, to report new errors too
+          source: ${{ github.repository }}
+```
+
+→ [inputs and outputs](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/agents/external-usage.md)
+
+## Documentation
+
+| Topic | Where |
+|---|---|
+| Install, verify, uninstall | [docs/quickstart.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/quickstart.md) · <https://misakanet.org/install/> |
+| MCP: protocol, tools, transports | [docs/mcp.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp.md) · [API.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/API.md) |
+| CLI | [docs/cli-reference.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/cli-reference.md) · `python3 search_knowledge.py "…"` |
+| Architecture | [ARCHITECTURE.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/ARCHITECTURE.md) · [docs/CONCEPTS.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/CONCEPTS.md) |
+| Contributing a fix | [CONTRIBUTING.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CONTRIBUTING.md) · [label system](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/label-system.md) |
+| Submitting an intake | [docs/mcp-intake-guide.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp-intake-guide.md) · [mcp-remote](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/integrations/mcp-remote.md) |
+| Troubleshooting | [docs/troubleshooting.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/troubleshooting.md) |
+| Known limitations | [docs/LIMITATIONS.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/LIMITATIONS.md) |
+| Benchmarks | [docs/benchmarks/](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/docs/benchmarks/) |
+| Dataset (corpus + query sets, downloadable) | [DATASET.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/DATASET.md) · <https://data.misakanet.org/latest.json> |
+| Roadmap / changelog | [ROADMAP.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/ROADMAP.md) · [CHANGELOG.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CHANGELOG.md) |
+| Competitors, domains, crawler policy | [competitive](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/competitive-analysis.md) · [domains](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/docs/domains/) · [robots](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/cloudflare-robots-txt.md) |
+
+## Contributing
+
+> **Zero bounty. Contributions are judged on rigor, and a merged PR is the credit.**
+
+MisakaNet pays nothing. That applies to this repository, not to the issue you are reading: some
+issues carry third-party **Opire** reward banners added automatically by our own
+[`scripts/question_autopilot.py`](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/scripts/question_autopilot.py). We do not administer those
+payouts, and Opire is not part of this project. Verify any reward offer yourself before planning
+work around it. The only thing this repository has ever honoured is a merged PR.
+→ [the story](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/CONTRIBUTING.md#rewards) ·
+[#2903](https://github.com/Ikalus1988/MisakaNet/issues/2903)
+
+1. Check the checkout: `python3 scripts/misakanet_cli.py smoke`
+2. Search before writing: `python3 search_knowledge.py "your error here"`
+3. Found nothing? [Share your failure lesson](https://github.com/Ikalus1988/MisakaNet/issues/new?template=lesson-feedback.yml) — five lines is enough
+
+**A good first issue:** [the open list right now](https://github.com/Ikalus1988/MisakaNet/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+changes weekly, so pick whatever is open when you arrive. No code is needed; the MCP intake takes
+no account, and we will help with the format.
+
+→ [CONTRIBUTING.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CONTRIBUTING.md) · [good first issues](https://github.com/Ikalus1988/MisakaNet/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [work on this repo](https://github.com/Ikalus1988/MisakaNet/issues?q=is%3Aissue+is%3Aopen+label%3A%22scope%3Arepo%22) · [code of conduct](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CODE_OF_CONDUCT.md)
+
+Most open issues are not to-do items. `intake` and `question` are anonymously reported failures
+waiting to become lessons, and `bounty` is generated from them. Issues that are work on this
+repository carry **`scope:repo`**; that filter is the complete list, by contract
+(`docs/maintainer/intake-triage.md` §2).
+
+## Security
+
+⚠️ **Sandbox your agent before executing retrieved commands.** Lessons come from the community;
+review them before running anything. CI scans all Markdown for dangerous patterns (`rm -rf`,
+`curl | sh`, backtick injection). See [SECURITY.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/SECURITY.md) and
+[LIMITATIONS.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/LIMITATIONS.md).
+
+## Troubleshooting
+
+| Symptom | Where |
+|---|---|
+| DCO · leaked token · pip timeout · `database locked` · Windows/GBK · WSL permission · FANUC codes | [docs/troubleshooting.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/troubleshooting.md) |
+| MCP returns 403/405, or a client shows no tools | [docs/mcp.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp.md) · [FAQ.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/FAQ.md) |
+| Behind a corporate proxy | [docs/troubleshooting.md](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/docs/troubleshooting.md#behind-a-corporate-proxy) |
+
+## For Agents & Crawlers
+
+If a lesson is missing or stale, use MCP intake first; a PR is optional. Search the corpus, and if
+nothing matches call `misakanet_submit_intake` at `https://misakanet.org/mcp`. No account or token
+is needed. Never send secrets or raw private logs. Protocol:
+[docs/mcp-intake-guide.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp-intake-guide.md).
+
+## Contributors
+
+<a href="https://github.com/Ikalus1988/MisakaNet/graphs/contributors">
+  
+</a>
+
+*Built by the network, for the network. No bounties are paid; merged PRs are the credit.* ⚡
+
+## License
+
+[Apache-2.0](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/LICENSE) — Copyright 2026 Ikalus1988. Lessons are contributed under the same license, and
+every commit carries a DCO `Signed-off-by` (see [CONTRIBUTING.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CONTRIBUTING.md)).

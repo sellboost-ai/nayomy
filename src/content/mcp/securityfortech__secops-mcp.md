@@ -4,7 +4,7 @@ description: "All-in-one security testing toolbox that brings together popular o
 description_tr: "Popüler açık kaynak araçları tek bir MCP arayüzü üzerinden birleştiren, hepsi bir arada güvenlik testi araç takımı. Bir AI agent'a bağlanarak pentesting, bug bounty hunting, threat hunting gibi görevleri gerçekleştirmenizi sağlar."
 category: "Security"
 repo: "securityfortech/secops-mcp"
-stars: 197
+stars: 220
 url: "https://github.com/securityfortech/secops-mcp"
 body_length: 6219
 license: "MIT"

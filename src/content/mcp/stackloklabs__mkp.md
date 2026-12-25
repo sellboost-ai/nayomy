@@ -1,12 +1,12 @@
 ---
-name: "StacklokLabs/mkp"
+name: "mkp"
 description: "MKP is a Model Context Protocol (MCP) server for Kubernetes that allows LLM-powered applications to interact with Kubernetes clusters. It provides tools for listing and applying Kubernetes resources through the MCP protocol."
 description_tr: "MKP, LLM destekli uygulamaların Kubernetes kümelerine erişmesini sağlayan bir Model Context Protocol (MCP) sunucusudur. Kubernetes kaynaklarını listeleme ve uygulama işlemleri için MCP protokolü üzerinden araçlar sunmaktadır."
 category: "Cloud Platforms"
 repo: "StacklokLabs/mkp"
-stars: 58
+stars: 60
 url: "https://github.com/StacklokLabs/mkp"
-body_length: 15863
+body_length: 16870
 license: "Apache-2.0"
 language: "Go"
 body_tr: |-
@@ -659,6 +659,18 @@ To run the server with a specific kubeconfig:
 KUBECONFIG=/path/to/kubeconfig task run-with-kubeconfig
 ```
 
+MKP finds its Kubernetes configuration in this order:
+
+1. The `--kubeconfig` flag
+2. The in-cluster service account, when running in a Kubernetes pod
+3. The files listed in the `KUBECONFIG` environment variable
+4. `~/.kube/config`
+
+If none of these exist, MKP still starts and lists its tools, but every tool
+call returns an error until you restart it with a configuration. A
+`--kubeconfig` or `KUBECONFIG` value that points to a missing or invalid file
+is an error at startup.
+
 To run the server on a specific port:
 
 ```bash
@@ -1013,8 +1025,13 @@ The resource URIs follow these formats:
 
 MKP supports two transport protocols for the MCP server:
 
-- **Streamable HTTP**: The default transport protocol, suitable for most use cases
-- **SSE (Server-Sent Events)**: Legacy transport protocol, primarily for compatibility with older clients
+- **Streamable HTTP**: The default transport protocol, served at `/mcp`. It runs
+  in stateless mode: every request is independent and the server doesn't issue
+  an `Mcp-Session-Id`. This supports MCP spec 2026-07-28 as well as clients on
+  earlier protocol versions.
+- **SSE (Server-Sent Events)**: Deprecated by the MCP specification. Use it only
+  for older clients that don't support Streamable HTTP. The server logs a
+  warning at startup when SSE is selected.
 
 You can configure the transport protocol using either a CLI flag or an
 environment variable:
@@ -1072,16 +1089,22 @@ using the `--read-write` flag:
 
 MKP includes a built-in rate limiting mechanism to protect the server from
 excessive API calls, which is particularly important when used with AI agents.
-The rate limiter uses a token bucket algorithm and applies different limits
+The rate limiter uses a fixed one-minute window and applies different limits
 based on the operation type:
 
-- Read operations (list_resources, get_resource): 120 requests per minute
-- Write operations (apply_resource, delete_resource): 30 requests per minute
+- Read operations (`list_resources`, `get_resource`): 120 requests per minute
+- Write operations (`apply_resource`, `delete_resource`, `post_resource`): 30
+  requests per minute
 - Default for other operations: 60 requests per minute
 
-Rate limits are applied per client session, ensuring fair resource allocation
-across multiple clients. The rate limiting feature can be enabled or disabled
-via the command line flag:
+Each limit applies per tool, tracked separately for each client:
+
+- With impersonation enabled, limits apply per authenticated user, across all
+  of that user's connections.
+- Otherwise, limits apply per SSE session. Streamable HTTP is stateless, so
+  without impersonation each limit is shared by all clients of the server.
+
+The rate limiting feature can be enabled or disabled via the command line flag:
 
 ```bash
 # Run with rate limiting enabled (default)

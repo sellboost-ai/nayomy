@@ -4,7 +4,7 @@ description_en: "Answer Engine Optimization (AEO) specialist agent. Use when con
 description_tr: "/cs:aeo — Answer Engine Optimization workflow. İçeriği E-E-A-T ve LLM alıntılamalarını (ChatGPT, Perplexity, Claude, Gemini, Mistral) tetikleyen yapı sinyalleri için denetler. 3 modda (conservative/balanced/aggressive) optimize eder. Hangi LLM'lerin hangi sayfaları alıntıladığını yerel defter üzerinden takip eder. Endüstri-farkında eşikler (YMYL kalibrasyonu ile 8 endüstri). SEO'dan farklı — birini diğerinin pahasına optimize etmez."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
+stars: 31629
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-aeo/SKILL.md"
 path: ".gemini/skills/cs-aeo/SKILL.md"
 is_collection: false

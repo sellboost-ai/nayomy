@@ -4,7 +4,7 @@ description: "MCP Server that uses the open weight Kokoro TTS models to convert 
 description_tr: "Açık kaynaklı Kokoro TTS modellerini kullanan MCP Server ile metni konuşmaya dönüştürün. Metni yerel sürücüde MP3'e çevirebilir veya otomatik olarak S3 bucket'a yükleyebilirsiniz."
 category: "Text-to-Speech"
 repo: "mberg/kokoro-tts-mcp"
-stars: 78
+stars: 83
 url: "https://github.com/mberg/kokoro-tts-mcp"
 body_length: 4396
 license: "Apache-2.0"

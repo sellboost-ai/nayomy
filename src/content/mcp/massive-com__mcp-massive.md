@@ -1,12 +1,12 @@
 ---
-name: "massive-com/mcp_massive"
+name: "mcp_massive"
 description: "An MCP server for Massive.com Financial Market Data"
 description_tr: "Massive.com Finansal Pazar Verileri için bir MCP sunucusu"
 category: "Finance & Fintech"
 repo: "massive-com/mcp_massive"
-stars: 359
+stars: 405
 url: "https://github.com/massive-com/mcp_massive"
-body_length: 10056
+body_length: 10315
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -291,6 +291,10 @@ body_tr: |-
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that provides access to the full [Massive.com](https://massive.com?utm_campaign=mcp&utm_medium=referral&utm_source=github) financial data API through an LLM-friendly interface.
 
 Rather than exposing one tool per endpoint, this server gives the LLM three composable tools — **search**, **call**, and **query** — that cover the entire Massive.com API surface. Data can be stored in an in-memory SQLite database, and enriched with built-in financial functions.
+
+> [!TIP]
+> Don't want to install anything? Massive hosts this server at `https://mcp.massive.com`.
+> See the [AI Tools quickstart](https://massive.com/docs/ai-tools/quickstart?utm_campaign=mcp&utm_medium=referral&utm_source=github) for setup in each client.
 
 ## Tools
 

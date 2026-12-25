@@ -1,10 +1,10 @@
 ---
-name: "mediar-ai/terminator"
+name: "terminator"
 description: "Desktop GUI automation using accessibility APIs. Control Windows, macOS, and Linux applications without vision models or screenshots. Supports workflow recording, structured data extraction, and browser DOM inspection."
 description_tr: "Erişilebilirlik API'lerini kullanarak masaüstü GUI otomasyonu. Vision modelleri veya ekran görüntüleri olmadan Windows, macOS ve Linux uygulamalarını kontrol edin. İş akışı kaydı, yapılandırılmış veri çıkarma ve tarayıcı DOM incelemesini destekler."
 category: "Coding Agents"
 repo: "mediar-ai/terminator"
-stars: 1540
+stars: 1684
 url: "https://github.com/mediar-ai/terminator"
 body_length: 9124
 license: "MIT"

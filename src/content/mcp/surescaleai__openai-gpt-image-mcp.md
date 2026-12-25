@@ -4,7 +4,7 @@ description: "OpenAI GPT image generation/editing MCP server."
 description_tr: "OpenAI GPT görsel oluşturma ve düzenleme MCP sunucusu."
 category: "Aggregators"
 repo: "SureScaleAI/openai-gpt-image-mcp"
-stars: 102
+stars: 122
 url: "https://github.com/SureScaleAI/openai-gpt-image-mcp"
 body_length: 5214
 license: "MIT"

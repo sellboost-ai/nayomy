@@ -1,10 +1,10 @@
 ---
-name: "XeroAPI/xero-mcp-server"
+name: "xero-mcp-server"
 description: "An MCP server that integrates with Xero's API, allowing for standardized access to Xero's accounting and business features."
 description_tr: "Xero'nun API'si ile entegre olan ve Xero'nun muhasebe ile iş yönetimi özelliklerine standartlaştırılmış erişim sağlayan bir MCP sunucusu."
 category: "Finance & Fintech"
 repo: "XeroAPI/xero-mcp-server"
-stars: 313
+stars: 404
 url: "https://github.com/XeroAPI/xero-mcp-server"
 body_length: 9351
 license: "MIT"

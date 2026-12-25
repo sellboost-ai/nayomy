@@ -4,7 +4,7 @@ description: "Supports SSE, STDIO; not only limited to MySQL's CRUD functionalit
 description_tr: "SSE ve STDIO desteği ile MySQL'in CRUD işlevlerinin ötesine geçen, veritabanı istisnalarını analiz eden ve rol tabanlı izinler yönetebilen bir araç; geliştiricilerin özelleştirme ile kolayca genişletebileceği mimariye sahip."
 category: "Databases"
 repo: "wenb1n-dev/mysql_mcp_server_pro"
-stars: 246
+stars: 249
 url: "https://github.com/wenb1n-dev/mysql_mcp_server_pro"
 body_length: 12200
 license: "MIT"

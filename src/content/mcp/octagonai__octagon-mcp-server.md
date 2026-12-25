@@ -1,12 +1,12 @@
 ---
-name: "OctagonAI/octagon-mcp-server"
+name: "octagon-mcp-server"
 description: "Octagon AI Agents to integrate private and public market data"
 description_tr: "Octagon AI Agents ile özel ve halka açık pazar verilerini entegre edin"
 category: "Finance & Fintech"
 repo: "OctagonAI/octagon-mcp-server"
-stars: 134
+stars: 150
 url: "https://github.com/OctagonAI/octagon-mcp-server"
-body_length: 14410
+body_length: 16269
 license: "MIT"
 language: "TypeScript"
 homepage: "https://octagonai.co"
@@ -380,6 +380,11 @@ body_tr: |-
 - Multi-source synthesis for investment research questions
 - Best for up-to-date, cross-source thematic analysis
 
+✅ `octagon-podcasts-agent` for what investors said on podcasts
+
+- Cited answers from 70+ finance and business shows (Bloomberg, All-In, Odd Lots, Invest Like the Best, …)
+- Filters by time window, show, host, guest, company or ticker read from the question
+
 ✅ Prediction market research tooling
 
 - `octagon-prediction-markets-agent` for updated research reports on each prediction markets
@@ -710,22 +715,49 @@ More examples:
 - "Retrieve historical Bitcoin price data from 2023 and analyze the price volatility trends"
 - "Analyze the competitive dynamics in the EV charging infrastructure market"
 
-### `octagon-prediction-markets-agent`
+### `octagon-podcasts-agent`
 
-Generates research reports for Kalshi prediction market events.
+Answers questions from what investors, strategists, operators and guests said on finance and business podcasts. Every claim cites the episode (show, title, date, link), and the answer ends with a `Sources:` list. Earnings calls are not podcasts: use `octagon-agent` for those.
 
 **Parameters**
 
-- `prompt` (string, required): natural language research request.
-- `cache` (boolean, optional): controls agent variant routing.
-  - omitted: `prediction-markets-agent`
-  - `false`: `prediction-markets-agent:refresh`
-  - `true`: `prediction-markets-agent:cache`
+- `prompt` (string, required): natural language question. Put the time window, show, host, guest, company or ticker in the question; there are no separate filter parameters.
 
 Example:
 
 ```text
+What are podcast guests saying about NVDA since August?
+```
+
+More examples:
+
+- "What did Chamath say about AI capex on All-In recently?"
+- "Summarize the last 3 episodes of Odd Lots."
+- "Which companies were podcasts discussing most last week?"
+- "How has podcast sentiment on Fed rate cuts changed since September?"
+
+### `octagon-prediction-markets-agent`
+
+Research reports on Kalshi and Polymarket prediction markets, plus market search and edge screening across both venues.
+
+**Parameters**
+
+- `prompt` (string, required): a Kalshi market URL or event ticker, a Polymarket event URL or slug, or a natural-language question (which markets exist or are open for a topic, where the model disagrees with the price).
+- `cache` (boolean, optional): report mode for a single market.
+  - omitted: `octagon-prediction-markets-agent`, the cached report if one exists, otherwise generate one.
+  - `false`: `octagon-prediction-markets-agent:refresh`, force a fresh report (3 credits; Plus, Pro and Enterprise plans).
+  - `true`: `octagon-prediction-markets-agent:cache`, read the cached report only; never generates; free. A question that names no market returns a structured JSON list of matching markets (`kind: "discovery"`).
+
+API errors (a missing or unresolved market reference, an ambiguous ticker, a closed market, a plan or credit limit) are returned as `Error [<code>]: <message>`.
+
+Examples:
+
+```text
 Generate a report for the Kalshi market https://kalshi.com/markets/kxbtcy/btc-price-range-eoy/kxbtcy-27jan0100
+```
+
+```text
+Which Kalshi NBA game-winner markets are open tonight?   (cache: true)
 ```
 
 ### `prediction_markets_history`

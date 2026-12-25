@@ -1,10 +1,10 @@
 ---
-name: "subnetmarco/pgmcp"
+name: "pgmcp"
 description: "Natural language PostgreSQL queries with automatic streaming, read-only safety, and universal database compatibility."
 description_tr: "PostgreSQL sorgularını doğal dille yazın, otomatik streaming ve salt-okunur güvenlik ile tüm veritabanları desteklenir."
 category: "Databases"
 repo: "subnetmarco/pgmcp"
-stars: 535
+stars: 543
 url: "https://github.com/subnetmarco/pgmcp"
 body_length: 9684
 license: "NOASSERTION"

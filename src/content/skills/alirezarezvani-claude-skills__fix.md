@@ -1,18 +1,18 @@
 ---
 name: "fix"
-description_en: ">- Fix failing or flaky Playwright tests. Use when user says \"fix test\", \"flaky test\", \"test failing\", \"debug test\", \"test broken\", \"test passes sometimes\", or \"intermittent failure\"."
+description_en: "Diagnose and fix a failing or flaky Playwright test. Use whenever a test fails, passes only sometimes, breaks intermittently or needs fixing."
 description_tr: "Başarısız veya kararsız Playwright testlerini düzeltin. Kullanıcı \"testi düzelt\", \"kararsız test\", \"test başarısız\", \"testi debug et\", \"test kırık\", \"test bazen geçer\" veya \"aralıklı hata\" dediğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/fix/SKILL.md"
-path: ".gemini/skills/fix/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/fix/SKILL.md"
+path: "engineering-team/playwright-pro/skills/fix/SKILL.md"
 is_collection: false
 body_length: 2832
 has_scripts: false
 has_references: false
 has_examples: false
-related_files: []
+related_files: ["flaky-taxonomy.md"]
 body_tr: |-
   # Başarısız veya Değişken Testleri Düzeltme
   

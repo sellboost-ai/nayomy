@@ -1,16 +1,16 @@
 ---
 name: "cmo-advisor"
-description_en: "Marketing leadership for scaling companies. Brand positioning, growth model design, marketing budget allocation, and marketing org design. Use when designing brand strategy, selecting growth models (PLG vs sales-led vs community-led), allocating marketing budgets, building marketing teams, or when user mentions CMO, brand strategy, growth model, CAC, LTV, channel mix, or marketing ROI."
+description_en: "Marketing leadership: positioning, product-led vs sales-led vs community-led growth, budget split across channels, marketing team design. Use whenever the user asks how to grow, which go-to-market fits or where to spend."
 description_tr: "Büyüyen şirketler için pazarlama liderliği. Marka konumlandırması, growth model tasarımı, pazarlama bütçe tahsisi ve pazarlama organizasyonu yapılandırması sağlar. Brand stratejisi tasarımında, growth modelleri seçiminde (PLG vs sales-led vs community-led), pazarlama bütçesi tahsisinde, pazarlama ekipleri oluştururken veya CMO, brand stratejisi, growth model, CAC, LTV, channel mix ya da marketing ROI konularında kullanılır."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cmo-advisor/SKILL.md"
-path: ".gemini/skills/cmo-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cmo-advisor/SKILL.md"
+path: "c-level-advisor/skills/cmo-advisor/SKILL.md"
 is_collection: false
 body_length: 7735
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

@@ -1,12 +1,12 @@
 ---
-name: "silenceper/mcp-k8s"
+name: "mcp-k8s"
 description: "MCP-K8S is an AI-driven Kubernetes resource management tool that allows users to operate any resources in Kubernetes clusters through natural language interaction, including native resources (like Deployment, Service) and custom resources (CRD). No need to memorize complex commands - just describe your needs, and AI will accurately execute the corresponding cluster operations, greatly enhancing th"
 description_tr: "MCP-K8S, Kubernetes kaynaklarını doğal dil ile yönetmenizi sağlayan yapay zeka destekli bir araçtır. Deployment, Service gibi native kaynaklar ve custom resources (CRD) üzerinde işlem yapabilirsiniz - karmaşık komutları ezberlemek yerine ihtiyaçlarınızı anlatın, AI gerisi yapıyor."
 category: "Cloud Platforms"
 repo: "silenceper/mcp-k8s"
-stars: 146
+stars: 152
 url: "https://github.com/silenceper/mcp-k8s"
-body_length: 12005
+body_length: 12502
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://silenceper.com/blog/202504/mcp-k8s/"
@@ -429,6 +429,9 @@ An stdio-based MCP server that connects to Kubernetes clusters and provides the 
 - `list_helm_repositories`: List configured Helm repositories
 - `add_helm_repository`: Add a new Helm repository (can be disabled)
 - `remove_helm_repository`: Remove a Helm repository (can be disabled)
+
+#### Tool Annotations
+Every tool declares MCP [tool annotations](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#tool-annotations) (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) in its `tools/list` entry. Clients and policy layers such as approval prompts or command guards can use them to require review before running destructive tools like `delete_resource`, `update_resource`, `upgrade_helm_chart`, `uninstall_helm_chart` and `remove_helm_repo`.
 
 ## Usage
 

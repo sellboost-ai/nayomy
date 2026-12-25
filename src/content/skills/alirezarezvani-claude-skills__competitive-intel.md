@@ -1,16 +1,16 @@
 ---
 name: "competitive-intel"
-description_en: "Systematic competitor tracking that feeds CMO positioning, CRO battlecards, and CPO roadmap decisions. Use when analyzing competitors, building sales battlecards, tracking market moves, positioning against alternatives, or when user mentions competitive intelligence, competitive analysis, competitor research, battlecards, win/loss, or market positioning."
+description_en: "Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracking system that feeds positioning, sales and roadmap."
 description_tr: "Rakip izlemeyi sistematikleştirin ve CMO konumlandırması, CRO battlecard'ları ve CPO roadmap kararlarını yönlendirin. Rakipleri analiz ederken, satış battlecard'ları oluştururken, pazar hareketlerini takip ederken, alternatifler karşısında konumlanırken ya da rekabetçi istihbarat, rakip analizi, battlecard'lar, win/loss ve pazar konumlandırması konularında kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/competitive-intel/SKILL.md"
-path: ".gemini/skills/competitive-intel/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/competitive-intel/SKILL.md"
+path: "c-level-advisor/skills/competitive-intel/SKILL.md"
 is_collection: false
 body_length: 7657
 has_scripts: false
-has_references: false
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

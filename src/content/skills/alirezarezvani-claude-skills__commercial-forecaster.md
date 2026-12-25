@@ -1,16 +1,16 @@
 ---
 name: "commercial-forecaster"
-description_en: "Use when building a quarterly bookings forecast, ARR projection, pipeline forecast, NRR projection, or commit/best-case/pipe-only board number — especially when the CRO needs to walk the board through funnel math + cohort ARR + per-stage conversion assumptions without the theatre of a single undefended number. Decomposes pipeline into commit, best-case, and pipe-only tiers; projects cohort-level N"
+description_en: "Use when building a bookings, ARR, pipeline or NRR forecast, or a commit, best-case and pipeline board number. Forecasts with bookings_forecaster.py, projects cohorts with cohort_arr_projector.py and scores stage confidence with funnel_confidence_scorer.py, showing every conversion assumption."
 description_tr: "Üç aylık rezervasyon tahminlemesi, ARR projeksiyonu, pipeline tahmini, NRR projeksiyonu veya commit/best-case/pipe-only board numarası oluştururken kullanın — özellikle CRO'nun funnel math + cohort ARR + stage başına dönüşüm varsayımlarını savunmasız tek bir sayının tiyatrosu olmadan board'da anlatması gerektiğinde. Pipeline'ı commit, best-case ve pipe-only seviyelerine ayırır; cohort düzeyinde N projeksiyonu yapabilir."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/commercial-forecaster/SKILL.md"
-path: ".gemini/skills/commercial-forecaster/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/commercial-forecaster/SKILL.md"
+path: "commercial/skills/commercial-forecaster/SKILL.md"
 is_collection: false
 body_length: 10909
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -267,7 +267,7 @@ All scripts: stdlib only. `--help` and `--sample` work on all three.
 
 ## Forcing-question library (Matt Pocock grill discipline)
 
-Walked one at a time by `/cs:grill-commercial` or the orchestrator. Recommended answer + canon citation per question. Never bundled.
+Walked one at a time by `/cs-grill-commercial` or the orchestrator. Recommended answer + canon citation per question. Never bundled.
 
 1. **"What conversion rate are you using, and is it last-4Q or last-12Q?"**
    Recommended: a 70/30 blend (last-4Q weighted 70%, last-12Q weighted 30%). Last-12Q alone hides recent slowdown; last-4Q alone overfits one bad quarter.

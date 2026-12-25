@@ -4,7 +4,7 @@ description: "Universal database MCP server supporting multiple database types i
 description_tr: "Birden fazla veritabanı türünü destekleyen (PostgreSQL, Redshift, CockroachDB, MySQL, RDS MySQL, Microsoft SQL Server, BigQuery, Oracle DB ve SQLite) evrensel MCP sunucusu."
 category: "Databases"
 repo: "TheRaLabs/legion-mcp"
-stars: 94
+stars: 95
 url: "https://github.com/TheRaLabs/legion-mcp"
 body_length: 11744
 license: "GPL-3.0"

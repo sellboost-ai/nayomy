@@ -1,12 +1,12 @@
 ---
-name: "sooperset/mcp-atlassian"
+name: "mcp-atlassian"
 description: "MCP server for Atlassian products (Confluence and Jira). Supports Confluence Cloud, Jira Cloud, and Jira Server/Data Center. Provides comprehensive tools for searching, reading, creating, and managing content across Atlassian workspaces."
 description_tr: "Atlassian ürünleri (Confluence ve Jira) için MCP sunucusu. Confluence Cloud, Jira Cloud ve Jira Server/Data Center'ı destekler. Atlassian çalışma alanlarında içerik araması, okuma, oluşturma ve yönetimi için kapsamlı araçlar sağlar."
 category: "Support & Service Management"
 repo: "sooperset/mcp-atlassian"
-stars: 5432
+stars: 6246
 url: "https://github.com/sooperset/mcp-atlassian"
-body_length: 4521
+body_length: 5145
 license: "MIT"
 language: "Python"
 homepage: "https://mcp-atlassian.soomiles.com"
@@ -153,7 +153,7 @@ Go to https://id.atlassian.com/manage-profile/security/api-tokens and create a t
 
 ### 2. Configure Your IDE
 
-Add to your Claude Desktop or Cursor MCP configuration:
+Add to your Claude Desktop, Cursor, or GitHub Copilot MCP configuration:
 
 ```json
 {
@@ -175,6 +175,25 @@ Add to your Claude Desktop or Cursor MCP configuration:
 ```
 
 > **Server/Data Center users**: Use `JIRA_PERSONAL_TOKEN` instead of `JIRA_USERNAME` + `JIRA_API_TOKEN`. See [Authentication](https://mcp-atlassian.soomiles.com/docs/authentication) for details.
+
+#### Autohand Code
+
+Use the same `uvx` server with your Atlassian credentials:
+
+```bash
+autohand mcp add mcp-atlassian env \
+  JIRA_URL=https://your-company.atlassian.net \
+  JIRA_USERNAME=your.email@company.com \
+  JIRA_API_TOKEN=your_api_token \
+  CONFLUENCE_URL=https://your-company.atlassian.net/wiki \
+  CONFLUENCE_USERNAME=your.email@company.com \
+  CONFLUENCE_API_TOKEN=your_api_token \
+  uvx mcp-atlassian
+```
+
+Add `--scope project` after `add` to keep the configuration in the current
+project. See [Autohand Code](https://github.com/autohandai/code-cli/) for current
+installation and CLI details.
 
 ### 3. Start Using
 
@@ -220,7 +239,7 @@ Documentation is also available in [llms.txt format](https://llmstxt.org/), whic
 | `jira_update_issue` - Update issues | `confluence_update_page` - Update pages |
 | `jira_transition_issue` - Change status | `confluence_add_comment` - Add comments |
 
-**72 tools total** — See [Tools Reference](https://mcp-atlassian.soomiles.com/docs/tools-reference) for the complete list.
+**98 tools total** — See [Tools Reference](https://mcp-atlassian.soomiles.com/docs/tools-reference) for the complete list.
 
 ## Security
 

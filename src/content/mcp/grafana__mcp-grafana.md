@@ -1,12 +1,12 @@
 ---
-name: "grafana/mcp-grafana"
+name: "mcp-grafana"
 description: "Search dashboards, investigate incidents and query datasources in your Grafana instance"
 description_tr: "Grafana örneğinizde dashboard'ları arayın, olayları araştırın ve veri kaynaklarını sorgulayın"
 category: "Monitoring"
 repo: "grafana/mcp-grafana"
-stars: 3170
+stars: 3821
 url: "https://github.com/grafana/mcp-grafana"
-body_length: 77378
+body_length: 222045
 license: "Apache-2.0"
 language: "Go"
 body_tr: |-
@@ -339,19 +339,34 @@ _The following features are currently available in MCP server. This list is for 
 
 ### Dashboards
 
-- **Search for dashboards:** Find dashboards by title or other metadata
-- **Get dashboard by UID:** Retrieve full dashboard details using its unique identifier. _Warning: Large dashboards can consume significant context window space._
+- **Search for dashboards:** Find dashboards by title, folder UID, tag, or starred status
+- **Get dashboard by UID:** Retrieve full dashboard details using its unique identifier. Pass optional `version` to load a saved snapshot instead of the current dashboard. _Warning: Large dashboards can consume significant context window space._
+- **List dashboard versions:** List saved versions of a dashboard as compact metadata (version number, author, timestamp, save message)
 - **Get dashboard summary:** Get a compact overview of a dashboard including title, panel count, panel types, variables, and metadata without the full JSON to minimize context window usage
 - **Get dashboard property:** Extract specific parts of a dashboard using JSONPath expressions (e.g., `$.title`, `$.panels[*].title`) to fetch only needed data and reduce context window consumption
 - **Update or create a dashboard:** Modify existing dashboards or create new ones. _Warning: Requires full dashboard JSON which can consume large amounts of context window space._
 - **Patch dashboard:** Apply specific changes to a dashboard without requiring the full JSON, significantly reducing context window usage for targeted modifications
 - **Get panel queries and datasource info:** Get the title, query string, and datasource information (including UID and type, if available) from every panel in a dashboard
 
+### Notebooks
+
+Grafana notebooks combine notes, queries, and visualizations in one investigation document. The notebook tools call the notebooks API in the dashboard API group, so they need the `notebooks:*` scope and the `dashboard.notebooks` feature toggle to be enabled in Grafana. Notebooks are a public preview in Grafana 13.3 and later.
+
+> **Note:** Notebook tools are **disabled by default** because they need a feature toggle most instances don't have on. To enable them, add `notebooks` to your `--enabled-tools` flag.
+
+- **List notebooks:** List notebooks with their UID, title, tags, cell count, and URL
+- **Search notebooks:** Find notebooks by title text
+- **Get notebook by UID:** Retrieve a full notebook resource, including its spec
+- **Export notebook as PDF:** Render a notebook the way the UI's export does, through Grafana's image renderer, and return the PDF (needs the image renderer service)
+- **Create notebook:** Create a notebook with a title, optional tags, and optional Markdown and code cells in document order
+- **Update notebook:** Replace a notebook's spec, keeping its labels and annotations, and optionally fail instead of overwriting a notebook that changed since it was read
+- **Delete notebook:** Delete a notebook by its UID
+
 ### Run Panel Query
 
 > **Note:** Run panel query tools are **disabled by default**. To enable them, add `runpanelquery` to your `--enabled-tools` flag.
 
-- **Run panel query:** Execute a dashboard panel's query with custom time ranges and variable overrides.
+- **Run panel query:** Execute a dashboard panel's query with custom time ranges and variable overrides. Infinity panels run when the query uses the `backend` or `jq-backend` parser (Google Sheets queries always do); the default `simple` parser and the UQL and GROQ parsers work only in the browser. Neo4j panels on the `kniepdennis-neo4j-datasource` plugin run their Cypher query through the plugin, which opens read-only sessions. Elasticsearch panels interpolate variables in the Lucene query with the `lucene` format, as Grafana does, and auto date histograms use the same interval as `$__interval`. Zabbix panels on the `alexanderzobnin-zabbix-datasource` plugin run metrics, item ID and multi-metric table queries, the types the plugin backend runs; problems, triggers, text and services queries run only in the browser. Alias functions are applied in the browser too, so series keep their Zabbix item names.
 
 #### Context Window Management
 
@@ -365,12 +380,11 @@ The dashboard tools now include several strategies to manage context window usag
 
 - **List and fetch datasource information:** View all configured datasources and retrieve detailed information about each.
   - _Supported datasource types: Prometheus, Loki, ClickHouse, CloudWatch, Elasticsearch, OpenSearch, Snowflake, Athena._
+- **Datasource resources:** Each datasource you can access is also exposed as an MCP resource at `grafana://datasources/{uid}`, so you can attach one to a conversation directly (for example with `@` in Claude Code) instead of the model looking it up. Disabled along with the datasource tools.
 
-### Query Examples
+### Query Schema
 
-> **Note:** Query examples tools are **disabled by default**. To enable them, add `examples` to your `--enabled-tools` flag.
-
-- **Get query examples:** Retrieve example queries for different datasource types to learn query syntax.
+- **Get query schema:** Describe the query object a datasource takes in `/api/ds/query`, for any datasource type. The fields come from the plugin itself where possible: the TypeScript of its query type, read from the source map of its frontend bundle, or the query definitions that plugins built on Grafana's declarative plugin framework serve. A few types whose bundle does not carry the query (Prometheus, Loki, the SQL datasources and others) have notes written for them. The result also shows up to three queries for the datasource from dashboards on the instance. With this tool listed, a `query_datasource` query that returns no rows gets a note pointing at it, since an unknown field usually gives no rows rather than an error.
 
 ### Prometheus Querying
 
@@ -390,13 +404,24 @@ The dashboard tools now include several strategies to manage context window usag
 
 - **Query InfluxDB:** Execute queries against InfluxDB datasources using either InfluxQL (v1.x) or Flux (v2.x). The dialect is inferred from the datasource configuration, or can be set explicitly via the `dialect` parameter.
 
-### ClickHouse Querying
+### SQL Datasource Querying
 
-> **Note:** ClickHouse tools are **disabled by default**. To enable them, add `clickhouse` to your `--enabled-tools` flag.
+> **Note:** SQL tools are **disabled by default**. To enable them, add `sql` to your `--enabled-tools` flag. Back-compat aliases `clickhouse`, `snowflake`, and `athena` also work.
 
-- **List ClickHouse tables:** List all tables in a ClickHouse database with row counts and sizes.
-- **Describe table schema:** Get column names, types, and metadata for a ClickHouse table.
-- **Query ClickHouse:** Execute SQL queries with Grafana macro and variable substitution support.
+Unified SQL tools support **ClickHouse, Snowflake, Athena, MySQL, PostgreSQL, MSSQL, BigQuery, and Trino** through a single set of tools. Queries go through Grafana's datasource plugins, so authentication is handled by datasource configuration — credentials are never seen by the MCP server.
+
+- **List databases/schemas/catalogs:** Discover organizational units for a SQL datasource. For Athena, omit catalog to list catalogs, or pass a catalog to list databases.
+- **List tables:** List tables in a database or schema with metadata (row counts, sizes where available).
+- **Describe table schema:** Get column names, types, nullability, defaults, and comments.
+- **Query SQL:** Execute SQL queries with datasource-specific macro substitution (`$__timeFilter(col)`, `$__from/$__to`, `$__interval`, `${varname}`), automatic limit enforcement, and template variable support.
+
+For **BigQuery**, configure the `grafana-bigquery-datasource` plugin in Grafana. Discovery uses `database` for the project and `schema` for the dataset. If `database` is omitted, the project defaults to datasource `defaultProject`, then the plugin's `/defaultProjects` endpoint (including GCE project discovery). Metadata is fetched through APIs only, without query jobs or table scans. Column descriptions and nested types are included; the plugin omits table descriptions/types, column nullability, and defaults.
+
+BigQuery queries require qualified table references such as `` `my-project.my_dataset.fct_events` `` and use the datasource's billing project. Optional `location` defaults to datasource `processingLocation`. Use `${name:sqlstring}` for escaped string variables. Row limits do not limit bytes scanned or query costs.
+
+For **Trino**, configure the `trino-datasource` plugin in Grafana and use qualified names such as `tpch.tiny.orders` in queries. Omit `catalog` from `list_sql_databases` to discover catalogs, or pass it to list schemas. Pass `catalog` to `list_sql_tables` and `describe_sql_table`. Describing a table also requires `schema`.
+
+Trino's `query_sql` caps returned rows at 1,000 even with `FETCH … WITH TIES`. An explicit `limit` can lower the cap, including for `SHOW` statements.
 
 ### CloudWatch Querying
 
@@ -406,6 +431,32 @@ The dashboard tools now include several strategies to manage context window usag
 - **List CloudWatch metrics:** List metrics available in a specific namespace.
 - **List CloudWatch dimensions:** Get dimensions for filtering metric queries.
 - **Query CloudWatch:** Execute CloudWatch metric queries with time range support.
+- **List CloudWatch log groups:** Discover log groups, optionally filtered by name prefix.
+- **List CloudWatch log group fields:** Discover the fields available in a log group.
+- **Query CloudWatch Logs:** Run CloudWatch Logs Insights queries across one or more log groups.
+
+### X-Ray Querying
+
+> **Note:** X-Ray tools are **disabled by default**. To enable them, add `xray` to your `--enabled-tools` flag. Requires the [AWS X-Ray datasource plugin](https://grafana.com/grafana/plugins/grafana-x-ray-datasource/) (`grafana-x-ray-datasource`); AWS authentication is handled by the datasource configuration.
+
+- **Search X-Ray traces:** Find traces with an X-Ray filter expression (e.g. `service("checkout") AND fault = true`) and a time range; returns the newest matches with duration and HTTP method, URL and status.
+- **Get X-Ray trace:** Fetch one trace by X-Ray or W3C ID as a tree of segments and subsegments, with timings, HTTP status, error/fault/throttle flags and exception messages.
+
+### Google Cloud Logging Querying
+
+> **Note:** Google Cloud Logging tools are **disabled by default**. To enable them, add `cloudlogging` to your `--enabled-tools` flag. Requires the [Google Cloud Logging datasource plugin](https://grafana.com/grafana/plugins/googlecloud-logging-datasource/) (`googlecloud-logging-datasource`) version 1.8.0 or later, which needs Grafana 11.2+. Older plugin versions return a different response layout and `query_cloud_logging` reports an error asking for an upgrade.
+
+- **List Cloud Logging projects:** Discover the GCP project IDs the datasource can read logs from.
+- **List Cloud Logging buckets and views:** Discover log buckets and log views to scope a query.
+- **Query Cloud Logging:** Run Cloud Logging query language filters (e.g. `resource.type="k8s_container" AND severity>=ERROR`) with time range and limit; returns entries newest-first with severity, body, labels, and trace ID. GCP authentication is handled by the datasource configuration.
+
+### Azure Monitor Querying
+
+> **Note:** Azure Monitor tools are **disabled by default**. To enable them, add `azuremonitor` to your `--enabled-tools` flag. They query through an Azure Monitor datasource (`grafana-azure-monitor-datasource`); Azure authentication is handled by the datasource configuration.
+
+- **Query Azure Log Analytics:** Run KQL against one or more Log Analytics workspaces or resources with time range and limit; returns columns and rows.
+- **Query Azure Resource Graph:** Run Resource Graph KQL to inventory Azure resources and their current state across subscriptions.
+- **Query Azure Monitor Metrics:** Query one metric for one Azure resource through the ARM Metrics endpoint (with Metrics Batch disabled) to retrieve up to 1,000 samples.
 
 ### Graphite Querying
 
@@ -415,27 +466,6 @@ The dashboard tools now include several strategies to manage context window usag
 - **List Graphite metrics:** Browse and discover Graphite metric paths.
 - **List Graphite tags:** List available Graphite tags and tag values.
 - **Query Graphite density:** Query Graphite metric density for a given pattern.
-
-### Athena Querying
-
-> **Note:** Athena tools are **disabled by default**. To enable them, add `athena` to your `--enabled-tools` flag.
-
-- **List Athena catalogs:** Discover available data catalogs (e.g. AwsDataCatalog, Iceberg connectors).
-- **List Athena databases:** List databases in an Athena catalog.
-- **List Athena tables:** List tables in an Athena database.
-- **Describe Athena table:** Get column names for an Athena table.
-- **Query Athena:** Execute SQL queries against Amazon Athena via Grafana with macro substitution, limit enforcement, and template variable support.
-
-### Snowflake Querying
-
-> **Note:** Snowflake tools are **disabled by default**. To enable them, add `snowflake` to your `--enabled-tools` flag.
-
-Queries go through Grafana's Snowflake datasource (Grafana Enterprise plugin `grafana-snowflake-datasource`), so authentication is handled by the datasource configuration in Grafana — credentials are never seen by the MCP server. This is the same model used for the ClickHouse tools.
-
-- **List Snowflake tables:** Discover tables (with database, schema, kind, row count, and size) via `INFORMATION_SCHEMA.TABLES`. Optional database/schema filters.
-- **Describe table schema:** Get column names, data types, nullability, defaults, and comments for a Snowflake table.
-- **Query Snowflake:** Execute SQL queries with macro and variable substitution support. Useful for querying Snowflake's event tables (e.g. `SNOWFLAKE.TELEMETRY.EVENTS`) for logs and traces, or any user table.
-  - Supported macros: `$__timeFilter(column)`, `$__timeFrom`, `$__timeTo`, `$__from`, `$__to` (Unix ms), `$__interval` (seconds), `$__interval_ms`, and `${varname}` for template variable substitution.
 
 ### Elasticsearch/OpenSearch Querying
 
@@ -449,17 +479,53 @@ Queries go through Grafana's Snowflake datasource (Grafana Enterprise plugin `gr
 
 - **Query Quickwit:** Execute search queries against Quickwit datasources using Lucene query syntax or partial Elasticsearch-compatible Query DSL. Supports filtering by time range and retrieving logs or other indexed documents. Returns documents with their index, ID, source fields, and optional relevance score.
 
+### Agent Observability
+
+> **Note:** Agent Observability tools are **disabled by default** and work only in Grafana Cloud. To enable them, add `agento11y` to your `--enabled-tools` flag.
+
+- **List and search conversations:** List recent LLM conversations or search them with a filter expression (model, provider, agent, status, error type, eval results, and more) over a time range. Search results include error counts, rating summaries, evaluation summaries, and trace IDs.
+- **Get conversation detail:** Fetch a single conversation with all its generations, including prompts and outputs.
+- **Get generation detail and scores:** Fetch a single generation by ID, and its evaluation scores (evaluator, score key, value, passed, explanation).
+- **Read the agent catalog:** List the agents that send telemetry, fetch one agent version in full (complete system prompt, every tool with its JSON schema, and the models it ran on), walk an agent's version history, and compare evaluation score aggregates per version. Effective versions are `sha256:` hashes that a tool change never affects; for an agent that reports no version of its own they hash the system prompt, so a prompt edit mints a new version. Catalog and version rows carry a `token_estimate`, which is worth checking before fetching a full prompt.
+- **Inspect evaluators and templates:** Read the evaluators a score came from, the templates they were derived from, and the judge providers and models available to LLM-judge evaluators. With write tools enabled, also create, fork, test, and delete evaluators.
+- **Inspect eval rules and guards:** Read the asynchronous eval rules that bind evaluators to production traffic, and the guards (hook rules) that run inline and can warn or deny. With write tools enabled, also create, update, preview, and delete them. Writes and the non-persisting `preview_rule` and `test_evaluator` operations need the `grafana-agento11y-app.eval:write` permission, granted by the Agento11y Admin role.
+- **Curate saved conversations and collections:** Read the saved conversations (bookmarks that give a conversation a stable ID, name, and tags) and the collections that group them, including each collection's member count and the collections embedded in every saved-conversation row. With write tools enabled, also bookmark a conversation, create and edit collections, and add or remove members. These writes need the same `grafana-agento11y-app.eval:write` permission.
+- **Read and edit test suites:** List the versioned test suites that offline experiments run against, read one with its full version history, and page through the test cases of a version. With write tools enabled, also create a suite, rename or retag it, open a draft version, publish it, and write or delete its test cases. A published version is frozen, so an edit means opening a new draft. These writes need `grafana-agento11y-app.eval:write`.
+- **Read offline experiments:** List the evaluation runs over a test suite and read one with its headline pass rate, cost, and token totals. Drill down through a per-test-case report to trials, their scores with each judge's explanation, and their artifact metadata. With write tools enabled, also rename or retag an experiment and cancel a running one, which need `grafana-agento11y-app.eval:write`. Experiments are created by SDK runners, not by this tool.
+
+### Grafana Assistant
+
+> **Note:** Assistant tools are **disabled by default** and require the [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) plugin (`grafana-assistant-app`) to be installed on the target Grafana instance. They are also **write tools** (the assistant may mutate stack state), so they are skipped when `--disable-write` is set. To enable them, add `assistant` to your `--enabled-tools` flag.
+
+- **Ask the assistant:** Send a natural-language prompt to Grafana Assistant and wait for the full text reply. The assistant may use tools, metrics, logs, and other stack context—broader than firing one isolated data-source query. Pass the returned `contextId` back in a follow-up call to continue the same conversation. Complex tasks can take several minutes; the call blocks until the reply is done or the request times out (5 minutes).
+
+### Database Observability
+
+> **Note:** [Database Observability](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/database-observability/) tools are **disabled by default**. To enable them, add `dbo11y` to your `--enabled-tools` flag.
+
+- **List instances:** List the MySQL and PostgreSQL instances monitored by Database Observability — metadata only (server_id, engine, cloud provider identity, and the collector's own labels such as cluster, environment, service, or team), filterable by instance, engine, engine version, cloud provider, account, region, and any label. A large fleet is cut to a limit (50 by default, up to 200) and the result says how many matched and whether it was cut.
+- **Get an instance:** Fetch one instance's current RED rollup (request rate, error ratio, mean latency) plus CPU utilization for AWS instances.
+- **Get instance detail:** Fetch one of two kinds of detail for an instance, selected via an `operation` parameter — `sessions` (connection count, the engine's connection limit, and for Postgres a breakdown by session state and the age of the oldest open transaction) or `wait_events` (where the instance spent time waiting across all its queries, one row per category and event, dominant cause first).
+- **List top queries:** List an instance's statements ranked by database load, with normalized SQL text and per-query RED figures and rows examined. The time range sets how much the figures cover.
+- **Get query detail:** Fetch one of five kinds of detail for a query, selected via an `operation` parameter — `samples` (most recent captured executions, with engine-specific detail like rows examined and lock time; SQL text is redacted by the collector unless redaction was disabled on it), `explain_plan` (most recently captured execution plan; "not found" is an ordinary outcome for a healthy query, since plans are sampled, and a wider time range looks further back), `wait_events` (wait-time breakdown by category, dominant cause first), `schema` (columns, indexes, foreign keys, and CREATE DDL where captured, for every table the query touches), or `timeline` (calls, mean latency, and error rate across the time range, each point stamped with the end of its window, to show when a query changed).
+- **List recommendations:** List the recommendations raised about monitored instances and queries — what fired, where, how severe it is, whether it is still firing, and when — filterable by status, severity, category, type, scope, and by instance (service, server_id, account, region) or query. A recommendation has no id: it is found by its type and service. Optionally add authored guidance (`content`), the PromQL behind each one (`queries`), and tool calls that follow one up (`next_steps`).
+
+These tools read Prometheus and, for the log-backed ones (a statement's SQL text, query samples, explain plans, schema and wait events), Loki, through the default Grafana Cloud data sources (`grafanacloud-prom` and `grafanacloud-logs`); pass `datasource` or `loki` to read from different ones. Time ranges take RFC3339, Unix milliseconds, or a relative expression like `now-1h`.
+
+### Error Tracking
+
+> **Note:** Error Tracking tools are **disabled by default**. To enable them, add `errortracking` to your `--enabled-tools` flag. They need a stack with Grafana Error Tracking.
+
+- **Read projects:** List projects, fetch one, and read its event timeline, releases, environments, transactions, and custom fields. A release's status shows its new, regressed, and busiest errors. Project lists leave out the DSN.
+- **Read errors:** List errors with filters for status, review state, assignee, release, environment, custom field, text, and time range, in one project or across all projects, and across all projects also each project's events over time. Summarize the period against the one before it, and inspect one error with its releases and latest event. Also read an error's timeline, fields, activity, assignees, and events.
+- **Read source maps:** List a project's source maps and check, for a release, whether the method names of each map are ready.
+- **Read heatmaps:** List heatmaps and read a heatmap's event counts per custom field value and per day, or per hour of one day. Split one cell's count across the heatmap's projects.
+- **Write:** With write tools enabled, also create and update projects, change the status of several errors at once, mark them reviewed, assign them, comment on them, delete a release's source maps, and create, update, and delete heatmaps. Upload source maps with gcx instead.
+
 ### Incidents
 
-- **Search, create, and update incidents:** Manage incidents in Grafana Incident, including searching, creating, and adding activities to incidents.
-
-### Sift Investigations
-
-- **List Sift investigations:** Retrieve a list of Sift investigations, with support for a limit parameter.
-- **Get Sift investigation:** Retrieve details of a specific Sift investigation by its UUID.
-- **Get Sift analyses:** Retrieve a specific analysis from a Sift investigation.
-- **Find error patterns in logs:** Detect elevated error patterns in Loki logs using Sift.
-- **Find slow requests:** Detect slow requests using Sift (Tempo).
+- **Search, create, and update incidents:** Manage incidents in Grafana Incident, including searching, creating, adding activities, and reading or setting custom fields.
+- **Incident resources:** Active incidents that started in the last 30 days are also exposed as MCP resources at `grafana://irm/incidents/{id}`, so you can attach one to a conversation directly (for example with `@` in Claude Code). Disabled along with the incident tools.
 
 ### Alerting
 
@@ -490,12 +556,16 @@ Queries go through Grafana's Snowflake datasource (Grafana Enterprise plugin `gr
 - **List permissions for a resource:** List all permissions defined for a specific resource (dashboard, datasource, folder, etc.).
 - **Describe a Grafana resource:** List available permissions and assignment capabilities for a resource type.
 
+### User
+
+- **User info:** Get the current Grafana identity — login, email, name, whether it is a Grafana (server) admin, the current organization, and the organizations the credential can access (with roles). Use it to discover valid `orgId` values for [multi-organization](#multi-organization-support) requests.
+
 ### Navigation
 
 - **Generate deeplinks:** Create accurate deeplink URLs for Grafana resources instead of relying on LLM URL guessing.
   - **Dashboard links:** Generate direct links to dashboards using their UID (e.g., `http://localhost:3000/d/dashboard-uid`)
   - **Panel links:** Create links to specific panels within dashboards with viewPanel parameter (e.g., `http://localhost:3000/d/dashboard-uid?viewPanel=5`)
-  - **Explore links:** Generate links to Grafana Explore with pre-configured datasources (e.g., `http://localhost:3000/explore?left={"datasource":"prometheus-uid"}`)
+  - **Explore links:** Generate links to Grafana Explore with pre-configured datasources (e.g., `http://localhost:3000/explore?schemaVersion=1&panes={"a":{"datasource":"prometheus-uid"}}`). Grafana below 10.2 does not understand `panes`, so the legacy `?left={...}` format is emitted for those versions instead.
   - **Time range support:** Add time range parameters to links (`from=now-1h&to=now`)
   - **Custom parameters:** Include additional query parameters like dashboard variables or refresh intervals
 
@@ -506,6 +576,7 @@ Queries go through Grafana's Snowflake datasource (Grafana Enterprise plugin `gr
 - **Create Graphite Annotation:** Create annotations using Graphite format (`what`, `when`, `tags`, `data`).
 - **Update Annotation:** Replace all fields of an existing annotation (full update).
 - **Patch Annotation:** Update only specific fields of an annotation (partial update).
+- **Delete Annotation:** Permanently delete an annotation by ID.
 - **Get Annotation Tags:** List available annotation tags with optional filtering.
 
 ### Snapshots
@@ -517,7 +588,7 @@ Queries go through Grafana's Snowflake datasource (Grafana Enterprise plugin `gr
 
 ### Rendering
 
-- **Get panel or dashboard image:** Render a Grafana dashboard panel or full dashboard as a PNG image. Returns the image as base64 encoded data for use in reports, alerts, or presentations. Supports customizing dimensions, time range, theme, scale, and dashboard variables. Also supports rendering not-yet-applied dashboards from a provisioning repository branch (e.g. a git-sync PR preview) via the optional `provisioningPreview` parameter.
+- **Get panel or dashboard image:** Render a Grafana dashboard panel or full dashboard as a PNG image. Returns the image as base64 encoded data for use in reports, alerts, or presentations. Defaults to 1000×750 CSS pixels for a panel or 1200×900 for a full dashboard, both at scale 1. Explore defaults to 1000×1000 at scale 1. Dimensions are subject to the image renderer's viewport limits. Supports customizing dimensions, time range, theme, scale, and dashboard variables. Also supports rendering not-yet-applied dashboards from a provisioning repository branch (e.g. a git-sync PR preview) via the optional `provisioningPreview` parameter.
   - _Note: Requires the [Grafana Image Renderer](https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/) service to be installed and configured._
 
 ### Provisioning
@@ -537,9 +608,9 @@ Each tool requires specific RBAC permissions to function properly. When creating
 
 Tip: If you're not familiar with Grafana RBAC or you want a quicker, simpler setup instead of configuring many granular scopes, you can assign a built-in role such as `Editor` to the service account. The `Editor` role grants broad read/write access that will allow most MCP server operations; it is less granular (and therefore less restrictive) than manually-applied scopes, so use it only when convenience is more important than strict least-privilege access.
 
-**Note:** Grafana Incident and Sift tools use basic Grafana roles instead of fine-grained RBAC permissions:
-- **Viewer role:** Required for read-only operations (list incidents, get investigations)
-- **Editor role:** Required for write operations (create incidents, modify investigations)
+**Note:** OnCall and other plugin-backed tools are authorized by plugin actions such as `grafana-irm-app.schedules:read`. The basic Viewer role includes the read actions and Editor the write actions. Incident tools need only `plugins.app:access`; IRM authorizes incident actions by basic role.
+
+Actions in `group/resource:verb` form, such as `dashboard.grafana.app/dashboards:get`, apply only to on-behalf-of access tokens. A service account needs only the other actions listed.
 
 For more information about Grafana RBAC, see the [official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/).
 
@@ -590,966 +661,102 @@ Scopes define the specific resources that permissions apply to. Each action requ
 
 ### Tools
 
-| Tool                              | Category                  | Description                                                                                                  | Required RBAC Permissions                              | Required Scopes                                     |
-| --------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | --------------------------------------------------- |
-| `list_teams`                      | Admin                     | List all teams                                                                                               | `teams:read`                                           | `teams:*` or `teams:id:1`                           |
-| `list_users_by_org`               | Admin                     | List all users in an organization                                                                            | `users:read`                                           | `global.users:*` or `global.users:id:123`           |
-| `list_all_roles`                  | Admin                     | List all Grafana roles                                                                                       | `roles:read`                                           | `roles:*`                                           |
-| `get_role_details`                | Admin                     | Get details for a Grafana role                                                                               | `roles:read`                                           | `roles:uid:editor`                                  |
-| `get_role_assignments`            | Admin                     | List assignments for a role                                                                                  | `roles:read`                                           | `roles:uid:editor`                                  |
-| `list_user_roles`                 | Admin                     | List roles for users                                                                                         | `roles:read`                                           | `global.users:id:123`                               |
-| `list_team_roles`                 | Admin                     | List roles for teams                                                                                         | `roles:read`                                           | `teams:id:7`                                        |
-| `get_resource_permissions`        | Admin                     | List permissions for a resource                                                                              | `permissions:read`                                     | `dashboards:uid:abcd1234`                           |
-| `get_resource_description`        | Admin                     | Describe a Grafana resource type                                                                             | `permissions:read`                                     | `dashboards:*`                                      |
-| `search_dashboards`               | Search                    | Search for dashboards                                                                                        | `dashboards:read`                                      | `dashboards:*` or `dashboards:uid:abc123`           |
-| `get_dashboard_by_uid`            | Dashboard                 | Get a dashboard by uid                                                                                       | `dashboards:read`                                      | `dashboards:uid:abc123`                             |
-| `update_dashboard`                | Dashboard                 | Update or create a new dashboard                                                                             | `dashboards:create`, `dashboards:write`                | `dashboards:*`, `folders:*` or `folders:uid:xyz789` |
-| `get_dashboard_panel_queries`     | Dashboard                 | Get panel title, queries, datasource UID and type from a dashboard                                           | `dashboards:read`                                      | `dashboards:uid:abc123`                             |
-| `run_panel_query`                 | RunPanelQuery*            | Execute one or more dashboard panel queries                                                                  | `dashboards:read`, `datasources:query`                 | `dashboards:uid:*`, `datasources:uid:*`             |
-| `get_dashboard_property`          | Dashboard                 | Extract specific parts of a dashboard using JSONPath expressions                                             | `dashboards:read`                                      | `dashboards:uid:abc123`                             |
-| `get_dashboard_summary`           | Dashboard                 | Get a compact summary of a dashboard without full JSON                                                       | `dashboards:read`                                      | `dashboards:uid:abc123`                             |
-| `list_datasources`                | Datasources               | List datasources                                                                                             | `datasources:read`                                     | `datasources:*`                                     |
-| `get_datasource`                  | Datasources               | Get a datasource by UID or name                                                                              | `datasources:read`                                     | `datasources:uid:prometheus-uid`                    |
-| `get_query_examples`              | Examples*                 | Get example queries for a datasource type                                                                    | `datasources:read`                                     | `datasources:*`                                     |
-| `query_prometheus`                | Prometheus                | Execute a query against a Prometheus datasource                                                              | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `list_prometheus_metric_metadata` | Prometheus                | List metric metadata                                                                                         | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `list_prometheus_metric_names`    | Prometheus                | List available metric names                                                                                  | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `list_prometheus_label_names`     | Prometheus                | List label names matching a selector                                                                         | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `list_prometheus_label_values`    | Prometheus                | List values for a specific label                                                                             | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `query_prometheus_histogram`      | Prometheus                | Calculate histogram percentile values                                                                        | `datasources:query`                                    | `datasources:uid:prometheus-uid`                    |
-| `list_incidents`                  | Incident                  | List incidents in Grafana Incident                                                                           | Viewer role                                            | N/A                                                 |
-| `create_incident`                 | Incident                  | Create an incident in Grafana Incident                                                                       | Editor role                                            | N/A                                                 |
-| `add_activity_to_incident`        | Incident                  | Add an activity item to an incident in Grafana Incident                                                      | Editor role                                            | N/A                                                 |
-| `get_incident`                    | Incident                  | Get a single incident by ID                                                                                  | Viewer role                                            | N/A                                                 |
-| `query_loki_logs`                 | Loki                      | Query and retrieve logs using LogQL (either log or metric queries)                                           | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `list_loki_label_names`           | Loki                      | List all available label names in logs                                                                       | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `list_loki_label_values`          | Loki                      | List values for a specific log label                                                                         | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `query_loki_stats`                | Loki                      | Get statistics about log streams                                                                             | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `query_loki_patterns`             | Loki                      | Query detected log patterns to identify common structures                                                    | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `analyze_loki_labels`             | Loki                      | Audit a Loki label strategy (live or static) and optionally diagnose query performance                       | `datasources:query`                                    | `datasources:uid:loki-uid`                          |
-| `suggest_loki_alloy_label_config` | Config                    | Generate an Alloy `loki.process` snippet enforcing approved labels                                           | N/A                                                    | N/A                                                 |
-| `query_influxdb`                  | InfluxDB                  | Query InfluxDB using InfluxQL (v1) or Flux (v2)                                                              | `datasources:query`                                    | `datasources:uid:influxdb-uid`                      |
-| `list_clickhouse_tables`          | ClickHouse*               | List tables in a ClickHouse database                                                                         | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `describe_clickhouse_table`       | ClickHouse*               | Get table schema with column types                                                                           | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `query_clickhouse`                | ClickHouse*               | Execute SQL queries with macro substitution                                                                  | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_cloudwatch_namespaces`      | CloudWatch*               | List available AWS CloudWatch namespaces                                                                     | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_cloudwatch_metrics`         | CloudWatch*               | List metrics in a namespace                                                                                  | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_cloudwatch_dimensions`      | CloudWatch*               | List dimensions for a metric                                                                                 | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `query_cloudwatch`                | CloudWatch*               | Execute CloudWatch metric queries                                                                            | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_athena_catalogs`            | Athena*                   | List available Athena data catalogs                                                                          | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_athena_databases`           | Athena*                   | List databases in an Athena catalog                                                                          | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `list_athena_tables`              | Athena*                   | List tables in an Athena database                                                                            | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `describe_athena_table`           | Athena*                   | Get column names for an Athena table                                                                         | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `query_athena`                    | Athena*                   | Execute SQL queries with macro substitution                                                                  | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `query_elasticsearch`             | Elasticsearch/OpenSearch* | Query Elasticsearch or OpenSearch using Lucene syntax or Query DSL                                           | `datasources:query`                                    | `datasources:uid:datasource-uid`                    |
-| `query_quickwit`                  | Quickwit*                 | Query Quickwit using Lucene syntax or Query DSL                                                              | `datasources:query`                                    | `datasources:uid:quickwit-uid`                      |
-| `list_snowflake_tables`           | Snowflake*                | List tables in a Snowflake database/schema via INFORMATION_SCHEMA                                            | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `describe_snowflake_table`        | Snowflake*                | Get table schema (column types, nullability, defaults, comments)                                             | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `query_snowflake`                 | Snowflake*                | Execute SQL queries with macro/variable substitution                                                         | `datasources:query`                                    | `datasources:uid:*`                                 |
-| `alerting_manage_rules`           | Alerting                  | Manage alert rules (list, get, versions, create, update, delete)                                             | `alert.rules:read` + `alert.rules:write` for mutations | `folders:*` or `folders:uid:alerts-folder`          |
-| `alerting_manage_routing`         | Alerting                  | Manage notification policies, contact points, and time intervals                                             | `alert.notifications:read`                             | Global scope                                        |
-| `list_oncall_schedules`           | OnCall                    | List schedules from Grafana OnCall                                                                           | `grafana-oncall-app.schedules:read`                    | Plugin-specific scopes                              |
-| `get_oncall_shift`                | OnCall                    | Get details for a specific OnCall shift                                                                      | `grafana-oncall-app.schedules:read`                    | Plugin-specific scopes                              |
-| `get_current_oncall_users`        | OnCall                    | Get users currently on-call for a specific schedule                                                          | `grafana-oncall-app.schedules:read`                    | Plugin-specific scopes                              |
-| `list_oncall_teams`               | OnCall                    | List teams from Grafana OnCall                                                                               | `grafana-oncall-app.user-settings:read`                | Plugin-specific scopes                              |
-| `list_oncall_users`               | OnCall                    | List users from Grafana OnCall                                                                               | `grafana-oncall-app.user-settings:read`                | Plugin-specific scopes                              |
-| `list_alert_groups`               | OnCall                    | List alert groups from Grafana OnCall with filtering options                                                 | `grafana-oncall-app.alert-groups:read`                 | Plugin-specific scopes                              |
-| `get_alert_group`                 | OnCall                    | Get a specific alert group from Grafana OnCall by its ID                                                     | `grafana-oncall-app.alert-groups:read`                 | Plugin-specific scopes                              |
-| `get_sift_investigation`          | Sift                      | Retrieve an existing Sift investigation by its UUID                                                          | Viewer role                                            | N/A                                                 |
-| `get_sift_analysis`               | Sift                      | Retrieve a specific analysis from a Sift investigation                                                       | Viewer role                                            | N/A                                                 |
-| `list_sift_investigations`        | Sift                      | Retrieve a list of Sift investigations with an optional limit                                                | Viewer role                                            | N/A                                                 |
-| `find_error_pattern_logs`         | Sift                      | Finds elevated error patterns in Loki logs.                                                                  | Editor role                                            | N/A                                                 |
-| `find_slow_requests`              | Sift                      | Finds slow requests from the relevant tempo datasources.                                                     | Editor role                                            | N/A                                                 |
-| `list_pyroscope_label_names`      | Pyroscope                 | List label names matching a selector                                                                         | `datasources:query`                                    | `datasources:uid:pyroscope-uid`                     |
-| `list_pyroscope_label_values`     | Pyroscope                 | List label values matching a selector for a label name                                                       | `datasources:query`                                    | `datasources:uid:pyroscope-uid`                     |
-| `list_pyroscope_profile_types`    | Pyroscope                 | List available profile types                                                                                 | `datasources:query`                                    | `datasources:uid:pyroscope-uid`                     |
-| `query_pyroscope`                 | Pyroscope                 | Query profiles, metrics, or both from Pyroscope                                                              | `datasources:query`                                    | `datasources:uid:pyroscope-uid`                     |
-| `get_assertions`                  | Asserts                   | Get assertion summary for a given entity                                                                     | Plugin-specific permissions                            | Plugin-specific scopes                              |
-| `generate_deeplink`               | Navigation                | Generate accurate deeplink URLs for Grafana resources                                                        | None (read-only URL generation)                        | N/A                                                 |
-| `get_annotations`                 | Annotations               | Fetch annotations with filters                                                                               | `annotations:read`                                     | `annotations:*` or `annotations:id:123`             |
-| `create_annotation`               | Annotations               | Create a new annotation (standard or Graphite format)                                                        | `annotations:write`                                    | `annotations:*`                                     |
-| `update_annotation`               | Annotations               | Update specific fields of an annotation (partial update)                                                     | `annotations:write`                                    | `annotations:*`                                     |
-| `get_annotation_tags`             | Annotations               | List annotation tags with optional filtering                                                                 | `annotations:read`                                     | `annotations:*`                                     |
-| `list_snapshots`                  | Snapshot                  | List dashboard snapshots with optional query and limit filters                                               | `dashboards:read`                                      | `dashboards:*` or `dashboards:uid:abc123`           |
-| `get_snapshot`                    | Snapshot                  | Get snapshot metadata and dashboard payload by snapshot key                                                  | `dashboards:read`                                      | `dashboards:*` or `dashboards:uid:abc123`           |
-| `create_snapshot`                 | Snapshot                  | Create a dashboard snapshot from a full dashboard payload                                                    | `dashboards:write`                                     | `dashboards:*` or `dashboards:uid:abc123`           |
-| `delete_snapshot`                 | Snapshot                  | Delete a dashboard snapshot by snapshot key                                                                  | `dashboards:write`                                     | `dashboards:*` or `dashboards:uid:abc123`           |
-| `get_panel_image`                 | Rendering                 | Render a stored dashboard or panel — or a provisioning preview from a repository branch — as a PNG image     | `dashboards:read`                                      | `dashboards:uid:abc123`                             |
-| `list_provisioning_repositories`  | Provisioning              | List provisioning repositories (e.g. git-sync sources) with their source URL, branch, sync state, and health | `provisioning.repositories:read`                       | N/A                                                 |
-| `validate_provisioning_file`      | Provisioning              | Dry-run-apply a file from a provisioning repository and report admission validation errors                   | `provisioning.repositories:read`                       | N/A                                                 |
-
-_* Disabled by default. Add category to `--enabled-tools` to enable._
-
-## CLI Flags Reference
-
-The `mcp-grafana` binary supports various command-line flags for configuration:
-
-**Transport Options:**
-- `-t, --transport`: Transport type (`stdio`, `sse`, or `streamable-http`) - default: `stdio`
-- `--address`: The host and port for SSE/streamable-http server - default: `localhost:8000`
-- `--base-path`: Base path for the SSE/streamable-http server
-- `--endpoint-path`: Endpoint path for the streamable-http server - default: `/`
-
-**Debug and Logging:**
-- `--debug`: Enable debug mode for detailed HTTP request/response logging
-- `--log-level`: Log level (`debug`, `info`, `warn`, `error`) - default: `info`
-
-**Observability:**
-- `--metrics`: Enable Prometheus metrics endpoint at `/metrics`
-- `--metrics-address`: Separate address for metrics server (e.g., `:9090`). If empty, metrics are served on the main server
-- `--slow-request-threshold`: Log an event when any MCP request (tool invocation, list, resource read, etc.) takes longer than this duration. Accepts Go duration strings (e.g., `500ms`, `5s`). Default `0` disables slow-request logging. See the [Slow-request logging](#slow-request-logging) section.
-- `--slow-request-log-level`: Log level for slow-request events (`info` or `warn`) - default: `warn`.
-
-**Session Management:**
-- `--session-idle-timeout-minutes`: Session idle timeout in minutes. Sessions with no activity for this duration are automatically reaped - default: `30`. Set to `0` to disable session reaping. Only relevant for SSE and streamable-http transports.
-
-**Tool Configuration:**
-- `--enabled-tools`: Comma-separated list of enabled categories - default: all categories except `admin`, `athena`, `clickhouse`, `cloudwatch`, `elasticsearch`, `examples`, `graphite`, `quickwit`, `runpanelquery`, and `snowflake`. To enable disabled categories, add them to the list (e.g., `"search,datasource,...,snowflake"`)
-- `--max-loki-log-limit`: Maximum number of log lines returned per `query_loki_logs` call - default: `100`. Note: Set this at least 1 below Loki's server-side `max_entries_limit_per_query` to allow truncation detection (the tool requests `limit+1` internally to detect if more data exists).
-- `--disable-search`: Disable search tools
-- `--disable-datasource`: Disable datasource tools
-- `--disable-incident`: Disable incident tools
-- `--disable-prometheus`: Disable prometheus tools
-- `--disable-write`: Disable write tools (create/update operations)
-- `--disable-loki`: Disable loki tools
-- `--disable-elasticsearch`: Disable elasticsearch and opensearch tools
-- `--disable-quickwit`: Disable quickwit tools
-- `--disable-influxdb`: Disable InfluxDB tools
-- `--disable-alerting`: Disable alerting tools
-- `--disable-dashboard`: Disable dashboard tools
-- `--disable-oncall`: Disable oncall tools
-- `--disable-asserts`: Disable asserts tools
-- `--disable-sift`: Disable sift tools
-- `--disable-admin`: Disable admin tools
-- `--disable-pyroscope`: Disable pyroscope tools
-- `--disable-navigation`: Disable navigation tools
-- `--disable-rendering`: Disable rendering tools (panel/dashboard image export)
-- `--disable-snapshot`: Disable snapshot tools
-- `--disable-cloudwatch`: Disable CloudWatch tools
-- `--disable-examples`: Disable query examples tools
-- `--disable-clickhouse`: Disable ClickHouse tools
-- `--disable-snowflake`: Disable Snowflake tools
-- `--disable-runpanelquery`: Disable run panel query tools
-- `--disable-graphite`: Disable Graphite tools
-- `--disable-athena`: Disable Athena tools
-- `--disable-provisioning`: Disable provisioning tools
-
-### Read-Only Mode
-
-The `--disable-write` flag provides a way to run the MCP server in read-only mode, preventing any write operations to your Grafana instance. This is useful for scenarios where you want to provide safe, read-only access such as:
-
-- Using service accounts with limited read-only permissions
-- Providing AI assistants with observability data without modification capabilities
-- Running in production environments where write access should be restricted
-- Testing and development scenarios where you want to prevent accidental modifications
-
-When `--disable-write` is enabled, the following write operations are disabled:
-
-**Dashboard Tools:**
-- `update_dashboard`
-
-**Folder Tools:**
-- `create_folder`
-
-**Incident Tools:**
-- `create_incident`
-- `add_activity_to_incident`
-
-**Alerting Tools:**
-- `alerting_manage_rules` (create, update, delete operations)
-
-**Annotation Tools:**
-- `create_annotation`
-- `update_annotation`
-
-**Sift Tools:**
-- `find_error_pattern_logs` (creates investigations)
-- `find_slow_requests` (creates investigations)
-
-**Snapshot Tools:**
-- `create_snapshot`
-- `delete_snapshot`
-
-All read operations remain available, allowing you to query dashboards, run PromQL/LogQL queries, list resources, and retrieve data.
-
-**Client TLS Configuration (for Grafana connections):**
-- `--tls-cert-file`: Path to TLS certificate file for client authentication
-- `--tls-key-file`: Path to TLS private key file for client authentication
-- `--tls-ca-file`: Path to TLS CA certificate file for server verification
-- `--tls-skip-verify`: Skip TLS certificate verification (insecure)
-
-**Server TLS Configuration (streamable-http transport only):**
-- `--server.tls-cert-file`: Path to TLS certificate file for server HTTPS
-- `--server.tls-key-file`: Path to TLS private key file for server HTTPS
-
-## Usage
-
-This MCP server works with both local Grafana instances and Grafana Cloud. For Grafana Cloud, use your instance URL (e.g., `https://myinstance.grafana.net`) instead of `http://localhost:3000` in the configuration examples below.
-
-1. If using service account token authentication, create a service account in Grafana with enough permissions to use the tools you want to use,
-   generate a service account token, and copy it to the clipboard for use in the configuration file.
-   Follow the [Grafana service account documentation][service-account] for details on creating service account tokens.
-   Tip: If you're not comfortable configuring fine-grained RBAC scopes, a simpler (but less restrictive) option is to assign the built-in `Editor` role to the service account. This grants broad read/write access that covers most MCP server operations — use it when convenience outweighs strict least-privilege requirements.
-
-   > **Note:** The environment variable `GRAFANA_API_KEY` is deprecated and will be removed in a future version. Please migrate to using `GRAFANA_SERVICE_ACCOUNT_TOKEN` instead. The old variable name will continue to work for backward compatibility but will show deprecation warnings.
-
-#### Reading the service account token from a file
-
-Instead of passing the token inline via `GRAFANA_SERVICE_ACCOUNT_TOKEN`, you can point `GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE` at a file path that contains the token. The file is read fresh on every request, so rotated tokens are picked up automatically without restarting the server.
-
-This is particularly useful in Kubernetes, where a Secret mounted as a volume is updated in place when the underlying Secret changes (typically within ~1 minute). Combined with the per-request client cache — which is keyed on the token value — a rotated token transparently produces a new client with no pod restart and no downtime:
-
-```yaml
-env:
-  - name: GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE
-    value: /var/run/secrets/grafana/token
-volumeMounts:
-  - name: grafana-token
-    mountPath: /var/run/secrets/grafana
-    readOnly: true
-volumes:
-  - name: grafana-token
-    secret:
-      secretName: grafana-mcp-token
-```
-
-Surrounding whitespace (including a trailing newline) is trimmed from the file contents. If both `GRAFANA_SERVICE_ACCOUNT_TOKEN` and `GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE` are set, the inline token takes precedence.
-
-### Multi-Organization Support
- 
-You can specify which organization to interact with using either:
-
-- **Environment variable:** Set `GRAFANA_ORG_ID` to the numeric organization ID
-- **HTTP header:** Set `X-Grafana-Org-Id` when using SSE or streamable HTTP transports (header takes precedence over environment variable - meaning you can set a default org as well).
-
-When an organization ID is provided, the MCP server will set the `X-Grafana-Org-Id` header on all requests to Grafana, ensuring that operations are performed within the specified organization context.
-
-**Example with organization ID:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "mcp-grafana",
-      "args": [],
-      "env": {
-        "GRAFANA_URL": "http://localhost:3000",
-        "GRAFANA_USERNAME": "<your username>",
-        "GRAFANA_PASSWORD": "<your password>",
-        "GRAFANA_ORG_ID": "2"
-      }
-    }
-  }
-}
-```
-
-### Custom HTTP Headers
-
-You can add arbitrary HTTP headers to all Grafana API requests using the `GRAFANA_EXTRA_HEADERS` environment variable. The value should be a JSON object mapping header names to values.
-
-**Example with custom headers:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "mcp-grafana",
-      "args": [],
-      "env": {
-        "GRAFANA_URL": "http://localhost:3000",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your token>",
-        "GRAFANA_EXTRA_HEADERS": "{\"X-Custom-Header\": \"custom-value\", \"X-Tenant-ID\": \"tenant-123\"}"
-      }
-    }
-  }
-}
-```
-
-### Forwarding Headers from the Client (SSE/Streamable-HTTP Only)
-
-When the MCP server runs behind a gateway or reverse proxy that handles SSO (e.g. an AWS ALB with OIDC), each user's session cookie must reach Grafana so it can associate the request with the authenticated user. The `GRAFANA_FORWARD_HEADERS` environment variable enables this by specifying a comma-separated allowlist of header names to copy from the **incoming** HTTP request to every outbound Grafana API request.
-
-This only applies when using SSE (`-t sse`) or streamable-http (`-t streamable-http`) transports. It has no effect in stdio mode.
-
-**Example: forward the session cookie**
-
-```json
-{
-  "env": {
-    "GRAFANA_URL": "https://grafana.internal",
-    "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your token>",
-    "GRAFANA_FORWARD_HEADERS": "Cookie"
-  }
-}
-```
-
-You can forward multiple headers by separating them with commas:
-
-```
-GRAFANA_FORWARD_HEADERS=Cookie,X-Session-Id
-```
-
-Forwarded headers are merged with any headers defined in `GRAFANA_EXTRA_HEADERS`. If a header name appears in both, the value from the incoming request takes precedence for that request.
-
-2. You have several options to install `mcp-grafana`:
-
-   - **uvx (recommended)**: If you have [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, no extra setup is needed — `uvx` will automatically download and run the server:
-
-     ```bash
-     uvx mcp-grafana
-     ```
-
-   - **Docker image**: Use the pre-built Docker image from Docker Hub.
-
-     **Important**: The Docker image's entrypoint is configured to run the MCP server in SSE mode by default, but most users will want to use STDIO mode for direct integration with AI assistants like Claude Desktop:
-
-     1. **STDIO Mode**: For stdio mode you must explicitly override the default with `-t stdio` and include the `-i` flag to keep stdin open:
-
-     ```bash
-     docker pull grafana/mcp-grafana
-     # For local Grafana:
-     docker run --rm -i -e GRAFANA_URL=http://localhost:3000 -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> grafana/mcp-grafana -t stdio
-     # For Grafana Cloud:
-     docker run --rm -i -e GRAFANA_URL=https://myinstance.grafana.net -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> grafana/mcp-grafana -t stdio
-     ```
-
-     2. **SSE Mode**: In this mode, the server runs as an HTTP server that clients connect to. You must expose port 8000 using the `-p` flag:
-
-     ```bash
-     docker pull grafana/mcp-grafana
-     docker run --rm -p 8000:8000 -e GRAFANA_URL=http://localhost:3000 -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> grafana/mcp-grafana
-     ```
-
-     3. **Streamable HTTP Mode**: In this mode, the server operates as an independent process that can handle multiple client connections. You must expose port 8000 using the `-p` flag: For this mode you must explicitly override the default with `-t streamable-http`
-
-     ```bash
-     docker pull grafana/mcp-grafana
-     docker run --rm -p 8000:8000 -e GRAFANA_URL=http://localhost:3000 -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> grafana/mcp-grafana -t streamable-http
-     ```
-
-     For HTTPS streamable HTTP mode with server TLS certificates:
-
-     ```bash
-     docker pull grafana/mcp-grafana
-     docker run --rm -p 8443:8443 \
-       -v /path/to/certs:/certs:ro \
-       -e GRAFANA_URL=http://localhost:3000 \
-       -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> \
-       grafana/mcp-grafana \
-       -t streamable-http \
-       -addr :8443 \
-       --server.tls-cert-file /certs/server.crt \
-       --server.tls-key-file /certs/server.key
-     ```
-
-   - **Download binary**: Download the latest release of `mcp-grafana` from the [releases page](https://github.com/grafana/mcp-grafana/releases) and place it in your `$PATH`.
-
-   - **Build from source**: If you have a Go toolchain installed you can also build and install it from source, using the `GOBIN` environment variable
-     to specify the directory where the binary should be installed. This should also be in your `$PATH`.
-
-     ```bash
-     GOBIN="$HOME/go/bin" go install github.com/grafana/mcp-grafana/cmd/mcp-grafana@latest
-     ```
-
-   - **Deploy to Kubernetes using Helm**: use the [Helm chart from the Grafana helm-charts repository](https://github.com/grafana/helm-charts/tree/main/charts/grafana-mcp)
-
-     ```bash
-     helm repo add grafana https://grafana.github.io/helm-charts
-     helm install --set grafana.apiKey=<Grafana_ApiKey> --set grafana.url=<GrafanaUrl> my-release grafana/grafana-mcp
-     ```
-
-
-3. Add the server configuration to your client configuration file. For example, for Claude Desktop:
-
-   **If using uvx:**
-
-   ```json
-   {
-     "mcpServers": {
-       "grafana": {
-         "command": "uvx",
-         "args": ["mcp-grafana"],
-         "env": {
-           "GRAFANA_URL": "http://localhost:3000",
-           "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
-         }
-       }
-     }
-   }
-   ```
-
-   **If using the binary:**
-
-   ```json
-   {
-     "mcpServers": {
-       "grafana": {
-         "command": "mcp-grafana",
-         "args": [],
-         "env": {
-           "GRAFANA_URL": "http://localhost:3000",  // Or "https://myinstance.grafana.net" for Grafana Cloud
-           "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>",
-           // If using username/password authentication
-           "GRAFANA_USERNAME": "<your username>",
-           "GRAFANA_PASSWORD": "<your password>",
-           // Optional: specify organization ID for multi-org support
-           "GRAFANA_ORG_ID": "1"
-         }
-       }
-     }
-   }
-   ```
-
-> Note: if you see `Error: spawn mcp-grafana ENOENT` in Claude Desktop, you need to specify the full path to `mcp-grafana`.
-
-**If using Docker:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "docker",
-      "args": [
-        "run",
-        "--rm",
-        "-i",
-        "-e",
-        "GRAFANA_URL",
-        "-e",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN",
-        "grafana/mcp-grafana",
-        "-t",
-        "stdio"
-      ],
-      "env": {
-        "GRAFANA_URL": "http://localhost:3000",  // Or "https://myinstance.grafana.net" for Grafana Cloud
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>",
-        // If using username/password authentication
-        "GRAFANA_USERNAME": "<your username>",
-        "GRAFANA_PASSWORD": "<your password>",
-        // Optional: specify organization ID for multi-org support
-        "GRAFANA_ORG_ID": "1"
-      }
-    }
-  }
-}
-```
-
-> Note: The `-t stdio` argument is essential here because it overrides the default SSE mode in the Docker image.
-
-**Using VSCode with remote MCP server**
-
-If you're using VSCode and running the MCP server in SSE mode (which is the default when using the Docker image without overriding the transport), make sure your `.vscode/settings.json` includes the following:
-
-```json
-"mcp": {
-  "servers": {
-    "grafana": {
-      "type": "sse",
-      "url": "http://localhost:8000/sse"
-    }
-  }
-}
-```
-
-For HTTPS streamable HTTP mode with server TLS certificates:
-
-```json
-"mcp": {
-  "servers": {
-    "grafana": {
-      "type": "sse",
-      "url": "https://localhost:8443/sse"
-    }
-  }
-}
-```
-
-### Debug Mode
-
-You can enable debug mode for the Grafana transport by adding the `-debug` flag to the command. This will provide detailed logging of HTTP requests and responses between the MCP server and the Grafana API, which can be helpful for troubleshooting.
-
-To use debug mode with the Claude Desktop configuration, update your config as follows:
-
-**If using the binary:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "mcp-grafana",
-      "args": ["-debug"],
-      "env": {
-        "GRAFANA_URL": "http://localhost:3000",  // Or "https://myinstance.grafana.net" for Grafana Cloud
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
-      }
-    }
-  }
-}
-```
-
-**If using Docker:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "docker",
-      "args": [
-        "run",
-        "--rm",
-        "-i",
-        "-e",
-        "GRAFANA_URL",
-        "-e",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN",
-        "grafana/mcp-grafana",
-        "-t",
-        "stdio",
-        "-debug"
-      ],
-      "env": {
-        "GRAFANA_URL": "http://localhost:3000",  // Or "https://myinstance.grafana.net" for Grafana Cloud
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
-      }
-    }
-  }
-}
-```
-
-> Note: As with the standard configuration, the `-t stdio` argument is required to override the default SSE mode in the Docker image.
-
-### TLS Configuration
-
-If your Grafana instance is behind mTLS or requires custom TLS certificates, you can configure the MCP server to use custom certificates. The server supports the following TLS configuration options:
-
-- `--tls-cert-file`: Path to TLS certificate file for client authentication
-- `--tls-key-file`: Path to TLS private key file for client authentication
-- `--tls-ca-file`: Path to TLS CA certificate file for server verification
-- `--tls-skip-verify`: Skip TLS certificate verification (insecure, use only for testing)
-
-**Example with client certificate authentication:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "mcp-grafana",
-      "args": [
-        "--tls-cert-file",
-        "/path/to/client.crt",
-        "--tls-key-file",
-        "/path/to/client.key",
-        "--tls-ca-file",
-        "/path/to/ca.crt"
-      ],
-      "env": {
-        "GRAFANA_URL": "https://secure-grafana.example.com",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
-      }
-    }
-  }
-}
-```
-
-**Example with Docker:**
-
-```json
-{
-  "mcpServers": {
-    "grafana": {
-      "command": "docker",
-      "args": [
-        "run",
-        "--rm",
-        "-i",
-        "-v",
-        "/path/to/certs:/certs:ro",
-        "-e",
-        "GRAFANA_URL",
-        "-e",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN",
-        "grafana/mcp-grafana",
-        "-t",
-        "stdio",
-        "--tls-cert-file",
-        "/certs/client.crt",
-        "--tls-key-file",
-        "/certs/client.key",
-        "--tls-ca-file",
-        "/certs/ca.crt"
-      ],
-      "env": {
-        "GRAFANA_URL": "https://secure-grafana.example.com",
-        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
-      }
-    }
-  }
-}
-```
-
-The TLS configuration is applied to all HTTP clients used by the MCP server, including:
-
-- The main Grafana OpenAPI client
-- Prometheus datasource clients
-- Loki datasource clients
-- Incident management clients
-- Sift investigation clients
-- Alerting clients
-- Asserts clients
-
-**Direct CLI Usage Examples:**
-
-For testing with self-signed certificates:
-
-```bash
-./mcp-grafana --tls-skip-verify -debug
-```
-
-With client certificate authentication:
-
-```bash
-./mcp-grafana \
-  --tls-cert-file /path/to/client.crt \
-  --tls-key-file /path/to/client.key \
-  --tls-ca-file /path/to/ca.crt \
-  -debug
-```
-
-With custom CA certificate only:
-
-```bash
-./mcp-grafana --tls-ca-file /path/to/ca.crt
-```
-
-**Programmatic Usage:**
-
-If you're using this library programmatically, you can also create TLS-enabled context functions:
-
-```go
-// Using struct literals
-tlsConfig := &mcpgrafana.TLSConfig{
-    CertFile: "/path/to/client.crt",
-    KeyFile:  "/path/to/client.key",
-    CAFile:   "/path/to/ca.crt",
-}
-grafanaConfig := mcpgrafana.GrafanaConfig{
-    Debug:     true,
-    TLSConfig: tlsConfig,
-}
-contextFunc := mcpgrafana.ComposedStdioContextFunc(grafanaConfig)
-
-// Or inline
-grafanaConfig := mcpgrafana.GrafanaConfig{
-    Debug: true,
-    TLSConfig: &mcpgrafana.TLSConfig{
-        CertFile: "/path/to/client.crt",
-        KeyFile:  "/path/to/client.key",
-        CAFile:   "/path/to/ca.crt",
-    },
-}
-contextFunc := mcpgrafana.ComposedStdioContextFunc(grafanaConfig)
-```
-
-**URL validation when wiring your own HTTP server:**
-
-When library consumers wire mcp-grafana's context functions into their own `http.Server`, install `ValidateGrafanaURLMiddleware` to reject malformed `X-Grafana-URL` headers with 400 Bad Request (matching the binary's behavior):
-
-```go
-mux.Handle(path, mcpgrafana.ValidateGrafanaURLMiddleware(yourMCPHandler))
-```
-
-When calling `NewGrafanaClient` directly (stdio or programmatic construction), pre-validate untrusted URLs to avoid a reachable panic:
-
-```go
-if err := mcpgrafana.ValidateGrafanaURL(urlFromHeader); err != nil {
-    http.Error(w, err.Error(), http.StatusBadRequest)
-    return
-}
-client := mcpgrafana.NewGrafanaClient(ctx, urlFromHeader, apiKey, nil)
-```
-
-Both patterns share `ValidateGrafanaURL` as the single validator.
-
-### Server TLS Configuration (Streamable HTTP Transport Only)
-
-When using the streamable HTTP transport (`-t streamable-http`), you can configure the MCP server to serve HTTPS instead of HTTP. This is useful when you need to secure the connection between your MCP client and the server itself.
-
-The server supports the following TLS configuration options for the streamable HTTP transport:
-
-- `--server.tls-cert-file`: Path to TLS certificate file for server HTTPS (required for TLS)
-- `--server.tls-key-file`: Path to TLS private key file for server HTTPS (required for TLS)
-
-**Note**: These flags are completely separate from the client TLS flags documented above. The client TLS flags configure how the MCP server connects to Grafana, while these server TLS flags configure how clients connect to the MCP server when using streamable HTTP transport.
-
-**Example with HTTPS streamable HTTP server:**
-
-```bash
-./mcp-grafana \
-  -t streamable-http \
-  --server.tls-cert-file /path/to/server.crt \
-  --server.tls-key-file /path/to/server.key \
-  -addr :8443
-```
-
-This would start the MCP server on HTTPS port 8443. Clients would then connect to `https://localhost:8443/` instead of `http://localhost:8000/`.
-
-**Docker example with server TLS:**
-
-```bash
-docker run --rm -p 8443:8443 \
-  -v /path/to/certs:/certs:ro \
-  -e GRAFANA_URL=http://localhost:3000 \
-  -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your service account token> \
-  grafana/mcp-grafana \
-  -t streamable-http \
-  -addr :8443 \
-  --server.tls-cert-file /certs/server.crt \
-  --server.tls-key-file /certs/server.key
-```
-
-### Health Check Endpoint
-
-When using the SSE (`-t sse`) or streamable HTTP (`-t streamable-http`) transports, the MCP server exposes a health check endpoint at `/healthz`. This endpoint can be used by load balancers, monitoring systems, or orchestration platforms to verify that the server is running and accepting connections.
-
-**Endpoint:** `GET /healthz`
-
-**Response:**
-- Status Code: `200 OK`
-- Body: `ok`
-
-**Example usage:**
-
-```bash
-# For streamable HTTP or SSE transport on default port
-curl http://localhost:8000/healthz
-
-# With custom address
-curl http://localhost:9090/healthz
-```
-
-**Note:** The health check endpoint is only available when using SSE or streamable HTTP transports. It is not available when using the stdio transport (`-t stdio`), as stdio does not expose an HTTP server.
-
-### Observability
-
-The MCP server supports Prometheus metrics, OpenTelemetry distributed tracing, and OpenTelemetry log export, following the [OTel MCP semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/). Tracing and log export are configured via standard `OTEL_*` environment variables and work with any transport.
-
-**Note:** mcp-grafana currently only supports the OTLP/gRPC transport for both traces and logs. `OTEL_EXPORTER_OTLP_PROTOCOL` (and its `_TRACES_PROTOCOL` / `_LOGS_PROTOCOL` variants) are not honored — gRPC is used regardless.
-
-#### Metrics
-
-When using the SSE or streamable HTTP transports, enable Prometheus metrics with the `--metrics` flag:
-
-```bash
-# Metrics served on the main server at /metrics
-./mcp-grafana -t streamable-http --metrics
-
-# Metrics served on a separate address
-./mcp-grafana -t streamable-http --metrics --metrics-address :9090
-```
-
-**Available Metrics:**
-
-| Metric | Type | Description |
-|--------|------|-------------|
-| `mcp_server_operation_duration_seconds` | Histogram | Duration of MCP operations (labels: `mcp_method_name`, `gen_ai_tool_name`, `error_type`, `network_transport`, `mcp_protocol_version`) |
-| `mcp_server_session_duration_seconds` | Histogram | Duration of MCP client sessions (labels: `network_transport`, `mcp_protocol_version`) |
-| `http_server_request_duration_seconds` | Histogram | Duration of HTTP server requests (from otelhttp) |
-
-**Note:** Metrics are only available when using SSE or streamable HTTP transports. They are not available with the stdio transport.
-
-#### Slow-request logging
-
-The `--slow-request-threshold` flag emits a structured log event whenever an MCP request (tool invocation, list, resource read, etc.) exceeds the given duration. It is useful for diagnosing slow queries and tool calls without drowning in the full debug log.
-
-```bash
-# Warn on any request slower than 500ms (works on all transports)
-./mcp-grafana -t streamable-http --slow-request-threshold 500ms
-
-# Same thing on stdio (the feature is transport-agnostic, unlike --metrics)
-./mcp-grafana -t stdio --slow-request-threshold 500ms
-
-# Log at INFO level instead of WARN (useful during investigation)
-./mcp-grafana -t streamable-http --slow-request-threshold 500ms --slow-request-log-level info
-```
-
-The log event carries these structured attributes:
-
-| Attribute | Description |
-|-----------|-------------|
-| `mcp.method` | The MCP method (e.g., `tools/call`, `tools/list`, `resources/read`) |
-| `duration` | Observed request duration |
-| `threshold` | Configured threshold |
-| `tool` | Tool name (only present for `tools/call` methods) |
-| `error` | Error value, when the request failed (best-effort context; content is controlled by upstream error wrapping) |
-| `error.type` | Bounded-cardinality error classification (`_OTHER` for untyped errors) |
-
-Slow-request logging works on all transports (including stdio) and does not require `--metrics`. The default threshold of `0` disables it entirely. Proxied tools flow through `tools/call` and are covered automatically.
-
-#### Tracing
-
-Distributed tracing is configured via standard `OTEL_*` environment variables and works independently of the `--metrics` flag. When `OTEL_EXPORTER_OTLP_ENDPOINT` is set, the server exports traces via OTLP/gRPC:
-
-```bash
-# Send traces to a local Tempo instance
-OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317 \
-OTEL_EXPORTER_OTLP_INSECURE=true \
-./mcp-grafana -t streamable-http
-
-# Send traces to Grafana Cloud with authentication
-OTEL_EXPORTER_OTLP_ENDPOINT=https://tempo-us-central1.grafana.net:443 \
-OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic ..." \
-./mcp-grafana -t streamable-http
-```
-
-Tool call spans follow semconv naming (`tools/call <tool_name>`) and include attributes like `gen_ai.tool.name`, `mcp.method.name`, and `mcp.session.id`. The server also supports W3C trace context propagation from the `_meta` field of tool call requests.
-
-#### Logs
-
-When `OTEL_EXPORTER_OTLP_ENDPOINT` (or the signal-specific `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`) is set — the same trigger that enables tracing — the server also exports structured logs via OTLP/gRPC in addition to the existing plain-text stderr output. The `otelslog` bridge automatically attaches `trace_id` and `span_id` from the active span, so log records correlate with the traces the server already emits.
-
-Stderr logging is unchanged when OTLP logging is enabled; you can continue to rely on container logs or pipe stderr to `/dev/null` if you prefer.
-
-```bash
-# Send both logs and traces to a local OTel collector
-OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317 \
-OTEL_EXPORTER_OTLP_INSECURE=true \
-./mcp-grafana -t streamable-http
-```
-
-The transport is OTLP/gRPC (default port `4317`). Logs can be sent directly to any managed backend that accepts OTLP/gRPC — for example, Grafana Cloud — by pointing `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` (or the generic `OTEL_EXPORTER_OTLP_ENDPOINT`) at the remote gRPC endpoint and supplying auth via `OTEL_EXPORTER_OTLP_LOGS_HEADERS` (or `OTEL_EXPORTER_OTLP_HEADERS`), mirroring the tracing example above. A local OTel collector is **optional** — useful for fan-out, batching, or multi-backend routing, but not required.
-
-The signal-specific variants `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`, `OTEL_EXPORTER_OTLP_LOGS_HEADERS`, `OTEL_EXPORTER_OTLP_LOGS_INSECURE`, `OTEL_EXPORTER_OTLP_LOGS_CERTIFICATE`, `OTEL_EXPORTER_OTLP_LOGS_TIMEOUT`, and `OTEL_EXPORTER_OTLP_LOGS_COMPRESSION` are honored and override their generic `OTEL_EXPORTER_OTLP_*` counterparts — see the [OTel exporter spec](https://opentelemetry.io/docs/specs/otel/protocol/exporter/) for the full list and precedence rules.
-
-If the configured collector is unreachable, log records are buffered in memory (default queue: 2048) and the oldest records are dropped once the queue fills. The process continues without blocking the service. Configure a local OTel collector if you need lossless buffering during outages.
-
-Logs are also exported under the stdio transport, which makes it easy to centralize logs from local `mcp-grafana` instances invoked by IDE clients.
-
-**Docker example with metrics, tracing, and logs:**
-
-```bash
-docker run --rm -p 8000:8000 \
-  -e GRAFANA_URL=http://localhost:3000 \
-  -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your token> \
-  -e OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4317 \
-  -e OTEL_EXPORTER_OTLP_INSECURE=true \
-  grafana/mcp-grafana \
-  -t streamable-http --metrics
-```
-
-## Troubleshooting
-
-### Grafana Version Compatibility
-
-If you encounter the following error when using datasource-related tools:
-
-```
-get datasource by uid : [GET /datasources/uid/{uid}][400] getDataSourceByUidBadRequest {"message":"id is invalid"}
-```
-
-This typically indicates that you are using a Grafana version earlier than 9.0. The `/datasources/uid/{uid}` API endpoint was introduced in Grafana 9.0, and datasource operations will fail on earlier versions.
-
-**Solution:** Upgrade your Grafana instance to version 9.0 or later to resolve this issue.
-
-## Development
-
-Contributions are welcome! Please open an issue or submit a pull request if you have any suggestions or improvements.
-
-This project is written in Go. Install Go following the instructions for your platform.
-
-To run the server locally in STDIO mode (which is the default for local development), use:
-
-```bash
-make run
-```
-
-To run the server locally in SSE mode, use:
-
-```bash
-go run ./cmd/mcp-grafana --transport sse
-```
-
-You can also run the server using the SSE transport inside a custom built Docker image. Just like the published Docker image, this custom image's entrypoint defaults to SSE mode. To build the image, use:
-
-```
-make build-image
-```
-
-And to run the image in SSE mode (the default), use:
-
-```
-docker run -it --rm -p 8000:8000 mcp-grafana:latest
-```
-
-If you need to run it in STDIO mode instead, override the transport setting:
-
-```
-docker run -it --rm mcp-grafana:latest -t stdio
-```
-
-### Testing
-
-There are three types of tests available:
-
-1. Unit Tests (no external dependencies required):
-
-```bash
-make test-unit
-```
-
-You can also run unit tests with:
-
-```bash
-make test
-```
-
-2. Integration Tests (requires docker containers to be up and running):
-
-```bash
-make test-integration
-```
-
-3. Cloud Tests (requires cloud Grafana instance and credentials):
-
-```bash
-make test-cloud
-```
-
-> Note: Cloud tests are automatically configured in CI. For local development, you'll need to set up your own Grafana Cloud instance and credentials.
-
-More comprehensive integration tests will require a Grafana instance to be running locally on port 3000; you can start one with Docker Compose:
-
-```bash
-docker-compose up -d
-```
-
-The integration tests can be run with:
-
-```bash
-make test-all
-```
-
-If you're adding more tools, please add integration tests for them. The existing tests should be a good starting point.
-
-### Linting
-
-To lint the code, run:
-
-```bash
-make lint
-```
-
-This includes a custom linter that checks for unescaped commas in `jsonschema` struct tags. The commas in `description` fields must be escaped with `\\,` to prevent silent truncation. You can run just this linter with:
-
-```bash
-make lint-jsonschema
-```
-
-See the [JSONSchema Linter documentation](https://github.com/grafana/mcp-grafana/blob/HEAD/internal/linter/jsonschema/README.md) for more details.
-
-## License
-
-This project is licensed under the [Apache License, Version 2.0](https://github.com/grafana/mcp-grafana/tree/HEAD/LICENSE).
-
-[mcp]: https://modelcontextprotocol.io/
-[service-account]: https://grafana.com/docs/grafana/latest/administration/service-accounts/#add-a-token-to-a-service-account-in-grafana
+| Tool                                | Category                  | Description                                                                                                                                                   | Required RBAC Permissions                                                                                                                                                                                                                                                                                                                                                                        | Required Scopes                                               |
+| ----------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `list_teams`                        | Admin*                    | List all teams                                                                                                                                                | `teams:read`                                                                                                                                                                                                                                                                                                                                                                                     | `teams:*` or `teams:id:1`                                     |
+| `list_users_by_org`                 | Admin*                    | List users in an organization, with search and pagination                                                                                                     | `org.users:read`                                                                                                                                                                                                                                                                                                                                                                                 | `global.users:*` or `global.users:id:123`                     |
+| `list_all_roles`                    | Admin*                    | List all Grafana roles                                                                                                                                        | `roles:read`                                                                                                                                                                                                                                                                                                                                                                                     | `roles:*`                                                     |
+| `get_role_details`                  | Admin*                    | Get details for a Grafana role                                                                                                                                | `roles:read`                                                                                                                                                                                                                                                                                                                                                                                     | `roles:uid:editor`                                            |
+| `get_role_assignments`              | Admin*                    | List assignments for a role                                                                                                                                   | `roles:read`, `teams.roles:read`, `users.roles:read`                                                                                                                                                                                                                                                                                                                                             | `roles:uid:editor`                                            |
+| `list_user_roles`                   | Admin*                    | List roles for users                                                                                                                                          | `users.roles:read`                                                                                                                                                                                                                                                                                                                                                                               | `global.users:id:123`                                         |
+| `list_team_roles`                   | Admin*                    | List roles for teams                                                                                                                                          | `teams.roles:read`                                                                                                                                                                                                                                                                                                                                                                               | `teams:id:7`                                                  |
+| `get_resource_permissions`          | Admin*                    | List permissions for a resource                                                                                                                               | `dashboards.permissions:read`, `datasources.permissions:read`, `folders.permissions:read`, `serviceaccounts.permissions:read`, `teams.permissions:read`, `users.permissions:read`                                                                                                                                                                                                                | `dashboards:uid:abcd1234`                                     |
+| `get_resource_description`          | Admin*                    | Describe a Grafana resource type                                                                                                                              | `dashboards.permissions:read`, `datasources.permissions:read`, `folders.permissions:read`, `serviceaccounts.permissions:read`, `teams.permissions:read`, `users.permissions:read`                                                                                                                                                                                                                | `dashboards:*`                                                |
+| `user_info`                         | User                      | Current identity, capabilities, and accessible organizations                                                                                                  | None                                                                                                                                                                                                                                                                                                                                                                                             | —                                                             |
+| `search_dashboards`                 | Search                    | Search for dashboards by query, folder UID, folder path, tag, or starred                                                                                      | `dashboards:read`, `folders:read`                                                                                                                                                                                                                                                                                                                                                                | `dashboards:*` or `dashboards:uid:abc123`                     |
+| `search_folders`                    | Search                    | Search for folders by title                                                                                                                                   | `folders:read`                                                                                                                                                                                                                                                                                                                                                                                   | `folders:*` or `folders:uid:xyz789`                           |
+| `get_dashboard_by_uid`              | Dashboard                 | Get a dashboard by uid, optionally a saved version                                                                                                            | `dashboard.grafana.app/dashboards:get`, `dashboards:read`, `dashboards:write`                                                                                                                                                                                                                                                                                                                    | `dashboards:uid:abc123`                                       |
+| `list_dashboard_versions`           | Dashboard                 | List saved versions of a dashboard (version, author, time, message)                                                                                           | `dashboards:read`, `dashboards:write`                                                                                                                                                                                                                                                                                                                                                            | `dashboards:uid:abc123`                                       |
+| `update_dashboard`                  | Dashboard                 | Update or create a new dashboard                                                                                                                              | `dashboard.grafana.app/dashboards:create`, `dashboard.grafana.app/dashboards:get`, `dashboard.grafana.app/dashboards:update`, `dashboards:create`, `dashboards:read`, `dashboards:write`, `folders:read`                                                                                                                                                                                         | `dashboards:*`, `folders:*` or `folders:uid:xyz789`           |
+| `get_dashboard_panel_queries`       | Dashboard                 | Get panel title, queries, datasource UID and type from a dashboard                                                                                            | `dashboard.grafana.app/dashboards:get`, `dashboards:read`, `library.panels:read`                                                                                                                                                                                                                                                                                                                 | `dashboards:uid:abc123`                                       |
+| `run_panel_query`                   | RunPanelQuery*            | Execute one or more dashboard panel queries                                                                                                                   | `dashboard.grafana.app/dashboards:get`, `dashboards:read`, `datasources:query`, `datasources:read`, `library.panels:read`                                                                                                                                                                                                                                                                        | `dashboards:uid:*`, `datasources:uid:*`                       |
+| `get_dashboard_property`            | Dashboard                 | Extract specific parts of a dashboard using JSONPath expressions                                                                                              | `dashboard.grafana.app/dashboards:get`, `dashboards:read`                                                                                                                                                                                                                                                                                                                                        | `dashboards:uid:abc123`                                       |
+| `get_dashboard_summary`             | Dashboard                 | Get a compact summary of a dashboard without full JSON                                                                                                        | `dashboard.grafana.app/dashboards:get`, `dashboards:read`                                                                                                                                                                                                                                                                                                                                        | `dashboards:uid:abc123`                                       |
+| `create_folder`                     | Dashboard                 | Create a folder                                                                                                                                               | `folders:create`, `folders:read`, `folders:write`                                                                                                                                                                                                                                                                                                                                                | `folders:*`                                                   |
+| `list_notebooks`                    | Notebook*                 | List notebooks with title, tags, cell count and URL                                                                                                           | `dashboard.grafana.app/notebooks:list`, `notebooks:read`                                                                                                                                                                                                                                                                                                                                         | `notebooks:*`                                                 |
+| `search_notebooks`                  | Notebook*                 | Search notebooks by title text                                                                                                                                | `dashboard.grafana.app/notebooks:list`, `notebooks:read`                                                                                                                                                                                                                                                                                                                                         | `notebooks:*`                                                 |
+| `get_notebook_by_uid`               | Notebook*                 | Get a notebook resource including its spec                                                                                                                    | `dashboard.grafana.app/notebooks:get`, `notebooks:read`                                                                                                                                                                                                                                                                                                                                          | `notebooks:*`                                                 |
+| `render_notebook_pdf`               | Notebook*                 | Export a notebook as a PDF via Grafana's image renderer                                                                                                       | `dashboard.grafana.app/notebooks:get`, `notebooks:read`                                                                                                                                                                                                                                                                                                                                          | `notebooks:*`                                                 |
+| `create_notebook`                   | Notebook*                 | Create a notebook with Markdown and code cells                                                                                                                | `dashboard.grafana.app/notebooks:create`, `notebooks:create`                                                                                                                                                                                                                                                                                                                                     | `notebooks:*`                                                 |
+| `update_notebook`                   | Notebook*                 | Update a notebook, by replacing its spec or with patch operations, preserving labels and annotations, with optional conflict detection                        | `dashboard.grafana.app/notebooks:get`, `dashboard.grafana.app/notebooks:update`, `notebooks:read`, `notebooks:write`                                                                                                                                                                                                                                                                             | `notebooks:*`                                                 |
+| `delete_notebook`                   | Notebook*                 | Delete a notebook by UID                                                                                                                                      | `dashboard.grafana.app/notebooks:delete`, `notebooks:delete`                                                                                                                                                                                                                                                                                                                                     | `notebooks:*`                                                 |
+| `list_datasources`                  | Datasources               | List datasources                                                                                                                                              | `datasources:read`                                                                                                                                                                                                                                                                                                                                                                               | `datasources:*`                                               |
+| `get_datasource`                    | Datasources               | Get a datasource by UID or name                                                                                                                               | `datasources:read`                                                                                                                                                                                                                                                                                                                                                                               | `datasources:uid:prometheus-uid`                              |
+| `check_datasources_health`          | Datasources               | Check the health of one or more datasources                                                                                                                   | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `create_datasource`                 | Datasources               | Create a datasource                                                                                                                                           | `datasources:create`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                         | `datasources:*`                                               |
+| `update_datasource`                 | Datasources               | Update a datasource                                                                                                                                           | `datasources:read`, `datasources:write`                                                                                                                                                                                                                                                                                                                                                          | `datasources:*` or `datasources:uid:abc123`                   |
+| `get_query_schema`                  | Examples                  | Describe the query object of a datasource                                                                                                                     | `datasources:read`                                                                                                                                                                                                                                                                                                                                                                               | `datasources:*`                                               |
+| `query_datasource`                  | Data source queries       | Return datasource values without opening a chart                                                                                                              | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `query_prometheus`                  | Prometheus                | Query metrics using PromQL without opening a chart                                                                                                            | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `render_grafana_app`                | Rendering                 | Run an enabled query tool and display its result in the interactive Grafana App                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:*` or `datasources:uid:<uid>`                    |
+| `save_chart`                        | Rendering                 | Save a chart of the Grafana App to a dashboard as a new panel                                                                                                 | `dashboard.grafana.app/dashboards:create`, `dashboard.grafana.app/dashboards:get`, `dashboard.grafana.app/dashboards:update`, `dashboard.grafana.app/notebooks:create`, `dashboard.grafana.app/notebooks:get`, `dashboard.grafana.app/notebooks:update`, `dashboards:create`, `dashboards:read`, `dashboards:write`, `datasources:read`, `notebooks:create`, `notebooks:read`, `notebooks:write` | `dashboards:*`, `folders:*` or `folders:uid:xyz789`           |
+| `get_chart_options`                 | Rendering                 | List the options of one chart of the Grafana App                                                                                                              | None                                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `list_prometheus_metric_metadata`   | Prometheus                | List metric metadata                                                                                                                                          | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `list_prometheus_metric_names`      | Prometheus                | List available metric names                                                                                                                                   | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `list_prometheus_label_names`       | Prometheus                | List label names matching a selector                                                                                                                          | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `list_prometheus_label_values`      | Prometheus                | List values for a specific label                                                                                                                              | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `query_prometheus_histogram`        | Prometheus                | Calculate histogram percentile values                                                                                                                         | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:prometheus-uid`                              |
+| `list_incidents`                    | Incident                  | List incidents in Grafana Incident, optionally with their custom field values                                                                                 | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `create_incident`                   | Incident                  | Create an incident in Grafana Incident, optionally setting custom fields                                                                                      | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `add_activity_to_incident`          | Incident                  | Add an activity item to an incident in Grafana Incident                                                                                                       | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `update_incident`                   | Incident                  | Update an incident in Grafana Incident (status, severity, title, or custom fields)                                                                            | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `get_incident`                      | Incident                  | Get a single incident by ID, including its custom fields                                                                                                      | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `list_incident_custom_fields`       | Incident                  | List the custom fields configured for incidents, with their types and select options                                                                          | `plugins.app:access`                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `query_loki_logs`                   | Loki                      | Query and retrieve logs using LogQL (either log or metric queries)                                                                                            | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `list_loki_label_names`             | Loki                      | List all available label names in logs                                                                                                                        | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `list_loki_label_values`            | Loki                      | List values for a specific log label                                                                                                                          | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `query_loki_stats`                  | Loki                      | Get statistics about log streams                                                                                                                              | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `query_loki_patterns`               | Loki                      | Query detected log patterns to identify common structures                                                                                                     | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `analyze_loki_labels`               | Loki                      | Audit a Loki label strategy (live or static) and optionally diagnose query performance                                                                        | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:loki-uid`                                    |
+| `suggest_loki_alloy_label_config`   | Config                    | Generate an Alloy `loki.process` snippet enforcing approved labels                                                                                            | None                                                                                                                                                                                                                                                                                                                                                                                             | N/A                                                           |
+| `query_influxdb`                    | InfluxDB*                 | Query InfluxDB using InfluxQL (v1) or Flux (v2)                                                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:influxdb-uid`                                |
+| `list_sql_databases`                | SQL*                      | List databases, schemas, or catalogs from a SQL datasource                                                                                                    | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_sql_tables`                   | SQL*                      | List tables in a SQL datasource                                                                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `describe_sql_table`                | SQL*                      | Get column schema for a table                                                                                                                                 | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_sql`                         | SQL*                      | Execute SQL queries with macro substitution                                                                                                                   | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_namespaces`        | CloudWatch*               | List available AWS CloudWatch namespaces                                                                                                                      | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_metrics`           | CloudWatch*               | List metrics in a namespace                                                                                                                                   | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_dimensions`        | CloudWatch*               | List dimensions for a metric                                                                                                                                  | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_dimension_values`  | CloudWatch*               | List values for a dimension key                                                                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_cloudwatch`                  | CloudWatch*               | Execute CloudWatch metric queries                                                                                                                             | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_log_groups`        | CloudWatch*               | List CloudWatch log groups                                                                                                                                    | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloudwatch_log_group_fields`  | CloudWatch*               | List fields discovered in a log group                                                                                                                         | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_cloudwatch_logs`             | CloudWatch*               | Execute CloudWatch Logs Insights queries                                                                                                                      | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `search_xray_traces`                | X-Ray*                    | Search X-Ray traces with a filter expression                                                                                                                  | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `get_xray_trace`                    | X-Ray*                    | Get an X-Ray trace as a tree of segments                                                                                                                      | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloud_logging_projects`       | Cloud Logging*            | List GCP projects readable by a Google Cloud Logging datasource                                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloud_logging_buckets`        | Cloud Logging*            | List log buckets in a GCP project                                                                                                                             | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `list_cloud_logging_views`          | Cloud Logging*            | List log views in a log bucket                                                                                                                                | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_cloud_logging`               | Cloud Logging*            | Query logs with the Cloud Logging query language                                                                                                              | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_azure_log_analytics`         | Azure Monitor*            | Query Azure Log Analytics workspaces with KQL                                                                                                                 | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_azure_resource_graph`        | Azure Monitor*            | Query Azure Resource Graph with KQL                                                                                                                           | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_azure_monitor_metrics`       | Azure Monitor*            | Query one metric for one Azure resource through the ARM Metrics endpoint                                                                                      | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:*`                                           |
+| `query_elasticsearch`               | Elasticsearch/OpenSearch* | Query Elasticsearch or OpenSearch using Lucene syntax or Query DSL                                                                                            | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:datasource-uid`                              |
+| `query_quickwit`                    | Quickwit*                 | Query Quickwit using Lucene syntax or Query DSL                                                                                                               | `datasources:query`, `datasources:read`                                                                                                                                                                                                                                                                                                                                                          | `datasources:uid:quickwit-uid`                                |
+| `alerting_rules_read`               | Alerting                  | List and inspect alert rules (list, get, versions)                                                                                                            | `alert.rules.external:read`, `alert.rules:read`, `datasources:read`, `folders:read`                                                                                                                                                                                                                                                                                                              | `folders:*` or `folders:uid:alerts-folder`                    |
+| `alerting_rules_write`              | Alerting                  | Create, update and delete Grafana-managed rules, or explicitly create datasource-managed rules                                                                | `alert.provisioning.provenance:write`, `alert.rules.external:read`, `alert.rules.external:write`, `alert.rules:create`, `alert.rules:delete`, `alert.rules:read`, `alert.rules:write`, `datasources:read`, `folders:read`                                                                                                                                                                        | `folders:*`, or `datasources:uid:<uid>` for external creation |
+| `alerting_manage_routing`           | Alerting                  | Manage notification policies, contact points, and time intervals                                                                                              | `alert.notifications.external:read`, `alert.notifications.receivers:read`, `alert.notifications.routes:read`, `alert.notifications.time-intervals:read`, `alert.notifications:read`, `datasources:query`, `datasources:read`, `notifications.alerting.grafana.app/routingtrees:get`                                                                                                              | Global scope                                                  |
+| `alerting_routing_write`            | Alerting                  | Create Grafana-managed contact points by default, or explicitly create external Alertmanager receivers                                                        | `alert.notifications.external:read`, `alert.notifications.external:write`, `alert.notifications.receivers:create`, `alert.provisioning.provenance:write`, `datasources:read`                                                                                                                                                                                                                     | Global, or `datasources:uid:<uid>` for external creation      |
+| `alerting_silences_read`            | Alerting                  | List and inspect alerting silences and notification groups (list_notification_groups, list, get)                                                              | `alert.instances:read`, `alert.silences:read`                                                                                                                                                                                                                                                                                                                                                    | Global scope                                                  |
+| `alerting_silences_write`           | Alerting                  | Create, update, and expire alerting silences                                                                                                                  | `alert.instances:create`, `alert.instances:read`, `alert.instances:write`, `alert.silences:create`, `alert.silences:read`, `alert.silences:write`                                                                                                                                                                                                                                                | Global scope                                                  |
+| `list_oncall_schedules`             | OnCall                    | List schedules from Grafana OnCall                                                                                                                            | `grafana-irm-app.schedules:read`, `grafana-oncall-app.schedules:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                                      | Plugin-specific scopes                                        |
+| `get_oncall_shift`                  | OnCall                    | Get details for a specific OnCall shift                                                                                                                       | `grafana-irm-app.schedules:read`, `grafana-oncall-app.schedules:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                                      | Plugin-specific scopes                                        |
+| `get_current_oncall_users`          | OnCall                    | Get users currently on-call for a specific schedule                                                                                                           | `grafana-irm-app.schedules:read`, `grafana-irm-app.user-settings:read`, `grafana-oncall-app.schedules:read`, `grafana-oncall-app.user-settings:read`, `plugins.app:access`                                                                                                                                                                                                                       | Plugin-specific scopes                                        |
+| `list_oncall_teams`                 | OnCall                    | List teams from Grafana OnCall                                                                                                                                | `grafana-irm-app.user-settings:read`, `grafana-oncall-app.user-settings:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                              | Plugin-specific scopes                                        |
+| `list_oncall_users`                 | OnCall                    | List users from Grafana OnCall                                                                                                                                | `grafana-irm-app.user-settings:read`, `grafana-oncall-app.user-settings:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                              | Plugin-specific scopes                                        |
+| `list_alert_groups`                 | OnCall                    | List alert groups from Grafana OnCall with filtering options                                                                                                  | `grafana-irm-app.alert-groups:read`, `grafana-oncall-app.alert-groups:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                                | Plugin-specific scopes                                        |
+| `get_alert_group`                   | OnCall                    | Get a specific alert group from Grafana OnCall by its ID                                                                                                      | `grafana-irm-app.alert-groups:read`, `grafana-oncall-app.alert-groups:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                                | Plugin-specific scopes                                        |
+| `list_oncall_escalation_chains`     | OnCall                    | List escalation chains from Grafana OnCall, or one chain with its ordered escalation policies                                                                 | `grafana-irm-app.escalation-chains:read`, `grafana-oncall-app.escalation-chains:read`, `plugins.app:access`                                                                                                                                                                                                                                                                                      | Plugin-specific scopes                                        |
+| `list_oncall_integrations`          | OnCall                    | List integrations from Grafana OnCall, or one integration with its routes                                                                                     | `grafana-irm-app.escalation-chains:read`, `grafana-irm-app.integrations:read`, `grafana-oncall-app.escalation-chains:read`, `grafana-oncall-app.integrations:read`, `plugins.app:access`                                                                                                                                                                            
+
+[TRUNCATED — view full content on GitHub]

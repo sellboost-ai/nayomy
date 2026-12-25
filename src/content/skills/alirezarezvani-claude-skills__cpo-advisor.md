@@ -1,16 +1,16 @@
 ---
 name: "cpo-advisor"
-description_en: "Product leadership for scaling companies. Product vision, portfolio strategy, product-market fit, and product org design. Use when setting product vision, managing a product portfolio, measuring PMF, designing product teams, prioritizing at the portfolio level, reporting to the board on product, or when user mentions CPO, product strategy, product-market fit, product organization, portfolio priori"
+description_en: "Product leadership: PMF measurement, product vision, portfolio investment, product org design, board product reporting. Use whenever the user asks if they have PMF or how to split investment across products."
 description_tr: "Ölçeklenme aşamasındaki şirketler için ürün liderliği. Ürün vizyonu, portföy stratejisi, product-market fit ve ürün organizasyonu tasarımı konularında yardım sağlar. Ürün vizyonu belirlerken, ürün portföyü yönetirken, PMF ölçerken, ürün takımları tasarlarken veya board'a ürün raporu sunacağınız durumlarda kullanılabilir."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cpo-advisor/SKILL.md"
-path: ".gemini/skills/cpo-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cpo-advisor/SKILL.md"
+path: "c-level-advisor/skills/cpo-advisor/SKILL.md"
 is_collection: false
 body_length: 8325
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

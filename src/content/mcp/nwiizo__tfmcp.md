@@ -1,12 +1,12 @@
 ---
-name: "nwiizo/tfmcp"
+name: "tfmcp"
 description: "A Terraform MCP server allowing AI assistants to manage and operate Terraform environments, enabling reading configurations, analyzing plans, applying configurations, and managing Terraform state."
 description_tr: "Terraform MCP sunucusu, yapay zeka asistanlarına Terraform ortamlarını yönetmek için güç vererek konfigürasyonları okumak, planları analiz etmek, konfigürasyonları uygulamak ve Terraform state'ini yönetmek imkanı tanır."
 category: "Cloud Platforms"
 repo: "nwiizo/tfmcp"
-stars: 369
+stars: 371
 url: "https://github.com/nwiizo/tfmcp"
-body_length: 15842
+body_length: 30072
 license: "MIT"
 language: "Rust"
 homepage: "https://crates.io/crates/tfmcp"
@@ -443,13 +443,16 @@ body_tr: |-
 
 *⚠️  This project includes production-ready security features but is still under active development. While the security system provides robust protection, please review all operations carefully in production environments. ⚠️*
 
-tfmcp is a command-line tool that helps you interact with Terraform via the Model Context Protocol (MCP). It allows LLMs to manage and operate your Terraform environments, including:
+tfmcp runs local Terraform workflows through the Model Context Protocol (MCP).
+It helps AI assistants inspect a project, prepare execution, review a saved plan,
+apply that same plan, and check the result. Registry and HCP/TFE tools support
+these local workflows.
 
 ## 🎮 Demo
 
 See tfmcp in action with Claude Desktop:
 
-![tfmcp Demo with Claude Desktop](https://raw.githubusercontent.com/nwiizo/tfmcp/HEAD/.github/images/tfmcp-demo.gif)
+![tfmcp Demo with Claude Desktop](https://raw.githubusercontent.com/nwiizo/tfmcp/main/.github/images/tfmcp-demo.gif)
 
 - Reading Terraform configuration files
 - Analyzing Terraform plan outputs
@@ -457,61 +460,39 @@ See tfmcp in action with Claude Desktop:
 - Managing Terraform state
 - Creating and modifying Terraform configurations
 
-## 🎉 Latest Release
+## 🎉 Current Release
 
-The latest version of tfmcp (v0.1.9) is now available on Crates.io! You can easily install it using Cargo:
+tfmcp v0.3.0 is the current release:
 
 ```bash
-cargo install tfmcp
+cargo install tfmcp --version 0.3.0
 ```
 
-### 🆕 What's New in v0.1.9
-- **📊 Plan Analysis**: Structured plan analysis with risk scoring and recommendations
-- **🔍 State Analysis**: Deep state inspection with drift detection
-- **📁 Workspace Management**: Full terraform workspace support (list, show, new, select, delete)
-- **📥 Import Helper**: Guided resource import with config generation
-- **✨ Code Formatting**: terraform fmt integration
-- **🔗 Dependency Graph**: terraform graph visualization with DOT output
-- **📤 Output Management**: terraform output access
-- **🏷️ Taint/Untaint**: Resource taint management (with deprecation notices for 1.5+)
-- **🔄 State Refresh**: Explicit state refresh operations
-- **📦 Provider Info**: Detailed provider information with lock file parsing
-- **🦀 Rust Edition 2024**: Migrated to Rust Edition 2024 (requires Rust 1.85.0+)
+### What changed in v0.3.0
+
+Preview MCP tools with `tfmcp mcp --toolsets default --list-tools`. Check the
+selected names before connecting a client. Misspelled names now stop startup.
+The build uses Rust 1.100.1 and RMCP 3.16.0. Cache hints are verified for
+clients that negotiate the 2026-07-28 protocol.
+
+### What's new in v0.2.4
+
+- Reviewed destroy plans with the same saved-plan and permission checks as apply
+- Saved-plan listing and disposal to reclaim the 64-plan capacity
+- Retained apply results, failed/unknown outcomes, and recovery guidance
+- Sensitive output redaction for both full and named output queries
+- RMCP 3.5.0, updated dependencies and images, with the Rust 1.88 MSRV retained
 
 ## Features
 
-- 🚀 **Terraform Integration**
-  Deeply integrates with the Terraform CLI to analyze and execute operations.
-
-- 📄 **MCP Server Capabilities**
-  Runs as a Model Context Protocol server, allowing AI assistants to access and manage Terraform.
-
-- 🔬 **Module Health Analysis**
-  Whitebox approach to Infrastructure as Code with cohesion/coupling analysis, health scoring, and refactoring suggestions based on software engineering principles.
-
-- 📊 **Resource Dependency Graph**
-  Visualize resource relationships including explicit depends_on and implicit reference dependencies.
-
-- 📦 **Module Registry Integration**
-  Search and explore Terraform modules from the registry, get module details and versions.
-
-- 🔐 **Enterprise Security**
-  Production-ready security controls with configurable policies, audit logging, and access restrictions.
-
-- 📊 **Advanced Analysis**
-  Detailed Terraform configuration analysis with best practice recommendations and security checks.
-
-- 📋 **Guideline Compliance** (v0.1.8)
-  Future Architect Terraform guidelines integration with compliance scoring, secret detection, and variable quality checks.
-
-- ⚡️ **Blazing Fast**
-  High-speed processing powered by the Rust ecosystem with optimized parsing and caching.
-
-- 🛠️ **Automatic Setup**
-  Automatically creates sample Terraform projects when needed, ensuring smooth operation even for new users.
-
-- 🐳 **Docker Support**
-  Run tfmcp in a containerized environment with all dependencies pre-installed.
+| Area | Capabilities |
+| --- | --- |
+| Local Terraform | Validate, format, plan/apply workflows, import guidance, outputs, providers, dependency graphs, refresh-only flows, and guarded state operations |
+| Repository intelligence | Entrypoint/project detection, configuration analysis, quality checks, security checks, module health, plan review, and drift/state-safety inspection |
+| Registry | Public/private provider, module, and policy lookup with HashiCorp-compatible aliases |
+| HCP Terraform / TFE | Organizations, projects, workspaces, runs, plans, applies, variables, policy sets, variable sets, tags, stacks, and gated operations |
+| MCP deployment | stdio and Streamable HTTP, MCP 2026-07-28 discovery, structured tool results, cache hints, toolsets, resources, health/metrics, sessions, Host/Origin validation, rate limits, TLS wiring, and audit logging |
+| Packaging | Cargo, Docker/OCI metadata, MCP Registry metadata, Rust Edition 2024 |
 
 ## Installation
 
@@ -545,9 +526,9 @@ docker run -it tfmcp
 
 ## Requirements
 
-- Rust (edition 2021)
-- Terraform CLI installed and available in PATH
-- Claude Desktop (for AI assistant integration)
+- Rust 1.88.0+ (Rust Edition 2024)
+- Terraform CLI 1.17.3 installed and available in `PATH`
+- An MCP-compatible AI client (for example, Claude Desktop or Codex)
 - Docker (optional, for containerized deployment)
 
 ## Usage
@@ -645,22 +626,106 @@ If you're using Docker with Claude Desktop, you can set up the configuration lik
 
 5. tfmcp will automatically create a sample Terraform project in `~/terraform` if one doesn't exist, ensuring Claude can start working with Terraform right away. The sample project is based on the examples included in the `example/demo` directory of this repository.
 
+## Local plan/apply workflow
+
+To check which tools a client would see, run the development build offline.
+The preview prints one name per line and exits before it opens a transport
+or reads project credentials.
+
+```sh
+tfmcp mcp --toolsets default --list-tools
+tfmcp mcp --tools inspect_terraform_project,validate_terraform --list-tools
+```
+
+`--tools` overrides the category selection. A misspelling stops the command
+with exit code 2. A listed operation still needs its normal permissions.
+
+Start with `tfmcp --dir /path/to/project mcp --toolsets terraform`.
+The default toolset supports preparation and plan review; the `terraform`
+toolset also exposes initialization and gated local writes.
+
+1. Call `prepare_terraform_change` to inspect the selected directory, Terraform
+   version, workspace, backend, configuration validity, and state readability.
+   `ready` means the inspected prerequisites passed; input variables and provider
+   credentials are checked by the actual plan. Initialize with `init_terraform`
+   when required, then repeat preparation.
+2. Call `get_terraform_plan` with `{}` or, for example,
+   `{"var_files":["environment.tfvars"]}`. The result includes a `plan_id`,
+   `target`, `created_at`, `has_changes`, and a redacted Terraform JSON `plan` string.
+   Use `replace` for resource replacement addresses or `refresh_only:true` to
+   preview drift without modifying state.
+3. Pass the returned `plan_id` to `analyze_plan`, `review_terraform_plan`, and
+   `summarize_plan_for_pr`. These calls reuse the saved result. Omitting the ID
+   creates a new plan. A review decision is advisory and does not authorize apply.
+4. After reviewing and approving the change, call `apply_terraform` with
+   `{"plan_id":"<returned ID>","auto_approve":true}`. Both
+   `TFMCP_ALLOW_DANGEROUS_OPS=true` and `TFMCP_ALLOW_AUTO_APPROVE=true` must already
+   be configured on the server. The saved plan determines the applied changes,
+   including when configuration files have subsequently been edited.
+5. Check `success`, `status`, `exit_code`, `diagnostics`, `state_verified`, and
+   `recovery.next_steps` in the apply result. Retrieve the plan's final status and
+   retained `apply_result` with
+   `get_terraform_plan({"plan_id":"<returned ID>"})`. After failure or timeout,
+   inspect state and create a new plan; the attempted ID cannot be applied again.
+
+**Migration from v0.2.2:** `apply_terraform` requires `plan_id`; calls that only
+provide `auto_approve` now return an explanatory error. Approval happens in the
+client before the call, because Terraform receives no interactive input.
+
+For a reviewed teardown, create a plan with `get_terraform_plan({"destroy":true})`,
+review its `plan_id`, then call `destroy_terraform` with that ID and
+`auto_approve:true`. The server must also have `TFMCP_DELETE_ENABLED=true`, in
+addition to both apply permissions. Passing a destroy plan to `apply_terraform`
+enforces the same permissions. `destroy` cannot be combined with `refresh_only`
+or `replace`. **Migration from v0.2.3:** `destroy_terraform` now requires a saved
+destroy plan; it no longer creates an unreviewed plan or waits for a prompt.
+
+Use `list_terraform_plans` to find retained IDs and their targets and statuses.
+Use `discard_terraform_plan({"plan_id":"<ID>"})` to delete an unneeded plan's
+temporary files and free capacity. Discard does not change infrastructure,
+cancel an operation, or roll back an apply; inspect failed or unknown outcomes
+before removing their records. These tools are available in the default and
+Terraform toolsets.
+
+Saved plans use private temporary directories and are bound to the project,
+workspace, initialized backend metadata, Terraform version, and provider
+lockfile. Plan IDs remain valid only for the current server process, with a
+maximum of 64 retained plans. Normal server shutdown removes the temporary
+files. `failed` means Terraform returned a nonzero exit code and may have applied
+some changes. `outcome_unknown` means no definitive exit result was obtained,
+including timeout or cancellation. Both prevent reapplying the same plan and
+include recovery guidance: confirm operations have stopped, inspect the recorded
+target and actual resources, resolve the cause, then generate and review a new
+plan. No rollback or automatic retry is performed. `apply_result` is null when a
+request was cancelled before a result could be retained. State verification checks
+resource addresses, not all attribute values or output values.
+Status retrieval waits for an ongoing operation
+to finish; live progress and restart recovery are not provided in this release.
+
 ## MCP Tools
 
-tfmcp provides 31 MCP tools for AI assistants:
+tfmcp provides the following MCP tools for AI assistants:
 
 ### Core Terraform Operations
 | Tool | Description |
 |------|-------------|
 | `init_terraform` | Initialize Terraform working directory |
-| `get_terraform_plan` | Generate and show execution plan |
+| `get_terraform_plan` | Generate a saved plan, or retrieve its redacted result and status by plan ID |
+| `list_terraform_plans` | List saved plan IDs, targets, statuses, and destroy flags |
+| `discard_terraform_plan` | Remove an unneeded saved plan and free retention capacity |
 | `analyze_plan` | **NEW** Analyze plan with risk scoring and recommendations |
-| `apply_terraform` | Apply Terraform configuration |
-| `destroy_terraform` | Destroy Terraform-managed infrastructure |
+| `apply_terraform` | Apply the reviewed saved plan ID and verify state resource addresses |
+| `destroy_terraform` | Apply a reviewed saved destroy plan with explicit deletion permissions |
 | `validate_terraform` | Validate configuration syntax |
 | `validate_terraform_detailed` | Detailed validation with guidelines |
 | `get_terraform_state` | Show current state |
 | `analyze_state` | **NEW** Analyze state with drift detection |
+| `review_terraform_plan` | Review plan risk, blockers, destructive changes, and recommendations |
+| `summarize_plan_for_pr` | Generate markdown plan summary for PR comments |
+| `run_terraform_quality_checks` | Run CI-friendly validation, module health, guideline, and lockfile checks |
+| `inspect_state_safety` | Inspect state readability, drift risk, lockfile status, and blockers |
+| `detect_drift_candidates` | Detect drift candidates from readable state without modifying infrastructure |
+| `prepare_terraform_change` | Generate blockers, warnings, and a recommended change sequence |
 | `list_terraform_resources` | List all managed resources |
 | `set_terraform_directory` | Change active project directory |
 
@@ -677,13 +742,16 @@ tfmcp provides 31 MCP tools for AI assistants:
 |------|-------------|
 | `terraform_fmt` | **NEW** Format code |
 | `terraform_graph` | **NEW** Generate dependency graph |
-| `terraform_output` | **NEW** Get output values |
+| `terraform_output` | Get output values with sensitive values redacted, including named queries |
 | `terraform_providers` | **NEW** Get provider info with lock file |
+| `check_provider_lockfile` | Check `.terraform.lock.hcl` for reproducible provider selections |
 
 ### Analysis & Security
 | Tool | Description |
 |------|-------------|
 | `analyze_terraform` | Analyze configuration |
+| `inspect_terraform_project` | Inspect local Terraform directories, modules, and likely entrypoints |
+| `detect_terraform_entrypoints` | Detect likely root module entrypoints |
 | `analyze_module_health` | Module health with cohesion/coupling metrics |
 | `get_resource_dependency_graph` | Resource dependencies visualization |
 | `suggest_module_refactoring` | Refactoring suggestions |
@@ -692,13 +760,71 @@ tfmcp provides 31 MCP tools for AI assistants:
 ### Registry
 | Tool | Description |
 |------|-------------|
+| `search_providers` | Search providers (HashiCorp-compatible alias) |
 | `search_terraform_providers` | Search providers |
+| `get_provider_details` | Provider details (HashiCorp-compatible alias) |
 | `get_provider_info` | Provider details |
 | `get_provider_docs` | Provider documentation |
+| `get_provider_capabilities` | Provider resources, data sources, functions, and guides |
+| `search_modules` | Search modules (HashiCorp-compatible alias) |
 | `search_terraform_modules` | Search modules |
 | `get_module_details` | Module details |
 | `get_latest_module_version` | Latest module version |
 | `get_latest_provider_version` | Latest provider version |
+| `search_policies` | Search Sentinel/OPA policy libraries |
+| `get_policy_details` | Policy library details |
+
+### HCP Terraform / Terraform Enterprise (Read-only)
+| Tool | Description |
+|------|-------------|
+| `get_token_permissions` | Inspect configured token account details without exposing the token |
+| `list_terraform_orgs` | List visible organizations |
+| `list_terraform_projects` | List projects in an organization |
+| `list_workspaces` | List workspaces in an organization |
+| `get_workspace_details` | Get workspace details by ID or organization/name |
+| `list_runs` | List workspace runs |
+| `get_run_details` | Get run details |
+| `get_plan_details` | Get plan details |
+| `get_plan_logs` | Get plan logs |
+| `get_plan_json_output` | Get Terraform JSON plan output |
+| `get_apply_details` | Get apply details |
+| `get_apply_logs` | Get apply logs |
+| `get_workspace_policy_sets` | Get policy sets attached to a workspace |
+| `list_workspace_variables` | List workspace variables |
+| `list_variable_sets` | List organization variable sets |
+| `read_workspace_tags` | Read workspace tags |
+| `list_stacks` | List Terraform stacks |
+| `get_stack_details` | Get Terraform stack details |
+| `search_private_modules` | Search private registry modules |
+| `get_private_module_details` | Get private registry module details |
+| `search_private_providers` | Search private registry providers |
+| `get_private_provider_details` | Get private registry provider details |
+
+### HCP Terraform / Terraform Enterprise (Gated Operations)
+| Tool | Description |
+|------|-------------|
+| `create_workspace` | Create a workspace when `ENABLE_TF_OPERATIONS=true` |
+| `update_workspace` | Update workspace settings when `ENABLE_TF_OPERATIONS=true` |
+| `delete_workspace_safely` | Use the safe-delete workspace action when `ENABLE_TF_OPERATIONS=true` |
+| `create_run` | Queue a run when `ENABLE_TF_OPERATIONS=true` |
+| `action_run` | Apply, discard, cancel, force-cancel, or force-execute a run when `ENABLE_TF_OPERATIONS=true` |
+| `create_workspace_variable` | Create a workspace variable when `ENABLE_TF_OPERATIONS=true` |
+| `update_workspace_variable` | Update a workspace variable when `ENABLE_TF_OPERATIONS=true` |
+| `attach_policy_set_to_workspace` | Attach a policy set to a workspace when `ENABLE_TF_OPERATIONS=true` |
+| `create_variable_set` | Create a variable set when `ENABLE_TF_OPERATIONS=true` |
+| `create_variable_in_variable_set` | Create a variable in a variable set when `ENABLE_TF_OPERATIONS=true` |
+| `delete_variable_in_variable_set` | Delete a variable from a variable set when `ENABLE_TF_OPERATIONS=true` |
+| `attach_variable_set_to_workspaces` | Attach a variable set to workspaces when `ENABLE_TF_OPERATIONS=true` |
+| `detach_variable_set_from_workspaces` | Detach a variable set from workspaces when `ENABLE_TF_OPERATIONS=true` |
+| `create_workspace_tags` | Create or attach workspace tags when `ENABLE_TF_OPERATIONS=true` |
+
+### MCP Resources
+| URI | Description |
+|-----|-------------|
+| `terraform://style-guide` / `/terraform/style-guide` | Terraform style guide |
+| `terraform://module-development` / `/terraform/module-development` | Terraform module development guide |
+| `terraform://best-practices` | tfmcp security and operational best practices |
+| `/terraform/providers/{namespace}/name/{name}/version/{version}` | HashiCorp-compatible provider documentation template |
 
 ## Logs and Troubleshooting
 
@@ -711,7 +837,7 @@ Common issues and solutions:
 
 - **Claude can't connect to the server**: Make sure the path to the tfmcp executable is correct in your configuration
 - **Terraform project issues**: tfmcp automatically creates a sample Terraform project if none is found
-- **Method not found errors**: MCP protocol support includes resources/list and prompts/list methods
+- **Method not found errors**: tfmcp advertises and implements tools/list, resources/list, resources/templates/list, and resources/read
 - **Docker issues**: If using Docker, ensure your container has proper volume mounts and permissions
 
 ## Environment Variables
@@ -720,14 +846,64 @@ Common issues and solutions:
 - `TERRAFORM_DIR`: Set this to specify a custom Terraform project directory. If not set, tfmcp will use the directory provided by command line arguments, configuration files, or fall back to `~/terraform`. You can also change the project directory at runtime using the `set_terraform_directory` tool.
 - `TFMCP_LOG_LEVEL`: Set to `debug`, `info`, `warn`, or `error` to control logging verbosity.
 - `TFMCP_DEMO_MODE`: Set to `true` to enable demo mode with additional safety features.
+- `TFMCP_COMMAND_TIMEOUT_SECONDS`: Positive timeout in seconds for init, plan, saved-plan apply, validation, and execution preparation (default: `900`). Timed-out writes may have partially completed; inspect state before retrying.
 
 ### Security Configuration
+- `ENABLE_TF_OPERATIONS`: Set to `true` to enable gated HCP Terraform / Terraform Enterprise write tools (default: `false`)
 - `TFMCP_ALLOW_DANGEROUS_OPS`: Set to `true` to enable apply/destroy operations (default: `false`)
+- `TFMCP_DELETE_ENABLED`: Set to `true` to apply saved destroy plans; both apply permissions are also required (default: `false`)
 - `TFMCP_ALLOW_AUTO_APPROVE`: Set to `true` to enable auto-approve for dangerous operations (default: `false`)
 - `TFMCP_MAX_RESOURCES`: Set maximum number of resources that can be managed (default: 50)
 - `TFMCP_AUDIT_ENABLED`: Set to `false` to disable audit logging (default: `true`)
 - `TFMCP_AUDIT_LOG_FILE`: Custom path for audit log file (default: `~/.tfmcp/audit.log`)
 - `TFMCP_AUDIT_LOG_SENSITIVE`: Set to `true` to include sensitive information in audit logs (default: `false`)
+
+### HCP Terraform / Terraform Enterprise
+- `TFE_ADDRESS`: HCP Terraform or Terraform Enterprise base URL (default: `https://app.terraform.io`)
+- `TFE_TOKEN`: API token for HCP Terraform / Terraform Enterprise tools
+- `TFE_SKIP_TLS_VERIFY`: Set to `true` only for trusted private TFE installations with custom TLS
+- `TFE_MAX_RESPONSE_BYTES`: Maximum HCP/TFE response bytes returned to MCP clients before truncation (default: `65536`)
+
+HCP/TFE write tools are disabled by default and fail closed unless
+`ENABLE_TF_OPERATIONS=true` is set. The `default` toolset keeps write tools
+hidden; use `--toolsets operations` or `--toolsets all` to expose them.
+
+### MCP Transport
+- `TRANSPORT_MODE`: MCP transport mode. Use `stdio` (default) for local desktop clients or `streamable-http` for remote/CI clients.
+- `TRANSPORT_HOST`: HTTP bind host for streamable HTTP mode (default: `127.0.0.1`).
+- `TRANSPORT_PORT`: HTTP bind port for streamable HTTP mode (default: `8080`).
+- `MCP_ENDPOINT`: Streamable HTTP MCP endpoint path (default: `/mcp`).
+- `MCP_HEALTH_ENDPOINT`: Health endpoint path (default: `/health`).
+- `MCP_METRICS_ENDPOINT`: OTel-compatible JSON metrics snapshot endpoint path (default: `/metrics`).
+- `MCP_SESSION_MODE`: `stateful` for normal MCP clients or `stateless` for CI-style JSON responses (default: `stateful`). Applies only to clients negotiating a protocol version before `2026-07-28`; that spec removed sessions, so those requests are always served statelessly.
+- `MCP_HEARTBEAT_INTERVAL`: Streamable HTTP SSE keep-alive interval in seconds. Set to `0` to disable (default: `15`).
+- `MCP_CORS_MODE`: Response CORS policy: `strict`, `development`, or `disabled` (default: `strict`). MCP request Origin validation remains enabled in all modes.
+- `MCP_ALLOWED_ORIGINS`: Comma-separated allowed browser origins. Loopback origins are used by default.
+- `MCP_ALLOWED_HOSTS`: Comma-separated HTTP `Host` / authority values accepted by Streamable HTTP. When unset, rmcp's loopback-only defaults apply.
+- `MCP_ORGANIZATION_ALLOWLIST`: Comma-separated HCP/TFE organization names that remote requests may access.
+- `MCP_RATE_LIMIT_GLOBAL`: Maximum HTTP requests per minute across the server (`0` or unset disables).
+- `MCP_RATE_LIMIT_SESSION`: Maximum HTTP requests per minute per `Mcp-Session-Id` (`0` or unset disables). Clients negotiating `2026-07-28` send no session header, so only `MCP_RATE_LIMIT_GLOBAL` bounds them.
+- `MCP_TLS_CERT_FILE`: PEM certificate file for HTTPS Streamable HTTP.
+- `MCP_TLS_KEY_FILE`: PEM private key file for HTTPS Streamable HTTP.
+
+HCP/TFE credentials and addresses are server configuration. tfmcp intentionally
+does not accept request-scoped `TFE_TOKEN`, `Authorization`, or `TFE_ADDRESS`
+overrides for downstream passthrough. When an organization allowlist is active,
+account-wide and ID-only HCP/TFE requests fail closed because their owning
+organization cannot be verified locally.
+
+Example streamable HTTP launch:
+
+```bash
+TRANSPORT_MODE=streamable-http \
+TRANSPORT_HOST=127.0.0.1 \
+TRANSPORT_PORT=8080 \
+tfmcp mcp --toolsets default
+```
+
+The MCP endpoint is `http://127.0.0.1:8080/mcp`, the health endpoint is
+`http://127.0.0.1:8080/health`, and the metrics endpoint is
+`http://127.0.0.1:8080/metrics`.
 
 ## Security Considerations
 
@@ -764,54 +940,80 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Run quality checks before committing:
+3. Enable the repository-managed fast pre-commit checks once per clone:
    ```bash
-   cargo fmt --all
-   cargo clippy --all-targets --all-features
-   cargo test --all-features
+   git config core.hooksPath .githooks
    ```
-4. Commit your changes (`git commit -m 'Add some amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+4. Run the full correctness checks before pushing:
+   ```bash
+   cargo fmt --all -- --check
+   cargo clippy --all-targets --all-features -- -D warnings
+   cargo test --locked --all-targets --all-features
+   ```
+5. Commit your changes (`git commit -m 'Add some amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+The pre-commit hook always checks staged whitespace and conditionally runs
+`cargo fmt`, `actionlint`, Registry metadata validation, module coupling, and
+duplicate-code checks for affected files. The optional architecture tools are
+still mandatory in `Release.sh`; install `cargo-coupling` and `similarity-rs`
+to run the same fast feedback while developing.
 
 ### Release Process
 
-Releases are done manually (automated CI release is disabled):
+Releases are done manually after the local release gate passes:
 
-1. Update version in `Cargo.toml`
-2. Create GitHub release: `gh release create v0.1.x --title "v0.1.x - Title" --notes "Release notes"`
-3. Publish to crates.io: `cargo publish`
+1. Confirm `Cargo.toml`, `Cargo.lock`, `server.json`, `Dockerfile`, README, and `CHANGELOG.md` use the target version.
+2. Run the local release gate: `./Release.sh v0.3.0`.
+3. Review `CHANGELOG.md` and the generated package.
+4. Commit and push `main`, then confirm CI passed for that exact commit.
+5. From the clean commit, publish with `./Release.sh v0.3.0 --publish`.
 
 ## Roadmap
 
 Here are some planned improvements and future features for tfmcp:
 
+For the consolidated v0.2.1 scope and future work, see
+[docs/releases/v0.2-roadmap.md](https://github.com/nwiizo/tfmcp/blob/HEAD/docs/releases/v0.2-roadmap.md). Release changes
+are recorded in [CHANGELOG.md](https://github.com/nwiizo/tfmcp/blob/HEAD/CHANGELOG.md).
+
+The [local development requirements](https://github.com/nwiizo/tfmcp/blob/HEAD/.claude/docs/local-development-requirements.md)
+compare the current implementation with Terraform documentation and the local
+Terraform in Depth / Terraform at Scale source material, with prioritized jobs
+and acceptance criteria for future work.
+
+For a hands-on check with a real local Web app, see the
+[local application example](https://github.com/nwiizo/tfmcp/blob/HEAD/example/local-app/README.md). It verifies saved-plan
+deployment, HTTP responses, actual Terraform arguments, audit records, and
+teardown, and retains the report and logs.
+
 ### Completed
-- [x] **Basic Terraform Integration**  
+- [x] **Basic Terraform Integration**
   Core integration with Terraform CLI for analyzing and executing operations.
 
-- [x] **MCP Server Implementation**  
+- [x] **MCP Server Implementation**
   Initial implementation of the Model Context Protocol server for AI assistants.
 
-- [x] **Automatic Project Creation**  
+- [x] **Automatic Project Creation**
   Added functionality to automatically create sample Terraform projects when needed.
 
-- [x] **Claude Desktop Integration**  
+- [x] **Claude Desktop Integration**
   Support for seamless integration with Claude Desktop.
 
-- [x] **Core MCP Methods**  
-  Implementation of essential MCP methods including resources/list and prompts/list.
+- [x] **Core MCP Methods**
+  Implementation of essential MCP methods including tools/list, resources/list, resources/templates/list, and resources/read.
 
-- [x] **Error Handling Improvements**  
+- [x] **Error Handling Improvements**
   Better error handling and recovery mechanisms for robust operation.
 
-- [x] **Dynamic Project Directory Switching**  
+- [x] **Dynamic Project Directory Switching**
   Added ability to change the active Terraform project directory without restarting the service.
 
-- [x] **Crates.io Publication**  
+- [x] **Crates.io Publication**
   Published the package to Crates.io for easy installation via Cargo.
-  
-- [x] **Docker Support**  
+
+- [x] **Docker Support**
   Added containerization support for easier deployment and cross-platform compatibility.
 
 - [x] **Security Enhancements**
@@ -843,19 +1045,19 @@ Here are some planned improvements and future features for tfmcp:
 - [ ] **Expanded MCP Protocol Support**
   Implement additional MCP methods and capabilities for richer integration with AI assistants.
 
-- [ ] **Performance Optimization**  
+- [ ] **Performance Optimization**
   Optimize resource usage and response times for large Terraform projects.
 
-- [ ] **Cost Estimation**  
+- [ ] **Cost Estimation**
   Integrate with cloud provider pricing APIs to provide cost estimates for Terraform plans.
 
-- [ ] **Interactive TUI**  
+- [ ] **Interactive TUI**
   Develop a terminal-based user interface for easier local usage and debugging.
 
-- [ ] **Integration with Other AI Platforms**  
+- [ ] **Integration with Other AI Platforms**
   Extend beyond Claude to support other AI assistants and platforms.
 
-- [ ] **Plugin System**  
+- [ ] **Plugin System**
   Develop a plugin architecture to allow extensions of core functionality.
 
 ## License

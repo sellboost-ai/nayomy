@@ -4,7 +4,7 @@ description: "MCP for semantic code search & navigation that reduces token waste
 description_tr: "Semantik kod arama ve navigasyonu sağlayan, token kullanımını azaltan MCP"
 category: "Developer Tools"
 repo: "st3v3nmw/sourcerer-mcp"
-stars: 116
+stars: 121
 url: "https://github.com/st3v3nmw/sourcerer-mcp"
 body_length: 3144
 license: "MIT"

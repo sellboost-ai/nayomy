@@ -1,10 +1,10 @@
 ---
-name: "deadletterq/mcp-opennutrition"
+name: "mcp-opennutrition"
 description: "Local MCP server for searching 300,000+ foods, nutrition facts, and barcodes from the OpenNutrition database."
 description_tr: "OpenNutrition veritabanından 300.000+ gıda, beslenme bilgileri ve barkodları arayabileceğiniz yerel bir MCP server."
 category: "Search & Data Extraction"
 repo: "deadletterq/mcp-opennutrition"
-stars: 189
+stars: 218
 url: "https://github.com/deadletterq/mcp-opennutrition"
 body_length: 2302
 license: "MIT"

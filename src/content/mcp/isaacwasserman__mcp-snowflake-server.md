@@ -4,7 +4,7 @@ description: "Snowflake integration implementing read and (optional) write opera
 description_tr: "Snowflake entegrasyonu, okuma ve (isteğe bağlı) yazma işlemleri ile birlikte insight takibini destekler."
 category: "Databases"
 repo: "isaacwasserman/mcp-snowflake-server"
-stars: 183
+stars: 185
 url: "https://github.com/isaacwasserman/mcp-snowflake-server"
 body_length: 7000
 license: "GPL-3.0"

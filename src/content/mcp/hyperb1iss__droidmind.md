@@ -1,10 +1,10 @@
 ---
-name: "hyperb1iss/droidmind"
+name: "droidmind"
 description: "Control Android devices with AI through MCP, enabling device control, debugging, system analysis, and UI automation with a comprehensive security framework."
 description_tr: "MCP aracılığıyla Android cihazları yapay zeka ile kontrol edin; cihaz kontrolü, hata ayıklama, sistem analizi ve UI otomasyonunu kapsamlı bir güvenlik çerçevesiyle gerçekleştirin."
 category: "Developer Tools"
 repo: "hyperb1iss/droidmind"
-stars: 407
+stars: 458
 url: "https://github.com/hyperb1iss/droidmind"
 body_length: 7484
 license: "Apache-2.0"

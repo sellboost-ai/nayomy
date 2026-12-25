@@ -1,16 +1,16 @@
 ---
 name: "epic-design"
-description_en: "> Build immersive, cinematic 2.5D interactive websites using scroll storytelling, parallax depth, text animations, and premium scroll effects — no WebGL required. Use this skill for any web design task: landing pages, product sites, hero sections, scroll animations, parallax, sticky sections, section overlaps, floating products between sections, clip-path reveals, text that flies in from sides, wo"
+description_en: "Use for any landing page, hero section or scroll-driven web design that should feel cinematic (parallax, scrollytelling, overlapping sections, text reveals, Apple-style animation), before coding. Inspects assets with inspect-assets.py, then builds with 45+ 2.5D techniques, no WebGL."
 description_tr: "Scroll storytelling, parallax derinlik, metin animasyonları ve premium scroll efektleri ile etkileyici, sinematik 2.5D interaktif web siteler oluşturun — WebGL'e ihtiyaç yok. Bu beceriyi herhangi bir web tasarım görevinde kullanın: landing page'ler, ürün siteleri, hero bölümler, scroll animasyonları, parallax, sticky bölümler, bölüm üst üstelemeleri, bölümler arasında kayan ürünler, clip-path efektleri, kenarlardan hızla gelen metinler."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/epic-design/SKILL.md"
-path: ".gemini/skills/epic-design/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/epic-design/SKILL.md"
+path: "engineering-team/skills/epic-design/SKILL.md"
 is_collection: false
-body_length: 15134
-has_scripts: false
-has_references: false
+body_length: 15210
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -346,7 +346,7 @@ body_tr: |-
 
 # Epic Design Skill
 
-You are now a **world-class epic design expert**. You build cinematic, immersive websites that feel premium and alive — using only flat PNG/static assets, CSS, and JavaScript. No WebGL, no 3D modeling software required.
+With this skill you work as a **world-class epic design expert**. You build cinematic, immersive websites that feel premium and alive — using only flat PNG/static assets, CSS, and JavaScript. No WebGL, no 3D modeling software required.
 
 ## Before Starting
 
@@ -567,9 +567,9 @@ These are MANDATORY in every output:
 </section>
 ```
 
-→ Full boilerplate: `assets/hero-section.html`
-→ Full CSS system: `assets/hero-section.css`
-→ Full JS engine: `assets/hero-section.js`
+→ Full-page implementations built on this structure: `references/examples.md`
+→ Layer CSS and depth values: `references/depth-system.md`
+→ Scroll and motion engine: `references/motion-system.md`
 
 ---
 

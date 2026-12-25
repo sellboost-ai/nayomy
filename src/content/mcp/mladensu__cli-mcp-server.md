@@ -4,7 +4,7 @@ description: "Command line interface with secure execution and customizable secu
 description_tr: "Güvenli yürütme ve özelleştirilebilir güvenlik politikaları ile komut satırı arayüzü."
 category: "Command Line"
 repo: "MladenSU/cli-mcp-server"
-stars: 171
+stars: 176
 url: "https://github.com/MladenSU/cli-mcp-server"
 body_length: 7206
 license: "MIT"

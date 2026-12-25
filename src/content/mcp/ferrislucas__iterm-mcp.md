@@ -4,7 +4,7 @@ description: "A Model Context Protocol server that provides access to iTerm. You
 description_tr: "iTerm'e erişim sağlayan bir Model Context Protocol sunucusu. Terminal penceresinde çalıştırdığınız komutları yönetebilir ve gördüğünüz çıktılar hakkında sorular sorabilirsiniz."
 category: "Command Line"
 repo: "ferrislucas/iterm-mcp"
-stars: 560
+stars: 574
 url: "https://github.com/ferrislucas/iterm-mcp"
 body_length: 2942
 license: "MIT"

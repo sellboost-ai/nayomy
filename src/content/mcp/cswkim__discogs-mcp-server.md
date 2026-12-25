@@ -1,12 +1,12 @@
 ---
-name: "cswkim/discogs-mcp-server"
+name: "discogs-mcp-server"
 description: "MCP server to interact with the Discogs API"
 description_tr: "Discogs API ile etkileşim kurmak için MCP sunucusu"
 category: "Art & Culture"
 repo: "cswkim/discogs-mcp-server"
-stars: 113
+stars: 140
 url: "https://github.com/cswkim/discogs-mcp-server"
-body_length: 8934
+body_length: 9085
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -316,6 +316,7 @@ To get your Discogs personal access token, go to your [Discogs Settings > Develo
 The other environment variables in `.env.example` are optional and have sensible defaults, so you don't need to set them unless you have specific requirements.
 
 - `SERVER_HOST`: The host address to bind the server to (default: `0.0.0.0`). Set to `0.0.0.0` to allow connections from outside the container/machine, or `127.0.0.1` to restrict to localhost only.
+- `DISCOGS_REQUEST_TIMEOUT_MS`: How long to wait for each Discogs API request before failing with a timeout error, in milliseconds (default: `30000`).
 
 ## Running the Server Locally
 

@@ -1,10 +1,10 @@
 ---
-name: "fosdickio/binary_ninja_mcp"
+name: "binary_ninja_mcp"
 description: "A Binary Ninja plugin, MCP server, and bridge that seamlessly integrates Binary Ninja with your favorite MCP client. It enables you to automate the process of performing binary analysis and reverse engineering."
 description_tr: "Binary Ninja'yı favori MCP istemcinizle sorunsuzca entegre eden bir Binary Ninja eklentisi, MCP sunucusu ve köprü. Binary analiz ve reverse engineering süreçlerini otomatikleştirmenizi sağlar."
 category: "Security"
 repo: "fosdickio/binary_ninja_mcp"
-stars: 390
+stars: 496
 url: "https://github.com/fosdickio/binary_ninja_mcp"
 body_length: 20726
 license: "GPL-3.0"

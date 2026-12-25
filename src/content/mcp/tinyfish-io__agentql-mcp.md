@@ -1,14 +1,14 @@
 ---
-name: "tinyfish-io/agentql-mcp"
+name: "agentql-mcp"
 description: "MCP server that provides AgentQL's data extraction capabilities."
 description_tr: "AgentQL'nin veri çıkarma yeteneklerini sağlayan MCP sunucusu."
 category: "Search & Data Extraction"
 repo: "tinyfish-io/agentql-mcp"
-stars: 174
+stars: 185
 url: "https://github.com/tinyfish-io/agentql-mcp"
 body_length: 5979
 license: "MIT"
-language: "JavaScript"
+language: "TypeScript"
 homepage: "https://docs.agentql.com/integrations/mcp"
 body_tr: |-
   # AgentQL MCP Server

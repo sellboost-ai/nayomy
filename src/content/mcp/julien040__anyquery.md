@@ -1,12 +1,12 @@
 ---
-name: "julien040/anyquery"
+name: "anyquery"
 description: "Query more than 40 apps with one binary using SQL. It can also connect to your PostgreSQL, MySQL, or SQLite compatible database. Local-first and private by design."
 description_tr: "40'tan fazla uygulamayı tek bir binary ile SQL kullanarak sorgulayın. PostgreSQL, MySQL veya SQLite uyumlu veritabanlarınıza da bağlanabilir. Yerel-öncelikli ve gizlilik odaklı tasarımı ile sunulur."
 category: "Aggregators"
 repo: "julien040/anyquery"
-stars: 1719
+stars: 1797
 url: "https://github.com/julien040/anyquery"
-body_length: 7421
+body_length: 8563
 license: "NOASSERTION"
 language: "Go"
 homepage: "https://anyquery.dev"
@@ -168,27 +168,25 @@ body_tr: |-
 
 <p align="center">
   <sub><i>Sponsored by</i></sub><br><br>
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=anyquery">
+  <a href="https://fluxionai.space/register?source=github&campaign=github-sidrune-anyquery&promo=SDRANYQUERY">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.julienc.me/share/atlas-cloud-logo-white.svg">
+      <!-- <source media="(prefers-color-scheme: dark)" srcset="https://cdn.julienc.me/share/fluxion-ai-logo-with-name-transparent.svg"> -->
       
     </picture>
   </a>
 </p>
 
 <h3 align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=anyquery">One AI API for LLMs, image &amp; video generation — 300+ models</a>
+  <a href="https://fluxionai.space/register?source=github&campaign=github-sidrune-anyquery&promo=SDRANYQUERY">Sidrune AI - Reliable, cost-efficient access to GPT, Claude, and other leading AI models</a>
 </h3>
-
 <p align="center">
   <sub>
-    Atlas Cloud is a full-modal AI inference platform: a single API and one account for chat completions,<br>
-    image generation, and video generation across 300+ curated models (DeepSeek, FLUX, Kling, Qwen…).<br>
-    With the <a href="https://anyquery.dev/integrations/atlascloud">Anyquery plugin</a>, you can call all of them directly from SQL.
+    Sidrune AI provides reliable, cost-efficient access to GPT, Claude, and other leading AI models through one unified API. Save up to 70% compared with official API pricing—and get $3 in API credits when you sign up through this link.
   </sub>
 </p>
 
 ---
+
 
 Anyquery is a SQL query engine that allows you to run SQL queries on pretty much anything. It supports querying [files](https://anyquery.dev/docs/usage/querying-files/), [databases](https://anyquery.dev/docs/database), and [apps](https://anyquery.dev/integrations) (e.g. Apple Notes, Notion, Chrome, Todoist, etc.). It's built on top of [SQLite](https://www.sqlite.org) and uses [plugins](https://anyquery.dev/integrations) to extend its functionality.
 
@@ -241,6 +239,16 @@ mysql -u root -h 127.0.0.1 -P 8070
 ## Installation
 
 The [documentation](https://anyquery.dev/docs/#installation) provides detailed instructions on how to install Anyquery on your system. You can install anyquery from Homebrew, APT, YUM/DNF, Scoop, Winget and Chocolatey. You can also download the binary from the [releases page](https://github.com/julien040/anyquery/releases).
+
+### Quick install (macOS & Linux)
+
+The fastest way to get started. This downloads the right binary for your platform, verifies its checksum, and adds it to your `PATH` — no `sudo` required:
+
+```bash
+curl -fsSL https://anyquery.dev/install.sh | sh
+```
+
+To pin a version or install elsewhere, set `ANYQUERY_VERSION` (e.g. `0.4.5`) or `ANYQUERY_INSTALL_DIR`. To update later, re-run the same command. On Windows, use Scoop, Winget, or Chocolatey (below).
 
 ### Homebrew
 
@@ -301,6 +309,16 @@ winget install JulienCagniart.anyquery
 choco install anyquery
 ```
 
+### Go install
+
+Requires Go 1.26+ (some dependencies don't support older versions).
+
+```bash
+CGO_ENABLED=1 go install -tags "vtable fts5 sqlite_json sqlite_math_functions" github.com/julien040/anyquery@main
+```
+
+Anyquery relies on cgo (through go-sqlite3), so you need a C compiler (gcc, clang, or a mingw toolchain on Windows) available in your `PATH`.
+
 ## Plugins
 
 Anyquery is plugin-based, and you can install plugins to extend its functionality. You can install plugins from the [official registry](https://anyquery.dev/integrations) or create your own. Anyquery can also [load any SQLite extension](https://anyquery.dev/docs/usage/plugins#using-sqlite-extensions).
@@ -311,11 +329,18 @@ Anyquery is plugin-based, and you can install plugins to extend its functionalit
 
 Anyquery is an independent open-source project. These companies support its development:
 
-<a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=anyquery">
-  
+<a href="https://fluxionai.space/register?source=github&campaign=github-sidrune-anyquery&promo=SDRANYQUERY">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.julienc.me/share/fluxion-ai-logo-with-name-transparent.svg">
+    
+  </picture>
 </a>
 
-[Become a sponsor](https://github.com/sponsors/julien040)
+### Want your logo here?
+
+Anyquery is built and maintained by one person. Sponsoring keeps it free and open-source, and puts your logo in this README and on [anyquery.dev](https://anyquery.dev/#sponsors).
+
+[Become a sponsor](https://github.com/sponsors/julien040/)
 
 ## License
 

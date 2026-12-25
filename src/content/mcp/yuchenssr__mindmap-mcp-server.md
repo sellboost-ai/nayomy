@@ -4,7 +4,7 @@ description: "A Model Context Protocol (MCP) server for generating a beautiful i
 description_tr: "Model Context Protocol (MCP) sunucusu ile güzel ve etkileşimli zihin haritaları oluşturun."
 category: "Developer Tools"
 repo: "YuChenSSR/mindmap-mcp-server"
-stars: 234
+stars: 240
 url: "https://github.com/YuChenSSR/mindmap-mcp-server"
 body_length: 10210
 license: "MIT"

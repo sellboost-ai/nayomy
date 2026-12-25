@@ -4,7 +4,7 @@ description: "Enhance AI-generated code quality through intelligent, prompt-base
 description_tr: "AI tarafından oluşturulan kodun kalitesini karmaşıklıktan güvenlik açıklarına kadar 10 kritik boyutta akıllı, prompt tabanlı analizle geliştirin"
 category: "Monitoring"
 repo: "hyperb1iss/lucidity-mcp"
-stars: 86
+stars: 90
 url: "https://github.com/hyperb1iss/lucidity-mcp"
 body_length: 7526
 license: "Apache-2.0"

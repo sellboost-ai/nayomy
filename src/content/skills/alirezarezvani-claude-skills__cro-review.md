@@ -1,14 +1,14 @@
 ---
 name: "cro-review"
-description_en: "/cs:cro-review <plan> — Pipeline-paranoid interrogation of revenue, win rate, NRR, and ramp time. Use when the forecast misses pipeline coverage, win rates drop, or before scaling the sales team."
+description_en: "Challenge a forecast, win-rate drop or sales hires. Use whenever asked or /c-level-agents:cro-review."
 description_tr: "/cs:cro-review <plan> — Revenue, win rate, NRR ve ramp time'ın derinlemesine analizi yapan pipeline kontrol aracı. Pipeline coverage hedefini kaçırdığınızda, win rate düştüğünde veya satış ekibini ölçeklendirmeden önce kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cro-review/SKILL.md"
-path: ".gemini/skills/cro-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cro-review/SKILL.md"
+path: "c-level-agents/skills/cro-review/SKILL.md"
 is_collection: false
-body_length: 2803
+body_length: 2959
 has_scripts: false
 has_references: false
 has_examples: false
@@ -121,9 +121,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cro-review — CRO Forcing Questions
+# /c-level-agents:cro-review — CRO Forcing Questions
 
-**Command:** `/cs:cro-review <plan>`
+**Command:** `/c-level-agents:cro-review <plan>`
 
 The pipeline-paranoid operator pressure-tests revenue assumptions. Six questions that surface next-quarter pain this quarter.
 
@@ -170,8 +170,8 @@ The pipeline-paranoid operator pressure-tests revenue assumptions. Six questions
 ## Workflow
 
 ```bash
-python ../../../skills/cro-advisor/scripts/revenue_forecast_model.py
-python ../../../skills/cro-advisor/scripts/churn_analyzer.py
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cro-advisor/scripts/revenue_forecast_model.py
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cro-advisor/scripts/churn_analyzer.py
 ```
 
 ## Output Format
@@ -212,16 +212,16 @@ python ../../../skills/cro-advisor/scripts/churn_analyzer.py
 
 ## Routing
 
-- `/cs:cfo-review` — does this hit the cash plan?
-- `/cs:cmo-review` — is pipeline source-mix healthy?
-- `/cs:execute` — quarterly plan if GREEN
-- `/cs:boardroom` — if RED
+- `/c-level-agents:cfo-review` — does this hit the cash plan?
+- `/c-level-agents:cmo-review` — is pipeline source-mix healthy?
+- `/c-level-agents:execute` — quarterly plan if GREEN
+- `/c-level-agents:boardroom` — if RED
 
 ## Related
 
 - Agent: [`cs-cro-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cro-advisor.md)
-- Skill: [`cro-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/cro-advisor/SKILL.md)
-- Execution: `../../../../business-growth/`
+- Skill: [`cro-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cro-advisor/SKILL.md)
+- Execution: `../../../business-growth/`
 
 ---
 

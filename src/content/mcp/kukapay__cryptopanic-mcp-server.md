@@ -1,10 +1,10 @@
 ---
-name: "kukapay/cryptopanic-mcp-server"
+name: "cryptopanic-mcp-server"
 description: "Providing latest cryptocurrency news to AI agents, powered by CryptoPanic."
 description_tr: "CryptoPanic tarafından desteklenen ve AI ajanlarına en son kripto para haberleri sunan platform."
 category: "Finance & Fintech"
 repo: "kukapay/cryptopanic-mcp-server"
-stars: 71
+stars: 75
 url: "https://github.com/kukapay/cryptopanic-mcp-server"
 body_length: 1798
 license: "MIT"

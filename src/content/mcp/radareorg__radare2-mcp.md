@@ -1,15 +1,14 @@
 ---
-name: "radareorg/radare2-mcp"
+name: "radare2-mcp"
 description: "MCP server for Radare2 disassembler. Provides AI with capability to disassemble and look into binaries for reverse engineering."
 description_tr: "Radare2 disassembler için MCP sunucusu. AI'ya binary dosyalarını disassemble etme ve reverse engineering için analiz etme yetenekleri sağlar."
 category: "Security"
 repo: "radareorg/radare2-mcp"
-stars: 256
+stars: 400
 url: "https://github.com/radareorg/radare2-mcp"
-body_length: 7116
+body_length: 10359
 license: "MIT"
 language: "C"
-homepage: "https://github.com/dnakov/radare2-mcp"
 body_tr: |-
   # Radare2 MCP Server
   
@@ -239,7 +238,7 @@ body_tr: |-
 # Radare2 MCP Server
 
 [![ci](https://github.com/radareorg/radare2-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/radareorg/radare2-mcp/actions/workflows/ci.yml)
-[![radare2](https://img.shields.io/badge/radare2-6.1.2-green)](https://github.com/radareorg/radare2)
+[![radare2](https://img.shields.io/badge/radare2-6.2.6-green)](https://github.com/radareorg/radare2)
 
 
 
@@ -261,6 +260,8 @@ This implementation provides:
 
 ## Installation
 
+Requires radare2 6.2.6 or newer.
+
 
 
 
@@ -272,7 +273,7 @@ The simplest way to install the package is by using `r2pm`:
 $ r2pm -Uci r2mcp
 ```
 
-The `r2mcp` executable will be copied into r2pm's bindir in your home directory. However, this binary is not supposed to be executed directly from the shell; it will only work when launched by the MCP service handler of your language model of choice.
+The `r2mcp` executable will be copied into r2pm's bindir in your home directory. Launch it through your MCP client to use the server.
 
 ```bash
 $ r2pm -r r2mcp
@@ -314,15 +315,58 @@ Update your MCP client configuration file (see below) to use the Docker image to
 - `"command": "docker"`
 - `"args": ["run", "--rm", "-i", "-v", "/tmp/data:/data", "r2mcp"]`.
 
+## Interactive tool DSL
+
+Run `r2mcp -TT` to open a DSL prompt. The file and analysis state carry over between lines.
+Press Tab to complete tool names and use the arrow keys to recall commands from this session.
+
+```text
+r2mcp> open_file file_path="/bin/ls"
+r2mcp> get_current_address; close_file
+r2mcp> quit
+```
+
+Enter `quit` or send EOF (Ctrl+D on an empty line on Unix) to exit. Use `r2mcp -T '<dsl>'` to run a single batch and exit.
+
 ## Configuration
+
+### File paths and sandbox permissions
+
+`open_file` accepts existing regular files using absolute local paths. A
+`file://` prefix is treated as a local path and receives the same checks.
+`list_files` and `run_script` also require absolute local paths. Network shares
+and device paths are rejected; Windows paths must use a local drive.
+
+Explicit `open_file` targets may include hidden files, hidden directories,
+and `.` path components. They use the same validated local-file exception as
+other binary targets, including with `-g none`. With `-s`, the resolved path
+must still remain inside the allowed directory.
+
+Commands and scripts retain radare2's native sandbox checks. The `hidden`
+grain permits hidden path components where filesystem permissions and r2's
+path policy allow access; it does not grant general filesystem access.
+
+Other URI schemes run with the configured radare2 sandbox active, including
+on the first open. Use `-g` to grant the permissions their plugins need:
+`socket` permits localhost connections, `network` permits remote connections,
+and `exec` permits process operations. Frida requires both `exec` and `network`
+because it uses its own process and network APIs. `-g all` disables the
+radare2 sandbox. With `-s`, URI schemes other than local `file://` paths are
+rejected so they cannot bypass the configured directory restriction.
 
 ### HTTP Server Mode
 
-Use `-H <port>` to run r2mcp as an HTTP MCP server instead of using
-stdin/stdout:
+Use `-H [address:]port` to run r2mcp as an HTTP MCP server instead of using
+stdin/stdout. A bare port binds only to `127.0.0.1`; use `0.0.0.0:port`
+explicitly to make the server reachable from the network:
 
 ```bash
 r2mcp -H 8765
+```
+
+```bash
+# Public binding; protect this with -a <token> or -A.
+r2mcp -H 0.0.0.0:8765 -A
 ```
 
 Per-session HTTP state is enabled with `-X max[:idle_seconds]` and routed by
@@ -385,6 +429,27 @@ The plugin registers eval keys for the same server options exposed by the CLI:
 When loading the plugin manually with `-i`, set these keys after the plugin is
 loaded, for example with `-c 'e r2mcp.port=8765'`, because radare2 processes
 early `-e` options before ad hoc plugin initialization.
+
+### SQL through r2xsql
+
+Install the [r2xsql](https://github.com/radareorg/r2xsql) core plugin for the
+same radare2 build that r2mcp uses. The `sql` tool is available without `-r`
+in local mode. Call `open_file`, `analyze`, and `sql` with arguments such as:
+
+```json
+{"query":"SELECT name, size FROM funcs WHERE size > 100 ORDER BY size DESC LIMIT 10"}
+```
+
+The `sql` tool passes one statement directly to the loaded SQL core plugin,
+preserving SQL operators and quoted text. Results are the plugin's text output.
+It supports SQL writes, so it is excluded from read-only mode (`-R`).
+Use it with a local r2mcp server or r2mcp's core plugin; remote r2 HTTP client
+mode (`-u`) does not expose this tool.
+
+An installed plugin loads automatically. To load a build explicitly, add
+`-c 'L /absolute/path/core_r2xsql.so'` to the r2mcp command. Startup commands
+run in order before MCP requests or `-T` tests, and their output is discarded
+to keep stdout valid for MCP. On macOS/Windows use the actual plugin filename.
 
 ### Claude Desktop Integration
 
@@ -471,3 +536,10 @@ For Windows, just use meson and ninja like it's done in the CI:
 meson b
 ninja -C b
 ```
+
+### Tests
+
+Run `make test-r2r` to build and run the offline CLI and core plugin tests in
+[`test/db`](https://github.com/radareorg/radare2-mcp/blob/HEAD/test/README.md). These use handcrafted `hex://` files and need
+only radare2, r2r, and a POSIX shell in addition to the build dependencies.
+`make test` also runs the existing shell and Python tests.

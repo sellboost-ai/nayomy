@@ -1,12 +1,12 @@
 ---
-name: "runekaagaard/mcp-alchemy"
+name: "mcp-alchemy"
 description: "Universal SQLAlchemy-based database integration supporting PostgreSQL, MySQL, MariaDB, SQLite, Oracle, MS SQL Server and many more databases. Features schema and relationship inspection, and large dataset analysis capabilities."
 description_tr: "SQLAlchemy tabanlı evrensel veritabanı entegrasyonu; PostgreSQL, MySQL, MariaDB, SQLite, Oracle, MS SQL Server ve daha pek çok veritabanını destekler. Schema ve relationship inceleme, büyük dataset analizi yetenekleri sunar."
 category: "Databases"
 repo: "runekaagaard/mcp-alchemy"
-stars: 410
+stars: 422
 url: "https://github.com/runekaagaard/mcp-alchemy"
-body_length: 9387
+body_length: 10457
 license: "MPL-2.0"
 language: "Python"
 body_tr: |-
@@ -316,9 +316,7 @@ body_tr: |-
 
 <a href="https://www.pulsemcp.com/servers/runekaagaard-alchemy"></a>
 
-**Status: Works great and is in daily use without any known bugs.**
-
-**Status2: I just added the package to PyPI and updated the usage instructions. Please report any issues :)**
+**Status: Actively maintained and in daily use. Tested releases are published to PyPI with git tags, and issues and pull requests are triaged regularly.**
 
 Let Claude be your database expert! MCP Alchemy connects Claude Desktop directly to your databases, allowing it to:
 
@@ -354,7 +352,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_sqlite_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "sqlite:////absolute/path/to/database.db"
@@ -370,7 +368,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_postgres_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "psycopg2-binary",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "psycopg2-binary",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "postgresql://user:password@localhost/dbname"
@@ -386,7 +384,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_mysql_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "pymysql",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "pymysql",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "mysql+pymysql://user:password@localhost/dbname"
@@ -402,7 +400,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_mssql_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "pymssql",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "pymssql",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "mssql+pymssql://user:password@localhost/dbname"
@@ -418,7 +416,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_oracle_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "oracledb",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "oracledb",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "oracle+oracledb://user:password@localhost/dbname"
@@ -434,7 +432,7 @@ cached causing uv to raise a versioning error. Restarting the MCP client once ag
   "mcpServers": {
     "my_cratedb": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "sqlalchemy-cratedb>=0.42.0.dev1",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "sqlalchemy-cratedb>=0.42.0.dev1",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "crate://user:password@localhost:4200/?schema=testdrive"
@@ -452,7 +450,7 @@ For connecting to CrateDB Cloud, use a URL like
   "mcpServers": {
     "my_vertica_db": {
       "command": "uvx",
-      "args": ["--from", "mcp-alchemy==2025.8.15.91819", "--with", "vertica-python",
+      "args": ["--from", "mcp-alchemy==2026.10.15.202659", "--with", "vertica-python",
                "--refresh-package", "mcp-alchemy", "mcp-alchemy"],
       "env": {
         "DB_URL": "vertica+vertica_python://user:password@localhost:5433/dbname",
@@ -461,6 +459,40 @@ For connecting to CrateDB Cloud, use a URL like
     }
   }
 }
+```
+
+### Docker
+
+A container image is published to GitHub Container Registry with common database drivers
+(PostgreSQL, MySQL/MariaDB, MS SQL Server, Oracle) preinstalled:
+
+```json
+{
+  "mcpServers": {
+    "my_db": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "DB_URL",
+               "ghcr.io/runekaagaard/mcp-alchemy:latest"],
+      "env": {
+        "DB_URL": "postgresql://user:password@host.docker.internal/dbname"
+      }
+    }
+  }
+}
+```
+
+Or build it yourself with `docker build -t ghcr.io/runekaagaard/mcp-alchemy .`
+
+## Transports
+
+By default the server speaks stdio. It can also serve over HTTP for clients that connect that way:
+
+```bash
+# Recommended HTTP transport (serves on http://HOST:PORT/mcp)
+mcp-alchemy --transport streamable-http --host 127.0.0.1 --port 7000
+
+# Legacy SSE transport, for older clients (serves on http://HOST:PORT/sse)
+mcp-alchemy --transport sse --host 127.0.0.1 --port 7000
 ```
 
 ## Environment Variables
@@ -586,6 +618,7 @@ Then set this in claude_desktop_config.json:
 
 - **[MCP Redmine](https://github.com/runekaagaard/mcp-redmine)** - Let Claude Desktop manage your Redmine projects and issues.
 - **[MCP Notmuch Sendmail](https://github.com/runekaagaard/mcp-notmuch-sendmail)** - Email assistant for Claude Desktop using notmuch.
+- **[MCP Show-on-Kindle](https://github.com/runekaagaard/mcp-show-on-kindle)** - Copy a file to a Kindle running KOReader and open it on screen.
 - **[Diffpilot](https://github.com/runekaagaard/diffpilot)** - Multi-column git diff viewer with file grouping and tagging.
 - **[Claude Local Files](https://github.com/runekaagaard/claude-local-files)** - Access local files in Claude Desktop artifacts.
 

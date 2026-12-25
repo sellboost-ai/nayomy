@@ -1,10 +1,10 @@
 ---
-name: "gomarble-ai/facebook-ads-mcp-server"
+name: "facebook-ads-mcp-server"
 description: "MCP server acting as an interface to the Facebook Ads, enabling programmatic access to Facebook Ads data and management features."
 description_tr: "Facebook Ads verilerine programmatik erişim sağlayan ve yönetim özelliklerini sunan MCP sunucusu."
 category: "Marketing"
 repo: "gomarble-ai/facebook-ads-mcp-server"
-stars: 331
+stars: 374
 url: "https://github.com/gomarble-ai/facebook-ads-mcp-server"
 body_length: 7346
 license: "MIT"

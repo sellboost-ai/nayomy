@@ -1,12 +1,12 @@
 ---
-name: "keboola/mcp-server"
+name: "mcp-server"
 description: "interact with Keboola Connection Data Platform. This server provides tools for listing and accessing data from Keboola Storage API."
 description_tr: "Keboola Connection Data Platform ile etkileşim kurun. Bu sunucu, Keboola Storage API'den verileri listelemek ve erişmek için gerekli araçları sağlar."
 category: "Data Platforms"
 repo: "keboola/mcp-server"
 stars: 84
 url: "https://github.com/keboola/mcp-server"
-body_length: 22306
+body_length: 36284
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -449,7 +449,7 @@ With the AI Agent and MCP Server, you can:
 - **SQL**: Create SQL transformations with natural language
 - **Jobs**: Run components and transformations, and retrieve job execution details
 - **Flows**: Build and manage workflow pipelines using Conditional Flows and Orchestrator Flows.
-- **Data Apps**: Create, deploy and manage Keboola Streamlit Data Apps displaying your queries over storage data.
+- **Data Apps**: Create, deploy and manage Keboola Data Apps displaying your queries over storage data — python-js apps on a Keboola-managed repository or on a customer GitHub repository (cloned through the organization's GitHub connection, no stored credential), and Streamlit apps.
 - **Metadata**: Search, read, and update project documentation and object metadata using natural language
 - **Dev Branches**: Work safely in development branches outside of production, where all operations are scoped to the selected branch.
 
@@ -468,7 +468,7 @@ Our remote server is hosted on every multi-tenant Keboola stack and supports OAu
 1. **Get your remote server URL**: Navigate to your Keboola Project Settings → `MCP Server` tab
 2. **Copy the server URL**: It will look like `https://mcp.<YOUR_REGION>.keboola.com/mcp`
 3. **Configure your AI assistant**: Paste the URL into your AI assistant's MCP settings
-4. **Authenticate**: You'll be prompted to authenticate with your Keboola account and select your project
+4. **Authenticate**: You'll be prompted to log in with your Keboola account. Which project(s) to work on is chosen afterwards, in the conversation (e.g. "list my Keboola projects" / "use project X")
 
 ### Supported Clients
 
@@ -511,10 +511,9 @@ Once installed, you can use the Keboola MCP Server in Claude Code by typing `/mc
 
 When you first use the Keboola MCP Server in Claude Code, a browser window will open prompting you to:
 1. Log in with your Keboola account
-2. Select the project you want to connect to
-3. Authorize the connection
+2. Authorize the connection
 
-After authentication, you can start using Keboola tools directly from Claude Code.
+After authentication, you can start using Keboola tools directly from Claude Code. Project selection happens afterward, in the conversation — just ask Claude which Keboola project(s) to use.
 
 For detailed setup instructions and region-specific URLs, see our [Remote Server Setup documentation](https://help.keboola.com/ai/mcp-server/#remote-server-setup).
 
@@ -547,42 +546,156 @@ Read-only tools are those annotated with `readOnlyHint=True`. These tools only r
 X-Read-Only-Mode: true
 ```
 
+#### Deferred Tool Loading
+
+| Header | Description | Example |
+|--------|-------------|---------|
+| `X-Deferred-Tools` | Comma-separated list of tools to list with `_meta["anthropic/alwaysLoad"] = false` | `run_sync_action,get_flow_schema` |
+
+Claude Code / Claude Agent SDK clients that register the server with `alwaysLoad: true` keep these tools deferred behind tool search instead of loading their definitions up front. The header only changes the `tools/list` metadata — it does not hide or authorize tools. Empty header or unknown tool names = no change.
+
 For detailed documentation, see [developers.keboola.com/integrate/mcp/#tool-authorization-and-access-control](https://developers.keboola.com/integrate/mcp/#tool-authorization-and-access-control).
+
+### Row-Level and Column-Level Security
+
+Row- and column-level policies are Keboola Metastore objects (`rls-policy`, `cls-policy`), written through the Metastore
+API (the `kbagent rls` / `kbagent cls` commands are not in any kbagent release yet). This server neither reads nor
+applies them. In a project that has the `row-level-security` feature it creates its workspace (the `mcp-workspace-<hex>`
+configuration of the `keboola.mcp-server-tool` component) with the Connection login type `governed`. A governed
+workspace has no credentials: only the Query Service can read it, and the Query Service filters every `query_data`
+result by the policies of the project. There is no rewriting in this server and no fallback: what the Query Service
+refuses, `query_data` returns as an error.
+
+- **What turns it on.** The project feature is checked by this server only; Connection needs no feature or role to
+  create a governed workspace (Snowflake or BigQuery, no public key). The stack's Connection must accept the login type
+  `governed` for the project's backend: a stack that does not refuses the create, and then every tool that needs the
+  workspace fails (there is no fallback to an ordinary workspace). Enforcement on BigQuery is not verified end to end on
+  a production stack. An older ordinary MCP workspace is not deleted: it is skipped as soon as the feature is on. With
+  the feature on, a `workspace_schema` or `X-Workspace-Id` pin is accepted only for a governed workspace (an ordinary
+  one would read around the policies), so a pin to the old workspace, or to a data app's own ordinary workspace, is
+  refused; delete the old one. When the feature is turned off, the workspace this server picks by itself is an ordinary
+  one (an existing one, or a new one it creates). This takes effect in a new session: a running session keeps the
+  workspace it already resolved. A `workspace_schema` or `X-Workspace-Id` pin to a governed workspace is still accepted,
+  and the Query Service still applies the policies there; remove or change the pin to read through an ordinary
+  workspace. The governed workspace is not deleted: it stays in the project and is used again when the feature is
+  turned back on.
+- **Deny by default.** A table that neither an `rls-policy` nor a `cls-policy` covers is refused for an administrator
+  (the agent sees `Row-level security does not allow this query`) and reads as no rows for an ordinary reader such as a
+  data app end user (a `"*"` rule opens a table to every identified reader). A `cls-policy` alone opens its table: all
+  rows, only its columns, for the readers it names; any other reader is refused. A statement that reads no table
+  (`SELECT 1`) runs.
+- **Refused statements.** A governed statement is refused (403, the same generic text for every reason) when it uses
+  `IDENTIFIER()`, `TABLE()` outside `FROM`, an AI function (`AI_*`, BigQuery `AI.*`), `TO_FILE`, `READ_CSV` /
+  `READ_PARQUET`, `SECRET`, a session-context function (`CURRENT_USER`, `CURRENT_ROLE`, `CURRENT_STATEMENT`, ...),
+  `NEXTVAL`, `$x` or `@@x`, a control character, or an unquoted name with a non-ASCII character or `$$`, or when it is
+  over 32 KiB, 200 CTEs or 300 table references. `CURRENT_DATE`, `CURRENT_TIME` and `CURRENT_TIMESTAMP` stay allowed (as
+  of Query Service 1.25 and policy engine 0.1.8). A 503 `Row-level security could not be applied to this workspace`
+  means nothing ran because the policies could not be applied; it can be transient. A failed governed statement returns
+  `The statement failed. Its error text is not shown for a workspace with row-level security`.
+- **Who is the reader.** The Query Service resolves the reader from the administrator's own token of the project: the
+  programmatic token this server forwards (`kbc_at_` / `kbc_pat_`, including the child PAT of a multi-project scope,
+  sent with `X-KBC-ProjectId`) or an administrator's own master Storage token. Any other token (an integration, a data
+  app, Kai) names no end user, has no verified identity and reads nothing from a governed table. The administrator's
+  subject is `keboola|<adminId>` and the identity carries no groups, so group rules never match.
+- **Bindings.** Without a binding a workspace gets every policy of the project, and this server never creates one. To
+  give a workspace only some policies, bind them to its KID:
+  `KID:<stack-id>:project-<project-id>:workspace-<workspace-id>` (a workspace of the default branch; a branch workspace
+  also has `branch-<branch-id>` before `project`). The stack id is the one the Query Service is configured with
+  (`QUERY_RLS_STACK_ID`, for example `dev-keboola-aws-eu-west-1`), the workspace id is in the `get_project_info` output,
+  and a `policy-binding` Metastore object with that KID writes the binding (no kbagent command for it is released yet).
+  A binding is an allowlist: it keeps only the policies it lists, so it can leave out any policy, an organization-scope
+  one included, and loosen access. One that lists no `rls-policy` drops every row policy, so a table covered by a kept
+  `cls-policy` opens with all rows. A binding applies to the next query and does not follow the session to another
+  workspace: a branch session, or a workspace that is recreated, has a new KID and starts again with every policy.
+- **Limits.** The workspace id of the server's workspace is also what a data app gets as `WORKSPACE_ID` when no separate
+  workspace is provisioned for it; the app queries with its own token, has no verified identity, and reads nothing from
+  governed tables.
+- **Metadata.** The metadata tools show only what the Query Service lets the reader read. `get_tables` and `search`
+  (which then does not use the global search, as its counts include the hidden tables) leave out a table the reader may
+  not read. For an administrator's own token (the `verify_token` response has an `admin` object), they list the IDs of
+  such tables in `tables_hidden_by_policy`: `get_tables` the hidden tables asked for by ID or in the asked buckets,
+  `search` the hidden tables whose ID or name matches (never their columns or descriptions). The same token lists these
+  tables through the Storage API anyway, and the field tells the agent that a security policy in Project settings >
+  Data access is missing. For any other token `get_tables` reports a hidden table asked for by ID as not found, as no
+  policy can grant it to a reader that is not identified. A table with a column policy shows only
+  the columns of the policy (also in its primary key and in what `search` matches). A readable table is shown without
+  its number of rows and its size, which count the rows that a row policy hides. `get_buckets` still lists every bucket,
+  but without the number of tables and the size, which count the hidden tables. This needs the Query Service endpoint
+  `POST /api/v1/branches/{branch}/workspaces/{workspace}/rls/scope`, and fails closed: when the Query Service cannot
+  say, a tool of a governed project returns an error with a short message and no table. A project without the feature is
+  not affected and makes no extra call.
 
 ---
 
 ## Local MCP Server Setup (Custom or Dev Way)
 
-Run the MCP server on your own machine for full control and easy development. Choose this when you want to customize tools, debug locally, or iterate quickly. You’ll clone the repo, set Keboola credentials via environment variables or headers depending on the server transport, install dependencies, and start the server. This approach offers maximum flexibility (custom tools, local logging, offline iteration) but requires manual setup and you manage updates and secrets yourself.
+Run the MCP server on your own machine for full control and easy development. Choose this when you want to customize tools, debug locally, or iterate quickly. You’ll install the server, authenticate (a one-time browser login — no token to paste), and start it. This approach offers maximum flexibility (custom tools, local logging, offline iteration) but requires manual setup and you manage updates and secrets yourself.
 
 The server supports multiple **transport** options, which can be selected by providing the `--transport <transport>` argument when starting the server:
 - `stdio` - Default when `--transport` is not specified. Standard input/output, typically used for local deployment with a single client.
 - `streamable-http` - Runs the server remotely over HTTP with a bidirectional streaming channel, allowing the client and server to continuously exchange messages. Connect via <url>/mcp (e.g., http://localhost:8000/mcp).
 - `http-compat` - An alias for `streamable-http`, kept for backwards compatibility.
 
-For client–server communication, Keboola credentials must be provided to enable working with your project in your Keboola Region. The following are required: `KBC_STORAGE_TOKEN`, `KBC_STORAGE_API_URL`, `KBC_WORKSPACE_SCHEMA` and optionally `KBC_BRANCH_ID`. You can provide these in two ways:
-- For personal use (mainly with stdio transport): set the environment variables before starting the server. All requests will reuse these predefined credentials.
-- For multi-user use: include the variables in the request headers so that each request uses the credentials provided with it.
+To work with your Keboola project the server needs two things: your **Keboola Region** (`KBC_STORAGE_API_URL`) and a way to **authenticate**. The recommended way is a one-time browser **login** — you never create, copy, or paste a token. Optionally set `KBC_BRANCH_ID` to work inside a development branch.
 
+Some of the variables are not taken from the request headers:
+- `KBC_STORAGE_API_URL`: a server that was started with its own Storage API URL (the `--api-url` parameter or the `KBC_STORAGE_API_URL` environment variable) only serves that one Keboola stack. An `X-Storage-Api-Url` header asking for a different host is ignored (a warning is logged) — the server keeps its own URL for the request. Start the server without a Storage API URL of its own if you want each request to choose its stack.
+- `KBC_KUBERNETES_TOKEN_PATH` (deployed servers only, see [docs/kubernetes-sa-auth.md](https://github.com/keboola/mcp-server/blob/HEAD/docs/kubernetes-sa-auth.md)): read from the environment only, never from a header.
+- `KBC_WORKSPACE_ID` / `KBC_WORKSPACE_SCHEMA`: same idea as the Storage API URL above — a server started with its own workspace pin (via either variable, or `--workspace-id`) keeps that pin for every request; an `X-Workspace-Id` or `X-Workspace-Schema` header asking for a different workspace is ignored (a warning is logged). A server with no pin of its own (the shared multi-user case) keeps taking the pin from the request, per-request, as described below.
 
-### KBC_STORAGE_TOKEN
+### Logging in
 
-This is your authentication token for Keboola:
+Sign in once with your browser; the server stores the session and refreshes it automatically, so there are no tokens to manage:
 
-For instructions on how to create and manage Storage API tokens, refer to the [official Keboola documentation](https://help.keboola.com/management/project/tokens/).
+```bash
+uvx keboola_mcp_server login --api-url https://connection.YOUR_REGION.keboola.com
+```
 
-**Note**: If you want the MCP server to have limited access, use custom storage token, if you want the MCP to access everything in your project, use the master token.
+This opens your browser to sign in to Keboola, then saves the stack-wide session to `~/.keboola/mcp/credentials.json` (readable only by you, one entry per stack). Afterwards, start the server with only `KBC_STORAGE_API_URL` set — no token required. Which project(s) to work on is chosen afterwards, in the conversation (`get_accessible_projects` / `set_project_scope`), not during login.
 
-### KBC_WORKSPACE_SCHEMA
+| Command | What it does |
+|---------|--------------|
+| `login --api-url <url>` | Sign in to a stack |
+| `login --force` | Sign in again / switch account |
+| `login --show-token` | Print the current session token (debugging) |
+| `logout [--api-url <url>] [--all]` | Remove the stored session for a stack (or all stacks) |
 
-This identifies your workspace in Keboola and is used for SQL queries. However, this is **only required if you're using a custom storage token** instead of the Master Token:
+When you start the server over **stdio in an interactive terminal** with no stored session, it runs this browser login automatically on first start. MCP clients (Claude, Cursor, …) launch the server in the background where a browser can't open, so run `login` once yourself first.
 
-- If using [Master Token](https://help.keboola.com/management/project/tokens/#master-tokens): The workspace is created automatically behind the scenes
-- If using [custom storage token](https://help.keboola.com/management/project/tokens/#limited-tokens): Follow this [Keboola guide](https://help.keboola.com/tutorial/manipulate/workspace/) to get your KBC_WORKSPACE_SCHEMA
+#### Starting without a Keboola account
 
-**Note**: When creating a workspace manually, check Grant read-only access to all Project data option
+You can also start the server with only `KBC_STORAGE_API_URL` and no credentials at all. It comes up in *bootstrap mode*: tools that need Keboola access explain how to get a credential, and one tool works without one — `create_project`. It creates a new Keboola project, signs the session in to it, and returns a confirmation URL. Opening that URL in a browser and signing in makes the project permanently yours; until then it is temporary and Keboola may reclaim it, and once you confirm, the session the tool created is revoked and you continue with your own `login`.
 
-**Note**: KBC_WORKSPACE_SCHEMA is called Dataset Name in BigQuery workspaces, you simply click connect and copy the Dataset Name
+This needs a stack with agent provisioning enabled; elsewhere the tool reports that it is not available.
+
+The same thing is possible without running a server at all, on a **remotely hosted** MCP server whose
+operator has enabled it (`KBC_ALLOW_ANONYMOUS_PROVISIONING`): such a deployment also serves
+`https://mcp.<stack>/mcp-anonymous`, which accepts no credentials. Point your client there with no
+authentication, call `create_project`, and keep working in the project that call created — the server
+holds its credentials for you and the tool hands back an opaque `scope_token` to resend on later
+calls. It is a separate URL because the ordinary `/mcp` endpoint has to keep refusing unauthenticated
+requests: that refusal is how MCP clients know to start the OAuth login. Once you claim the project,
+switch to `/mcp` and sign in with the account that now owns it.
+
+#### Authenticating without a browser
+
+For containers or CI where a browser login isn't possible, provide a Keboola [access or personal access token](https://help.keboola.com/management/project/tokens/) directly — set `KBC_STORAGE_TOKEN` (env var) or send the `X-StorageAPI-Token` header — together with `KBC_PROJECT_ID` (or the `X-KBC-ProjectId` header) to select the project. On HTTP transports these can be supplied per request as headers, so each request carries its own credentials.
+
+### KBC_WORKSPACE_ID
+
+Pins queries to one specific, already-existing workspace by its ID instead of the schema-based lookup above, and takes precedence over `KBC_WORKSPACE_SCHEMA` when both are set. This is the option a Data App / kai-agent caller supplies, as the `X-Workspace-Id` header, so that Kai embedded in that app queries only through its own workspace.
+
+Set via the `KBC_WORKSPACE_ID` environment variable, the `--workspace-id` CLI flag, or (per-request, for multi-user deployments) the `X-Workspace-Id` header.
+
+### KBC_WORKSPACE_SCOPE
+
+`strict` limits a session to its pinned workspace, for Kai in a Data App whose workspace has direct-grant input mapping. The session then:
+
+- offers only `query_data`, `get_buckets`, `get_tables`, `get_project_info` and `docs_query`, whatever the authorization headers say (they can narrow this list further, not widen it);
+- never looks up or creates the MCP-managed workspace and never fans out across projects;
+- refuses a workspace with read-only access to the whole Storage, and refuses configuration previews.
+
+It requires a workspace pin (`KBC_WORKSPACE_ID` / `X-Workspace-Id`). `strict` is the only accepted value, so a request can tighten a session but never loosen a server-side `strict`. Set via the `KBC_WORKSPACE_SCOPE` environment variable or, per request, the `X-Workspace-Scope` header.
 
 ### KBC_STORAGE_API_URL (Keboola Region)
 
@@ -609,7 +722,7 @@ To operate on a specific [Keboola development branch](https://help.keboola.com/c
 
 Make sure you have:
 
-- [ ] Python 3.10+ installed
+- [ ] Python 3.11+ installed
 - [ ] Access to a Keboola project with admin rights
 - [ ] Your preferred MCP client (Claude, Cursor, etc.)
 
@@ -648,10 +761,14 @@ There are four ways to use the Keboola MCP Server, depending on your needs:
 
 ### Option A: Integrated Mode (Recommended)
 
-In this mode, Claude or Cursor automatically starts the MCP server for you. **You do not need to run any commands in your terminal**.
+In this mode, Claude or Cursor automatically starts the MCP server for you.
 
-1. Configure your MCP client (Claude/Cursor) with the appropriate settings
-2. The client will automatically launch the MCP server when needed
+1. **Log in once** in a terminal so a session is stored (the client launches the server in the background, where a browser can't open):
+   ```bash
+   uvx keboola_mcp_server login --api-url https://connection.YOUR_REGION.keboola.com
+   ```
+2. Configure your MCP client (Claude/Cursor) with the settings below — only `KBC_STORAGE_API_URL` is needed.
+3. The client will automatically launch the MCP server when needed.
 
 #### Claude Desktop Configuration
 
@@ -667,8 +784,6 @@ In this mode, Claude or Cursor automatically starts the MCP server for you. **Yo
       "args": ["keboola_mcp_server --transport <transport>"],
       "env": {
         "KBC_STORAGE_API_URL": "https://connection.YOUR_REGION.keboola.com",
-        "KBC_STORAGE_TOKEN": "your_keboola_storage_token",
-        "KBC_WORKSPACE_SCHEMA": "your_workspace_schema",
         "KBC_BRANCH_ID": "your_branch_id_optional"
       }
     }
@@ -695,8 +810,6 @@ Config file locations:
       "args": ["keboola_mcp_server --transport <transport>"],
       "env": {
         "KBC_STORAGE_API_URL": "https://connection.YOUR_REGION.keboola.com",
-        "KBC_STORAGE_TOKEN": "your_keboola_storage_token",
-        "KBC_WORKSPACE_SCHEMA": "your_workspace_schema",
         "KBC_BRANCH_ID": "your_branch_id_optional"
       }
     }
@@ -720,8 +833,6 @@ When running the MCP server from Windows Subsystem for Linux with Cursor AI, use
           "bash",
           "-c '",
           "export KBC_STORAGE_API_URL=https://connection.YOUR_REGION.keboola.com &&",
-          "export KBC_STORAGE_TOKEN=your_keboola_storage_token &&",
-          "export KBC_WORKSPACE_SCHEMA=your_workspace_schema &&",
           "export KBC_BRANCH_ID=your_branch_id_optional &&",
           "/snap/bin/uvx keboola_mcp_server --transport <transport>",
           "'"
@@ -749,8 +860,6 @@ For developers working on the MCP server code itself:
       ],
       "env": {
         "KBC_STORAGE_API_URL": "https://connection.YOUR_REGION.keboola.com",
-        "KBC_STORAGE_TOKEN": "your_keboola_storage_token",
-        "KBC_WORKSPACE_SCHEMA": "your_workspace_schema",
         "KBC_BRANCH_ID": "your_branch_id_optional"
       }
     }
@@ -763,11 +872,9 @@ For developers working on the MCP server code itself:
 You can run the server manually in a terminal for testing or debugging:
 
 ```bash
-# Set environment variables
+# Sign in once (stores a session under ~/.keboola/mcp), then start the server.
 export KBC_STORAGE_API_URL=https://connection.YOUR_REGION.keboola.com
-export KBC_STORAGE_TOKEN=your_keboola_storage_token
-export KBC_WORKSPACE_SCHEMA=your_workspace_schema
-export KBC_BRANCH_ID=your_branch_id_optional
+uvx keboola_mcp_server login --api-url "$KBC_STORAGE_API_URL"
 
 uvx keboola_mcp_server --transport streamable-http
 ```
@@ -780,6 +887,8 @@ uvx keboola_mcp_server --transport streamable-http
 
 ### Option D: Using Docker
 
+A container can't open a browser, so authenticate with a token (see [Authenticating without a browser](#authenticating-without-a-browser)): set `KBC_STORAGE_TOKEN` to a Keboola access/personal access token and `KBC_PROJECT_ID` to the target project. (Over HTTP you can instead pass `X-StorageAPI-Token` / `X-KBC-ProjectId` headers per request and omit these.)
+
 ```shell
 docker pull keboola/mcp-server:latest
 
@@ -789,8 +898,8 @@ docker run \
   -it \
   -p 127.0.0.1:8000:8000 \
   -e KBC_STORAGE_API_URL="https://connection.YOUR_REGION.keboola.com" \
-  -e KBC_STORAGE_TOKEN="YOUR_KEBOOLA_STORAGE_TOKEN" \
-  -e KBC_WORKSPACE_SCHEMA="YOUR_WORKSPACE_SCHEMA" \
+  -e KBC_STORAGE_TOKEN="YOUR_KEBOOLA_TOKEN" \
+  -e KBC_PROJECT_ID="YOUR_PROJECT_ID" \
   -e KBC_BRANCH_ID="YOUR_BRANCH_ID_OPTIONAL" \
   keboola/mcp-server:latest \
   --transport streamable-http \
@@ -862,8 +971,7 @@ For a complete list of available tools with detailed descriptions, parameters, a
 
 | Issue | Solution |
 |-------|----------|
-| **Authentication Errors** | Verify `KBC_STORAGE_TOKEN` is valid |
-| **Workspace Issues** | Confirm `KBC_WORKSPACE_SCHEMA` is correct |
+| **Authentication Errors** | Re-run `keboola_mcp_server login` (or, if authenticating with a token, verify the token and `KBC_PROJECT_ID`) |
 | **Connection Timeout** | Check network connectivity |
 
 ## Development
@@ -912,6 +1020,34 @@ When you make changes to any tool descriptions (docstrings in tool functions), y
 ```bash
 uv run python -m src.keboola_mcp_server.generate_tool_docs
 ```
+
+### Tracing (OpenTelemetry)
+
+The Docker image includes the `otel` extra: the OpenTelemetry SDK, the OTLP/HTTP exporter and the instrumentations of
+the libraries the server uses (Starlette, httpx, asyncpg, logging). The deployment starts the server (and the router,
+`--mode router`) under `opentelemetry-instrument` and configures it with the standard `OTEL_*` environment variables,
+for example:
+
+```bash
+OTEL_SERVICE_NAME=mcp-server \
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 \
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
+OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=none OTEL_LOGS_EXPORTER=none \
+OTEL_PROPAGATORS=tracecontext OTEL_PYTHON_LOG_CORRELATION=true OTEL_SEMCONV_STABILITY_OPT_IN=http \
+uv run --extra otel opentelemetry-instrument python -m keboola_mcp_server.cli --transport streamable-http
+```
+
+- Every HTTP request gets a Starlette server span and a client span per outbound Keboola API or Postgres call. A
+  request that runs an MCP method also gets FastMCP's own span of it (e.g. `tools/call get_buckets`); other routes
+  (`/health-check`, the OAuth endpoints) do not. Which trace the spans join is decided by the incoming context: a
+  `traceparent` header makes them part of the caller's trace, and trace context in an MCP request's `_meta` becomes
+  the parent of FastMCP's span (the HTTP span is then kept as a link). Without incoming context each request starts a
+  new trace. JSON log lines carry `otelTraceID` / `otelSpanID`.
+- Without `opentelemetry-instrument` (the default `ENTRYPOINT`, `uvx`, stdio) nothing is traced or exported.
+- `OTEL_EXPORTER_OTLP_TIMEOUT` is in seconds in OpenTelemetry Python.
+- On shutdown the server's and the router's lifespans flush the queued spans (`flush_traces` in `telemetry.py`).
+
+The image does not contain `ddtrace`.
 
 ### Releasing
 

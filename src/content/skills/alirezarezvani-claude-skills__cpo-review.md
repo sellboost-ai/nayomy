@@ -1,14 +1,14 @@
 ---
 name: "cpo-review"
-description_en: "/cs:cpo-review <plan> — JTBD-driven interrogation of product roadmap, PMF signal, and portfolio focus. Use when committing a quarter's roadmap, deciding whether to kill a feature, or claiming PMF without a retention curve."
+description_en: "Challenge a roadmap, PMF claim or feature kill. Use whenever asked or /c-level-agents:cpo-review."
 description_tr: "/cs:cpo-review <plan> — Ürün roadmap'inizi Jobs to be Done metodolojisiyle sorgulayan, PMF sinyallerini ve portföy odağınızı değerlendiren araç. Bir çeyreğin roadmap'ini onaylarken, bir özelliği kapatmayı düşünürken veya retention curve'ü olmadan PMF iddiasında bulunmak istediğinizde kullanın."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cpo-review/SKILL.md"
-path: ".gemini/skills/cpo-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cpo-review/SKILL.md"
+path: "c-level-agents/skills/cpo-review/SKILL.md"
 is_collection: false
-body_length: 2860
+body_length: 3007
 has_scripts: false
 has_references: false
 has_examples: false
@@ -121,9 +121,9 @@ body_tr: |-
   **Version:** 1.0.0
 ---
 
-# /cs:cpo-review — CPO Forcing Questions
+# /c-level-agents:cpo-review — CPO Forcing Questions
 
-**Command:** `/cs:cpo-review <plan>`
+**Command:** `/c-level-agents:cpo-review <plan>`
 
 The JTBD-driven builder cuts the roadmap in half. Six questions to surface what to ship and what to kill.
 
@@ -171,8 +171,8 @@ python product-team/skills/product-manager-toolkit/scripts/rice_prioritizer.py
 
 1. **Run the analyses:**
    ```bash
-   python ../../../skills/cpo-advisor/scripts/pmf_scorer.py
-   python ../../../skills/cpo-advisor/scripts/portfolio_analyzer.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cpo-advisor/scripts/pmf_scorer.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cpo-advisor/scripts/portfolio_analyzer.py
    ```
 2. **Answer the six questions.**
 3. **Apply the verdict.**
@@ -213,14 +213,14 @@ python product-team/skills/product-manager-toolkit/scripts/rice_prioritizer.py
 
 ## Routing
 
-- `/cs:cmo-review` — does the positioning support this feature?
-- `/cs:execute` — build the 90-day plan
-- `/cs:post-mortem` — if kill criteria triggered
+- `/c-level-agents:cmo-review` — does the positioning support this feature?
+- `/c-level-agents:execute` — build the 90-day plan
+- `/c-level-agents:post-mortem` — if kill criteria triggered
 
 ## Related
 
 - Agent: [`cs-cpo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cpo-advisor.md)
-- Skill: [`cpo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/cpo-advisor/SKILL.md)
+- Skill: [`cpo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cpo-advisor/SKILL.md)
 - Execution: `product-team/skills/product-manager-toolkit/`
 
 ---

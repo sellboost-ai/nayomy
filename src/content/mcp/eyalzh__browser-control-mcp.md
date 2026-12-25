@@ -1,12 +1,12 @@
 ---
-name: "eyalzh/browser-control-mcp"
+name: "browser-control-mcp"
 description: "An MCP server paired with a browser extension that enables LLM clients to control the user's browser (Firefox)."
 description_tr: "Firefox tarayıcısını kontrol etmek için LLM istemcilerini güçlendiren bir MCP sunucusu ve tarayıcı uzantısından oluşan araç."
 category: "Browser Automation"
 repo: "eyalzh/browser-control-mcp"
-stars: 295
+stars: 370
 url: "https://github.com/eyalzh/browser-control-mcp"
-body_length: 6493
+body_length: 6907
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -159,6 +159,7 @@ The MCP server supports the following tools:
 - Read and search the browser's history
 - Read a webpage's text content and links (requires user consent)
 - Find and highlight text in a browser tab (requires user consent)
+- Capture a screenshot of a tab's visible area (requires user consent per tab)
 
 ## Example use-cases:
 
@@ -183,6 +184,7 @@ The MCP server and Firefox extension combo is designed to be more secure than we
 
 * It does not support web page modification, page interactions, or arbitrary scripting.
 * Reading webpage content requires the user's explicit consent in the browser for each domain. This is enforced at the extension's manifest level.
+* Screenshots require the user to authorize each individual tab by clicking the extension's toolbar button. The extension relies on the `activeTab` permission for this, so the authorization is enforced by Firefox itself and expires when the tab navigates or closes. The extension never requests broad host permissions for screenshots.
 * It uses a local-only connection with a shared secret between the MCP server and extension.
 * No remote data collection or tracking.
 * It provides an extension-side audit log for tool calls and tool enable/disable configuration.
@@ -196,8 +198,8 @@ The MCP server and Firefox extension combo is designed to be more secure than we
 
 The Firefox extension / add-on is [available on addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/browser-control-mcp/). You can also download and open the latest pre-built version from this GitHub repository: [browser-control-mcp-1.5.0.xpi](https://github.com/eyalzh/browser-control-mcp/releases/download/v1.5.0/browser-control-1.5.0.xpi). Complete the installation based on the instructions in the "Manage extension" page, which will open automatically after installation.
 
-The add-on's "Manage extension" page will include a link to the Claude Desktop DXT file. You can also download it here: [mcp-server-v1.5.1.dxt](
-https://github.com/eyalzh/browser-control-mcp/releases/download/v1.5.1/mcp-server-v1.5.1.dxt). After downloading the file, open it or drag it into Claude Desktop's settings window. Make sure to enable the DXT extension after installing it. This will only work with the latest versions of Claude Desktop. If you wish to install the MCP server locally, see the MCP configuration below.
+The add-on's "Manage extension" page will include a link to the Claude Desktop DXT file. You can also download it here: [mcp-server-v1.5.2.dxt](
+https://github.com/eyalzh/browser-control-mcp/releases/download/v1.5.2/mcp-server-v1.5.2.dxt). After downloading the file, open it or drag it into Claude Desktop's settings window. Make sure to enable the DXT extension after installing it. This will only work with the latest versions of Claude Desktop. If you wish to install the MCP server locally, see the MCP configuration below.
 
 ### Option 2: Build from code
 

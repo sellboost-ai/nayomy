@@ -1,12 +1,12 @@
 ---
-name: "lfnovo/content-core"
+name: "content-core"
 description: "Extract content from URLs, documents, videos, and audio files using intelligent auto-engine selection. Supports web pages, PDFs, Word docs, YouTube transcripts, and more with structured JSON responses."
 description_tr: "URL'ler, belgeler, videolar ve ses dosyalarından içerik çıkarmak için akıllı motor seçimini otomatik olarak kullanan araç. Web sayfaları, PDF'ler, Word belgeler, YouTube transkriptleri ve daha pek çoğundan yapılandırılmış JSON yanıtları ile veri alın."
 category: "Search & Data Extraction"
 repo: "lfnovo/content-core"
-stars: 161
+stars: 193
 url: "https://github.com/lfnovo/content-core"
-body_length: 8743
+body_length: 10749
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -320,7 +320,7 @@ Extract, process, and summarize content from URLs, files, and text through a uni
 | Category | Formats |
 |----------|---------|
 | Web | URLs, HTML pages, YouTube videos, Reddit posts |
-| Documents | PDF, DOCX, PPTX, XLSX, EPUB, Markdown, plain text |
+| Documents | PDF, DOCX, PPTX, XLSX, ODT, ODS, ODP, EPUB, HTML, Markdown, plain text |
 | Media | MP3, WAV, M4A, FLAC, OGG (audio); MP4, AVI, MOV, MKV (video) |
 
 ## Quick Start
@@ -389,7 +389,7 @@ content-core mcp
 ```bash
 # Set persistent config
 content-core config set llm_provider anthropic
-content-core config set llm_model claude-sonnet-4-20250514
+content-core config set llm_model claude-sonnet-5
 
 # List current config
 content-core config list
@@ -481,17 +481,27 @@ The MCP server exposes two tools: `extract_content` and `summarize_content`. Bot
 
 For detailed setup, see the [MCP documentation](https://github.com/lfnovo/content-core/blob/HEAD/docs/mcp.md).
 
-## Claude Code Skill
+## Agent Skill (Claude Code & Codex)
 
-Content Core includes a [`SKILL.md`](https://github.com/lfnovo/content-core/blob/HEAD/SKILL.md) that teaches AI agents how to use it for extracting content from external sources. To make it available in your Claude Code project, copy it to your skills directory:
+Content Core ships an [Agent Skill](https://github.com/lfnovo/content-core/blob/HEAD/skills/content-core/SKILL.md) that teaches AI agents how to use it for extracting content from external sources. This repository is also a plugin marketplace, so the skill installs natively in both harnesses.
 
-```bash
-# Download the skill
-curl -o .claude/skills/content-core/SKILL.md --create-dirs \
-  https://raw.githubusercontent.com/lfnovo/content-core/main/SKILL.md
+**Claude Code** — add the marketplace and install the plugin:
+
+```
+/plugin marketplace add lfnovo/content-core
+/plugin install content-core@content-core
 ```
 
-Once installed, Claude Code can use content-core to extract content from URLs, documents, and media files — either via CLI (`uvx content-core`) or MCP if configured.
+**Codex** — the repository carries a Codex plugin manifest (`.codex-plugin/plugin.json`) and marketplace catalog (`.agents/plugins/marketplace.json`) pointing at the same skill.
+
+**Manual fallback** — copy the skill file directly into your project:
+
+```bash
+curl -o .claude/skills/content-core/SKILL.md --create-dirs \
+  https://raw.githubusercontent.com/lfnovo/content-core/main/skills/content-core/SKILL.md
+```
+
+Once installed, the agent can use content-core to extract content from URLs, documents, and media files — either via CLI (`uvx content-core`) or MCP if configured.
 
 ## AI Providers
 
@@ -500,7 +510,7 @@ Content Core uses [Esperanto](https://github.com/lfnovo/esperanto) to support mu
 ```bash
 # Use Anthropic for summarization
 content-core config set llm_provider anthropic
-content-core config set llm_model claude-sonnet-4-20250514
+content-core config set llm_model claude-sonnet-5
 
 # Use Groq for transcription
 content-core config set stt_provider groq
@@ -518,10 +528,12 @@ Content Core uses `ContentCoreConfig` powered by pydantic-settings. Settings are
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `CCORE_URL_ENGINE` | URL extraction engine (`auto`, `simple`, `firecrawl`, `jina`, `crawl4ai`) | `auto` |
-| `CCORE_DOCUMENT_ENGINE` | Document extraction engine (`auto`, `simple`, `docling`) | `auto` |
+| `CCORE_DOCUMENT_ENGINE` | Document extraction engine (`auto`, `simple`, `docling`) — `docling` raises `ConfigurationError` if the extra is not installed; `auto` falls back silently | `auto` |
 | `CCORE_AUDIO_CONCURRENCY` | Concurrent audio transcriptions (1-10) | `3` |
+| `CCORE_AUDIO_SEGMENT_MINUTES` | Length of the segments long audio is split into; `0` sends the file whole | `10` |
 | `CRAWL4AI_API_URL` | Crawl4AI Docker API URL (omit for local browser mode) | - |
-| `FIRECRAWL_API_URL` | Custom Firecrawl API URL for self-hosted instances | - |
+| `CRAWL4AI_API_TOKEN` | Bearer token for the Crawl4AI Docker API (required by Crawl4AI >= 0.9.0) | - |
+| `FIRECRAWL_API_URL` | Custom Firecrawl API URL for self-hosted instances or Firecrawl-compatible backends (e.g. fastCRW) | - |
 | `CCORE_FIRECRAWL_PROXY` | Firecrawl proxy mode (`auto`, `basic`, `stealth`) | `auto` |
 | `CCORE_FIRECRAWL_WAIT_FOR` | Wait time in ms before extraction | `3000` |
 | `CCORE_LLM_PROVIDER` | LLM provider for summarization | - |
@@ -530,6 +542,9 @@ Content Core uses `ContentCoreConfig` powered by pydantic-settings. Settings are
 | `CCORE_STT_MODEL` | Speech-to-text model | - |
 | `CCORE_STT_TIMEOUT` | Speech-to-text timeout in seconds | - |
 | `CCORE_YOUTUBE_LANGUAGES` | Preferred YouTube transcript languages | - |
+| `CCORE_YOUTUBE_COOKIES_FILE` | Path to a Netscape `cookies.txt` for YouTube transcripts (missing file raises `ConfigurationError`) | - |
+| `CCORE_YOUTUBE_PROXY` | Proxy URL for YouTube transcripts, e.g. `http://user:pass@host:port` | - |
+| `CCORE_DOCLING_VISION_URL` | OpenAI-compatible endpoint (vLLM, Ollama, LM Studio...) for Docling image descriptions; unset keeps Docling's inline model. Related: `CCORE_DOCLING_VISION_MODEL`, `_API_KEY`, `_PROMPT`, `_MAX_TOKENS`, `_TIMEOUT`, `_TOKEN_PARAM` ([details](https://github.com/lfnovo/content-core/tree/HEAD/docs/usage.md#image-descriptions-via-an-openai-compatible-endpoint)) | - |
 
 API keys for external services are set via their standard environment variables (e.g., `OPENAI_API_KEY`, `FIRECRAWL_API_KEY`, `JINA_API_KEY`).
 
@@ -537,10 +552,16 @@ API keys for external services are set via their standard environment variables 
 
 Content Core reads standard `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` environment variables automatically. No additional configuration is needed.
 
+### YouTube on Blocked Networks
+
+If YouTube extraction fails with `IpBlocked`/`RequestBlocked` on a flagged IP (cloud hosts, VPNs), either point `CCORE_YOUTUBE_COOKIES_FILE` at a `cookies.txt` exported from a logged-in browser (re-export it when the cookies expire), or set `CCORE_YOUTUBE_PROXY` to a **residential** proxy — datacenter proxies get blocked or CAPTCHA'd. See [docs/usage.md](https://github.com/lfnovo/content-core/tree/HEAD/docs/usage.md#youtube-on-blocked-networks).
+
 ## Optional Dependencies
 
 ```bash
 # Docling for advanced document parsing (PDF, DOCX, PPTX, XLSX)
+# Required by document_engine="docling", which raises ConfigurationError without it.
+# Use document_engine="auto" (default) or "simple" to proceed without Docling.
 pip install content-core[docling]
 
 # Crawl4AI for local browser-based URL extraction

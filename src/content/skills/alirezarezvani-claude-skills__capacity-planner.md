@@ -1,16 +1,16 @@
 ---
 name: "capacity-planner"
-description_en: "Use when an ops leader (Director of CX, Head of Support, VP Ops, Head of BizOps, Head of IT ops, Head of Finance ops) is sizing ops capacity, building a headcount plan, modeling utilization risk, planning Q3 capacity or annual support capacity, or designing CS coverage — and needs Erlang-C queueing math, P90 demand sizing, shrinkage-adjusted FTE, manager-trigger thresholds, and a quarterly hiring "
+description_en: "Size an ops or support team and plan headcount: Erlang C queue models, utilization risk, hiring order. Use whenever the user asks how many agents or staff they need, if the team is overloaded, or who to hire first."
 description_tr: "Ops liderinin (CX Direktörü, Destek Müdürü, Ops VP'si vb.) kapasite planlaması, headcount modelleme, utilization riski analizi ve CS coverage tasarımı için Erlang-C queueing matematiklerini, P90 demand sizing'i, shrinkage-adjusted FTE'yi ve quarterly hiring tetikleyicilerini kullanması gerektiğinde tercih edin."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/capacity-planner/SKILL.md"
-path: ".gemini/skills/capacity-planner/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/capacity-planner/SKILL.md"
+path: "business-operations/skills/capacity-planner/SKILL.md"
 is_collection: false
 body_length: 11078
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

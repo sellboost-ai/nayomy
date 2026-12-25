@@ -4,7 +4,7 @@ description: "Build iOS Xcode workspace/project and feed back errors to llm."
 description_tr: "iOS Xcode workspace/project'i derle ve hataları LLM'ye ilet."
 category: "Developer Tools"
 repo: "ShenghaiWang/xcodebuild"
-stars: 84
+stars: 85
 url: "https://github.com/ShenghaiWang/xcodebuild"
 body_length: 1986
 license: "MIT"

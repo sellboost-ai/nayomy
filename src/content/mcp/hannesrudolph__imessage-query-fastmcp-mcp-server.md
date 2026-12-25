@@ -4,7 +4,7 @@ description: "An MCP server that provides safe access to your iMessage database 
 description_tr: "iMessage veritabanınıza Model Context Protocol (MCP) aracılığıyla güvenli erişim sağlayan ve LLM'lerin telefon numarası doğrulaması ile ek dosya işleme özelliği taşıyarak iMessage sohbetlerini sorgulayıp analiz etmesini mümkün kılan bir MCP sunucusu."
 category: "Communication"
 repo: "hannesrudolph/imessage-query-fastmcp-mcp-server"
-stars: 78
+stars: 86
 url: "https://github.com/hannesrudolph/imessage-query-fastmcp-mcp-server"
 body_length: 3622
 language: "Python"

@@ -1,12 +1,12 @@
 ---
-name: "kimtaeyoon83/mcp-server-youtube-transcript"
+name: "mcp-server-youtube-transcript"
 description: "Fetch YouTube subtitles and transcripts for AI analysis"
 description_tr: "YouTube alt yazıları ve transkriptlerini AI analizi için çekin"
 category: "Browser Automation"
 repo: "kimtaeyoon83/mcp-server-youtube-transcript"
-stars: 563
+stars: 621
 url: "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript"
-body_length: 5062
+body_length: 7424
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -220,6 +220,15 @@ npx -y @smithery/cli install @kimtaeyoon83/mcp-server-youtube-transcript --clien
     - `include_timestamps` (boolean, optional, default: false): Include timestamps in output (e.g., '[0:05] text')
     - `strip_ads` (boolean, optional, default: true): Filter out sponsorships, ads, and promotional content from transcript based on chapter markers
 
+- **analyze_video** (optional, requires a TwelveLabs API key)
+  - Analyze a video with [TwelveLabs](https://twelvelabs.io) Pegasus, a video-understanding model. Unlike `get_transcript`, this reasons over what is *shown* on screen, so it produces useful summaries and answers even for videos with little or no speech (demos, gameplay, b-roll, music videos).
+  - Inputs:
+    - `url` (string, required): A publicly reachable **direct video URL** (e.g. an `.mp4`/`.mov`/`.webm` link or a pre-signed URL). TwelveLabs fetches the file server-side, so a YouTube watch page URL will not work — it serves HTML, not a raw video stream.
+    - `prompt` (string, optional): Instruction or question for the model (e.g. `"Summarize this video in 3 sentences"` or `"What products are shown?"`). Defaults to a general summary.
+    - `model` (string, optional, default: `"pegasus1.2"`): Pegasus model to use (`"pegasus1.2"` or `"pegasus1.5"`).
+    - `max_tokens` (number, optional, default: 2048): Maximum response length in tokens.
+  - Requires the `TWELVELABS_API_KEY` environment variable. The transcript tool works without it; analysis is fully opt-in. Grab a free key at [twelvelabs.io](https://twelvelabs.io) — there's a generous free tier.
+
 ## Key Features
 
 - Support for multiple video URL formats (including YouTube Shorts)
@@ -238,7 +247,39 @@ To use with Claude Desktop, add this server configuration:
   "mcpServers": {
     "youtube-transcript": {
       "command": "npx",
-      "args": ["-y", "@kimtaeyoon83/mcp-server-youtube-transcript"]
+      "args": ["-y", "@kimtaeyoon83/mcp-server-youtube-transcript@0.1.2"]
+    }
+  }
+}
+```
+
+To enable the optional `analyze_video` tool, add your TwelveLabs API key:
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "command": "npx",
+      "args": ["-y", "@kimtaeyoon83/mcp-server-youtube-transcript@0.1.2"],
+      "env": {
+        "TWELVELABS_API_KEY": "your-twelvelabs-api-key"
+      }
+    }
+  }
+}
+```
+
+If YouTube blocks your network (HTTP 429, or empty transcripts from a cloud server, VPN or office IP), you can set an Apify token. A transcript fetch that fails is then retried once through the [YouTube Transcripts](https://apify.com/johnvc/YoutubeTranscripts) Actor on Apify, billed to your Apify account (about $0.003 per transcript; failures are not charged). Without the token nothing changes.
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "command": "npx",
+      "args": ["-y", "@kimtaeyoon83/mcp-server-youtube-transcript@0.1.2"],
+      "env": {
+        "APIFY_TOKEN": "your-apify-token"
+      }
     }
   }
 }
@@ -249,7 +290,7 @@ To use with Claude Desktop, add this server configuration:
 [mcp-get](https://github.com/michaellatman/mcp-get) A command-line tool for installing and managing Model Context Protocol (MCP) servers.
 
 ```shell 
-npx @michaellatman/mcp-get@latest install @kimtaeyoon83/mcp-server-youtube-transcript
+npx @michaellatman/mcp-get@latest install @kimtaeyoon83/mcp-server-youtube-transcript@0.1.2
 ```
 
 ## Awesome-mcp-servers 
@@ -287,10 +328,11 @@ npm test
 
 ### Debugging
 
-Since MCP servers communicate over stdio, debugging can be challenging. We recommend using the MCP Inspector for development:
+To inspect the local stdio server, build it and launch [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) from the project root. Check the Inspector's own Node.js requirements; they may be newer than the server's.
 
 ```bash
-npm run inspector
+npm run build
+npx @modelcontextprotocol/inspector node dist/index.js
 ```
 
 

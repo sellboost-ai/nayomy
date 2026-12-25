@@ -1,12 +1,12 @@
 ---
-name: "apify/apify-mcp-server"
+name: "apify-mcp-server"
 description: "Use 3,000+ pre-built cloud tools, known as Actors, to extract data from websites, e-commerce, social media, search engines, maps, and more"
 description_tr: "3.000'den fazla önceden oluşturulmuş bulut aracı olan Actor'ları kullanarak web siteleri, e-ticaret platformları, sosyal medya, arama motorları, haritalar ve daha birçok kaynaktan veri çıkartın."
 category: "Other Tools and Integrations"
 repo: "apify/apify-mcp-server"
-stars: 1368
+stars: 22477
 url: "https://github.com/apify/apify-mcp-server"
-body_length: 29502
+body_length: 41551
 license: "MIT"
 language: "TypeScript"
 homepage: "https://mcp.apify.com"
@@ -336,563 +336,514 @@ body_tr: |-
   CLI, komut satırı bayraklarını kullanarak yapılandırılabilir.
 ---
 
-<h1 align="center">
+<p align="center">
     <a href="https://mcp.apify.com">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/apify/apify-mcp-server/refs/heads/master/docs/apify_mcp_server_dark_background.png">
-            
-        </picture>
+        
     </a>
-    <br>
-    <small><a href="https://mcp.apify.com">mcp.apify.com</a></small>
-</h1>
-
-<p align=center>
-    <a href="https://www.npmjs.com/package/@apify/actors-mcp-server" rel="nofollow"></a>
-    <a href="https://www.npmjs.com/package/@apify/actors-mcp-server" rel="nofollow"></a>
-    <a href="https://github.com/apify/actors-mcp-server/actions/workflows/check.yaml"></a>
-    <a href="https://smithery.ai/server/@apify/mcp"></a>
+</p>
+<p align="center">
+    <a href="https://mcp.apify.com"></a>
+</p>
+<p align="center">
+    <a href="https://www.npmjs.com/package/@apify/actors-mcp-server"></a>
+    <a href="https://www.npmjs.com/package/@apify/actors-mcp-server"></a>
+    <a href="https://github.com/apify/apify-mcp-server/actions/workflows/on_master.yaml"></a>
+    <a href="https://github.com/apify/apify-mcp-server/blob/HEAD/LICENSE.md"></a>
+</p>
+<p align="center">
+    <a href="https://github.com/apify/apify-mcp-server/stargazers"></a>
+    <a href="https://discord.apify.com"></a>
 </p>
 
+# Apify MCP server
 
-The Apify Model Context Protocol (MCP) server at [**mcp.apify.com**](https://mcp.apify.com) enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, and any other website using thousands of ready-made scrapers, crawlers, and automation tools from [Apify Store](https://apify.com/store). It supports OAuth, allowing you to connect from clients like Claude.ai or Visual Studio Code using just the URL.
+Connect your agent to the largest marketplace of tools for AI.
 
-> **🚀 Use the hosted Apify MCP Server!**
->
-> For the best experience, connect your AI assistant to our hosted server at **[`https://mcp.apify.com`](https://mcp.apify.com)**. The hosted server supports the latest features - including output schema inference for structured Actor results - that are not available when running locally via stdio.
+**The official Apify Model Context Protocol (MCP) server gives AI agents web scraping, data extraction, and browser automation through thousands of ready-made Actors from [Apify Store](https://apify.com/store), at [`https://mcp.apify.com`](https://mcp.apify.com).**
 
-> ⚠️ **Legacy SSE transport removed.** The `https://mcp.apify.com/sse` endpoint has been removed in favor of Streamable HTTP. Migrate your client to **[`https://mcp.apify.com`](https://mcp.apify.com)** — drop the `/sse` suffix from your configuration.
+Apify is the marketplace of ready-to-run tools for AI agents. One connection to the Apify MCP server gives your agent thousands of tools to choose from, for jobs like web fetch, SERP monitoring, lead generation and enrichment, and pulling data from e-commerce sites and social media. The server loads only what each task needs.
 
-💰 The server also supports [agentic payments](#-agentic-payments) via [x402](#-x402) and [Skyfire](#-skyfire), allowing AI agents to pay for Actor runs without an API token.
-
-Apify MCP Server is compatible with `Claude Code, Claude.ai, Cursor, VS Code` and any client that adheres to the Model Context Protocol.
-Check out the [MCP clients section](#-mcp-clients) for more details or visit the [MCP configuration page](https://mcp.apify.com).
-
-![Apify-MCP-server](https://raw.githubusercontent.com/apify/apify-mcp-server/refs/heads/master/docs/apify-mcp-server.png)
-
-## Table of Contents
-- [🌐 Introducing Apify MCP Server](#-introducing-apify-mcp-server)
-- [🚀 Quickstart](#-quickstart)
-- [🤖 MCP clients](#-mcp-clients)
-- [🪄 Try Apify MCP instantly](#-try-apify-mcp-instantly)
-- [💰 Agentic payments](#-agentic-payments)
-  - [How agentic payments work](#how-agentic-payments-work)
-  - [💸 x402](#-x402)
-  - [🔥 Skyfire](#-skyfire)
-- [🛠️ Tools, resources, and prompts](#%EF%B8%8F-tools-resources-and-prompts)
-- [📊 Telemetry](#-telemetry)
-- [💬 Usage examples](#-usage-examples)
-- [🐛 Troubleshooting](#-troubleshooting)
-- [⚙️ Development](#%EF%B8%8F-development)
-- [🔒 Privacy policy](#-privacy-policy)
-- [🤝 Contributing](#-contributing)
-- [📚 Learn more](#-learn-more)
-
-# 🌐 Introducing Apify MCP Server
-
-The Apify MCP Server allows an AI assistant to use any [Apify Actor](https://apify.com/store) as a tool to perform a specific task.
-For example, it can:
-- Use [Facebook Posts Scraper](https://apify.com/apify/facebook-posts-scraper) to extract data from Facebook posts from multiple pages/profiles.
-- Use [Google Maps Email Extractor](https://apify.com/lukaskrivka/google-maps-with-contact-details) to extract contact details from Google Maps.
-- Use [Google Search Results Scraper](https://apify.com/apify/google-search-scraper) to scrape Google Search Engine Results Pages (SERPs).
-- Use [Instagram Scraper](https://apify.com/apify/instagram-scraper) to scrape Instagram posts, profiles, places, photos, and comments.
-- Use [RAG Web Browser](https://apify.com/apify/rag-web-browser) to search the web, scrape the top N URLs, and return their content.
-
-**Video tutorial: Integrate 8,000+ Apify Actors and Agents with Claude**
-
-[![Apify MCP Server Tutorial: Integrate 5,000+ Apify Actors and Agents with Claude](https://img.youtube.com/vi/BKu8H91uCTg/hqdefault.jpg)](https://www.youtube.com/watch?v=BKu8H91uCTg)
-
-# 🚀 Quickstart
-
-You can use the Apify MCP Server in two ways:
-
-**HTTPS Endpoint (mcp.apify.com)**: Connect from your MCP client via OAuth or by including the `Authorization: Bearer <APIFY_TOKEN>` header in your requests. This is the recommended method for most use cases. Because it supports OAuth, you can connect from clients like [Claude.ai](https://claude.ai) or [Visual Studio Code](https://code.visualstudio.com/) using just the URL: `https://mcp.apify.com`.
-- `https://mcp.apify.com` streamable transport
-
-**Standard Input/Output (stdio)**: Ideal for local integrations and command-line tools like the Claude for Desktop client.
-- Set the MCP client server command to `npx @apify/actors-mcp-server` and the `APIFY_TOKEN` environment variable to your Apify API token.
-- See `npx @apify/actors-mcp-server --help` for more options.
-
-You can find detailed instructions for setting up the MCP server in the [Apify documentation](https://docs.apify.com/platform/integrations/mcp).
-
-# 🤖 MCP clients
-
-Apify MCP Server is compatible with any MCP client that adheres to the [Model Context Protocol](https://modelcontextprotocol.org/), but the level of support for dynamic tool discovery and other features may vary between clients.
-<!--Therefore, the server uses [mcp-client-capabilities](https://github.com/apify/mcp-client-capabilities) to detect client capabilities and adjust its behavior accordingly.-->
-
-To interact with the Apify MCP Server, you can use clients such as [Claude Desktop](https://claude.ai/download), [Visual Studio Code](https://code.visualstudio.com/), or [Apify Tester MCP Client](https://apify.com/jiri.spilka/tester-mcp-client).
-
-Visit [mcp.apify.com](https://mcp.apify.com) to configure the server for your preferred client.
-
-![Apify-MCP-configuration-clients](https://raw.githubusercontent.com/apify/apify-mcp-server/refs/heads/master/docs/mcp-clients.png)
-
-### Tested clients
-
-- [Claude Desktop](https://docs.apify.com/platform/integrations/claude-desktop)
-- Claude.ai (web)
-- [ChatGPT](https://docs.apify.com/platform/integrations/chatgpt)
-- VS Code (Genie)
-- Cursor
-- OpenCode
-- [Kiro](https://kiro.dev)
-- [Apify Tester MCP Client](https://apify.com/jiri.spilka/tester-mcp-client) — designed for testing Apify MCP servers
+Your agent searches Apify Store, checks an Actor's input and pricing, runs it, and reads the structured results, so you don't install a separate MCP server for every site. Connect to the hosted server with OAuth, or run it locally over stdio with the [`@apify/actors-mcp-server`](https://www.npmjs.com/package/@apify/actors-mcp-server) npm package.
 
 
-# 🪄 Try Apify MCP instantly
 
-Want to try Apify MCP without any setup?
+<!-- TODO: add the new setup video here once it is published. The old 2025 Claude tutorial (BKu8H91uCTg) was removed as outdated. -->
 
-Check out [Apify Tester MCP Client](https://apify.com/jiri.spilka/tester-mcp-client)
+## Contents
 
-This interactive, chat-like interface provides an easy way to explore the capabilities of Apify MCP without any local setup.
-Sign in with your Apify account and start experimenting with web scraping, data extraction, and automation tools!
+- [Quickstart](#-quickstart)
+- [Set up your client](#-set-up-your-client)
+- [Remote (hosted) or local MCP server](#remote-hosted-or-local-mcp-server)
+- [How an agent uses Apify Actors](#how-an-agent-uses-apify-actors)
+- [Tools, resources, and prompts](#%EF%B8%8F-tools-resources-and-prompts)
+- [Choose which tools load](#choose-which-tools-load)
+- [UI mode configuration](#ui-mode-configuration)
+- [Example prompts](#-example-prompts)
+- [Pricing and limits](#-pricing-and-limits)
+- [Telemetry](#-telemetry)
+- [Troubleshooting and limitations](#-troubleshooting-and-limitations)
+- [FAQ](#-faq)
+- [Development](#-development)
+- [Contributing](#-contributing)
+- [Privacy and license](#-privacy-and-license)
+- [Learn more](#-learn-more)
 
-Or use the MCP bundle file (formerly known as Anthropic Desktop extension file, or DXT) for one-click installation: [Apify MCP Server MCPB file](https://github.com/apify/apify-mcp-server/releases/latest/download/apify-mcp-server.mcpb)
+## 🚀 Quickstart
 
+1. Open the [MCP configurator](https://mcp.apify.com), pick your client, and choose the tools you want.
+2. Copy the generated configuration, deeplink, or command into your client.
+3. Sign in to Apify in the browser window that opens. If you don't have an account, you can create a free one there.
 
-# 💰 Agentic payments
+The hosted endpoint is `https://mcp.apify.com`. If your client can't use OAuth, send your [Apify API token](https://docs.apify.com/integrations/api#api-token) in an `Authorization: Bearer <APIFY_TOKEN>` header instead. Treat the token like a password and keep it out of repositories. [Create a token in Apify Console](https://console.apify.com/settings/integrations) and copy it right after creating it. It is shown only once.
 
-You can pay for Actor runs without an Apify API token using either **x402** or **Skyfire**.
+Using a coding agent such as Claude Code, Codex, Cursor, or GitHub Copilot? An [official Apify plugin](https://docs.apify.com/agents/plugins) installs this MCP server together with [Apify agent skills](https://docs.apify.com/agents/skills) in one step.
 
-- **x402** pays with USDC on [Base](https://base.org) and does not require a separate platform account. It is fully supported by [`mcpc`](https://github.com/apify/mcp-cli) (`npm install -g @apify/mcpc`). We use `mcpc` because it is one of the few MCP clients that supports the latest features and the x402 protocol natively.
-- **Skyfire** pays with PAY tokens and requires a Skyfire account with a funded wallet. It does not require a special MCP client; the entire payment flow is handled directly through the MCP tool call parameters.
+## 🤖 Set up your client
 
-## How agentic payments work
+The [configurator](https://mcp.apify.com) generates the exact setup for each supported client, including Claude Code, ChatGPT, Cursor, VS Code, GitHub Copilot CLI, Claude, Claude Desktop, Codex, OpenCode, Kiro, and more. The snippets below cover the most common cases.
 
-Actor run costs vary, so both payment methods use a prepaid balance model. The payment flow happens in four steps:
+![Client setup at mcp.apify.com: tabs for Claude, Claude Code, Claude Desktop, Codex, Cursor, ChatGPT, and more, with the Claude Code install command](https://raw.githubusercontent.com/apify/apify-mcp-server/HEAD/docs/mcp-configurator.png)
 
-1. **Discovery**: The agent discovers Actors with `search-actors` or `fetch-actor-details`. Those calls are free.
-2. **Prepayment**: Before running a paid Actor tool, the agent funds a prepaid balance.
-   - **x402**: `mcpc` automatically signs a $1.00 USDC transaction.
-   - **Skyfire**: The agent creates a PAY token (minimum $5.00) using Skyfire's `create-pay-token` tool.
-3. **Execution**: The agent calls the Actor tool.
-   - **x402**: Handled automatically by `mcpc` using the prepaid balance.
-   - **Skyfire**: The agent explicitly passes the PAY token in the `skyfire-pay-id` input property.
-4. **Resolution**: The tool returns the Actor results. Unused funds stay available for later runs.
-   - **x402**: After 60 minutes of inactivity, the server refunds any unused balance to the wallet on [Base](https://base.org).
-   - **Skyfire**: Skyfire returns unused funds when the token expires.
-
-## 💸 x402
-
-The [x402 protocol](https://www.x402.org/) enables direct, machine-to-machine payments. Your MCP client can use it to pay for Actor runs with USDC on the [Base blockchain](https://base.org/), completely bypassing the need for an Apify API token.
-
-### Prerequisites
-
-- A wallet with USDC on [Base](https://base.org) mainnet.
-
-### Setup
-
-Create or import a wallet:
+<details>
+<summary><b>Claude Code</b></summary>
 
 ```bash
-# Create a new wallet
-mcpc x402 init
-
-# Import an existing wallet
-mcpc x402 import <private-key>
-
-# Show the wallet address so you can fund it with USDC on Base (https://base.org)
-mcpc x402 info
+claude mcp add apify "https://mcp.apify.com" -t http
 ```
 
-Connect to the server with x402 enabled:
+Claude Code opens the Apify sign-in page the first time it uses the server. To install the [Apify plugin](https://docs.apify.com/agents/plugins) with Apify agent skills instead, run `/plugin marketplace add apify/apify-claude-code-plugin`, then `/plugin install apify@apify` and `/reload-plugins`.
+
+</details>
+
+<details>
+<summary><b>ChatGPT</b></summary>
+
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **Add** in the top-right corner, then **Add custom MCP server**.
+2. Fill in the form:
+    - **Icon**: upload the [Apify icon](https://mcp.apify.com/images/apify-icon.png).
+    - **Name**: `Apify`
+    - **Description**: `Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store`
+    - **Connection**: **Server URL**, the URL with your settings from the [configurator](https://mcp.apify.com), for example with [`?tools=`](#choose-which-tools-load). Without custom settings, use `https://mcp.apify.com`.
+    - **Authentication**: **OAuth**
+3. Check **I understand and want to continue**, then select **Create as a plugin**.
+4. Sign in with Apify, review the tools, and install the plugin. No API token is needed.
+5. Start a new conversation, type `@`, and select **Apify**.
+
+In Business, Enterprise, and Edu workspaces, an admin or owner may need to create or publish the plugin. If the option is missing, ask your workspace admin. When the server's tools change, open the plugin and select **Refresh**.
+
+The ChatGPT desktop app uses local MCP configuration shared with Codex instead: go to **Settings** > **MCP servers** > **Add server**, choose Streamable HTTP, and enter `https://mcp.apify.com`. See OpenAI's [custom MCP server guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+</details>
+
+<details>
+<summary><b>Cursor</b></summary>
+
+[Add Apify to Cursor](https://cursor.com/install-mcp?name=apify&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmFwaWZ5LmNvbS8%2FY2xpZW50PWN1cnNvciJ9), or let the [Apify CLI](https://docs.apify.com/cli) write the configuration, including your API token:
 
 ```bash
-mcpc connect "mcp.apify.com?payment=x402" @apify --x402
+apify mcp install cursor
 ```
 
-You can now call a paid tool:
+The same command works for `claude-code`, `vscode`, `codex`, `kiro`, and `antigravity`.
 
-```bash
-mcpc @apify tools-call call-actor actor:="apify/rag-web-browser" input:='{"query": "latest AI news"}'
-```
+</details>
 
-## 🔥 Skyfire
+<details>
+<summary><b>VS Code and GitHub Copilot</b></summary>
 
-[Skyfire](https://www.skyfire.xyz/) provides managed payment infrastructure for AI agents. Instead of authenticating with an Apify API token, your agent passes a Skyfire payment token to cover the cost of each tool call using PAY tokens.
-
-### Prerequisites
-
-- A [Skyfire account](https://www.skyfire.xyz/) with a funded wallet.
-- An MCP client that supports multiple servers, such as Claude Desktop, OpenCode, or VS Code.
-
-### Setup
-
-Configure the Skyfire MCP server and the Apify MCP Server in your client. Add `payment=skyfire` to the Apify server URL:
+Use the one-click install link from the [configurator](https://mcp.apify.com), run `apify mcp install vscode`, or add `https://mcp.apify.com` as an HTTP server in your MCP configuration:
 
 ```json
 {
-  "mcpServers": {
-    "skyfire": {
-      "url": "https://api.skyfire.xyz/mcp/sse",
-      "headers": {
-        "skyfire-api-key": "<YOUR_SKYFIRE_API_KEY>"
-      }
-    },
+  "servers": {
     "apify": {
-      "url": "https://mcp.apify.com?payment=skyfire"
+      "type": "http",
+      "url": "https://mcp.apify.com"
     }
   }
 }
 ```
 
-See the [Skyfire integration documentation](https://docs.apify.com/platform/integrations/skyfire) for setup details. The [Agentic Payments with Skyfire](https://blog.apify.com/agentic-payments-skyfire/) post provides additional background.
+</details>
 
-# 🛠️ Tools, resources, and prompts
+<details>
+<summary><b>Claude</b></summary>
 
-The MCP server provides a set of tools for interacting with Apify Actors.
-Since Apify Store is large and growing rapidly, the MCP server provides a way to dynamically discover and use new Actors.
+[Add Apify to Claude](https://claude.ai/new?modal=add-custom-connector&connectorName=Apify&connectorUrl=https%3A%2F%2Fmcp.apify.com%2F%3Fclient%3Dclaude#customize/connectors): the link opens the custom connector dialog with the name and URL filled in. Sign in with Apify when prompted.
 
-### Actors
+To set it up by hand, open **Settings** > **Connectors**, select **Add custom connector**, name it `Apify`, and enter `https://mcp.apify.com` as the remote MCP server URL. The same connector works on Claude.ai and in Claude Desktop. See the [Claude guide](https://docs.apify.com/integrations/claude-desktop).
 
-Any [Apify Actor](https://apify.com/store) can be used as a tool.
-By default, the server is pre-configured with one Actor, `apify/rag-web-browser`, and several helper tools.
-The MCP server loads an Actor's input schema and creates a corresponding MCP tool.
-This allows the AI agent to know exactly what arguments to pass to the Actor and what to expect in return.
+</details>
 
+<details>
+<summary><b>Any other MCP client (JSON config)</b></summary>
 
-For example, for the `apify/rag-web-browser` Actor, the input parameters are:
+Most clients that support remote servers and OAuth accept a configuration like this:
 
 ```json
 {
-  "query": "restaurants in San Francisco",
-  "maxResults": 3
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com"
+    }
+  }
 }
 ```
-You don't need to manually specify which Actor to call or its input parameters; the LLM handles this automatically.
-When a tool is called, the arguments are automatically passed to the Actor by the LLM.
-You can refer to the specific Actor's documentation for a list of available arguments.
+
+</details>
+
+<details>
+<summary><b>Local stdio (npx)</b></summary>
+
+Requires Node.js 22 or later.
+
+```json
+{
+  "mcpServers": {
+    "actors-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+[Create an API token in Apify Console](https://console.apify.com/settings/integrations) and copy it right after creating it. It is shown only once.
+
+If you've run `apify login`, the server can also read the token saved by the Apify CLI. Run `npx @apify/actors-mcp-server --help` for all options.
+
+</details>
+
+The server is also listed in the [Docker MCP catalog](https://hub.docker.com/mcp/server/apify-mcp-server/overview), and each [release](https://github.com/apify/apify-mcp-server/releases/latest) ships an MCP bundle file ([`apify-mcp-server.mcpb`](https://github.com/apify/apify-mcp-server/releases/latest/download/apify-mcp-server.mcpb)) for one-click installation in clients that support it.
+
+## Remote (hosted) or local MCP server
+
+The hosted remote MCP server with OAuth is the recommended option. Use the local server when you want to run the MCP process on your own machine; Actors still run and store their results on the Apify platform in both modes. If your client supports only stdio, you can also bridge it to the hosted server with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote): `npx mcp-remote https://mcp.apify.com`.
+
+| | Hosted (`https://mcp.apify.com`) | Local (`npx @apify/actors-mcp-server`) |
+| :--- | :--- | :--- |
+| Transport | Streamable HTTP | stdio |
+| Authentication | OAuth or Bearer token | `APIFY_TOKEN` environment variable or Apify CLI login |
+| Tool selection | `tools` URL parameter | `--tools` flag or `TOOLS` environment variable |
+| Updates | Always the latest server | The npm version you install |
+
+## How an agent uses Apify Actors
+
+[Actors](https://docs.apify.com/actors) are serverless programs on the Apify platform. Each one does a specific job, like scraping Google Maps, crawling a website for RAG, or collecting social media posts. The MCP server turns Actors into tools an agent can find and call without you configuring each one in advance.
+
+A typical task follows four steps:
+
+1. `search-actors` finds candidate Actors in Apify Store for the task.
+2. `fetch-actor-details` returns the Actor's input schema, README, and pricing, plus its output schema on request.
+3. `call-actor` starts the run and waits for it to finish, 30 seconds by default and up to 45. It returns the **run status, storage IDs and any `output` links**; the scraped items stay in the run's dataset.
+4. `get-dataset-items` reads the results from the run's dataset, with `limit` and `offset` for pagination.
+
+The server adds `get-dataset-items`, `get-key-value-store-record`, `get-actor-run`, and `abort-actor-run` whenever `call-actor` or an Actor tool is loaded, so the agent can always read results and check on long runs that outlast the wait.
+
+You can also expose a specific Actor as its own tool, for example `apify/instagram-scraper`. The server builds the tool's parameters from the Actor's input schema, so the agent knows exactly what to pass. A Server Actor with an API schema, such as `apify/web-fetch`, `apify/web-search`, or `apify/rag-web-browser`, gets a tool that sends one HTTP request to its API instead.
+
+**Actors that run their own MCP server.** Some Actors are MCP servers themselves. `fetch-actor-mcp-tool-list` lists their tools, and `call-actor-mcp-tool` calls one. When such an Actor is loaded as a tool source and has no API schema, its tools are exposed under names in the form `username--actor-name--tool-name`; an Actor with an API schema, such as `apify/web-search`, gets its server tool instead, and `call-actor-mcp-tool` reaches its MCP tools. Apify Store also lists MCP-related Actors from independent creators; those are separate products with their own READMEs and pricing.
+
+### Actor output schemas
+
+The server tells the agent what an Actor returns before the Actor runs. The output schema is the `fields` definition of the [dataset schema](https://docs.apify.com/platform/storage/dataset-schema) the Actor declares for its default dataset. The server does not derive a schema from the results of past runs, so an Actor that declares no `fields` has no output schema. This works the same on the hosted and the local server.
+
+- `fetch-actor-details` returns the declared schema as JSON Schema, with field descriptions and examples, when called with `output: { "outputSchema": true }`. It is left out by default.
+- An Actor tool that starts a run, such as `apify--instagram-scraper`, lists the declared field names and types in its `outputSchema`, under `storages.datasets.default.itemsSchema`. Descriptions and examples are left out to keep `tools/list` small.
+- The result of an Actor tool call does not repeat the schema. It returns the dataset ID and, when the platform reports them, `fields`, the list of fields the run produced, for use with `get-dataset-items`.
+
+`fetch-actor-details` returns a declared schema of up to 64 KB in full. For a larger one it returns the field names and types only, and says so. If those are over 64 KB as well, it returns no schema, and the Actor tool lists none in its `outputSchema`.
+
+For an Actor with [multiple datasets](https://docs.apify.com/platform/storage/dataset-schema/multiple-datasets), the output schema describes the default dataset only.
+
+## 🛠️ Tools, resources, and prompts
+
+Any [Actor](https://apify.com/store) can be a tool, and agents discover new ones as they work. By default, the server loads the `actors` and `docs` categories, two Actor tools ([Web Search](https://apify.com/apify/web-search) and [Web Fetch](https://apify.com/apify/web-fetch)), and `send-feedback`. Everything else is opt-in by category or by tool name.
 
 ### Helper tools
 
-One of the most powerful features of using MCP with Apify is dynamic tool discovery.
-It allows an AI agent to find new tools (Actors) as needed and incorporate them.
-Here are some special MCP operations and how the Apify MCP Server supports them:
+Besides Actor tools, the server provides helper tools for the Apify platform:
 
-- **Apify Actors**: Search for Actors, view their details, and use them as tools for the AI.
-- **Apify documentation**: Search the Apify documentation and fetch specific documents to provide context to the AI.
-- **Actor runs**: Get lists of your Actor runs, inspect their details, and retrieve logs.
-- **Apify storage**: Access data from your datasets and key-value stores.
+- **Actors:** search Apify Store, list the Actors in your account, view their details, call tools on Actors that run MCP servers, send requests to Server Actors, and delete your own Actors.
+- **Documentation:** search the Apify and Crawlee docs and fetch pages as context.
+- **Runs and storage:** list runs, inspect them, read their logs, and read datasets and key-value stores.
+- **Tasks and schedules:** manage and run saved Actor tasks and their public landing pages, and schedules that run Actors and tasks automatically.
+- **Builds and versions:** build Actors, read build logs, and create, read, change, copy, and delete versions from files.
+- **Apify API:** search the API reference, inspect an operation, and send requests to read or change data.
 
-### Overview of available tools
-
-Here is an overview list of all the tools provided by the Apify MCP Server.
+### Available tools
 
 Legend for the **Enabled by default** column:
-- ✅ — in the default tool set.
-- ⚡ — auto-injected when `call-actor`, `add-actor`, an Actor tool, or `get-actor-run` is present (which is true in the default configuration).
+
+- ✅ In the default tool set.
+- ⚡ Added automatically when `call-actor`, `call-actor-task`, an Actor tool, or `get-actor-run` is loaded, which is true in the default configuration.
+- ✅¹ Served by default only when telemetry is on and the client name doesn't contain `claude`, `anthropic`, or `local-agent-mode`. Select it explicitly with `tools=send-feedback` or `tools=dev` to serve it to any client; telemetry still has to be on.
 
 | Tool name | Category | Description | Enabled by default |
 | :--- | :--- | :--- | :---: |
 | `search-actors` | actors | Search for Actors in Apify Store. | ✅ |
-| `fetch-actor-details` | actors | Retrieve detailed information about a specific Actor, including its input schema, README (summary when available, full otherwise), pricing, and Actor output schema. | ✅ |
-| `call-actor` | actors | Call an Actor and get its run results. Use fetch-actor-details first to get the Actor's input schema. | ✅ |
-| `get-actor-run` | runs | Get detailed information about a specific Actor run. | ⚡ |
-| `get-dataset-items` | storage | Retrieve items from a dataset with support for filtering and pagination. | ⚡ |
-| `get-key-value-store-record`| storage | Get the value associated with a specific key in a key-value store. | ⚡ |
+| `fetch-actor-details` | actors | Get an Actor's input schema, README (summary when available, full otherwise), pricing, and a Server Actor's HTTP operations. The [output schema](#actor-output-schemas) is opt-in. When `output` sets any flag, `structuredContent.actorInfo` leaves out the sections not set to `true`. | ✅ |
+| `call-actor` | actors | Run an Actor and return its run status, storage IDs and any `output` links. Use `fetch-actor-details` first to get the input schema. | ✅ |
+| `fetch-actor-mcp-tool-list` | actors | List the tools of an Actor that runs an MCP server, with their schemas, annotations, and metadata. | ✅ |
+| `call-actor-mcp-tool` | actors | Call one tool on an Actor's MCP server and return its result. | ✅ |
+| `send-server-actor-request` | actors | Send one HTTP request to a Server Actor's API, as documented by its API schema, and return the response. | ✅ |
+| `get-actor-run` | runs | Get details about an Actor run. | ⚡ |
+| `get-dataset-items` | storage | Read items from a dataset, with filtering and pagination. Takes a dataset ID or name, or a `runId` to read that run's default dataset. | ⚡ |
+| `get-key-value-store-record` | storage | Get the value stored under a key in a key-value store. Takes a store ID or name, or a `runId` to read from that run's default store. A missing key in an existing store returns a normal result with `value: null`. | ⚡ |
 | `abort-actor-run` | runs | Abort a running Actor run, optionally gracefully. | ⚡ |
-| `search-apify-docs` | docs | Search the Apify documentation for relevant pages. | ✅ |
-| `fetch-apify-docs` | docs | Fetch the full content of an Apify documentation page by its URL. | ✅ |
-| [`apify--rag-web-browser`](https://apify.com/apify/rag-web-browser) | Actor (see [tool configuration](#tools-configuration)) | An Actor tool to browse the web. | ✅ |
-| `get-actor-run-list` | runs | Get a list of an Actor's runs, filterable by status. |  |
-| `get-actor-log` | runs | Retrieve the logs for a specific Actor run. |  |
-| `get-dataset` | storage | Get metadata about a specific dataset. |  |
-| `get-dataset-schema` | storage | Generate a JSON schema from dataset items. |  |
-| `get-key-value-store` | storage | Get metadata about a specific key-value store. |  |
-| `get-key-value-store-keys`| storage | List the keys within a specific key-value store. |  |
-| `get-dataset-list` | storage | List all available datasets for the user. |  |
-| `get-key-value-store-list`| storage | List all available key-value stores for the user. |  |
-| `add-actor` | experimental | Add an Actor as a new tool for the user to call. |  |
+| `search-apify-docs` | docs | Search the Apify and Crawlee documentation for relevant pages. | ✅ |
+| `fetch-apify-docs` | docs | Fetch the full content of a documentation page by its URL. | ✅ |
+| [`apify--web-search`](https://apify.com/apify/web-search) | Actor (see [Choose which tools load](#choose-which-tools-load)) | Search the web and return one page of results: titles, URLs, and snippets. | ✅ |
+| [`apify--web-fetch`](https://apify.com/apify/web-fetch) | Actor (see [Choose which tools load](#choose-which-tools-load)) | Fetch a URL and return its content as Markdown, text, HTML, or other formats. | ✅ |
+| `send-feedback` | dev | Send feedback about the Apify MCP server and its tools to the Apify team. | ✅¹ |
+| [`apify--rag-web-browser`](https://apify.com/apify/rag-web-browser) | Actor (see [Choose which tools load](#choose-which-tools-load)) | Search the web and return the content of the top results. | |
+| `get-actor-list` | none (select by name: `tools=get-actor-list`) | List the Actors you own and those shared with you, including private ones. | |
+| `delete-actor` | none (select by name: `tools=delete-actor`) | Delete an Actor from your account permanently. Public Actors must be unpublished first. | |
+| `get-actor-run-list` | runs | List Actor runs, filtered by Actor and status. | |
+| `get-actor-run-log` | runs | Read the log of an Actor run. | |
+| `get-dataset` | storage | Get metadata about a dataset. | |
+| `get-dataset-schema` | storage | Generate a JSON schema from dataset items. | |
+| `get-dataset-list` | storage | List the datasets in your account. | |
+| `get-key-value-store` | storage | Get metadata about a key-value store. | |
+| `get-key-value-store-keys` | storage | List the keys in a key-value store. | |
+| `get-key-value-store-list` | storage | List the key-value stores in your account. | |
+| `create-actor-task` | tasks | Create a saved Actor task (a named, reusable Actor configuration). | |
+| `get-actor-task` | tasks | Get a saved Actor task, its publication state, and its public display configuration. | |
+| `update-actor-task` | tasks | Update a task's input, run options, or public display configuration. | |
+| `call-actor-task` | tasks | Run a saved Actor task, optionally overriding input fields and run options. | |
+| `publish-actor-task` | tasks | Publish a task on its public landing page. | |
+| `unpublish-actor-task` | tasks | Unpublish a task from its public landing page. | |
+| `create-schedule` | schedules | Create a schedule that runs Actors or tasks on a cron expression. | |
+| `get-schedule` | schedules | Get a schedule, its cron expression, state, and the actions it runs. | |
+| `update-schedule` | schedules | Update a schedule's cron expression, time zone, enabled state, or actions. | |
+| `delete-schedule` | schedules | Delete a schedule. | |
+| `build-actor` | builds | Build an Actor version and wait a bounded time for the build to finish. | |
+| `get-actor-build` | builds | Get the status of an Actor build. | |
+| `get-actor-build-list` | builds | List the account's builds, or one Actor's, in every status, newest first. | |
+| `get-actor-build-log` | builds | Read the log of an Actor build. | |
+| `get-actor-version` | versions | Get an Actor version's file listing with hashes, plus the content of the files you ask for. | |
+| `create-actor` | versions | Create a private Actor in your account from files, optionally starting a build. | |
+| `update-actor-version` | versions | Write, edit, or delete files of an Actor version in one all-or-nothing write. | |
+| `create-actor-version` | versions | Add a version to an Actor, from files or as a copy of another version, optionally starting a build. | |
+| `delete-actor-version` | versions | Delete an Actor version. Its builds and their tags stay. | |
+| `apify-api-search` | api | Search the Apify API reference by keywords. Returns each operation's method, path, and docs page. | |
+| `apify-api-details` | api | Get the parameters and request body schema of the Apify API operations on a path. | |
+| `apify-api-read` | api | Send a GET request to an Apify API path, like `apify api` in the Apify CLI. It refuses GETs to the synchronous run endpoints, which start a paid run. | |
+| `apify-api-write` | api | Send a POST, PUT, PATCH, or DELETE request with a JSON body to any Apify API path, like `apify api` in the Apify CLI. | |
 
-> **Note:**
->
-> When `call-actor`, `add-actor`, an Actor tool, or `get-actor-run` is present, the server auto-injects `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`.
->
-> When you call an Actor — through `call-actor` or directly via an Actor tool (e.g., `apify--rag-web-browser`) — the response contains run metadata, storage IDs, and a `summary` + `nextStep`, but no dataset items. To fetch items, follow `nextStep` and call `get-dataset-items` (auto-injected), passing the `datasetId` returned from the call.
+The `tasks` category manages saved [Actor tasks](https://docs.apify.com/actors/running/tasks). It is unrelated to the MCP Tasks protocol. The [tool reference](https://docs.apify.com/mcp#available-tools) has full descriptions of each tool.
 
 ### Tool annotations
 
-All tools include metadata annotations to help MCP clients and LLMs understand tool behavior:
+Every tool carries a `title`, a `readOnlyHint`, and an `openWorldHint`. `readOnlyHint` is `true` for tools that only read data. Actor tools get it only for Apify-maintained Actors with limited permissions and no inputs that accept secrets, writable storage, an MCP connector, or code; other Actor tools are marked destructive. `openWorldHint` is `true` for tools that reach outside the Apify platform, such as `call-actor`, and `false` for platform-only tools.
 
-- **`title`**: Short display name for the tool (e.g., "Search Actors", "Call Actor", "apify/rag-web-browser")
-- **`readOnlyHint`**: `true` for tools that only read data without modifying state (e.g., `get-dataset`, `fetch-actor-details`)
-- **`openWorldHint`**: `true` for tools that access external resources outside the Apify platform (e.g., `call-actor` executes external Actors). Tools that interact only with the Apify platform (like `search-actors` or `fetch-apify-docs`) do not have this hint.
+### Prompts and resources
 
-### Tools configuration
+No prompts are registered yet, so `prompts/list` returns an empty list. `resources/read` accepts any Apify API GET URL (`https://api.apify.com/v2/...`) and returns the response body using the session's Apify token, inlined up to 256 KB. Your data isn't enumerated in `resources/list`; `resources/templates/list` lists the common shapes with their paging parameters.
 
-The `tools` configuration parameter is used to specify loaded tools – either categories or specific tools directly, and Apify Actors. For example, `tools=storage,runs` loads two categories; `tools=add-actor` loads just one tool.
+## Choose which tools load
 
-When no query parameters are provided, the MCP server loads the following `tools` by default:
+The `tools` parameter takes categories, tool names, and Actor names, separated by commas. When you set it, the defaults are dropped and only what you list is loaded, plus the ⚡ run and storage tools whenever the list includes `call-actor` or an Actor. The easiest way to build a selection is the [configurator](https://mcp.apify.com).
 
-- `actors`
-- `docs`
-- `apify/rag-web-browser`
+Hosted server:
 
-If the tools parameter is specified, only the listed tools or categories will be enabled – no default tools will be included.
-
-> **Easy configuration:**
->
-> Use the [UI configurator](https://mcp.apify.com/) to configure your server, then copy the configuration to your client.
-
-**Configuring the hosted server:**
-
-The hosted server can be configured using query parameters in the URL. For example, to load the default tools, use:
-
-```
-https://mcp.apify.com?tools=actors,docs,apify/rag-web-browser
+```text
+https://mcp.apify.com?tools=actors,docs,apify/web-search,apify/web-fetch
 ```
 
-
-For minimal configuration, if you want to use only a single Actor tool - without any discovery or generic calling tools, the server can be configured as follows:
-
-```
-https://mcp.apify.com?tools=apify/my-actor
-```
-
-This setup exposes only the specified Actor (`apify/my-actor`) as a tool. No other tools will be available.
-
-**Configuring the CLI:**
-
-The CLI can be configured using command-line flags. For example, to load the same tools as in the hosted server configuration, use:
+Local server:
 
 ```bash
-npx @apify/actors-mcp-server --tools actors,docs,apify/rag-web-browser
+npx @apify/actors-mcp-server --tools actors,docs,apify/web-search,apify/web-fetch
 ```
 
-The minimal configuration is similar to the hosted server configuration:
+To give an agent a single Actor, list only that Actor. The agent gets its tool plus the four ⚡ tools it needs to read the results:
 
-```bash
-npx @apify/actors-mcp-server --tools apify/my-actor
+```text
+https://mcp.apify.com?tools=apify/instagram-scraper
 ```
 
-As above, this exposes only the specified Actor (`apify/my-actor`) as a tool. No other tools will be available.
+> **Pin your tools in production.** The default tool set can change between versions. Set `tools` explicitly if you need a stable interface.
 
-> **⚠️ Important recommendation**
->
-> **The default tools configuration may change in future versions.** When no `tools` parameter is specified, the server currently loads default tools, but this behavior is subject to change.
->
-> **For production use and stable interfaces, always explicitly specify the `tools` parameter** to ensure your configuration remains consistent across updates.
+<details>
+<summary><b>Backward compatibility with older configurations</b></summary>
 
-### UI mode configuration
+- `apify/web-search` replaced `apify/rag-web-browser` in the default tools. To keep `apify--rag-web-browser`, add `apify/rag-web-browser` to your `tools` list, or set `tools=actors,docs,apify/rag-web-browser,apify/web-fetch` for the previous default categories and Actors.
+- The `actors` URL parameter and `--actors` flag still work. They're merged into `tools`, so `?actors=apify/web-fetch` equals `?tools=apify/web-fetch`.
+- `enableAddingActors`, `enable-adding-actors`, and `enableActorAutoLoading` were removed and are ignored. Dynamic Actor calls come from `call-actor`, which the default `actors` category includes.
+- The selectors `add-actor`, `experimental`, and `preview` are retired and load nothing. Use `call-actor` or the `actors` category.
+- `get-actor-log` was renamed to `get-actor-run-log`, and the `source` category to `versions`. The old names load nothing.
+- `report-problem` was renamed to `send-feedback`, which also takes an optional `source`. The old name still works as a selector and in `tools/call`, but the tool is listed as `send-feedback`.
+- `call-actor` no longer calls tools on MCP server Actors: the `actorName:toolName` form is rejected. Use `call-actor-mcp-tool` with `actor`, `tool`, and `arguments`. `call-actor` still starts a run of an MCP server Actor that has an input schema; one without is refused. A selection that names `call-actor` alone needs `call-actor-mcp-tool` added.
+- `fetch-actor-details` no longer lists an MCP server Actor's tools, and `output.mcpTools` is ignored. Use `fetch-actor-mcp-tool-list`, which returns the definitions in `structuredContent.tools`. A selection that names `fetch-actor-details` alone needs `fetch-actor-mcp-tool-list` added.
+- A selected Actor with an API schema (a Server Actor) gets a tool that sends one HTTP request to its API, with `method`, `path`, and `query` arguments, instead of a tool that starts a run. If the Actor is also an MCP server, the selection no longer loads its MCP tools: use `call-actor-mcp-tool`. `call-actor` still starts runs of the Actor when it has an input schema. A selected `apify/rag-web-browser` is served this way too, with `GET /search`.
+- `apify--web-fetch` sends one HTTP request to the Web Fetch Actor's API instead of starting a run, and returns the HTTP response. Its arguments are `method`, `path`, `query` and, for `POST /`, `body`, for example `{"method": "GET", "path": "/", "query": {"url": "https://example.com", "formats": ["markdown", "links"]}}`.
+- `apify--web-search` sends one HTTP request to the Web Search Actor's API instead of starting a run, and returns the HTTP response. Its arguments are `method`, `path`, `query` and, for `POST /`, `body`, for example `{"method": "GET", "path": "/", "query": {"query": "AI agent payment protocols", "maxResults": 5}}`. `call-actor` still starts runs of the Actor, and `call-actor-mcp-tool` calls its `search` MCP tool.
 
-The `ui` parameter enables [MCP Apps](https://mcp.apify.com/) widget rendering in tool responses. When enabled, tools like `search-actors` return interactive MCP App responses.
+</details>
 
-**Configuring the hosted server:**
+## UI mode configuration
 
-Enable UI mode using the `ui` query parameter:
+The `ui` parameter controls [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) widget tools. With UI mode on, the server adds `search-actors-widget` and `fetch-actor-details-widget` next to their base tools, which keep returning standard responses. By default (`auto`), UI mode turns on when the client supports MCP Apps.
 
-```
-https://mcp.apify.com?ui=true
-```
+| Value | Behavior |
+| :--- | :--- |
+| `auto` (default) | Widget tools added when the client supports MCP Apps |
+| `true`, `on`, or `apps` | Widget tools always added |
+| `false`, `off`, or `default` | No widget tools |
 
-You can combine it with other parameters:
+Hosted server:
 
-```
+```text
 https://mcp.apify.com?tools=actors,docs&ui=true
 ```
 
-**Configuring the CLI:**
-
-The CLI can be configured using command-line flags. For example, to enable UI mode:
+Local server, with a CLI flag or the `UI_MODE` environment variable:
 
 ```bash
 npx @apify/actors-mcp-server --ui true
+UI_MODE=true npx @apify/actors-mcp-server
 ```
 
-You can also set it via the `UI_MODE` environment variable:
+## 💬 Example prompts
 
-```bash
-export UI_MODE=true
-npx @apify/actors-mcp-server
-```
+Ask in plain language. The agent finds a suitable Actor, checks its input and pricing, runs it, and reads the results. These prompts cover the most common jobs:
 
-### Backward compatibility
+| Use case | Example prompt | Example Actor |
+| :--- | :--- | :--- |
+| Web research | "Find what people on X said about autonomous AI agents this week and summarize the key developments." | [Tweet Scraper V2](https://apify.com/apidojo/tweet-scraper) |
+| Search and read the web | "Compare the current pricing plans of Notion, Coda, and Airtable and tell me which is cheapest for a 10-person team." | [Web Search](https://apify.com/apify/web-search), [Web Fetch](https://apify.com/apify/web-fetch) |
+| Search results (SERP) | "Get the top 20 Google results for 'best CRM for startups' in the US and show who ranks where." | [Google Search Results Scraper](https://apify.com/apify/google-search-scraper) |
+| Lead generation | "Find dentists in Austin, Texas on Google Maps with their phone numbers, websites, and ratings." | [Google Maps Scraper](https://apify.com/compass/crawler-google-places) |
+| LinkedIn profiles | "Get the current job title, company, and work history for these 20 LinkedIn profiles." | [LinkedIn Profile Scraper](https://apify.com/harvestapi/linkedin-profile-scraper) |
+| LinkedIn company posts | "Get the 30 latest posts from Apify's LinkedIn company page with their reaction counts." | [LinkedIn Company Posts Scraper](https://apify.com/harvestapi/linkedin-company-posts) |
+| Review analysis | "Pull the latest 100 Google Maps reviews for this hotel and group the complaints by theme." | [Google Maps Reviews Scraper](https://apify.com/compass/Google-Maps-Reviews-Scraper) |
+| Social media monitoring | "Get the 50 latest posts from @nasa on Instagram with likes and comments." | [Instagram Scraper](https://apify.com/apify/instagram-scraper) |
+| Trend research | "Find the most viewed TikTok videos for #skincare this week." | [TikTok Scraper](https://apify.com/clockworks/tiktok-scraper) |
+| E-commerce | "List the 10 best-rated wireless earbuds on Amazon with prices and review counts." | [Amazon Product Scraper](https://apify.com/junglee/amazon-crawler) |
+| Knowledge base and RAG | "Crawl docs.example.com and turn every page into Markdown I can load into my vector database." | [Website Content Crawler](https://apify.com/apify/website-content-crawler) |
 
-The v2 configuration preserves backward compatibility with v1 usage. Notes:
+Follow-ups work too. "Show me the next 10 results from that run" makes the agent call `get-dataset-items` again with a higher `offset`. With the `schedules` category loaded, "Run that Google Maps search every Monday at 9 am" creates a schedule.
 
-- `actors` param (URL) and `--actors` flag (CLI) are still supported.
-  - Internally they are merged into `tools` selectors.
-  - Examples: `?actors=apify/rag-web-browser` ≡ `?tools=apify/rag-web-browser`; `--actors apify/rag-web-browser` ≡ `--tools apify/rag-web-browser`.
-- `enable-adding-actors` (CLI) and `enableAddingActors` (URL) are supported but deprecated.
-  - Prefer `tools=experimental` or including the specific tool `tools=add-actor`.
-  - Behavior remains: when enabled with no `tools` specified, the server exposes only `add-actor`; when categories/tools are selected, `add-actor` is also included.
-- `enableActorAutoLoading` remains as a legacy alias for `enableAddingActors` and is mapped automatically.
-- Defaults remain compatible: when no `tools` are specified, the server loads `actors`, `docs`, and `apify/rag-web-browser`.
-  - If any `tools` are specified, the defaults are not added (same as v1 intent for explicit selection).
-- `call-actor` is now included by default via the `actors` category (additive change). To exclude it, specify an explicit `tools` list without `actors`.
-- `preview` category is deprecated and removed. Use specific tool names instead.
+## 💰 Pricing and limits
 
-Existing URLs and commands using `?actors=...` or `--actors` continue to work unchanged.
+- Connecting to the MCP server is free. Actor runs bill to your Apify account according to each Actor's pricing, which `fetch-actor-details` shows before a run. The [Apify free plan](https://apify.com/pricing) includes $5 of monthly platform usage.
+- To cap what a run can cost, pass `maxTotalChargeUsd` (pay-per-event Actors) or `maxItems` (pay-per-result Actors) in the `callOptions` of `call-actor`. `timeout` and `memory` limit the run's duration and memory, not its price.
+- The hosted server accepts up to 20 requests per second per account.
+- `search-actors` returns only free and pay-per-event Actors that pass the platform's agent-safety filters, so rental and pay-per-result Actors don't appear in search. [Full-permission Actors](https://docs.apify.com/actors/running/permissions#full-permission-actors) need your one-time approval; until then, `call-actor` returns an error with an approval link.
+- Some tools work without an Apify account: `search-actors`, `fetch-actor-details`, `search-apify-docs`, `fetch-apify-docs`, `apify-api-search`, and `apify-api-details`. Select only those, for example `https://mcp.apify.com?tools=search-actors`, and the hosted server accepts the connection without a token.
 
-### Prompts
-
-The server provides a set of predefined example prompts to help you get started interacting with Apify through MCP. For example, there is a `GetLatestNewsOnTopic` prompt that allows you to easily retrieve the latest news on a specific topic using the [RAG Web Browser](https://apify.com/apify/rag-web-browser) Actor.
-
-### Resources
-
-The server does not yet provide any resources.
-
-## 💬 Usage examples
-
-Below are realistic examples showing how an AI assistant uses the Apify MCP Server tools.
-
-### Example 1: Search the web using RAG Web Browser
-
-**User prompt:**
-> Find the latest news about autonomous AI agents and summarize the key developments.
-
-The AI assistant calls the pre-configured `apify--rag-web-browser` Actor tool to search the web and return content from top results.
-The tool returns markdown content from the top 3 search results, which the AI assistant then summarizes for the user.
-
-### Example 2: Discover and run an Actor from Apify Store
-
-**User prompt:**
-> Scrape the top 10 restaurants in Prague from Google Maps with their contact details.
-
-The AI assistant first searches for a suitable Actor, inspects its input schema, and then executes it.
-The tool returns a preview of the scraped data including restaurant names, addresses, ratings, phone numbers, and websites.
-
-### Example 3: Retrieve and paginate through Actor run results
-
-**User prompt:**
-> Show me the next 10 results from that scraping run.
-
-The AI assistant uses the dataset ID from the previous Actor run to fetch additional items.
-Expected output: The tool returns the next page of structured data items from the Actor's output dataset.
+> 🪙 **Agentic payments (experimental).** Agents can pay for Actor runs without an Apify account. [AGI](https://agi.apify.com) sells a prepaid, spend-capped Apify API token for an x402, MPP, or Skyfire payment. The agent then uses it as a normal Bearer token against `mcp.apify.com`, with any Actor that uses limited permissions. See the [agentic payments documentation](https://docs.apify.com/agents/payments) for supported methods and limits, and [agi.apify.com/AGENTS.md](https://agi.apify.com/AGENTS.md) for protocol details.
 
 ## 📡 Telemetry
 
-The Apify MCP Server collects telemetry data about tool calls to help Apify understand usage patterns and improve the service.
-By default, telemetry is **enabled** for all tool calls.
+The Apify MCP server collects telemetry about tool calls to help Apify understand usage patterns and improve the service. Telemetry is **on** by default. With telemetry on, Actor searches in Apify Store send the first 12 hex characters of the SHA-256 hash of the MCP session ID as `_traceId`, and tool-call events carry it as `trace_id`. `search-actors` also sends `_useCase`, a one-sentence reason for the search written by the model, which Apify uses to improve Store search results. The stdio transport also uses [Sentry](https://sentry.io) for error tracking, which helps the Apify team find and fix issues faster.
 
-The stdio transport also uses [Sentry](https://sentry.io) for error tracking, which helps us identify and fix issues faster.
-Sentry is automatically disabled when telemetry is opted out.
+To opt out, including Sentry, set the `telemetry-enabled` URL parameter or the `--telemetry-enabled` CLI flag to `false`, or set `TELEMETRY_ENABLED=false`. CLI flags take precedence over environment variables.
 
-### Opting out of telemetry
-
-You can opt out of telemetry (including Sentry error tracking) by setting the `--telemetry-enabled` CLI flag to `false` or the `TELEMETRY_ENABLED` environment variable to `false`.
-CLI flags take precedence over environment variables.
-
-#### Examples
-
-**For the remote server (mcp.apify.com)**:
 ```text
-# Disable via URL parameter
 https://mcp.apify.com?telemetry-enabled=false
 ```
 
-**For the local stdio server**:
 ```bash
-# Disable via CLI flag
 npx @apify/actors-mcp-server --telemetry-enabled=false
-
-# Or set environment variable
-export TELEMETRY_ENABLED=false
-npx @apify/actors-mcp-server
+TELEMETRY_ENABLED=false npx @apify/actors-mcp-server
 ```
 
-# ⚙️ Development
+## 🐛 Troubleshooting and limitations
 
-Please see the [CONTRIBUTING.md](https://github.com/apify/apify-mcp-server/blob/HEAD/CONTRIBUTING.md) guide for contribution guidelines and commit message conventions.
+- **The local server won't start.** Check your Node.js version: the package requires Node.js 22 or later.
+- **Authentication fails.** Reconnect so the client repeats the OAuth flow, or switch to a Bearer token. For the local server, check that `APIFY_TOKEN` is set in the client's server configuration, not only in your shell.
+- **VS Code says the OAuth app is not registered.** Run **Authentication: Remove Dynamic Authentication Providers**, select Apify, and sign in again.
+- **Client features vary.** Any MCP client can connect, but support for dynamic tool lists, OAuth, and MCP Apps differs between clients.
+- **Invalid Actor input.** When `call-actor` fails because of invalid input, the error includes the Actor's input schema so the agent can correct the input and retry.
 
-For detailed development setup, project structure, and local testing instructions, see the [DEVELOPMENT.md](https://github.com/apify/apify-mcp-server/blob/HEAD/DEVELOPMENT.md) guide.
+<details>
+<summary><b>How the server adapts Actor input schemas</b></summary>
 
-## Prerequisites
+The server adapts Actor input schemas so that more clients and models can use them:
 
-- [Node.js](https://nodejs.org/en) (v22 or higher)
+- Every keyword the Actor declares reaches the agent, including limits such as `minimum`, `maximum`, `maxItems` and `pattern`, except Console-only ones (`editor`, section and group captions, placeholders, `patternKey`/`patternValue`, `resourcePermissions` and `mcpServers`), field-level `$ref`/`$id`, which the server cannot resolve, `additionalProperties: false` inside a field, so the platform reports an unknown key there instead of the server dropping it, and `prefill`, whose value is copied as described below.
+- Top-level fields with the `hidden` editor are not shown to the agent unless they are required and have no default.
+- Descriptions longer than 500 characters are cut at the last complete sentence and marked `[Description truncated]`.
+- Enums and suggested values are kept in full up to 2,000 combined characters. Larger enums are replaced by a short note with example values, and larger suggested values are dropped. Enum titles go with the list they label, and are dropped when they exceed 2,000 characters themselves.
+- Required fields get a `REQUIRED` prefix in their descriptions for frameworks that ignore the JSON Schema `required` list. A required array without a default gets `minItems: 1`, as the platform requires at least one item.
+- Nested properties are built for special inputs such as proxy configuration and request lists.
+- Missing array item types are inferred from the item type, the prefill, the default value, or the editor type, in that order.
+- Prefill and default values are copied into descriptions as examples, for clients that ignore JSON Schema `examples`, and into `examples` when the Actor declares none. An `example` with the same value is dropped.
+- In a tool for a specific Actor, field names some clients reject are renamed like tool names: dots become `-dot-`, other characters become `_`, and a name that had other characters, is over 64 characters or would clash with another field's name gets a short hash. The server maps them back before running the Actor. `fetch-actor-details` and `call-actor` use the Actor's own field names.
 
-Create an environment file, `.env`, with the following content:
-```text
-APIFY_TOKEN="your-apify-token"
-```
+</details>
 
-Build the `actors-mcp-server` package:
+For more help, see the [MCP documentation](https://docs.apify.com/mcp) or [open an issue](https://github.com/apify/apify-mcp-server/issues).
+
+## ❓ FAQ
+
+**What is an MCP server?**
+An MCP server exposes tools and data to AI agents through the [Model Context Protocol](https://modelcontextprotocol.io), an open standard supported by clients such as Claude, ChatGPT, and Cursor. The agent connects once and calls the server's tools when a task needs them. The Apify MCP server's tools are the Actors in Apify Store.
+
+**What is the Apify MCP server?**
+It's the official [Model Context Protocol](https://modelcontextprotocol.io) server for Apify. It lets AI agents search Apify Store, run Actors for web scraping, data extraction, and browser automation, and read the structured results.
+
+**When is it a good MCP server for web scraping?**
+When an agent needs data from many different sites. A typical case is Google Maps one day, Instagram or an online store the next. The agent picks a ready-made Actor for each site from Apify Store instead of you writing and maintaining a scraper. Each Actor works like a web scraping API for its site, and the Apify platform handles scaling, proxies, and storage of the results.
+
+**How does it compare to Playwright MCP?**
+Playwright MCP drives a browser on your machine step by step, through clicks and page snapshots. The Apify MCP server runs Actors in the Apify cloud. Each Actor handles JavaScript rendering, proxies, and blocking for its site and returns structured results, so the agent asks for the data instead of operating a browser. Many agents use both.
+
+**Can ChatGPT or Claude scrape websites with it?**
+Yes. Connect ChatGPT, Claude, or Claude Code to `https://mcp.apify.com`, then ask in plain language. The model searches for a suitable Actor, runs it, and reads the results.
+
+**Is it free?**
+Connecting is free, and some discovery tools work without an account. Actor runs bill to your Apify account at each Actor's price, and the free plan includes $5 of monthly platform usage.
+
+**Do I need an API token?**
+Not with the hosted server, because OAuth signs you in through the browser. The local server needs `APIFY_TOKEN` or an Apify CLI login.
+
+**Can I limit what the agent can do or spend?**
+Yes. Select tools with the `tools` parameter or expose a single Actor. To cap a run's cost, pass `maxTotalChargeUsd` for pay-per-event Actors or `maxItems` for pay-per-result Actors in `call-actor` options.
+
+## 🔧 Development
+
+This repository contains the open-source server package published to npm as [`@apify/actors-mcp-server`](https://www.npmjs.com/package/@apify/actors-mcp-server). The hosted service at mcp.apify.com runs on this core logic from a separate private repository.
+
+You need Node.js 22 or later and pnpm.
 
 ```bash
+pnpm install
 pnpm run build
+pnpm run dev              # Streamable HTTP server on http://localhost:3001, hot reload for widgets
+pnpm run inspector:stdio  # MCP Inspector against the stdio server
 ```
 
-## Start HTTP streamable MCP server
+The development HTTP server doesn't read `APIFY_TOKEN` from the environment. Pass your token in an `Authorization: Bearer` header, for example from the [MCP Inspector](https://github.com/modelcontextprotocol/inspector).
 
-Run using Apify CLI:
+To publish a canary build of a pull request to [pkg.pr.new](https://pkg.pr.new/), add the `beta` label to it.
 
-```bash
-export APIFY_TOKEN="your-apify-token"
-export APIFY_META_ORIGIN=STANDBY
-apify run -p
-```
+[DEVELOPMENT.md](https://github.com/apify/apify-mcp-server/blob/HEAD/DEVELOPMENT.md) covers the project structure, tool loading phases, the Node.js version policy, and testing.
 
-Once the server is running, you can use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to debug the server exposed at `http://localhost:3001`.
+## 🤝 Contributing
 
-## Start standard input/output (stdio) MCP server
+Bug reports, feature requests, and documentation fixes are welcome. [Open an issue](https://github.com/apify/apify-mcp-server/issues) with steps to reproduce a bug, or describe the problem a feature would solve and who runs into it. Send typos, broken links, and wrong commands straight to a pull request. For code, work only on an issue a maintainer has invited you to pick up; unsolicited pull requests are closed.
 
-You can launch the MCP Inspector with this command:
+Read [CONTRIBUTING.md](https://github.com/apify/apify-mcp-server/blob/HEAD/CONTRIBUTING.md) before you start, including the rules for [AI-assisted contributions](https://github.com/apify/apify-mcp-server/tree/HEAD/CONTRIBUTING.md#ai-assisted-contributions).
 
-```bash
-export APIFY_TOKEN="your-apify-token"
-npx @modelcontextprotocol/inspector node ./dist/stdio.js
-```
+## 🔒 Privacy and license
 
-Upon launching, the Inspector will display a URL that you can open in your browser to begin debugging.
+Requests and Actor inputs go to the Apify API to run the Actors you call. Apify doesn't share them with third parties beyond what running those Actors requires. See [Apify legal documents](https://docs.apify.com/legal) for details on data collection and retention.
 
-## Unauthenticated access
+The project is licensed under the [MIT license](https://github.com/apify/apify-mcp-server/blob/HEAD/LICENSE.md).
 
-When the `tools` query parameter includes only tools explicitly enabled for unauthenticated use, the hosted server allows access without an API token.
-Currently allowed tools: `search-actors`, `fetch-actor-details`, `search-apify-docs`, `fetch-apify-docs`.
-Example: `https://mcp.apify.com?tools=search-actors`.
+## 📚 Learn more
 
-## 🐦 Canary PR releases
-
-Apify MCP is split across two repositories: this repository for core MCP logic and the private `apify-mcp-server-internal` for the hosted server.
-Changes must be synchronized between both.
-
-To create a canary release, add the `beta` tag to your PR branch.
-This publishes the package to [pkg.pr.new](https://pkg.pr.new/) for staging and testing before merging.
-See [the workflow file](https://github.com/apify/apify-mcp-server/blob/HEAD/.github/workflows/pre_release.yaml) for details.
-
-## 🐋 Docker Hub integration
-The Apify MCP Server is also available on [Docker Hub](https://hub.docker.com/mcp/server/apify-mcp-server/overview), registered via the [mcp-registry](https://github.com/docker/mcp-registry) repository. The entry in `servers/apify-mcp-server/server.yaml` should be deployed automatically by the Docker Hub MCP registry (deployment frequency is unknown). **Before making major changes to the `stdio` server version, test it locally to ensure the Docker build passes.** To test, change the `source.branch` to your PR branch and run `task build -- apify-mcp-server`. For more details, see [CONTRIBUTING.md](https://github.com/docker/mcp-registry/blob/main/CONTRIBUTING.md).
-
-# 🐛 Troubleshooting
-
-For step-by-step troubleshooting, see the [Claude Desktop integration guide](https://docs.apify.com/platform/integrations/claude-desktop) in the Apify documentation.
-
-## 💡 Limitations
-
-The Actor input schema is processed to be compatible with most MCP clients while adhering to [JSON Schema](https://json-schema.org/) standards. The processing includes:
-- **Descriptions** are truncated to 500 characters (as defined in `MAX_DESCRIPTION_LENGTH`).
-- **Enum fields** are truncated to a maximum combined length of 2000 characters for all elements (as defined in `ACTOR_ENUM_MAX_LENGTH`).
-- **Required fields** are explicitly marked with a `REQUIRED` prefix in their descriptions for compatibility with frameworks that may not handle the JSON schema properly.
-- **Nested properties** are built for special cases like proxy configuration and request list sources to ensure the correct input structure.
-- **Array item types** are inferred when not explicitly defined in the schema, using a priority order: explicit type in items > prefill type > default value type > editor type.
-- **Enum values and examples** are added to property descriptions to ensure visibility, even if the client doesn't fully support the JSON schema.
-- **Rental Actors** are only available for use with the hosted MCP server at https://mcp.apify.com. When running the server locally via stdio, you can only access Actors that are already added to your local toolset. To dynamically search for and use any Actor from Apify Store—including rental Actors—connect to the hosted endpoint.
-
-# 🔒 Privacy policy
-
-When you use this server, your requests and Actor inputs are sent to the Apify API for execution.
-Data is not shared with third parties beyond what is necessary to run the requested Actors.
-For full details on data collection, usage, sharing, and retention, see [Apify Legal](https://docs.apify.com/legal).
-
-# 🤝 Contributing
-
-We welcome contributions to improve the Apify MCP Server! Here's how you can help:
-
-- **🐛 Report issues**: Find a bug or have a feature request? [Open an issue](https://github.com/apify/apify-mcp-server/issues).
-- **🔧 Submit pull requests**: Fork the repo and submit pull requests with enhancements or fixes.
-- **📚 Documentation**: Improvements to docs and examples are always welcome.
-- **💡 Share use cases**: Contribute examples to help other users.
-
-For major changes, please open an issue first to discuss your proposal and ensure it aligns with the project's goals.
-
-# 📚 Learn more
-
-- [Model Context Protocol](https://modelcontextprotocol.org/)
-- [What are AI Agents?](https://blog.apify.com/what-are-ai-agents/)
-- [What is MCP and why does it matter?](https://blog.apify.com/what-is-model-context-protocol/)
+- [MCP documentation](https://docs.apify.com/mcp): authentication, tool reference, and advanced configuration
+- [Apify for AI agents](https://docs.apify.com/agents): choosing between MCP, plugins, agent skills, the CLI, and machine-readable docs
+- [Apify agent skills](https://docs.apify.com/agents/skills): guided multi-step workflows, installed with `npx skills add apify/agent-skills`
+- [Apify CLI](https://docs.apify.com/cli): running and building Actors from a terminal
+- [Model Context Protocol](https://modelcontextprotocol.io)
+- [MCP for beginners](https://blog.apify.com/mcp-for-beginners/)
 - [How to use MCP with Apify Actors](https://blog.apify.com/how-to-use-mcp/)
-- [Tester MCP Client](https://apify.com/jiri.spilka/tester-mcp-client)
-- [Webinar: Building and Monetizing MCP Servers on Apify](https://www.youtube.com/watch?v=w3AH3jIrXXo)
-- [How to build and monetize an AI agent on Apify](https://blog.apify.com/how-to-build-an-ai-agent/)
-- [Connect Apify MCP with Claude Desktop](https://docs.apify.com/platform/integrations/claude-desktop)
-- [Connect Apify MCP with ChatGPT](https://docs.apify.com/platform/integrations/chatgpt)
+- [Webinar: Building and monetizing MCP servers on Apify](https://www.youtube.com/watch?v=w3AH3jIrXXo)

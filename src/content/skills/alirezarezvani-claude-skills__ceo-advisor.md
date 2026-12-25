@@ -1,16 +1,16 @@
 ---
 name: "ceo-advisor"
-description_en: "Executive leadership guidance for strategic decision-making, organizational development, and stakeholder management. Use when planning strategy, preparing board presentations, managing investors, developing organizational culture, making executive decisions, fundraising, or when user mentions CEO, strategic planning, board meetings, investor updates, organizational leadership, or executive strateg"
+description_en: "Advice for a CEO or founder on running the company: board and investor trouble, raise or cut, strategy bets, org and culture. Load whenever the user speaks as CEO or founder about a company-level decision."
 description_tr: "Stratejik karar alma, organizasyonel gelişim ve paydaş yönetimi için üst yönetim rehberliği. Strateji planlama, yönetim kurulu sunuşları hazırlama, yatırımcı yönetimi, organizasyon kültürü geliştirme, yönetici kararları alma, fon yaratma veya kullanıcı CEO, stratejik planlama, yönetim kurulu toplantıları, yatırımcı güncellemeleri, organizasyonel liderlik ya da yönetici stratejisinden bahsettiğinde kullanın."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/ceo-advisor/SKILL.md"
-path: ".gemini/skills/ceo-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/ceo-advisor/SKILL.md"
+path: "c-level-advisor/skills/ceo-advisor/SKILL.md"
 is_collection: false
 body_length: 7433
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

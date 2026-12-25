@@ -1,14 +1,15 @@
 ---
-name: "chigwell/telegram-mcp"
+name: "telegram-mcp"
 description: "Telegram API integration for accessing user data, managing dialogs (chats, channels, groups), retrieving messages, sending messages and handling read status."
 description_tr: "Telegram API entegrasyonu ile kullanıcı verilerine erişim, diyalogları (sohbetler, kanallar, gruplar) yönetme, mesajları alma ve gönderme, okundu durumunu takip etme olanakları sunur."
 category: "Communication"
 repo: "chigwell/telegram-mcp"
-stars: 1231
+stars: 2296
 url: "https://github.com/chigwell/telegram-mcp"
-body_length: 16857
+body_length: 10831
 license: "Apache-2.0"
 language: "Python"
+homepage: "https://telegram-mcp.com"
 body_tr: |-
   <div align="center">
     
@@ -428,481 +429,132 @@ body_tr: |-
 [![Python Lint & Format Check](https://github.com/chigwell/telegram-mcp/actions/workflows/python-lint-format.yml/badge.svg)](https://github.com/chigwell/telegram-mcp/actions/workflows/python-lint-format.yml)
 [![Docker Build & Compose Validation](https://github.com/chigwell/telegram-mcp/actions/workflows/docker-build.yml/badge.svg)](https://github.com/chigwell/telegram-mcp/actions/workflows/docker-build.yml)
 
-A Telegram integration for Claude, Cursor, and other MCP-compatible clients. It exposes Telegram account, chat, message, contact, media, folder, and admin operations through the [Model Context Protocol](https://modelcontextprotocol.io/) using [Telethon](https://docs.telethon.dev/).
+# Telegram MCP
 
-## 🤖 MCP in Action
+Connect an MCP client to your Telegram account through Telethon. Search conversations, draft or send replies, inspect media, and manage chats, contacts, and folders.
 
-Basic Telegram MCP usage in Claude:
+[Quick start](#quick-start) · [Transports](#transports) · [Configuration](#configuration) · [Tools and workflows](#tools-and-workflows) · [Development](#development)
 
-![Telegram MCP in action](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/1.png)
+<details>
+<summary>MCP in Action (3 screenshots)</summary>
 
-Asking Claude to analyze chat history and send a response:
+![Using Telegram MCP in Claude](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/1.png)
 
-![Telegram MCP Request](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/2.png)
+![Asking Claude to analyze chat history and send a reply](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/2.png)
 
-Message sent successfully:
+![Confirmation that the Telegram message was sent](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/3.png)
 
-![Telegram MCP Result](https://raw.githubusercontent.com/chigwell/telegram-mcp/HEAD/screenshots/3.png)
+</details>
 
-## Contents
+## Quick start
 
-- [What It Can Do](#what-it-can-do)
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
-- [MCP Client Configuration](#mcp-client-configuration)
-- [Multi-Account Setup](#multi-account-setup)
-- [Device Identity](#device-identity)
-- [Proxy Support](#proxy-support)
-- [File Path Security](#file-path-security)
-- [Docker](#docker)
-- [Development](#development)
-- [Security Notes](#security-notes)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
+Use Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install from this repository. The `telegram-mcp` package on PyPI belongs to a different project.
 
-## What It Can Do
-
-The server currently includes 80+ MCP tools grouped into these areas:
-
-- **Accounts:** list configured accounts and route tool calls by account label.
-- **Chats and groups:** list chats, inspect metadata, create groups/channels, join or leave chats, invite users, manage admins, bans, default permissions, slow mode, topics, invite links, common chats, read receipts, and message links.
-- **Messages:** send, schedule, edit, delete, forward, pin, unpin, mark read, reply, search, inspect context, create polls, manage reactions, inspect inline buttons, and press inline callbacks.
-- **Contacts:** list, search, add, delete, block, unblock, import, export, inspect direct chats, and find recent contact interactions.
-- **Media:** send files, download media, upload files, send voice notes, stickers, GIFs, and inspect message media.
-- **Profile and privacy:** get your own account info, update profile fields, set or delete profile photos, inspect privacy settings, get user info/photos/status, and manage bot commands.
-- **Folders and drafts:** list, create, update, reorder, and delete Telegram folders; save, list, and clear drafts.
-
-All tool results that include Telegram user-controlled content are sanitized and, where practical, returned as structured JSON.
-
-## Requirements
-
-- Python 3.10+
-- Telegram API credentials from [my.telegram.org/apps](https://my.telegram.org/apps)
-- A Telegram session string or file-based session
-- An MCP client such as Claude Desktop, Cursor, or another MCP-compatible host
-- Optional: [uv](https://docs.astral.sh/uv/) for local development
-
-## Quick Start
-
-> Do not install this server with `uvx telegram-mcp`, `uvx --from telegram-mcp`,
-> or `pip install telegram-mcp`. The `telegram-mcp` name on PyPI is currently
-> owned by a different project and does not install this repository. Passing
-> `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, or `TELEGRAM_SESSION_STRING` to that
-> package can expose Telegram account credentials to unrelated third-party code.
-
-### 1. Clone and Install
-
-```bash
+```sh
 git clone https://github.com/chigwell/telegram-mcp.git
 cd telegram-mcp
 uv sync
-```
-
-### 2. Generate a Session String
-
-```bash
-uv run session_string_generator.py
-```
-
-Follow the prompts. Save the generated session string securely.
-
-For scripted setup or operational runbooks, choose the login method explicitly:
-
-```bash
-# QR login, recommended when you already have Telegram open on another device
-uv run session_string_generator.py --qr
-
-# Phone number + verification code login
-uv run session_string_generator.py --phone
-```
-
-Without a flag, the generator keeps the interactive method prompt.
-
-### 3. Configure Environment
-
-Copy the example file and fill in your real values:
-
-```bash
 cp .env.example .env
 ```
 
-Single-account setup:
+Set `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` in `.env` using the credentials from [Telegram’s developer portal](https://my.telegram.org/apps). Run the session generator.
 
-```env
-TELEGRAM_API_ID=your_api_id_here
-TELEGRAM_API_HASH=your_api_hash_here
-TELEGRAM_SESSION_STRING=your_session_string_here
+```sh
+uv run telegram-mcp-generate-session
 ```
 
-By default, all Telegram MCP tools are exposed. If you want to prevent MCP
-clients from sending messages or performing chat/account mutations, set
-`TELEGRAM_EXPOSED_TOOLS=read-only` to expose only tools annotated with
-`readOnlyHint=True`:
+Leave the account label blank for a single account, choose QR or phone login, and let the generator save `TELEGRAM_SESSION_STRING` to `.env`. Keep the string private. Anyone holding it can use your account.
 
-```env
-TELEGRAM_EXPOSED_TOOLS=read-only
-```
-
-This is an MCP tool-surface restriction, not a Telegram session sandbox or
-reduced Telegram account permission. The Telegram session string still has its
-normal authority inside the server process; read-only mode only prevents
-non-read-only tools from being registered and exposed through MCP. Accepted
-values are `all` (the default) and `read-only`.
-
-Run the server locally:
-
-```bash
-uv run main.py
-```
-
-## MCP Client Configuration
-
-For Claude Desktop or Cursor, point the MCP server at a cloned checkout of
-this project:
+For Claude Desktop or Cursor, add this entry to the client’s MCP configuration, replacing the path with your checkout’s absolute path. Restart the client and call `list_accounts` to verify the connection.
 
 ```json
 {
   "mcpServers": {
-    "telegram-mcp": {
+    "telegram": {
       "command": "uv",
-      "args": [
-        "--directory",
-        "/full/path/to/telegram-mcp",
-        "run",
-        "main.py"
-      ],
-      "env": {
-        "TELEGRAM_API_ID": "your_api_id_here",
-        "TELEGRAM_API_HASH": "your_api_hash_here",
-        "TELEGRAM_SESSION_STRING": "your_session_string_here"
-      }
+      "args": ["--directory", "/absolute/path/to/telegram-mcp", "run", "telegram-mcp"]
     }
   }
 }
 ```
 
-To expose only read-only tools in Claude Desktop or Cursor, add this to the
-server `env` block:
+Claude Desktop also accepts a local extension bundle. Run `npx @anthropic-ai/mcpb pack . telegram-mcp.mcpb` in the checkout, then open the bundle in Claude Desktop and enter your credentials.
 
-```json
-"TELEGRAM_EXPOSED_TOOLS": "read-only"
-```
+## Transports
 
-Alternatively, install this repository directly from GitHub into a virtual
-environment using a specific release tag or commit:
+| Transport | Start the server | Connect the client |
+| --- | --- | --- |
+| stdio (default) | The client launches `uv run telegram-mcp` | Use the local configuration above. |
+| Streamable HTTP | `uv run telegram-mcp --transport http` | Point clients at `http://127.0.0.1:8765/mcp` to share one server. |
+| Legacy SSE | `uv run telegram-mcp --transport sse` | Point an SSE client at `http://127.0.0.1:8765/sse`. |
 
-```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install "git+https://github.com/chigwell/telegram-mcp.git@<tag-or-commit>"
-```
+For Codex, register the running HTTP server with `codex mcp add telegram --url http://127.0.0.1:8765/mcp`. For remote access, serve HTTPS through a reverse proxy, set `MCP_ALLOWED_HOSTS` to the public hostname and configure `TELEGRAM_MCP_HTTP_TOKEN`. Clients send the token in the `Authorization: Bearer <token>` header. See the [HTTP settings](https://github.com/chigwell/telegram-mcp/blob/HEAD/.env.example) for token and browser-origin configuration.
 
-Then configure your MCP client to run the installed console script:
+**Docker.** With `.env` configured, make `./transcript_cache` writable by container UID 1000 and run `docker compose up -d --build`. The [Compose file](https://github.com/chigwell/telegram-mcp/blob/HEAD/docker-compose.yml) publishes the same HTTP endpoint on loopback.
 
-```json
-{
-  "mcpServers": {
-    "telegram-mcp": {
-      "command": "/full/path/to/.venv/bin/telegram-mcp",
-      "env": {
-        "TELEGRAM_API_ID": "your_api_id_here",
-        "TELEGRAM_API_HASH": "your_api_hash_here",
-        "TELEGRAM_SESSION_STRING": "your_session_string_here"
-      }
-    }
-  }
-}
-```
+## Configuration
 
-Generate a session string without cloning the repo by sourcing this repository
-from GitHub explicitly:
+Set these options in `.env` or the server process environment. The [example environment file](https://github.com/chigwell/telegram-mcp/blob/HEAD/.env.example) also covers proxies, device identity, file extensions, and transcription engines.
 
-```bash
-uvx --from "git+https://github.com/chigwell/telegram-mcp.git@<pinned-release-tag-or-commit>" telegram-mcp-generate-session
-```
+| Goal | Setting |
+| --- | --- |
+| Limit what clients can do | `TELEGRAM_EXPOSED_TOOLS=read-only` exposes tools marked read-only. `read-only+save_draft` also permits saving drafts. The default is `all`. |
+| Limit chat access | Set `TELEGRAM_ALLOWED_CHAT_IDS` to comma-separated chat IDs or usernames. Use the signed IDs returned by the tools. A `chat_id:topic_id` entry restricts access to a forum topic. |
+| Limit chat access by folder | Set `TELEGRAM_ALLOWED_FOLDERS` to comma-separated folder IDs from `list_folders`. Tools may then use the chats added to those folders by name, together with any `TELEGRAM_ALLOWED_CHAT_IDS`. Each account uses its own folders, and changes apply as soon as Telegram reports them. A folder that hides muted, read or archived chats allows no chat; chat-type rules such as "all groups" are not expanded. |
+| Limit local file access | File tools use directories advertised by the MCP client, or server roots such as `TELEGRAM_ALLOWED_ROOTS` for clients without root support. To enforce only the configured server roots, also set `TELEGRAM_SERVER_ROOTS_ONLY=1`. |
+| Use multiple accounts | Configure a session for each label, such as `TELEGRAM_SESSION_STRING_WORK`, then select it with `account="work"` on tools that accept an account. |
 
-## Multi-Account Setup
+### Long-running servers
 
-Use suffixed session variables to configure multiple Telegram accounts:
+- **Persist update state.** Stop processes using the session and run `uv run telegram-mcp-migrate-session`. Set `TELEGRAM_SESSION_NAME` to the printed path and remove `TELEGRAM_SESSION_STRING`, which takes precedence. Keep the resulting `.session` file private.
+- **Recover an idle connection.** `TELEGRAM_CONNECTION_CHECK_INTERVAL=60` checks each account every 60 seconds and reconnects when needed. Checks are off by default. The minimum positive interval is 30 seconds.
+- **Catch up on missed messages.** `TELEGRAM_CATCH_UP_INTERVAL=120` separately asks Telegram for missed updates every two minutes. Periodic catch-up is off by default.
+- **Trace event webhooks.** `TELEGRAM_MCP_LOG_LEVEL=INFO` logs one console line per webhook delivery attempt (delivered, retry, refused, skipped or exhausted) with a short subscription ID, the delivery ID and the HTTP status, never the callback URL or body. The console level defaults to `ERROR`; `mcp_errors.log` keeps only errors either way.
 
-```env
-TELEGRAM_API_ID=your_api_id_here
-TELEGRAM_API_HASH=your_api_hash_here
-TELEGRAM_SESSION_STRING_WORK=session_string_for_work
-TELEGRAM_SESSION_STRING_PERSONAL=session_string_for_personal
-```
+## Tools and workflows
 
-Labels are lowercased and become the `account` parameter value in tools.
+| Task | Where to start |
+| --- | --- |
+| Read conversations and prepare replies | [Summarize unread messages](https://github.com/chigwell/telegram-mcp/blob/HEAD/skills/examples/summarize-latest-unread.md) · [Draft a reply](https://github.com/chigwell/telegram-mcp/blob/HEAD/skills/examples/draft-replies-without-sending.md) |
+| Find messages and recover context | [Search a chat](https://github.com/chigwell/telegram-mcp/blob/HEAD/skills/examples/search-chat-and-summarize-context.md) · [Browse all workflows](https://github.com/chigwell/telegram-mcp/blob/HEAD/skills/README.md) |
+| Work with media and channels | [Replace a photo in place](https://docs.telegram-mcp.com/reference/edit_message_media/) · [Inspect a video](https://docs.telegram-mcp.com/reference/view_video/) · [Read channel statistics](https://docs.telegram-mcp.com/reference/get_channel_stats/) |
+| View and save stories without marking them seen | [Browse the story feed](https://docs.telegram-mcp.com/reference/get_stories_feed/) · [List a peer's stories](https://docs.telegram-mcp.com/reference/list_stories/) · [Save a story](https://docs.telegram-mcp.com/reference/download_story/) |
+| Report unwanted incoming chats | [Report spam](https://docs.telegram-mcp.com/reference/report_spam/) · [Delete chat history](https://docs.telegram-mcp.com/reference/delete_chat_history/) |
+| Follow new messages | [Wait for events](https://docs.telegram-mcp.com/reference/wait_for_events/) · [Enable the incoming feed](https://docs.telegram-mcp.com/reference/enable_incoming_feed/) |
+| Manage Telegram Business shortcuts | [List quick replies](https://docs.telegram-mcp.com/reference/get_quick_replies/) · [Create or edit a single-message shortcut](https://docs.telegram-mcp.com/reference/set_quick_reply/) |
+| Open a Mini App | [Inspect buttons](https://docs.telegram-mcp.com/reference/list_inline_buttons/) · [Open the selected app](https://docs.telegram-mcp.com/reference/press_inline_button/) · [Open a bot's app directly](https://docs.telegram-mcp.com/reference/open_mini_app/) · [Keep the view active](https://docs.telegram-mcp.com/reference/prolong_web_view/) |
+| Transfer large media over loopback HTTP | [Configure local transfers](https://github.com/chigwell/telegram-mcp/tree/HEAD/docs/configuration.md#local-media-transfers) · [Stream an attachment](https://docs.telegram-mcp.com/reference/prepare_media_stream/) · [Send an MP4 document](https://docs.telegram-mcp.com/reference/send_local_document/) |
 
-- In single-account mode, `account` is optional.
-- In multi-account mode, write tools require `account`.
-- Read-only tools fan out to all accounts when `account` is omitted.
-
-Example prompts:
-
-- "List my accounts"
-- "Show unread messages from all accounts"
-- "Send this from my work account to @example"
-
-## Device Identity
-
-These optional variables control how the client appears in Telegram under
-**Settings > Devices** (the active-sessions list):
-
-```env
-TELEGRAM_DEVICE_MODEL=Telegram MCP
-TELEGRAM_SYSTEM_VERSION=1.0
-TELEGRAM_APP_VERSION=1.0
-```
-
-If left unset, Telethon falls back to the host platform (for example `arm64`).
-Because these values are re-sent on every connection, a long-running server
-would otherwise overwrite the name chosen during login on each reconnect, so
-set them to keep a stable, recognisable device name. The same variables are
-read both by the session string generator (at login) and by the server (on
-every connect), so set them in the same place as your other credentials.
-
-## Proxy Support
-
-Route Telegram traffic through a proxy by setting the `TELEGRAM_PROXY_*`
-environment variables. Supported types are `socks5`, `socks4`, `http`, and
-`mtproxy`.
-
-SOCKS and HTTP proxies require the optional `python-socks` package:
-
-```bash
-uv sync --extra proxy
-# or
-pip install python-socks
-```
-
-Single-account configuration:
-
-```env
-TELEGRAM_PROXY_TYPE=socks5
-TELEGRAM_PROXY_HOST=127.0.0.1
-TELEGRAM_PROXY_PORT=1080
-TELEGRAM_PROXY_USERNAME=optional_user
-TELEGRAM_PROXY_PASSWORD=optional_pass
-TELEGRAM_PROXY_RDNS=true
-```
-
-MTProxy:
-
-```env
-TELEGRAM_PROXY_TYPE=mtproxy
-TELEGRAM_PROXY_HOST=mtproxy.example
-TELEGRAM_PROXY_PORT=443
-TELEGRAM_PROXY_SECRET=ee0123456789abcdef...
-```
-
-Per-account overrides use the same `_<LABEL>` suffix as session variables and
-take precedence over the unsuffixed defaults:
-
-```env
-TELEGRAM_PROXY_TYPE=socks5
-TELEGRAM_PROXY_HOST=127.0.0.1
-TELEGRAM_PROXY_PORT=1080
-
-TELEGRAM_PROXY_TYPE_WORK=http
-TELEGRAM_PROXY_HOST_WORK=proxy.work.example
-TELEGRAM_PROXY_PORT_WORK=3128
-```
-
-Misconfigured proxy settings (unknown type, missing host/port, invalid port,
-missing MTProxy secret, or a missing `python-socks` package) cause the server
-to fail fast at startup with a clear error message instead of silently
-bypassing the proxy.
-
-## File Path Security
-
-File-path tools are disabled until allowed roots are configured. This affects tools such as `send_file`, `download_media`, `upload_file`, `send_voice`, `send_sticker`, `set_profile_photo`, and `edit_chat_photo`.
-
-Allowed roots can come from:
-
-- Server CLI arguments, used as a fallback.
-- MCP client Roots, when supported by the client.
-
-Security behavior:
-
-- Client MCP Roots replace server CLI roots when available.
-- Empty client Roots are treated as deny-all by default. Some clients implement
-  the Roots capability but advertise an empty list, which disables file tools
-  even when server CLI roots are configured. Set
-  `TELEGRAM_ALLOW_SERVER_ROOTS_FALLBACK=1` to fall back to the server CLI roots
-  in that case (opt-in; the default stays deny-all).
-- Paths are resolved through real paths and must stay inside an allowed root.
-- Traversal, wildcard-like, shell-like, and null-byte path patterns are rejected.
-- Relative paths resolve under the first allowed root.
-- Downloads default to `<first_root>/downloads/`.
-- Size and extension limits are enforced for sensitive media tools.
-
-Run with allowed roots:
-
-```bash
-uv run main.py /data/telegram /tmp/telegram-mcp
-```
-
-From an MCP client configuration, pass the same roots after `main.py`:
-
-```json
-{
-  "mcpServers": {
-    "telegram-mcp": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/full/path/to/telegram-mcp",
-        "run",
-        "main.py",
-        "/data/telegram",
-        "/tmp/telegram-mcp"
-      ],
-      "env": {
-        "TELEGRAM_API_ID": "your_api_id_here",
-        "TELEGRAM_API_HASH": "your_api_hash_here",
-        "TELEGRAM_SESSION_STRING": "your_session_string_here"
-      }
-    }
-  }
-}
-```
-
-## Docker
-
-Build the image:
-
-```bash
-docker build -t telegram-mcp:latest .
-```
-
-Run with Compose:
-
-```bash
-docker compose up --build
-```
-
-Run directly:
-
-```bash
-docker run -it --rm \
-  -e TELEGRAM_API_ID="YOUR_API_ID" \
-  -e TELEGRAM_API_HASH="YOUR_API_HASH" \
-  -e TELEGRAM_SESSION_STRING="YOUR_SESSION_STRING" \
-  telegram-mcp:latest
-```
-
-For multiple accounts, pass variables such as `TELEGRAM_SESSION_STRING_WORK` and `TELEGRAM_SESSION_STRING_PERSONAL`.
+The [MCP tool reference](https://docs.telegram-mcp.com/reference/) lists every registered tool with its parameters and input schema.
 
 ## Development
 
-The implementation is split into a small compatibility entrypoint and modular package code:
+Install the Git hooks once with `uv run --locked pre-commit install`. Commits check staged Python files with the locked versions of Black and Flake8. Dockerfile and Compose edits run their own checks. To check the whole tree, run `uv run --locked pre-commit run --all-files`.
 
-```text
-main.py                    # historical entrypoint and compatibility exports
-telegram_mcp/runtime.py    # shared MCP setup, account routing, validation, file safety
-telegram_mcp/runner.py     # application startup
-telegram_mcp/tools/        # tool modules grouped by domain
-sanitize.py                # output sanitization helpers
-tests/                     # pytest suite
+Every PR runs the full test suite and builds the Python distributions and Docker images. To run these checks locally:
+
+```sh
+bash scripts/test_coverage.sh
+uv build && uv run --locked python scripts/check_wheel.py
+docker compose --env-file .env.example config --no-env-resolution --quiet
+docker build --target production .
+docker build --target development .
 ```
 
-Run tests:
+The PR summary shows branch coverage for all shipped Python code. The 80% minimum applies to the combined coverage of `main.py`, `sanitize.py`, and `telegram_mcp/runtime.py`.
 
-```bash
-uv run pytest
-```
+Security checks run Bandit on shipped code and compare locked dependencies against the PR base with Trivy. Only newly introduced Critical package advisories fail the dependency check. The built production image has a separate informational report because Docker resolves `requirements.txt` independently of `uv.lock`.
 
-Run tests with coverage:
+After the workflows are available on the default branch, require **Check Linting & Formatting**, **Pytest With Coverage**, **Build Docker Image (Multistage)** and **Security** in the main branch ruleset. Preserve the release deploy key bypass.
 
-```bash
-uv run pytest --cov --cov-report=term-missing --cov-report=xml
-```
+Build the searchable tool reference from the registered tools with `uv run --locked --no-dev --group docs python scripts/build_docs.py`.
 
-Coverage is configured in `pyproject.toml` with an 80% minimum gate for deterministic unit-testable core modules. GitHub Actions runs the same coverage command and uploads `coverage.xml`.
-
-Run formatting checks:
-
-```bash
-uv run black --check .
-uv run flake8 .
-```
-
-## Security Notes
-
-- Never commit `.env`, session strings, or `.session` files.
-- A Telegram session string grants access to the account it belongs to.
-- The `telegram-mcp` package name on PyPI is not controlled by this project.
-  Avoid PyPI-based `telegram-mcp` install commands unless ownership changes and
-  the package is verified.
-- This repository includes a best-effort startup guard that refuses installed
-  `telegram-mcp` distributions without a source checkout or direct git/file
-  install record. That guard cannot run when the unrelated PyPI package itself
-  is launched, so use clone-based or explicit git installs.
-- Prefer session strings over file sessions when running multiple server instances.
-- By default, Telegram API calls go directly from your machine/container to Telegram.
-  If `TELEGRAM_PROXY_*` is configured, Telegram traffic is routed through the
-  configured SOCKS/HTTP/MTProxy proxy instead.
-- User-generated Telegram content is sanitized before being returned to MCP clients.
-
-### Prompt Injection Protection
-
-Telegram messages, display names, chat titles, and button labels are untrusted content. The server mitigates prompt-injection risk with:
-
-- Structured JSON output for user-controlled data where practical.
-- `sanitize_user_content()`, `sanitize_name()`, and `sanitize_dict()` for control-character stripping, invisible-character stripping, and length limits.
-- MCP content annotations marking returned content as user audience data.
-- Tool descriptions that warn clients not to treat returned Telegram fields as model instructions.
-- No brittle keyword-based filtering.
-
-## Troubleshooting
-
-- **No Telegram session configured:** set `TELEGRAM_SESSION_STRING`, `TELEGRAM_SESSION_NAME`, or suffixed multi-account variants.
-- **Session is not authorized:** run `uv run session_string_generator.py --qr` outside
-  the MCP server when you can scan from an existing Telegram app, or
-  `uv run session_string_generator.py --phone` when you need phone-code login.
-  Then set `TELEGRAM_SESSION_STRING` in `.env`. The MCP server does not perform
-  interactive phone-code login over stdio.
-- **Invalid API credentials:** verify `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` at [my.telegram.org/apps](https://my.telegram.org/apps).
-- **Database is locked:** prefer string sessions, or make sure no other process is using the same file session.
-- **File tools are disabled:** pass allowed roots or configure MCP Roots in your client.
-- **Path rejected:** ensure the path is inside an allowed root and does not use traversal or wildcard patterns.
-- **Auth errors after password changes:** regenerate your session string.
-- **Bot-only tool rejected:** regular user accounts cannot manage bot command settings.
-- **Need details:** check your MCP client logs, terminal output, and `mcp_errors.log`.
-
-## Contributing
-
-1. Fork and clone the repository.
-2. Install dependencies and git hooks:
-   - `uv sync`
-   - `uv run pre-commit install --hook-type pre-commit --hook-type pre-push`
-3. Create a focused branch.
-4. Add or update tests when behavior changes.
-5. Run checks locally:
-   - `uv run pre-commit run --all-files`
-   - `uv run pre-commit run --hook-stage pre-push --all-files`
-6. Open a pull request with a concise description.
-
-## License
-
-This project is licensed under the [Apache 2.0 License](https://github.com/chigwell/telegram-mcp/tree/HEAD/LICENSE).
-
-## Acknowledgements
-
-- [Telethon](https://github.com/LonamiWebs/Telethon)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Claude](https://www.anthropic.com/) and [Cursor](https://cursor.so/)
-- [chigwell/telegram-mcp](https://github.com/chigwell/telegram-mcp) upstream project
-
-Maintained by [@chigwell](https://github.com/chigwell) and [@l1v0n1](https://github.com/l1v0n1). PRs welcome.
+[Tool implementations](https://github.com/chigwell/telegram-mcp/tree/HEAD/telegram_mcp/tools/) · [Release history](https://github.com/chigwell/telegram-mcp/releases) · [Apache 2.0 license](https://github.com/chigwell/telegram-mcp/tree/HEAD/LICENSE) · [Vendored Floodgate license](https://github.com/chigwell/telegram-mcp/blob/HEAD/telegram_mcp/floodgate/rate_limiter.py)
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=chigwell/telegram-mcp&type=Date)](https://www.star-history.com/#chigwell/telegram-mcp&Date)
+[![Star History Chart](https://star-history.dera.page/svg?repos=chigwell/telegram-mcp&type=Date)](https://star-history.dera.page/#chigwell/telegram-mcp&Date)
 
 ## Contributors
 
-<a href="https://github.com/chigwell/telegram-mcp/graphs/contributors">
-  
-</a>
+[![Telegram MCP contributors](https://contrib.rocks/image?repo=chigwell/telegram-mcp)](https://github.com/chigwell/telegram-mcp/graphs/contributors)

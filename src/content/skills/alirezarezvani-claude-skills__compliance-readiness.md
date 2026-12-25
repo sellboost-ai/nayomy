@@ -1,14 +1,14 @@
 ---
 name: "compliance-readiness"
-description_en: "/cs:compliance-readiness <program> — Multi-framework compliance officer 6-question forcing interrogation of any compliance program. Use before starting a new framework, planning the annual audit calendar, or preparing for certification stage 1."
+description_en: "Use for /compliance-os:compliance-readiness, or before adding a framework or planning the annual audit calendar."
 description_tr: "/cs:compliance-readiness <program> — Herhangi bir compliance programını 6 sorulu zorlayıcı sorgulama yöntemiyle değerlendiren multi-framework compliance aracı. Yeni bir framework başlamadan önce, yıllık audit takvimini planlarken veya sertifikasyon aşama 1'e hazırlanırken kullanın."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/compliance-readiness/SKILL.md"
-path: ".gemini/skills/compliance-readiness/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/compliance-readiness/SKILL.md"
+path: "compliance-os/skills/compliance-readiness/SKILL.md"
 is_collection: false
-body_length: 5211
+body_length: 5425
 has_scripts: false
 has_references: false
 has_examples: false
@@ -147,9 +147,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:compliance-readiness — Compliance Officer Forcing Questions
+# /compliance-os:compliance-readiness — Compliance Officer Forcing Questions
 
-**Command:** `/cs:compliance-readiness <program>`
+**Command:** `/compliance-os:compliance-readiness <program>`
 
 The multi-framework compliance officer pressure-tests any compliance program. Six questions before any new-framework commitment, audit cycle planning, or certification readiness sign-off.
 
@@ -261,19 +261,19 @@ python ../../skills/compliance-os/scripts/audit_simulator.py scope.json
 
 ## Routing
 
-- `/cs:aims-audit` — for ISO 42001-specific forcing questions
-- `/cs:ai-act-readiness` — for EU AI Act-specific forcing questions
-- `/cs:ciso-review` — for cybersecurity strategy
-- `/cs:caio-review` — for executive AI strategy
-- `/cs:gc-review` — for novel-case legal review
-- `/cs:decide` — to log the verdict
-- `/cs:freeze 30` — on certification commitments (multi-year financial impact)
+- `/compliance-os:aims-audit` — for ISO 42001-specific forcing questions
+- `/compliance-os:ai-act-readiness` — for EU AI Act-specific forcing questions
+- `/c-level-agents:ciso-review` — for cybersecurity strategy
+- `/c-level-agents:caio-review` — for executive AI strategy
+- `/c-level-agents:gc-review` — for novel-case legal review
+- `/c-level-agents:decide` — to log the verdict
+- `/c-level-agents:freeze 30` — on certification commitments (multi-year financial impact)
 
 ## Related
 
 - Agent: [`cs-compliance-officer`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-compliance-officer.md)
 - Skill: [`compliance-os`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/SKILL.md)
-- Adjacent: `ra-qm-team/skills/iso42001-specialist/`, `ra-qm-team/skills/eu-ai-act-specialist/`, `ra-qm-team/skills/information-security-manager-iso27001/`, `ra-qm-team/skills/soc2-compliance/`, `ra-qm-team/skills/gdpr-dsgvo-expert/`
+- Adjacent: `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/iso42001-specialist/`, `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/eu-ai-act-specialist/`, `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/information-security-manager-iso27001/`, `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/soc2-compliance/`, `${CLAUDE_PLUGIN_ROOT}/vendor/ra-qm-team/gdpr-dsgvo-expert/`
 
 ---
 

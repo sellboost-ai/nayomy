@@ -1,12 +1,12 @@
 ---
-name: "kadykov/mcp-openapi-schema-explorer"
+name: "mcp-openapi-schema-explorer"
 description: "Token-efficient access to OpenAPI/Swagger specs via MCP Resources."
 description_tr: "OpenAPI/Swagger spesifikasyonlarına MCP Resources aracılığıyla token-verimli erişim sağlayan araç."
 category: "Developer Tools"
 repo: "kadykov/mcp-openapi-schema-explorer"
-stars: 73
+stars: 77
 url: "https://github.com/kadykov/mcp-openapi-schema-explorer"
-body_length: 15459
+body_length: 15300
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -327,7 +327,6 @@ body_tr: |-
 [![codecov](https://codecov.io/gh/kadykov/mcp-openapi-schema-explorer/graph/badge.svg?token=LFDOMJ6W4W)](https://codecov.io/gh/kadykov/mcp-openapi-schema-explorer)
 [![Verified on MseeP](https://mseep.ai/badge.svg)](https://mseep.ai/app/819a3ba3-ad54-4657-9241-648497e57d7b)
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/kadykov/mcp-openapi-schema-explorer)](https://archestra.ai/mcp-catalog/kadykov__mcp-openapi-schema-explorer)
-[![Listed on Spark](https://spark.entire.vc/badges/listed.svg)](https://spark.entire.vc/assets/vb-openapi-schema-explorer?utm_source=github&utm_medium=readme)
 
 An MCP (Model Context Protocol) server that provides token-efficient access to OpenAPI (v3.0) and Swagger (v2.0) specifications via **MCP Resource Templates**.
 

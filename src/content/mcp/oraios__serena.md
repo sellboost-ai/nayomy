@@ -1,13 +1,13 @@
 ---
-name: "oraios/serena"
+name: "serena"
 description: "A fully-featured coding agent that relies on symbolic code operations by using language servers."
 description_tr: "Dil sunucularını kullanarak sembolik kod işlemleri gerçekleştiren, tam özellikli bir kodlama ajanı."
 category: "Coding Agents"
 repo: "oraios/serena"
-stars: 25630
+stars: 32524
 url: "https://github.com/oraios/serena"
-body_length: 14391
-license: "MIT"
+body_length: 15450
+license: "NOASSERTION"
 language: "Python"
 homepage: "https://oraios.github.io/serena"
 body_tr: |-
@@ -283,7 +283,7 @@ body_tr: |-
 
 <div align="center">
   <a href="https://discord.com/invite/cVUNQmnV4r"></a>
-  <a href="https://github.com/oraios/serena/main/LICENSE"></a>
+  <a href="https://github.com/oraios/serena/blob/main/LICENSE"></a>
 </div>
 <br>
 
@@ -298,15 +298,14 @@ approaches that rely on low-level concepts like line numbers or primitive search
 Practically, this means that your agent operates **faster, more efficiently and more reliably**, especially in larger and
 more complex codebases.
 
-> [!IMPORTANT]
-> Do not install Serena via an MCP or plugin marketplace! They contain outdated and suboptimal installation commands. 
-> Instead, follow our [Quick Start](#quick-start) instructions.
+> [!TIP]
+> Serena v2 with the new **REPL-based agent interface** has been released.    
+> [Learn more](https://oraios.github.io/serena/01-about/035_tools.html#serena-s-repl-code-execution-based-interface) 
+> about the new interface and how to [configure it](https://oraios.github.io/serena/02-usage/050_configuration.html#agent-interfaces).
 
-## Quick Demo
+## Video
 
-https://github.com/user-attachments/assets/8d11646e-b80e-4723-b9d7-32d6101b5f58
-
-:tv: Longer video: [Introduction to Serena in 5 Minutes (YouTube)](https://www.youtube.com/watch?v=5QN7gN1KYLA)
+<a href="https://www.youtube.com/watch?v=5QN7gN1KYLA"></a>
 
 ## What Our "End Users" Say
 
@@ -384,7 +383,7 @@ Serena incorporates a powerful abstraction layer for the integration of language
 The underlying language servers are typically open-source projects or at least freely available for use.
 
 When using Serena's language server backend, we provide **support for over 40 programming languages**, including
-Ada / SPARK, AL, Angular, Ansible, Bash, BSL, C#, C/C++, Clojure, Crystal, CUE, Dart, Elixir, Elm, Erlang, Fortran, F#, GDScript, GLSL, Go, Groovy, Haskell, Haxe, HLSL, HTML, Java, JavaScript, JSON, Julia, Kotlin, Lean 4, Lua, Luau, Markdown, MATLAB, mSL, Nix, OCaml, Perl, PHP, PowerShell, Python, R, Ruby, Rust, Scala, SCSS / Sass / CSS, Solidity, Svelte, Swift, TOML, TypeScript, WGSL, YAML, and Zig.
+Ada / SPARK, AL, Angular, Ansible, Astro, Bash, BSL, C#, C/C++, Clojure, Crystal, CUE, Dart, Deno, Elixir, Elm, Erlang, Fortran, F#, GDScript, Gleam, GLSL, Go, GraphQL, Groovy, Haskell, Haxe, HLSL, HTML, Java, JavaScript, JSON, Julia, Kotlin, LaTeX, Lean 4, Lua, Luau, Markdown, MATLAB, mSL, Nextflow, Nix, OCaml, Pascal, Perl, PHP, PowerShell, Python, QML, R, Rego, Ruby, Rust, Scala, SCSS / Sass / CSS, Solidity, Svelte, Swift, SystemVerilog, Terraform, TOML, TypeScript, VB.NET, Vue, WGSL, Wolfram Language, YAML, and Zig.
 
 ### The Serena JetBrains Plugin
 
@@ -491,11 +490,10 @@ To achieve this, Serena offers multiple levels of (composable) configuration:
 
 ## Quick Start
 
-**Prerequisites**. Serena is managed by *uv*, and [installing uv](https://docs.astral.sh/uv/getting-started/installation/) is the only required prerequisite.
+> [!IMPORTANT]
+> Do not install Serena via an MCP or plugin marketplace! They contain outdated and suboptimal installation commands.
 
-> [!NOTE]
-> When using the language server backend, some additional dependencies may need to be installed to support certain languages;
-> see the [Language Support](https://oraios.github.io/serena/01-about/020_programming-languages.html) page for details.
+**Prerequisites**. Serena is managed by *uv*, and [installing uv](https://docs.astral.sh/uv/getting-started/installation/) is the only required prerequisite.
 
 **Install Serena**. Serena is installed via uv as follows:
 
@@ -504,6 +502,10 @@ uv tool install -p 3.13 serena-agent
 ```
 
 After successful installation, the command `serena` should be available in your shell.
+
+> [!NOTE]
+> When using the language server backend, some additional dependencies may need to be installed to support certain languages;
+> see the [Language Support](https://oraios.github.io/serena/01-about/020_programming-languages.html) page for details.
 
 **Initialise Serena**. To initialise Serena and verify that your setup works correctly, simply run:
 
@@ -530,10 +532,24 @@ Follow the link for specific instructions on how to set up Serena for Claude Cod
 
 Please refer to the [user guide](https://oraios.github.io/serena/02-usage/000_intro.html) for detailed instructions on how to use Serena effectively.
 
+## Partner Offerings
+
+<a href="https://infistar.cc/register?aff=SERENA&ref_source=link"></a>
+
 ## Acknowledgements
 
 A significant part of Serena, especially support for various languages, was contributed by the open source community.
 We are very grateful for the many contributors who made this possible and who played an important role in making Serena
 what it is today.
+
+## License
+
+Serena is licensed per component: **SolidLSP** (`src/solidlsp`) under the [MIT License](https://github.com/oraios/serena/blob/HEAD/LICENSES/MIT.txt),
+the **Serena application** (everything else) under [GPL-3.0-or-later](https://github.com/oraios/serena/blob/HEAD/LICENSES/GPL-3.0-or-later.txt).
+Distributions combining both are as a whole subject to the GPL.
+
+See [LICENSE](https://github.com/oraios/serena/tree/HEAD/LICENSE) for the authoritative overview and the
+[license documentation](https://oraios.github.io/serena/01-about/060_license.html) for the background.
+Contributions require acceptance of our [CLA](https://github.com/oraios/serena/blob/HEAD/CLA.md); see [CONTRIBUTING.md](https://github.com/oraios/serena/blob/HEAD/CONTRIBUTING.md).
 
 <!-- mcp-name: io.github.oraios/serena -->

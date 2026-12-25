@@ -1,12 +1,12 @@
 ---
-name: "varun29ankuS/shodh-memory"
+name: "shodh-memory"
 description: "Cognitive memory for AI agents with Hebbian learning, 3-tier architecture, and knowledge graphs. Single ~15MB binary, runs offline on edge devices."
 description_tr: "AI ajanları için Hebbian öğrenme, 3 katmanlı mimari ve bilgi grafikleri içeren bilişsel bellek sistemi. ~15MB boyutundaki tek bir binary dosya olarak gemi görev yapar ve uç cihazlarda çevrimdışı çalışır."
 category: "Knowledge & Memory"
 repo: "varun29ankuS/shodh-memory"
-stars: 219
+stars: 337
 url: "https://github.com/varun29ankuS/shodh-memory"
-body_length: 16625
+body_length: 18902
 license: "Apache-2.0"
 language: "Rust"
 homepage: "https://www.shodh-memory.com"
@@ -479,7 +479,8 @@ Every other memory system delegates intelligence to LLM API calls — that's why
 Storing a memory makes **zero LLM calls**. Recalling makes **zero LLM calls**. Entity extraction, relation typing, knowledge-graph construction, causal tracing, ranking, decay, consolidation — all of it runs locally as algorithms, not API round-trips:
 
 - **Local embeddings** — MiniLM (22MB, INT8) via ONNX Runtime, on-device semantic search
-- **Local NER** — TinyBERT (14MB, INT8) extracts people, places, organizations from every memory
+- **Local reranking** — a cross-encoder (ms-marco-MiniLM-L6, 23 MB int8, ONNX) reads the query and each of the top 30 candidates together, where the embedder sees them apart. On by default in the server: +16.5pp precision@1 and +8.7pp recall@10 on LoCoMo (1,531 held-out questions). It is a 22M-parameter ranking model, not an LLM, and it runs on CPU
+- **Local NER** — GLiNER bi-edge-v2 span typer (ONNX, schema-driven: 141 fine / 18 coarse entity types), auto-downloaded on first run from the pinned release, with a rule-based fallback
 - **Typed relation extraction without an LLM** — directed lexical cues + exemplar-matched semantic typing build a typed knowledge graph (`LocatedIn`, `WorksAt`, `Causes`…) from plain text
 - **Causal lineage** — "what was the root cause of X?" is answered by walking typed causal edges backward through the graph, not by asking a model
 - **Mathematical memory dynamics** — Hebbian strengthening, exponential→power-law decay, spreading activation, long-term potentiation
@@ -524,6 +525,14 @@ docker run -d -p 3030:3030 -v shodh-data:/data varunshodh/shodh-memory
 # 2. Add to Claude Code
 claude mcp add shodh-memory -- npx -y @shodh/memory-mcp
 ```
+</details>
+
+<details>
+<summary>Direct server mode (systemd / MCP / REST)</summary>
+
+For Linux users who want the Rust HTTP server supervised separately from MCP
+clients, see [Direct server mode with systemd](https://github.com/varun29ankuS/shodh-memory/blob/HEAD/docs/direct-server-systemd.md).
+
 </details>
 
 <details>
@@ -602,39 +611,36 @@ This is based on [Cowan's working memory model](https://doi.org/10.1177/09637214
 |-----------|---------|
 | Store memory (API response) | <200ms |
 | Store memory (core) | 55-60ms |
-| Semantic search | 34-58ms |
+| Semantic search, reranking off (`SHODH_CE_RERANK=0`) | 34-58ms |
+| Cross-encoder rerank of the top 30 (server default) | +156ms p50, +216ms p95 end to end (76→232 p50, 79→295 p95; int8, release build, CI runner, 100-query LoCoMo gate). The cross-encoder itself is ~190ms mean per query, 83% of query time |
 | Tag search | ~1ms |
 | Entity lookup | 763ns |
 | Graph traversal (3-hop) | 30µs |
 
 Single binary. No GPU required. Content-hash dedup ensures identical memories are never stored twice.
 
-## TUI Dashboard
+The reranker numbers are an order of magnitude, not a promise: on identical code, runner speed moved the gate's p50 by up to 2.3× between runs (140 to 544ms). The gate now runs with per-stage timing on (`SHODH_STAGE_TIMING=1`, `STAGE_TIMING` rows in its `recall-eval.log`), which is how the cost above is attributed to the cross-encoder rather than to the runner.
 
-```bash
-shodh tui
-```
-
-<p align="center">
-  
-</p>
-
-<p align="center"><i>Semantic recall with hybrid search — relevance scores, memory tiers, and activity feed</i></p>
-
-<p align="center">
-  
-</p>
-
-<p align="center"><i>GTD task management — projects, todos, comments, and causal lineage</i></p>
-
-## 37 MCP Tools
+## 51 MCP Tools
 
 Full list of tools available to Claude, Cursor, and other MCP clients:
 
 <details>
 <summary>Memory</summary>
 
-`remember` · `recall` · `proactive_context` · `context_summary` · `list_memories` · `read_memory` · `forget`
+`remember` · `recall` · `recall_by_tags` · `proactive_context` · `context_summary` · `list_memories` · `read_memory` · `forget`
+</details>
+
+<details>
+<summary>Search & Insight</summary>
+
+`quick_recall` · `query` · `topic` · `what_i_know` · `recent_memories` · `pending_work` · `count` · `memory_health` · `session_summary`
+</details>
+
+<details>
+<summary>Sessions & Facts</summary>
+
+`session_digest` · `session_history` · `fact_narratives` · `purge_facts`
 </details>
 
 <details>
@@ -785,11 +791,25 @@ SHODH_API_KEYS=key1,key2,key3     # Comma-separated API keys
 SHODH_HOST=127.0.0.1              # Bind address (default: localhost)
 SHODH_PORT=3030                   # Port (default: 3030)
 SHODH_MEMORY_PATH=/var/lib/shodh  # Data directory
+# SHODH_IPC_ENABLED=false         # Local IPC is enabled by default; false disables it
+# SHODH_IPC_ENDPOINT=/private/path/shodh-memory.sock  # Optional platform-specific override
+# SHODH_IPC_REQUIRED=true         # Fail closed instead of falling back to HTTP
 SHODH_REQUEST_TIMEOUT=60          # Request timeout in seconds
 SHODH_MAX_CONCURRENT=200          # Max concurrent requests
+SHODH_ROCKSDB_BLOCK_CACHE_MB=256  # Shared RocksDB block cache (MiB)
+SHODH_CE_RERANK=1                 # Cross-encoder reranking (server default: on; 0 disables, e.g. for latency-bound robots)
+SHODH_CE_DEPTH=30                 # Candidates the cross-encoder rescores (latency scales with this)
+# SHODH_CE_MODEL_PATH=/models/ce  # Reranker assets; default: fetched on first start into the cache dir
+# SHODH_OFFLINE=true              # Never download models; a missing reranker means unreranked recall
 SHODH_CORS_ORIGINS=https://app.example.com
 ```
 </details>
+
+The server enables authenticated local IPC by default and keeps HTTP available.
+Native `shodh serve` prefers the platform-default IPC endpoint and falls back to
+`SHODH_API_URL` unless fail-closed mode is enabled; the TypeScript MCP client uses IPC only when
+`SHODH_IPC_ENDPOINT` is set. See the [local IPC architecture](https://github.com/varun29ankuS/shodh-memory/blob/HEAD/docs/architecture/07-local-ipc-transport.md)
+for platform defaults, security properties, and limitations.
 
 <details>
 <summary>Docker Compose with TLS</summary>

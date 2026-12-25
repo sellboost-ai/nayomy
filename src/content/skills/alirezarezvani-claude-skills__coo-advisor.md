@@ -1,16 +1,16 @@
 ---
 name: "coo-advisor"
-description_en: "Operations leadership for scaling companies. Process design, OKR execution, operational cadence, and scaling playbooks. Use when designing operations, setting up OKRs, building processes, scaling teams, analyzing bottlenecks, planning operational cadence, or when user mentions COO, operations, process improvement, OKRs, scaling, operational efficiency, or execution."
+description_en: "Use for operations leadership: process design, OKR execution, operating cadence, bottlenecks or scaling playbooks. Tracks OKRs with okr_tracker.py and analyzes efficiency with ops_efficiency_analyzer.py."
 description_tr: "Büyüyen şirketler için operasyonel liderlik. Süreç tasarımı, OKR yönetimi, operasyonel ritim ve ölçeklendirme stratejileri sunuyor. Operasyon tasarlarken, OKR kurulumu, süreç oluştururken, takımları ölçeklendirirken, darboğazları analiz ederken ve operasyonel verimlilik ile yürütme konularında kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/coo-advisor/SKILL.md"
-path: ".gemini/skills/coo-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/coo-advisor/SKILL.md"
+path: "c-level-advisor/skills/coo-advisor/SKILL.md"
 is_collection: false
 body_length: 5706
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

@@ -1,10 +1,10 @@
 ---
-name: "traceloop/opentelemetry-mcp-server"
+name: "opentelemetry-mcp-server"
 description: "An MCP server for connecting to any OpenTelemetry backend (Datadog, Grafana, Dynatrace, Traceloop, etc.)."
 description_tr: "OpenTelemetry arka ucuyla (Datadog, Grafana, Dynatrace, Traceloop vb.) bağlantı kurmak için bir MCP sunucusu."
 category: "Developer Tools"
 repo: "traceloop/opentelemetry-mcp-server"
-stars: 192
+stars: 207
 url: "https://github.com/traceloop/opentelemetry-mcp-server"
 body_length: 22847
 license: "Apache-2.0"

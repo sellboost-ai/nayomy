@@ -1,5 +1,5 @@
 ---
-name: "pydantic/logfire-mcp"
+name: "logfire-mcp"
 description: "Provides access to OpenTelemetry traces and metrics through Logfire"
 description_tr: "Logfire aracılığıyla OpenTelemetry izlemeleri ve metriklerine erişim sağlar."
 category: "Monitoring"

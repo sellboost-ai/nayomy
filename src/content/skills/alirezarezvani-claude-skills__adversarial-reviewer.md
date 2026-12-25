@@ -1,12 +1,12 @@
 ---
 name: "adversarial-reviewer"
-description_en: "Adversarial code review that breaks the self-review monoculture. Use when you want a genuinely critical review of recent changes, before merging a PR, or when you suspect Claude is being too agreeable about code quality. Forces perspective shifts through hostile reviewer personas that catch blind spots the author's mental model shares with the reviewer."
+description_en: "Tough, critical review of a diff or PR before merge, through hostile reviewer personas that catch shared blind spots. Use whenever the user wants a change torn apart, a harsh second opinion, or a self-review felt too agreeable."
 description_tr: "Kendi kendine review yapma alışkanlığını kıran antagonistik code review aracı. Son değişikliklerinizin gerçekten eleştirel bir incelemesini istediğinizde, PR merge etmeden önce veya Claude'un kod kalitesi konusunda çok uzlaşmacı olduğunu düşündüğünüzde kullanın. Düşmanca reviewer kişilikleri aracılığıyla perspektif değişimine zorlayarak, yazarın ve reviewer'ın paylaştığı mental modelin gözden kaçırdığı noktaları yakalar."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/adversarial-reviewer/SKILL.md"
-path: ".gemini/skills/adversarial-reviewer/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/adversarial-reviewer/SKILL.md"
+path: "engineering-team/skills/adversarial-reviewer/SKILL.md"
 is_collection: false
 body_length: 11266
 has_scripts: false

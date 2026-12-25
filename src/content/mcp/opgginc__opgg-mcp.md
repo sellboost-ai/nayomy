@@ -1,10 +1,10 @@
 ---
-name: "opgginc/opgg-mcp"
+name: "opgg-mcp"
 description: "Access real-time gaming data across popular titles like League of Legends, TFT, and Valorant, offering champion analytics, esports schedules, meta compositions, and character statistics."
 description_tr: "Popüler oyunlar olan League of Legends, TFT ve Valorant'ın gerçek zamanlı oyun verilerine erişin; şampiyon analitiği, esports takvimi, meta komposizyonları ve karakter istatistiklerini keşfedin."
 category: "Gaming"
 repo: "opgginc/opgg-mcp"
-stars: 94
+stars: 112
 url: "https://github.com/opgginc/opgg-mcp"
 body_length: 4329
 license: "MIT"

@@ -1,16 +1,16 @@
 ---
 name: "commercial-policy"
-description_en: "Use when designing or revising a company's commercial policy — the rules of engagement governing discounts off list price, approver thresholds, exception flows, and the deal framework that Deal Desk and AEs operate under. Covers discount matrix design (ARR band x term length x payment terms x strategic value), commercial policy design, exception policy, discount governance, approval thresholds, de"
+description_en: "Use when writing or revising discount rules: discount matrix, approver thresholds, exception flows and the deal framework sales works under. Builds the matrix with discount_matrix_builder.py, routes exceptions with exception_router.py and checks the policy with policy_linter.py."
 description_tr: "Şirketinizin ticari politikasını tasarlarken veya güncellerken kullanın — liste fiyatından indirimler, onaylayan eşikleri, istisna akışları ve Deal Desk ile AE'lerin çalıştığı anlaşma çerçevesini yönetin. İndirim matrisini tasarlamayı (ARR bandı x dönem uzunluğu x ödeme koşulları x stratejik değer), ticari politika tasarımını, istisna politikasını, indirim yönetişimini ve onay eşiklerini kapsar."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/commercial-policy/SKILL.md"
-path: ".gemini/skills/commercial-policy/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/commercial-policy/SKILL.md"
+path: "commercial/skills/commercial-policy/SKILL.md"
 is_collection: false
 body_length: 13250
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -243,7 +243,7 @@ All three: stdlib-only, `--help`, `--sample`, `--input <json>`, `--output {markd
 
 ## Forcing-question library (Matt Pocock grill discipline)
 
-Walked one at a time by `/cs:grill-commercial` or the Commercial orchestrator before the skill runs. Recommended answer + canon citation per question. Never bundled.
+Walked one at a time by `/cs-grill-commercial` or the Commercial orchestrator before the skill runs. Recommended answer + canon citation per question. Never bundled.
 
 1. **"What's your observed discount distribution across the last 4 quarters — and is the median inside or outside your current matrix?"**
    Recommended: pull the corpus before designing any band. If the observed median is outside the matrix, the matrix is rhetoric.

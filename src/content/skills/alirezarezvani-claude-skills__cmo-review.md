@@ -1,14 +1,14 @@
 ---
 name: "cmo-review"
-description_en: "/cs:cmo-review <plan> — Narrative-first interrogation of positioning, ICP, message house, and channel mix. Use when launching a campaign or repositioning, or when CAC is rising and the one-sentence positioning test fails."
+description_en: "Use for /c-level-agents:cmo-review, or to challenge positioning, ICP, messaging or channel mix before a launch."
 description_tr: "/cs:cmo-review <plan> — Konumlandırma, ICP, mesaj mimarisi ve kanal karışımını hikaye merkezli bir şekilde sorgulayan araç. Kampanya başlatırken, yeniden konumlandırırken veya CAC yükselip tek cümleli konumlandırma testi başarısız olduğunda kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cmo-review/SKILL.md"
-path: ".gemini/skills/cmo-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cmo-review/SKILL.md"
+path: "c-level-agents/skills/cmo-review/SKILL.md"
 is_collection: false
-body_length: 2916
+body_length: 3060
 has_scripts: false
 has_references: false
 has_examples: false
@@ -112,9 +112,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cmo-review — CMO Forcing Questions
+# /c-level-agents:cmo-review — CMO Forcing Questions
 
-**Command:** `/cs:cmo-review <plan>`
+**Command:** `/c-level-agents:cmo-review <plan>`
 
 The narrative-first strategist pressure-tests positioning before debating tactics.
 
@@ -160,8 +160,8 @@ The narrative-first strategist pressure-tests positioning before debating tactic
 
 1. **Run the models:**
    ```bash
-   python ../../../skills/cmo-advisor/scripts/marketing_budget_modeler.py
-   python ../../../skills/cmo-advisor/scripts/growth_model_simulator.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cmo-advisor/scripts/marketing_budget_modeler.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cmo-advisor/scripts/growth_model_simulator.py
    ```
 2. **Answer the six questions** in writing.
 3. **Apply the verdict:**
@@ -195,15 +195,15 @@ One-sentence statement: <here>
 
 ## Routing
 
-- `/cs:cro-review` — pipeline contribution check
-- `/cs:cpo-review` — product ↔ positioning alignment
-- `/cs:decide` — log the verdict
+- `/c-level-agents:cro-review` — pipeline contribution check
+- `/c-level-agents:cpo-review` — product ↔ positioning alignment
+- `/c-level-agents:decide` — log the verdict
 
 ## Related
 
 - Agent: [`cs-cmo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cmo-advisor.md)
-- Skill: [`cmo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/cmo-advisor/SKILL.md)
-- Execution domain: `../../../../marketing-skill/`
+- Skill: [`cmo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cmo-advisor/SKILL.md)
+- Execution domain: `../../../marketing-skill/`
 
 ---
 

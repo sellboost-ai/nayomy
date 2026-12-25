@@ -1,12 +1,12 @@
 ---
-name: "nesquikm/mcp-rubber-duck"
+name: "mcp-rubber-duck"
 description: "An MCP server that bridges to multiple OpenAI-compatible LLMs - your AI rubber duck debugging panel for explaining problems to various AI \"ducks\" and getting different perspectives"
 description_tr: "Birden fazla OpenAI-uyumlu LLM'ye bağlanan bir MCP sunucusu - çeşitli AI \"ördeklerine\" sorunlarınızı açıklayıp farklı perspektifler almak için ideal AI rubber duck debugging paneli"
 category: "Coding Agents"
 repo: "nesquikm/mcp-rubber-duck"
-stars: 168
+stars: 185
 url: "https://github.com/nesquikm/mcp-rubber-duck"
-body_length: 12673
+body_length: 15822
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -307,7 +307,7 @@ An MCP (Model Context Protocol) server that acts as a bridge to query multiple L
   
 </p>
 
-> **Why direct provider integration?** MCP's `sampling` primitive -- a server borrowing the *host's* model -- was deprecated in the [2026-07-28 spec RC](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577) in favor of servers integrating directly with LLM provider APIs. Rubber Duck has always worked this way (it brings its own ducks), so it's aligned with where the protocol is heading -- no migration required.
+> **Why direct provider integration?** MCP's `sampling` primitive -- a server borrowing the *host's* model -- was deprecated in the [2026-07-28 spec](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577) in favor of servers integrating directly with LLM provider APIs. Rubber Duck has always worked this way (it brings its own ducks), so it's aligned with where the protocol is heading -- no migration required.
 
 ## Features
 
@@ -339,13 +339,13 @@ An MCP (Model Context Protocol) server that acts as a bridge to query multiple L
 
 Any provider with an OpenAI-compatible API endpoint, including:
 
-- **OpenAI** (GPT-5.1, o3, o4-mini)
-- **Google Gemini** (Gemini 3, Gemini 2.5 Pro/Flash)
+- **OpenAI**
+- **Google Gemini**
 - **Anthropic** (via OpenAI-compatible endpoints)
-- **Groq** (Llama 4, Llama 3.3)
-- **Together AI** (Llama 4, Qwen, and more)
-- **Perplexity** (Online models with web search)
-- **Anyscale**, **Azure OpenAI**, **Ollama**, **LM Studio**, **Custom**
+- **Groq** (fast inference for open-weight models)
+- **Together AI** (broad open-weight model catalog)
+- **Perplexity** (online models with web search)
+- **Azure OpenAI**, **Ollama**, **LM Studio**, **Custom**
 
 ### CLI Providers (Coding Agents)
 
@@ -401,15 +401,45 @@ Create a `.env` file or `config/config.json`. Key environment variables:
 | `OPENAI_API_KEY` | OpenAI API key |
 | `GEMINI_API_KEY` | Google Gemini API key |
 | `GROQ_API_KEY` | Groq API key |
-| `DEFAULT_PROVIDER` | Default provider (e.g., `openai`) |
+| `OPENAI_DEFAULT_MODEL` | OpenAI model (default: `gpt-5.4`) |
+| `GEMINI_DEFAULT_MODEL` | Gemini model (default: `gemini-3.8-flash`) |
+| `GROQ_DEFAULT_MODEL` | Groq model (default: `openai/gpt-oss-120b`) |
+| `DEFAULT_PROVIDER` | Default provider key: `openai`, `google`, `groq`, `ollama`, or a custom name |
 | `DEFAULT_TEMPERATURE` | Default temperature (e.g., `0.7`) |
 | `LOG_LEVEL` | `debug`, `info`, `warn`, `error` |
 | `MCP_SERVER` | Set to `true` for MCP server mode |
 | `MCP_BRIDGE_ENABLED` | Enable MCP Bridge (ducks access external MCP servers) |
+| `MCP_TRANSPORT` | Server transport: `stdio` (default) or `http` |
+| `MCP_HTTP_HOST` | HTTP bind host (default: `127.0.0.1`) |
+| `MCP_HTTP_PORT` | HTTP port, an integer 1-65535 (default: `3000`) |
+| `MCP_HTTP_TOKEN` | Bearer token required on HTTP requests |
+| `MCP_HTTP_ALLOWED_ORIGINS` | Comma-separated extra origins allowed to call the HTTP endpoint |
+| `MCP_HTTP_ALLOWED_HOSTS` | Comma-separated extra `Host` header values (hostnames) the HTTP endpoint accepts |
 | `CUSTOM_{NAME}_*` | Custom HTTP providers |
 | `CLI_{AGENT}_ENABLED` | Enable CLI agents (`CLAUDE`, `CODEX`, `GEMINI`, `GROK`, `AIDER`) |
 
 Full reference: **[Configuration docs](https://github.com/nesquikm/mcp-rubber-duck/blob/HEAD/docs/configuration.md)**
+
+### Transports
+
+The server speaks MCP over **stdio** by default, which is what Claude Desktop, Claude Code and most MCP hosts launch. Clients on the 2026-07-28 protocol and on 2025-11-25 are both served from the same binary.
+
+**Streamable HTTP is opt-in.** Set `MCP_TRANSPORT=http` and the server answers `POST /mcp` on `MCP_HTTP_HOST:MCP_HTTP_PORT` (`127.0.0.1:3000` by default), statelessly, in both protocol eras:
+
+```bash
+MCP_TRANSPORT=http MCP_HTTP_TOKEN=$(openssl rand -hex 32) npx mcp-rubber-duck
+```
+
+- **Token.** When `MCP_HTTP_TOKEN` is set, every request needs `Authorization: Bearer <token>`; anything else gets `401`. Binding to anything other than loopback (`127.x`, `localhost`, `::1`) **without** a token refuses to start.
+- **Host and Origin.** A request whose `Host` is not localhost, `MCP_HTTP_HOST` itself, or a hostname listed in `MCP_HTTP_ALLOWED_HOSTS` gets `403`, and so does one whose `Origin` is not localhost or listed in `MCP_HTTP_ALLOWED_ORIGINS`; both lists are comma-separated hostnames. Requests with no `Origin` (non-browser clients) are served. When binding `0.0.0.0` (as in Docker), add the hostname clients use to `MCP_HTTP_ALLOWED_HOSTS`; otherwise only clients that reach the server as `localhost` pass.
+- **Progress** streams as `notifications/progress` on the response SSE stream.
+
+### Breaking changes in 2.0
+
+- **MCP SDK v2.** Built on `@modelcontextprotocol/server` / `client` 2.4 (the final 2026-07-28 spec); Node.js 20+ is required.
+- **Background tasks are 2026-07-28 only.** `duck_iterate` and `duck_debate` return a task (the `io.modelcontextprotocol/tasks` extension) only when the client declares that extension. Clients on 2025-11-25, and 2026-07-28 clients without it, get the ordinary synchronous result. `tasks/cancel` now really aborts the work.
+- **Unknown tool** calls return the JSON-RPC error `-32602` instead of an `isError` result.
+- **No MCP logging capability** is advertised (deprecated in 2026-07-28); logs go to stderr.
 
 ## Interactive UIs (MCP Apps)
 
@@ -518,6 +548,9 @@ npm run typecheck  # Type check without emit
 2. Verify endpoint URL is correct
 3. Run health check: `list_ducks({ check_health: true })`
 4. Check logs for detailed error messages
+
+### OpenAI gpt-5.6 / gpt-6 Models Fail With the MCP Bridge
+OpenAI's Chat Completions API rejects function tools for the gpt-5.6 and gpt-6 families (`400 Function tools with reasoning_effort are not supported ... use /v1/responses`). They work for plain calls, but with `MCP_BRIDGE_ENABLED=true` the ducks attach tools and those requests fail. Use `gpt-5.4` (the default) or `gpt-5.4-mini` until Responses API support lands ([#166](https://github.com/nesquikm/mcp-rubber-duck/issues/166)).
 
 ### Connection Issues
 - For local providers (Ollama, LM Studio), ensure they're running

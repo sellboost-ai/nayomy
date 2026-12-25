@@ -1,12 +1,12 @@
 ---
 name: "contract-and-proposal-writer"
-description_en: "Generate professional, jurisdiction-aware business documents: freelance contracts, project proposals, SOWs, NDAs, and MSAs. Structured Markdown output with docx conversion instructions. Covers US (Delaware), EU (GDPR), UK, and DACH (German law) jurisdictions. Not a substitute for legal counsel — use as strong starting points. Use when drafting a freelance contract, preparing a client proposal, wri"
+description_en: "Use when drafting a freelance contract, proposal, SOW, NDA or MSA for US, EU, UK or DACH jurisdictions. Writes structured Markdown with docx conversion steps; not legal advice."
 description_tr: "Profesyonel, yasal çerçeveye uygun işletme belgeleri oluşturun: freelance kontratları, proje teklifleri, SOW'lar, NDA'lar ve MSA'lar. Yapılandırılmış Markdown çıktısı ve docx dönüştürme talimatları sunulur. ABD (Delaware), AB (GDPR), İngiltere ve DACH (Alman hukuku) yetki alanlarını kapsar. Hukuki danışmanlık yerini tutmaz — güçlü başlangıç noktaları olarak kullanın."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/contract-and-proposal-writer/SKILL.md"
-path: ".gemini/skills/contract-and-proposal-writer/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-growth/skills/contract-and-proposal-writer/SKILL.md"
+path: "business-growth/skills/contract-and-proposal-writer/SKILL.md"
 is_collection: false
 body_length: 13203
 has_scripts: false

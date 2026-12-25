@@ -1,12 +1,12 @@
 ---
-name: "microsoft/mcp-gateway"
+name: "mcp-gateway"
 description: "A reverse proxy and management layer for MCP servers, enabling scalable, session-aware routing and lifecycle management in Kubernetes environments."
 description_tr: "MCP sunucuları için bir reverse proxy ve yönetim katmanı, Kubernetes ortamlarında ölçeklenebilir, oturum farkında yönlendirme ve lifecycle yönetimi sağlar."
 category: "Aggregators"
 repo: "microsoft/mcp-gateway"
-stars: 702
+stars: 948
 url: "https://github.com/microsoft/mcp-gateway"
-body_length: 30612
+body_length: 32819
 license: "MIT"
 language: "C#"
 homepage: "https://microsoft.github.io/mcp-gateway/"
@@ -484,7 +484,9 @@ body_tr: |-
 
 # MCP Gateway
 
-**MCP Gateway** is a reverse proxy and management layer for [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) servers, enabling scalable, session-aware routing, authorization and lifecycle management of MCP servers in Kubernetes environments.
+**MCP Gateway** is a reverse proxy and management layer for [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) servers, enabling scalable, stateless request routing, authorization and lifecycle management of MCP servers in Kubernetes environments.
+
+> **Breaking change:** this version requires MCP `2026-07-28` clients and adapters. It does not provide legacy initialization, transport sessions, or protocol downgrade. See [the migration guide](https://github.com/microsoft/mcp-gateway/blob/HEAD/docs/mcp-2026-07-28.md) for client requirements, request examples, deployment settings, and rollback considerations.
 
 ## Table of Contents
 
@@ -499,7 +501,7 @@ body_tr: |-
 
 This project provides:
 
-- A data gateway for routing traffic to MCP servers with session affinity.
+- A data gateway for independently routing each MCP request to a ready server instance.
 - A control plane for managing the MCP server lifecycle (deploy, update, delete).
 - Enterprise-ready integration points including telemetry, access control and observability.
 
@@ -508,8 +510,8 @@ This project provides:
 - **MCP Server**: A server implementing the Model Context Protocol, which typically a streamable HTTP endpoint.
 - **Adapters**: Logical resources representing MCP servers in the gateway, managed under the `/adapters` scope. Designed to coexist with other resource types (e.g., `/agents`) in a unified AI development platform.
 - **Tools**: Registered resources with MCP tool definitions that can be dynamically routed via the tool gateway router. Each tool includes metadata about its execution endpoint and input schema.
-- **Tool Gateway Router**: An MCP server that acts as an intelligent router, directing tool execution requests to the appropriate registered tool servers based on tool definitions. Multiple router instances may run behind the gateway for session affinity.
-- **Session-Aware Stateful Routing**: Ensures that all requests with a given `session_id` are consistently routed to the same MCP server instance.
+- **Tool Gateway Router**: An MCP server that directs tool execution requests to registered tool servers based on tool definitions. Multiple router instances can handle requests without transport-session affinity.
+- **Stateless MCP Routing**: Each request carries its protocol metadata and is independently authorized. Legacy session headers and the gateway's `session_id` query alias do not determine routing.
 - **Agents & Sessions (Preview)**: Optional, opt-in resources for running LLM-driven agents on top of registered MCP tools. *Agents* are metadata (system prompt + model + allowed tool list); *Sessions* are individual runs that stream events over Server-Sent Events. Disabled unless `FoundrySettings:Endpoint` is configured.
 
 ## Architecture
@@ -587,8 +589,8 @@ flowchart LR
     AdapterMgmt & ToolMgmt --> DeploymentMgmt
     AdapterMgmt & ToolMgmt --> MetadataMgmt
     
-    Routing -.->|"Session Affinity"| MCPServers
-    ToolRouting -.->|"Session Affinity"| ToolRouters
+    Routing -.->|"Per-Request Routing"| MCPServers
+    ToolRouting -.->|"Per-Request Routing"| ToolRouters
     ToolRouters ==>|"Dynamic Routing"| ToolServers
     
     DeploymentMgmt -->|"Deploy & Monitor"| Cluster
@@ -636,7 +638,7 @@ Available only when `FoundrySettings:Endpoint` is configured. See [Agents and Se
 
 #### Direct MCP Server Access
 
-- `POST /adapters/{name}/mcp` — Establish a streamable HTTP connection.
+- `POST /adapters/{name}/mcp` — Send an independent MCP request; receive JSON or request-scoped SSE.
 
 #### Dynamic Tool Routing via Tool Gateway Router
 
@@ -654,7 +656,7 @@ For step-by-step guidance on configuring Azure Entra ID (creating `mcp.admin` an
 ### Additional Capabilities
 
 - Support for **Proxying Local & Remote MCP Servers**. See [examples and usage](https://github.com/microsoft/mcp-gateway/blob/HEAD/sample-servers/mcp-proxy/README.md).
-- Stateless reverse proxy with a distributed session store (production mode).
+- Stateless reverse proxy without MCP transport-session storage. Resource metadata remains in Redis (local Kubernetes) or Cosmos DB (cloud).
 - Kubernetes-native deployment using StatefulSets and headless services.
 - **Management portal** (React SPA) served by the gateway itself at
   [`/portal/`](https://github.com/microsoft/mcp-gateway/blob/HEAD/portal/README.md) — list / create / edit / delete adapters and
@@ -683,16 +685,16 @@ The MCP Gateway now supports **tool registration** with dynamic routing capabili
    - Accessed via `POST /mcp` endpoint (without adapter name)
 
 3. **Dynamic Routing**: When clients send MCP requests to `/mcp`:
-   - The gateway routes requests to available tool gateway router instances with session affinity
+  - The gateway routes each request to an available tool gateway router instance
    - The router analyzes the tool call in the request
    - Based on the tool definition, it forwards the execution to the correct registered tool server
    - Results are returned through the router back to the client
 
 ### Agents and Sessions (Preview)
 
-> **Preview / single-replica.** This subsystem is opt-in and intended for evaluation and single-pod deployments. Built-in tools execute in-process inside the gateway pod, and per-session state (working directory, disk-quota counters) is local to that pod. Do not enable this in a multi-replica or multi-tenant production deployment without adding an out-of-process sandbox and shared session storage.
+> **Preview / single-replica.** This subsystem is opt-in and intended for evaluation and single-pod deployments. Session working directories are local to that pod. Built-in tool execution is disabled; registered MCP tools and subagents remain available. Do not enable this in a multi-replica or multi-tenant production deployment without addressing session storage and workload isolation.
 
-The gateway can optionally run LLM-driven *agents* that call registered MCP tools and a small set of built-in tools (`builtin:bash`, `builtin:read_file`, `builtin:write_file`). The agent CRUD endpoints (`/agents`, `/sessions` GET/DELETE/LIST) are always available, but **streaming session execution** (`POST /sessions/run`, `POST /sessions/{id}/messages`) is only enabled when `FoundrySettings:Endpoint` is configured. Without it, a streaming request fails fast with an `error` SSE event saying that Foundry must be configured.
+The gateway can optionally run LLM-driven *agents* that call registered MCP tools and other agents. The agent CRUD endpoints (`/agents`, `/sessions` GET/DELETE/LIST) are always available, but **streaming session execution** (`POST /sessions/run`, `POST /sessions/{id}/messages`) is only enabled when `FoundrySettings:Endpoint` is configured. Without it, a streaming request fails fast with an `error` SSE event saying that Foundry must be configured.
 
 #### Enabling
 
@@ -729,7 +731,7 @@ Content-Type: application/json
 `tools` entries are namespaced by prefix:
 - `mcp:<tool-name>` — routes to a tool registered via `/tools`.
 - `agent:<agent-name>` — delegates to another agent (subagent / Task pattern).
-- `builtin:bash`, `builtin:read_file`, `builtin:write_file` — in-process built-ins (see *Built-in tools and limits* below).
+- `builtin:bash`, `builtin:read_file`, `builtin:write_file` - disabled and rejected (see *Built-in tools and limits* below).
 
 Referenced `mcp:` and `agent:` resources are validated at agent create/update time: the call fails if the resource does not exist or the caller lacks read access, so an agent can never reference tools or peer agents the creator could not invoke directly.
 
@@ -758,16 +760,17 @@ Content-Type: application/json
 
 #### Built-in tools and limits
 
-When an agent lists `builtin:bash` / `builtin:read_file` / `builtin:write_file` in its `tools`, those built-ins run **in the gateway pod** under a per-session working directory. They are guarded by:
+`builtin:bash`, `builtin:read_file`, and `builtin:write_file` are **disabled for all callers**, including `mcp.admin`. `BuiltinToolSettings:RequiredRoles` and role assignments cannot re-enable them. Shell and file execution have been removed from the built-in executor.
 
-- A scrubbed, default-deny process environment for `builtin:bash`: the spawned shell receives only a minimal allowlist (`PATH`, locale, `TERM`, `TZ`) with `HOME` / `TMPDIR` / `PWD` pinned to the session directory. The full gateway process environment is not inherited.
-- A regex denylist for clearly dangerous shell operations (`sudo`, network egress, mounts, package managers, etc.). This is *defense-in-depth*, not a sandbox.
-- 30s default / 120s max bash timeout; 16 KiB output cap per stream; 256 KiB max file size; 4 MiB total writes per session.
-- Path resolution rejects absolute paths and `..` traversal.
+- Creating or updating an agent with a `builtin:` reference returns `400 Bad Request`.
+- Existing definitions remain readable and deletable, but their built-in tools are not advertised to the model. Previously resolved built-in calls return a disabled-tool error without executing.
+- Remove `builtin:` entries when updating existing agents. Registered `mcp:` tools and `agent:` references are unaffected.
 
-For multi-tenant or production use, replace these with a real per-session sandbox (e.g. ephemeral pod, gVisor, firejail) — see the inline comments in `BuiltinToolExecutor.cs`.
+Use separately hosted MCP tools with appropriate workload isolation for operations that require shell or file access.
 
 ## Getting Started - Local Deployment
+
+The numbered steps below use the default `adapter` namespace. To test changes without replacing an existing deployment, follow [the isolated local E2E steps](https://github.com/microsoft/mcp-gateway/tree/HEAD/deployment/e2e/README.md#local-e2e). `Kubernetes__Namespace` configures resource deployment and backend DNS; its default remains `adapter`.
 
 ### 1. Prepare Local Development Environment
 - [Install .NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
@@ -829,6 +832,8 @@ kubectl port-forward -n adapter svc/mcpgateway-service 8000:8000
    ```
 
 ### 8. Test the API - MCP Server Access 
+- Use a client that supports MCP `2026-07-28`. `server/discover` is optional; direct `tools/list` and `tools/call` do not require a handshake. Every request must include the protocol version and client capabilities in `params._meta`, plus `MCP-Protocol-Version` and `Mcp-Method` headers. `tools/call` also requires `Mcp-Name` and any schema-annotated `Mcp-Param-*` headers.
+- GET/DELETE on MCP endpoints return `405`; legacy initialization is rejected. Long-lived notification streams use `POST subscriptions/listen` with a `params.notifications` filter, when supported by the adapter.
 - After deploying the MCP server, use a client like [VS Code](https://code.visualstudio.com/) to test the connection. Refer to the guide: [Use MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers). 
   > **Note:** Ensure VSCode is up to date to access the latest MCP features.
 
@@ -978,6 +983,12 @@ To allow Azure CLI & VS Code to work as the client for token acquisition.
 
 ### 3. Deploy Service Resources
 
+For source-change validation, use the checked-out [deployment script](https://github.com/microsoft/mcp-gateway/blob/HEAD/deployment/Deploy-McpGateway.ps1), not the portal button or published `latest` images. It supports `-SubscriptionId`, `-TenantId`, `-Stage Infrastructure|Kubernetes|All`, `-GatewayImage`, and `-ToolGatewayImage`. Build and push both changed first-party images to ACR between the Infrastructure and Kubernetes stages.
+
+Use `-NodeCount 1 -NodeVmSize Standard_D4as_v5 -AcrSku Basic -CosmosServerless` only for a new, isolated short-lived test account/cluster after regional capacity validation. Production defaults remain two `Standard_D4ds_v5` nodes. Cosmos serverless is not an in-place conversion of an existing account.
+
+Before sending bearer tokens, configure an HTTPS listener by supplying a secure ARM parameter file with `tlsCertificateData` (base64 PFX) and `tlsCertificatePassword` through `-SecureParametersFile`. Keep the file outside source control. The script uses the local Kubernetes manifest, exact image inputs, and a generated or existing gateway secret; it does not download a manifest from `main`. See [cloud E2E steps](https://github.com/microsoft/mcp-gateway/tree/HEAD/deployment/e2e/README.md#cloud-e2e) for a complete validation sequence.
+
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fmicrosoft%2Fmcp-gateway%2Fmain%2Fdeployment%2Finfra%2Fazure-deployment.json)
 
 **Parameters**
@@ -1027,7 +1038,7 @@ az acr build -r "mgreg$resourceLabel" -f sample-servers/mcp-example/Dockerfile s
 
 - Send a POST request to create an adapter resource:
   ```http
-  POST http://<resourceLabel>.<location>.cloudapp.azure.com/adapters
+  POST https://<resourceLabel>.<location>.cloudapp.azure.com/adapters
   Authorization: Bearer <token>
   Content-Type: application/json
   ```
@@ -1047,14 +1058,14 @@ az acr build -r "mgreg$resourceLabel" -f sample-servers/mcp-example/Dockerfile s
   > **Note:** Ensure VSCode is up to date to access the latest MCP features.
 
   - To connect to the deployed `mcp-example` server, use:  
-     - `http://<resourceLabel>.<location>.cloudapp.azure.com/adapters/mcp-example/mcp` (Streamable HTTP)
+    - `https://<resourceLabel>.<location>.cloudapp.azure.com/adapters/mcp-example/mcp` (Streamable HTTP)
 
   Sample `.vscode/mcp.json` that connects to the `mcp-example` server
   ```json
   {
     "servers": {
       "mcp-example": {
-        "url": "http://<resourceLabel>.<location>.cloudapp.azure.com/adapters/mcp-example/mcp",
+        "url": "https://<resourceLabel>.<location>.cloudapp.azure.com/adapters/mcp-example/mcp",
       }
     }
   }
@@ -1062,7 +1073,7 @@ az acr build -r "mgreg$resourceLabel" -f sample-servers/mcp-example/Dockerfile s
   > **Note:** Authentication is still required to access the MCP server, VS Code will help handle the authentication process.
 
 - For other servers:  
-  - `http://<resourceLabel>.<location>.cloudapp.azure.com/adapters/{name}/mcp` (Streamable HTTP)  
+  - `https://<resourceLabel>.<location>.cloudapp.azure.com/adapters/{name}/mcp` (Streamable HTTP)
 
 ### 7. Test Tool Registration and Dynamic Routing
 
@@ -1082,7 +1093,7 @@ az account get-access-token --resource $clientId
 
 Send a request to register a tool with its definition:
 ```http
-POST http://<resourceLabel>.<location>.cloudapp.azure.com/tools
+POST https://<resourceLabel>.<location>.cloudapp.azure.com/tools
 Authorization: Bearer <token>
 Content-Type: application/json
 ```
@@ -1123,7 +1134,7 @@ Content-Type: application/json
 
 Check the tool deployment status:
 ```http
-GET http://<resourceLabel>.<location>.cloudapp.azure.com/tools/weather/status
+GET https://<resourceLabel>.<location>.cloudapp.azure.com/tools/weather/status
 Authorization: Bearer <token>
 ```
 
@@ -1136,7 +1147,7 @@ Sample `.vscode/mcp.json` that connects to the tool gateway router:
 {
   "servers": {
     "tool-gateway": {
-      "url": "http://<resourceLabel>.<location>.cloudapp.azure.com/mcp"
+      "url": "https://<resourceLabel>.<location>.cloudapp.azure.com/mcp"
     }
   }
 }

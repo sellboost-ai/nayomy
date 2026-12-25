@@ -1,16 +1,16 @@
 ---
 name: "channel-economics"
-description_en: "Use when reviewing or rebalancing direct vs. partner-led channel economics — computing fully-loaded cost-to-serve per channel, channel ROI with cash / LTV / marginal lenses, and optimal channel mix subject to constraints. For Head of Commercial, RevOps, and VP Sales doing quarterly channel review when pipeline is mixed (e.g., 60% direct + 40% partner-led) and nobody actually knows which channel ma"
+description_en: "Use for a direct vs partner channel review: fully loaded cost to serve, channel ROI and the best channel mix under constraints. Runs cost_to_serve_calculator.py, channel_roi_analyzer.py and channel_mix_optimizer.py."
 description_tr: "Doğrudan ve partner destekli kanal ekonomisini gözden geçirirken veya yeniden dengelemek için kullanın — kanala göre tam yüklü hizmet maliyetini, nakit/LTV/marjinal perspektiflerle kanal ROI'sini ve kısıtlara tabi optimal kanal karışımını hesaplayın. Head of Commercial, RevOps ve VP Sales'in üç aylık kanal değerlendirmesi yaparken, pipeline karışık olduğunda (ör. %60 doğrudan + %40 partner destekli) ve hangi kanalın gerçekten daha iyi performans gösterdiği belirsiz kaldığında ideal."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/channel-economics/SKILL.md"
-path: ".gemini/skills/channel-economics/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/channel-economics/SKILL.md"
+path: "commercial/skills/channel-economics/SKILL.md"
 is_collection: false
-body_length: 12216
-has_scripts: false
-has_references: false
+body_length: 12272
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -245,7 +245,7 @@ cd commercial/skills/channel-economics && python3 scripts/cost_to_serve_calculat
 - "Channel" means a coherent go-to-market motion (direct outbound, partner-led, marketplace, reseller, OEM). It does not mean a marketing source.
 - Cost-to-serve requires **honest overhead allocation**. The script validates that overhead % is consistent across channels — false partner-margin lift from inconsistent allocation is the #1 anti-pattern.
 - LTV inputs (retention, expansion) are per-channel, not pooled. Partner-sourced customers often retain differently than direct-sourced — this difference is usually the largest economic variable and the most ignored.
-- Industry profiles (`--profile`) tune defaults for benchmarks (e.g., SaaS direct CAC payback target ~12mo, enterprise ~18mo) — they don't override your numbers.
+- Industry profiles (`--profile`) tune defaults for benchmarks (e.g., SaaS direct CAC payback target ~12mo, enterprise ~18mo) — they don't override your numbers. <!-- noqa: SEC-AUDITOR (benchmark description text) -->
 - This is a decision-support skill. Output is verdicts and a recommended mix, never an automatic resource reallocation.
 
 ## Anti-patterns
@@ -270,7 +270,7 @@ cd commercial/skills/channel-economics && python3 scripts/cost_to_serve_calculat
 
 ## Forcing-question library (Matt Pocock grill discipline)
 
-Walked one at a time by `/cs:grill-commercial` or the orchestrator. Recommended answer + canon citation per question. Never bundled.
+Walked one at a time by `/cs-grill-commercial` or the orchestrator. Recommended answer + canon citation per question. Never bundled.
 
 1. **"What's your fully-loaded cost-to-serve per channel — including channel-manager headcount, MDF, partner enablement time, and overhead allocation?"**
    Recommended: load all four. Most teams load partner discount but forget the channel-manager headcount and the enablement time, inflating partner margin by 8-15 points.

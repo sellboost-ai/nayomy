@@ -4,7 +4,7 @@ description: "Enables interactive LLM workflows by adding local user prompts and
 description_tr: "MCP döngüsüne yerel kullanıcı soruları ve sohbet yeteneklerini doğrudan entegre ederek etkileşimli LLM iş akışlarını etkinleştirir."
 category: "Other Tools and Integrations"
 repo: "ttommyth/interactive-mcp"
-stars: 347
+stars: 350
 url: "https://github.com/ttommyth/interactive-mcp"
 body_length: 9270
 license: "MIT"

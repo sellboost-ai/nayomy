@@ -1,14 +1,14 @@
 ---
 name: "cfo-review"
-description_en: "/cs:cfo-review <plan> — Numerate-skeptic interrogation of any plan that touches money. Unit economics, runway, dilution, capital allocation. Use when a plan commits meaningful spend — e.g. a hiring wave, a fundraise decision, or a new channel budget."
+description_en: "Challenge a plan that spends real money: hiring wave, raise, channel budget. Use whenever asked or /c-level-agents:cfo-review."
 description_tr: "/cs:cfo-review <plan> — Herhangi bir parasal karara karşı kapsamlı finansal inceleme. Unit economics, runway, dilution ve capital allocation gibi faktörleri değerlendirir. Önemli harcama içeren planlar için kullanın — örneğin işe alım dalgası, fundraise kararı veya yeni channel bütçesi."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cfo-review/SKILL.md"
-path: ".gemini/skills/cfo-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cfo-review/SKILL.md"
+path: "c-level-agents/skills/cfo-review/SKILL.md"
 is_collection: false
-body_length: 2925
+body_length: 3101
 has_scripts: false
 has_references: false
 has_examples: false
@@ -116,9 +116,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cfo-review — CFO Forcing Questions
+# /c-level-agents:cfo-review — CFO Forcing Questions
 
-**Command:** `/cs:cfo-review <plan>`
+**Command:** `/c-level-agents:cfo-review <plan>`
 
 The numerate skeptic stress-tests anything that touches money. Six questions before any spend or fundraise.
 
@@ -166,9 +166,9 @@ The numerate skeptic stress-tests anything that touches money. Six questions bef
 
 1. **Run the numbers:**
    ```bash
-   python ../../../skills/cfo-advisor/scripts/burn_rate_calculator.py
-   python ../../../skills/cfo-advisor/scripts/unit_economics_analyzer.py
-   python ../../../skills/cfo-advisor/scripts/fundraising_model.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cfo-advisor/scripts/burn_rate_calculator.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cfo-advisor/scripts/unit_economics_analyzer.py
+   python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cfo-advisor/scripts/fundraising_model.py
    ```
 2. **Answer all six questions** with numbers, not adjectives.
 3. **Apply the verdict:**
@@ -204,14 +204,14 @@ The numerate skeptic stress-tests anything that touches money. Six questions bef
 
 ## Routing
 
-- `/cs:decide` — log the verdict
-- `/cs:execute` — build 90-day plan if GREEN
-- `/cs:boardroom` — escalate if multi-role implications
+- `/c-level-agents:decide` — log the verdict
+- `/c-level-agents:execute` — build 90-day plan if GREEN
+- `/c-level-agents:boardroom` — escalate if multi-role implications
 
 ## Related
 
 - Agent: [`cs-cfo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cfo-advisor.md)
-- Skill: [`cfo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/cfo-advisor/SKILL.md)
+- Skill: [`cfo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cfo-advisor/SKILL.md)
 
 ---
 

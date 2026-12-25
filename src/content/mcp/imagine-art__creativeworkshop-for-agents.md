@@ -1,0 +1,236 @@
+---
+name: "CreativeWorkshop-for-Agents"
+description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
+category: "Multimedia Process"
+repo: "imagine-art/CreativeWorkshop-for-Agents"
+stars: 97
+url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
+body_length: 17742
+license: "Apache-2.0"
+language: "Python"
+homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.svg">
+    
+  </picture>
+</p>
+
+<h1 align="center">200+ creative tools for Claude and AI agents</h1>
+
+<div align="center">
+
+[![Checks](https://github.com/imagine-art/CreativeWorkshop-for-Agents/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/imagine-art/CreativeWorkshop-for-Agents/actions/workflows/checks.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-6A3FE0.svg?style=flat-square)](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/imagine-art/creativeworkshop-for-agents)](https://m8ven.ai/mcp/imagine-art/creativeworkshop-for-agents?s=readme)<br>
+[![Open Source Graphics & Creative Tools](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fimagine-art.github.io%2FCreativeWorkshop-for-Agents%2Fdata%2Fstats.json&query=%24.badge&label=Live%20Tools&color=8B6BFF&style=flat-square)](https://imagine-art.github.io/CreativeWorkshop-for-Agents/)
+[![skills.sh](https://img.shields.io/badge/skills.sh-npx%20skills%20add-10B981.svg?style=flat-square)](https://skills.sh/imagine-art/creativeworkshop-for-agents/creative-workshop)
+[![Discord Community](https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/ETFn9MzWvG)
+
+</div>
+
+<p align="center">
+  CreativeWorkshop is a free, open-source toolkit for local image and video editing.<br>
+  Ask your agent to remove backgrounds, add subtitles, clean up audio or extract text from PDFs.
+  Connect through one MCP server or run the tools from the command line.
+</p>
+
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="https://imagine-art.github.io/CreativeWorkshop-for-Agents/">Browse all tools</a> ·
+  <a href="#example-recipes">Example recipes</a> ·
+  <a href="https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/interfaces/interface-mcp/README.md">MCP setup</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-to-use-dark.gif">
+  
+</picture>
+
+<a name="start-in-2-simple-steps"></a>
+
+## Get started
+
+CreativeWorkshop runs on macOS, Windows and Linux. Choose one of the options below.
+You'll need internet access for setup and the first time you use each tool.
+
+### Claude Code, Codex and other AI agents
+
+If your agent can read local files and run terminal commands, paste this into your chat.
+
+```text
+Set up https://github.com/imagine-art/CreativeWorkshop-for-Agents
+using its AGENTS.md. Use the landscape.png example in that installation
+to make a square, vintage-style profile picture. Save it in this project
+and show me the result.
+```
+
+### Claude Desktop and other MCP clients
+
+For Claude Desktop, download `creative-workshop.mcpb` from the
+[latest release](https://github.com/imagine-art/CreativeWorkshop-for-Agents/releases/latest)
+and open it. Then give Claude a local file path and try a request from the [examples](#example-recipes).
+
+To connect Claude Code, Codex or another Model Context Protocol (MCP) client, follow the
+[local MCP server setup guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/interfaces/interface-mcp/README.md).
+
+<a name="for-developers-and-ai-agent-power-users"></a>
+
+### Install the agent skill with skills.sh
+
+From your project folder, install the [CreativeWorkshop skill](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/skills/creative-workshop/SKILL.md)
+for both Claude Code and Codex. If you use only one, keep just its name after `--agent`.
+
+```bash
+npx skills add imagine-art/CreativeWorkshop-for-Agents --skill creative-workshop --agent claude-code codex --yes
+```
+
+The skill gives your agent instructions. Use the [setup prompt](#claude-code-codex-and-other-ai-agents)
+above to install the local tools, or follow the [MCP guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/interfaces/interface-mcp/README.md)
+to connect them directly. Run `npx skills list` in your project to check which agents have the skill.
+
+### From the command line
+
+With Git installed, run the commands for your system to make the same profile picture.
+
+**macOS or Linux**
+
+```bash
+git clone --depth 1 https://github.com/imagine-art/CreativeWorkshop-for-Agents
+cd CreativeWorkshop-for-Agents
+bin/cw run image.social.retro-avatar examples/landscape.png -o retro-avatar.webp
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone --depth 1 https://github.com/imagine-art/CreativeWorkshop-for-Agents
+cd CreativeWorkshop-for-Agents
+.\bin\cw.cmd run image.social.retro-avatar examples\landscape.png -o retro-avatar.webp
+```
+
+Open `retro-avatar.webp` in the project folder. You should see a **512 × 512** square crop
+of the landscape with a vintage print effect. The original image stays unchanged.
+
+## Example recipes
+
+A **recipe** combines several tools into one job. In the [launch demo](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/demo/README.md),
+one recipe turns a NASA video and supplied captions into three clips and a cover.
+The Instagram Reels recipe below generates its own captions from speech.
+
+| Ask your agent | What you get |
+| --- | --- |
+| “Remove the background from this product photo.” | [A transparent cutout](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/image/product/clean-cutout.yaml) with even padding around the subject. |
+| “Convert this image to an SVG logo.” | [A scalable vector graphic](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/image/logo/from-photo.yaml) with simplified colors and smooth outlines. |
+| “Add captions and resize this video for Instagram Reels.” | [A vertical reel and a square clip](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/video/social/post-kit.yaml), an SRT subtitle file, a cover and an upload check. |
+| “Remove background noise from my podcast.” | [Cleaner audio](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/audio/podcast/clean-and-loud.yaml) with less hum and hiss, shorter pauses and more even volume. |
+| “Extract text from this scanned PDF.” | [An editable Markdown file](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/document/scan/to-markdown.yaml) created with offline OCR. |
+| “Repair this STL file for 3D printing.” | [A repaired 3D mesh](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/recipes/3d/print/ready-mesh.yaml) centered on the build plate and saved as an STL. |
+
+The [tool catalog](https://imagine-art.github.io/CreativeWorkshop-for-Agents/) also has guides to
+[compress an image to a target size](https://imagine-art.github.io/CreativeWorkshop-for-Agents/jobs/compress-image-to-target-size.html),
+[turn a video into a GIF](https://imagine-art.github.io/CreativeWorkshop-for-Agents/jobs/convert-video-to-gif.html)
+and [convert a PDF to Word](https://imagine-art.github.io/CreativeWorkshop-for-Agents/jobs/convert-pdf-to-word.html).
+
+### Find and preview a recipe
+
+In the terminal, use `search` to find a tool by task, `describe` to check its settings
+and `plan` to preview the steps without changing any files.
+
+```bash
+bin/cw search "cutout"
+bin/cw describe image.product.clean-cutout
+bin/cw plan image.product.clean-cutout examples/landscape.png
+```
+
+On Windows, replace `bin/cw` with `.\bin\cw.cmd`. To build your own recipe, start with
+[an existing one](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/recipes/) and follow the [pipeline guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/AGENTS.md#3-pipelines).
+
+## How it works
+
+- **Local processing.** CreativeWorkshop edits files on your computer. Check your AI assistant's privacy settings before sharing sensitive files with it.
+- **Downloads on demand.** The launcher sets up Python and downloads tools into the project folder as you need them. Some tasks, such as transcribing speech, also download a model. Later runs reuse those downloads.
+- **Batch editing.** Apply a recipe to a whole folder. For example, use [AI background removal](https://imagine-art.github.io/CreativeWorkshop-for-Agents/jobs/remove-image-background.html) on all your product photos at once.
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=imagine-art%2FCreativeWorkshop-for-Agents&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=imagine-art/CreativeWorkshop-for-Agents&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=imagine-art/CreativeWorkshop-for-Agents&type=date&legend=top-left" />
+   
+ </picture>
+</a>
+
+## Contribute
+
+[Request a new feature](https://github.com/imagine-art/CreativeWorkshop-for-Agents/issues/new?template=utility-request.yml),
+[suggest an open-source tool](https://github.com/imagine-art/CreativeWorkshop-for-Agents/issues/new?template=tool-suggestion.yml)
+or read the [contribution guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/CONTRIBUTING.md) to add a tool or recipe.
+
+[Architecture](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/ARCHITECTURE.md) · [Governance](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/GOVERNANCE.md) · [Code of conduct](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/CODE_OF_CONDUCT.md) · [Security](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/SECURITY.md)
+
+<!-- pioneers:start -->
+## Pioneers
+
+Every utility here exists because these people and projects built it first. Thank you.
+
+<p align="left">
+<a href="https://github.com/ArtifexSoftware"></a>
+<a href="https://github.com/colour-science"></a>
+<a href="https://github.com/contentauth"></a>
+<a href="https://github.com/danielgatis"></a>
+<a href="https://github.com/deeplook"></a>
+<a href="https://github.com/facelessuser"></a>
+<a href="https://github.com/FFmpeg"></a>
+<a href="https://github.com/fonttools"></a>
+<a href="https://github.com/h2non"></a>
+<a href="https://github.com/harfbuzz"></a>
+<a href="https://github.com/heuer"></a>
+<a href="https://github.com/hMatoba"></a>
+<a href="https://github.com/itfoundry"></a>
+<a href="https://github.com/jgm"></a>
+<a href="https://github.com/JohannesBuchner"></a>
+<a href="https://github.com/jsvine"></a>
+<a href="https://github.com/librosa"></a>
+<a href="https://github.com/linebender"></a>
+<a href="https://github.com/Lymphatus"></a>
+<a href="https://github.com/MangoLion"></a>
+<a href="https://github.com/MatthiasValvekens"></a>
+<a href="https://github.com/meodai"></a>
+<a href="https://github.com/microsoft"></a>
+<a href="https://github.com/mikedh"></a>
+<a href="https://github.com/open-mmlab"></a>
+<a href="https://github.com/openai"></a>
+<a href="https://github.com/opencv"></a>
+<a href="https://github.com/OpenNMT"></a>
+<a href="https://github.com/pdfcpu"></a>
+<a href="https://github.com/pymupdf"></a>
+<a href="https://github.com/pypdfium2-team"></a>
+<a href="https://github.com/python-pillow"></a>
+<a href="https://github.com/qpdf"></a>
+<a href="https://github.com/RapidAI"></a>
+<a href="https://github.com/rtmigo"></a>
+<a href="https://github.com/RxLaboratory"></a>
+<a href="https://github.com/scikit-image"></a>
+<a href="https://github.com/scour-project"></a>
+<a href="https://github.com/Inochi2D"></a>
+<a href="https://github.com/ShiqiYu"></a>
+<a href="https://github.com/SYSTRAN"></a>
+<a href="https://github.com/Tau-J"></a>
+<a href="https://github.com/typst"></a>
+<a href="https://github.com/visioncortex"></a>
+<a href="https://github.com/WhyNotHugo"></a>
+<a href="https://github.com/xhtml2pdf"></a>
+</p>
+
+<sub>46 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<!-- pioneers:end -->
+
+## License
+
+CreativeWorkshop is an [Imagine Art](https://www.imagine.art) project licensed under
+[Apache 2.0](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/LICENSE). Each tool and model has its own license. Check [NOTICE](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/NOTICE)
+for usage restrictions and [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md) for credits.

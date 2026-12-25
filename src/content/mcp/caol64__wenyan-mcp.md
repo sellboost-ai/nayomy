@@ -1,10 +1,10 @@
 ---
-name: "caol64/wenyan-mcp"
+name: "wenyan-mcp"
 description: "Wenyan MCP Server, which lets AI automatically format Markdown articles and publish them to WeChat GZH."
 description_tr: "Wenyan MCP Server, yapay zekanın Markdown makalelerini otomatik olarak biçimlendirmesini ve WeChat GZH'ye yayınlamasını sağlar."
 category: "Other Tools and Integrations"
 repo: "caol64/wenyan-mcp"
-stars: 1251
+stars: 1380
 url: "https://github.com/caol64/wenyan-mcp"
 body_length: 7044
 license: "Apache-2.0"

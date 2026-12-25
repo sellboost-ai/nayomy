@@ -4,7 +4,7 @@ description: "An MCP server that provides safe, read-only access to SQLite datab
 description_tr: "SQLite veritabanlarına Model Context Protocol (MCP) aracılığıyla güvenli, salt okunur erişim sağlayan bir MCP sunucusu. FastMCP framework'ü ile geliştirilmiş olup, LLM'lerin yerleşik güvenlik özellikleri ve sorgu doğrulaması ile SQLite veritabanlarını keşfetmesine ve sorgular çalıştırmasına olanak tanır."
 category: "Databases"
 repo: "hannesrudolph/sqlite-explorer-fastmcp-mcp-server"
-stars: 105
+stars: 106
 url: "https://github.com/hannesrudolph/sqlite-explorer-fastmcp-mcp-server"
 body_length: 4055
 language: "Python"

@@ -1,12 +1,12 @@
 ---
-name: "jinzcdev/leetcode-mcp-server"
+name: "leetcode-mcp-server"
 description: "MCP server enabling automated access to LeetCode's programming problems, solutions, submissions and public data with optional authentication for user-specific features (e.g., notes), supporting both leetcode.com (global) and leetcode.cn (China) sites."
 description_tr: "LeetCode'nin programlama problemleri, çözümleri, submissions ve genel verilerine otomatik erişim sağlayan MCP sunucusu; kullanıcıya özel özellikleri (örneğin notlar) için isteğe bağlı kimlik doğrulaması desteği ve leetcode.com (global) ile leetcode.cn (Çin) sitelerine uyumluluk sunuyor."
 category: "Coding Agents"
 repo: "jinzcdev/leetcode-mcp-server"
-stars: 118
+stars: 166
 url: "https://github.com/jinzcdev/leetcode-mcp-server"
-body_length: 16729
+body_length: 23850
 license: "MIT"
 language: "TypeScript"
 homepage: "https://www.npmjs.com/package/@jinzcdev/leetcode-mcp-server"
@@ -383,23 +383,21 @@ body_tr: |-
 # LeetCode MCP Server
 
 [![NPM Version](https://img.shields.io/npm/v/@jinzcdev/leetcode-mcp-server.svg)](https://www.npmjs.com/package/@jinzcdev/leetcode-mcp-server)
+[![Chinese Doc](https://img.shields.io/badge/docs-中文-blue)](https://github.com/jinzcdev/leetcode-mcp-server/blob/HEAD/README_zh-CN.md)
 [![NPM Downloads](https://img.shields.io/npm/dm/@jinzcdev/leetcode-mcp-server.svg)](https://www.npmjs.com/package/@jinzcdev/leetcode-mcp-server)
 [![GitHub License](https://img.shields.io/github/license/jinzcdev/leetcode-mcp-server.svg)](https://github.com/jinzcdev/leetcode-mcp-server/tree/HEAD/LICENSE)
-[![Chinese Doc](https://img.shields.io/badge/简体中文-查看-orange)](https://github.com/jinzcdev/leetcode-mcp-server/blob/HEAD/README_zh-CN.md)
+[![LeetCode MCP Server on Glama](https://glama.ai/mcp/servers/jinzcdev/leetcode-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/jinzcdev/leetcode-mcp-server)
 [![Stars](https://img.shields.io/github/stars/jinzcdev/leetcode-mcp-server)](https://github.com/jinzcdev/leetcode-mcp-server)
 
 The LeetCode MCP Server is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server that provides seamless integration with LeetCode APIs, enabling advanced automation and intelligent interaction with LeetCode's programming problems, contests, solutions, and user data.
 
-<a href="https://glama.ai/mcp/servers/@jinzcdev/leetcode-mcp-server">
-  
-</a>
-
 ## Features
 
 - 🌐 **Multi-site Support**: Support​ both leetcode.com (Global) and leetcode.cn (China) platforms
+- 🔌 **Dual Transport Modes**: Run as a stdio process (default) or as a [Streamable HTTP](https://modelcontextprotocol.io/docs/concepts/transports) server for web-based integrations
 - 📊 **Problem Data Retrieval**: Obtain detailed problem descriptions, constraints, examples, official editorials, and ​user-submitted solutions
 - 👤 **User Data Access**: Retrieve user profiles, submission history, and contest performance
-- 🔒 **​Private Data Access**: Create and query user notes, track problem-solving progress, and analyze submission details (AC/WA analysis)
+- 🔒 **​Private Data Access**: Create and query user notes, manage problem lists, track problem-solving progress, and analyze submission details (AC/WA analysis)
 - 🔍 **Advanced Search Capabilities**: Filter problems by tags, difficulty levels, categories, and keywords
 - 📅 **Daily Challenge Access**: Easily access daily challenge problems
 
@@ -410,25 +408,18 @@ The LeetCode MCP Server is a [Model Context Protocol (MCP)](https://modelcontext
 
 ## Installation
 
-### Installing via Smithery
-
-To install leetcode-mcp-server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@jinzcdev/leetcode-mcp-server):
-
-```bash
-npx -y @smithery/cli install @jinzcdev/leetcode-mcp-server --client claude
-```
-
-### Manual Installation
-
 ```bash
 # Install from npm
 npm install @jinzcdev/leetcode-mcp-server -g
 
-# Or run with Global site configuration
+# Run with Global site configuration (stdio transport, default)
 npx -y @jinzcdev/leetcode-mcp-server --site global
 
 # Run with authentication (for accessing private data)
 npx -y @jinzcdev/leetcode-mcp-server --site global --session <YOUR_LEETCODE_SESSION_COOKIE>
+
+# Run as a Streamable HTTP server
+npx -y @jinzcdev/leetcode-mcp-server --transport http --port 3000 --site global
 ```
 
 Alternatively, you can clone the repository and run it locally:
@@ -443,30 +434,48 @@ cd leetcode-mcp-server
 # Build the project
 npm install && npm run build
 
-# Run the server
+# Run the server (stdio transport)
 node build/index.js --site global
+
+# Or run as a Streamable HTTP server
+node build/index.js --transport http --port 3000 --site global
 ```
 
 ## Usage
 
-### Visual Studio Code Integration
+The server supports two transport modes:
 
-Add the following JSON configuration to your User Settings (JSON) file. Access this by pressing `Ctrl/Cmd + Shift + P` and searching for `Preferences: Open User Settings (JSON)`.
+| Transport         | Description                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `stdio` (default) | Standard input/output transport for local MCP clients                                                                              |
+| `http`            | [Streamable HTTP](https://modelcontextprotocol.io/docs/concepts/transports) transport for web-based integrations and remote access |
+
+### Command-Line Options
+
+| Option        | Alias | Default     | Description                                                      |
+| ------------- | ----- | ----------- | ---------------------------------------------------------------- |
+| `--site`      | `-s`  | `global`    | LeetCode API site: `global` (leetcode.com) or `cn` (leetcode.cn) |
+| `--session`   | `-c`  | —           | LeetCode session cookie for authenticated requests               |
+| `--transport` | `-t`  | `stdio`     | Transport mode: `stdio` or `http`                                |
+| `--port`      | —     | `3000`      | HTTP server port (Streamable HTTP only)                          |
+| `--host`      | —     | `127.0.0.1` | HTTP server host (Streamable HTTP only)                          |
+| `--endpoint`  | —     | `/mcp`      | HTTP endpoint path (Streamable HTTP only)                        |
+
+### MCP Client Configuration (stdio)
+
+Add the following server entry to your MCP client configuration file:
 
 #### Option 1: Using Environment Variables
 
 ```json
 {
-  "mcp": {
-    "servers": {
-      "leetcode": {
-        "type": "stdio",
-        "command": "npx",
-        "args": ["-y", "@jinzcdev/leetcode-mcp-server"],
-        "env": {
-          "LEETCODE_SITE": "global",
-          "LEETCODE_SESSION": "<YOUR_LEETCODE_SESSION_COOKIE>"
-        }
+  "mcpServers": {
+    "leetcode": {
+      "command": "npx",
+      "args": ["-y", "@jinzcdev/leetcode-mcp-server"],
+      "env": {
+        "LEETCODE_SITE": "global",
+        "LEETCODE_SESSION": "<YOUR_LEETCODE_SESSION_COOKIE>"
       }
     }
   }
@@ -477,20 +486,17 @@ Add the following JSON configuration to your User Settings (JSON) file. Access t
 
 ```json
 {
-  "mcp": {
-    "servers": {
-      "leetcode": {
-        "type": "stdio",
-        "command": "npx",
-        "args": [
-          "-y",
-          "@jinzcdev/leetcode-mcp-server",
-          "--site",
-          "global",
-          "--session",
-          "<YOUR_LEETCODE_SESSION_COOKIE>"
-        ]
-      }
+  "mcpServers": {
+    "leetcode": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@jinzcdev/leetcode-mcp-server",
+        "--site",
+        "global",
+        "--session",
+        "<YOUR_LEETCODE_SESSION_COOKIE>"
+      ]
     }
   }
 }
@@ -498,12 +504,50 @@ Add the following JSON configuration to your User Settings (JSON) file. Access t
 
 For LeetCode China site, modify the `--site` parameter to `cn`.
 
+> [!NOTE]
+>
+> The exact configuration file location and JSON structure may vary by MCP client. Some clients use an `mcp.servers` wrapper or a `type` field — refer to your client's documentation and adapt the example accordingly.
+
+### MCP Client Configuration (Streamable HTTP)
+
+First, start the server in HTTP mode:
+
+```bash
+npx -y @jinzcdev/leetcode-mcp-server --transport http --port 3000 --site global
+```
+
+Then connect your MCP client to the running server:
+
+```json
+{
+  "mcpServers": {
+    "leetcode": {
+      "type": "http",
+      "url": "http://127.0.0.1:3000/mcp"
+    }
+  }
+}
+```
+
+To use authenticated endpoints, pass the session cookie when starting the server:
+
+```bash
+npx -y @jinzcdev/leetcode-mcp-server --transport http --port 3000 --site global --session <YOUR_LEETCODE_SESSION_COOKIE>
+```
+
+> [!NOTE]
+> Some MCP clients use `"type": "http"` or `"type": "streamableHttp"` alongside the `url` field. Refer to your client's documentation for the exact HTTP transport configuration format.
+
 > [!TIP]
 >
 > The server supports the following optional environment variables:
 >
-> - `LEETCODE_SITE`: LeetCode API endpoint ('global' or 'cn', default: 'global')
+> - `LEETCODE_SITE`: LeetCode API endpoint (`global` or `cn`, default: `global`)
 > - `LEETCODE_SESSION`: LeetCode session cookie for authenticated API access (default: empty)
+> - `LEETCODE_TRANSPORT`: Transport mode (`stdio` or `http`, default: `stdio`)
+> - `LEETCODE_HTTP_PORT`: HTTP server port when using Streamable HTTP (default: `3000`)
+> - `LEETCODE_HTTP_HOST`: HTTP server host when using Streamable HTTP (default: `127.0.0.1`)
+> - `LEETCODE_HTTP_ENDPOINT`: HTTP endpoint path when using Streamable HTTP (default: `/mcp`)
 >
 > **Priority Note**:
 > Command-line arguments take precedence over environment variables when both are specified. For example:
@@ -549,6 +593,18 @@ For LeetCode China site, modify the `--site` parameter to `cn`.
 | **get_note**     |   ❌   | ✅  |      ✅       | Retrieves notes for a specific problem by question ID |
 | **create_note**  |   ❌   | ✅  |      ✅       | Creates a new note for a specific problem             |
 | **update_note**  |   ❌   | ✅  |      ✅       | Updates an existing note with new content             |
+
+### Problem Lists
+
+| Tool                          | Global | CN  | Auth Required | Description                                                  |
+| ----------------------------- | :----: | :-: | :-----------: | ------------------------------------------------------------ |
+| **list_problem_lists**        |   ✅   | ✅  |      ✅       | Lists the current user's problem lists (favorites)           |
+| **get_problem_list**          |   ✅   | ✅  |      ✅       | Retrieves a problem list's metadata and its questions        |
+| **create_problem_list**       |   ✅   | ✅  |      ✅       | Creates a new problem list, optionally with initial problems |
+| **update_problem_list**       |   ✅   | ✅  |      ✅       | Renames a problem list, edits its description or visibility  |
+| **add_problems_to_list**      |   ✅   | ✅  |      ✅       | Adds problems to a problem list by slug or problem number    |
+| **remove_problems_from_list** |   ✅   | ✅  |      ✅       | Removes problems from a problem list                         |
+| **reorder_problem_list**      |   ✅   | ✅  |      ✅       | Reorders the problems inside a problem list                  |
 
 ### Solutions
 
@@ -663,6 +719,55 @@ For LeetCode China site, modify the `--site` parameter to `cn`.
   - `noteId`: The ID of the note to update (string, required)
   - `content`: The new content for the note, supports markdown format (string, required)
   - `summary`: An optional new short summary or title for the note (string, optional)
+
+### Problem Lists
+
+Problem lists are identified by their `favoriteSlug`, the path segment after `/problem-list/` in the list URL.
+
+- **list_problem_lists** - Lists the current user's problem lists
+
+  - `includeCollected`: Also return lists saved from other creators (boolean, optional, default: false)
+
+- **get_problem_list** - Retrieves a problem list's metadata and a page of its questions
+
+  - `favoriteSlug`: The slug of the problem list (string, required)
+  - `limit`: Maximum number of questions to return (number, optional, default: 50)
+  - `skip`: Number of questions to skip (number, optional, default: 0)
+  - `searchKeyword`: Keyword to filter questions by title (string, optional)
+  - `sortField`: Sort field: `CUSTOM` (the order shown on the website), `FRONTEND_ID`, `DIFFICULTY`, `AC_RATE`, `FREQUENCY` or `CONTEST_POINT` (string, optional, default: `CUSTOM`)
+  - `sortOrder`: `ASCENDING` or `DESCENDING` (string, optional, default: `ASCENDING`)
+
+- **create_problem_list** - Creates a new problem list
+
+  - `name`: Display name of the list (string, required)
+  - `description`: Description of the list (string, optional, default: "")
+  - `isPublic`: Whether the list is publicly visible (boolean, optional, default: false)
+  - `questionSlugs`: Problem slugs to add right after creation (string[], optional)
+  - `questionIds`: Problem numbers to add right after creation, e.g. `[1, 1143]`; numbers that cannot be resolved are returned in `unresolved` ((string | number)[], optional)
+
+- **update_problem_list** - Renames a problem list, changes its description or toggles its visibility (at least one optional field is required)
+
+  - `favoriteSlug`: The slug of the problem list (string, required)
+  - `name`: New display name (string, optional)
+  - `description`: New description (string, optional)
+  - `isPublic`: New visibility (boolean, optional)
+
+- **add_problems_to_list** - Adds problems to a problem list (at least one of `questionSlugs` / `questionIds` is required; problems are appended in the given order, slugs first)
+
+  - `favoriteSlug`: The slug of the problem list (string, required)
+  - `questionSlugs`: Problem slugs to add, e.g. `["two-sum"]` (string[], optional)
+  - `questionIds`: Problem numbers to add, e.g. `[1, 1143]` or `["LCP 82"]`; numbers that cannot be resolved are returned in `unresolved` ((string | number)[], optional)
+
+- **remove_problems_from_list** - Removes problems from a problem list
+
+  - `favoriteSlug`: The slug of the problem list (string, required)
+  - `questionSlugs`: Problem slugs to remove (string[], required)
+
+- **reorder_problem_list** - Reorders the problems inside a problem list (exactly one of `sortField` / `questionSlugs` is required; one problem is moved per request)
+  - `favoriteSlug`: The slug of the problem list (string, required)
+  - `sortField`: Sort the whole list by `FRONTEND_ID`, `DIFFICULTY`, `AC_RATE`, `FREQUENCY` or `CONTEST_POINT` (string, optional)
+  - `sortOrder`: `ASCENDING` or `DESCENDING` (string, optional, default: `ASCENDING`)
+  - `questionSlugs`: Problem slugs to move to the top, in this order; the remaining problems keep their relative order (string[], optional)
 
 ### Solutions
 

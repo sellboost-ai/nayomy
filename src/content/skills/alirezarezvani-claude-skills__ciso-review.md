@@ -1,14 +1,14 @@
 ---
 name: "ciso-review"
-description_en: "/cs:ciso-review <plan> — Risk-paranoid interrogation of any plan that touches data, compliance, or production access. Use when launching features that handle customer data, before a SOC 2 / ISO audit, or after any incident or near-miss."
+description_en: "Challenge a plan touching customer data, compliance or prod access. Use when asked or /c-level-agents:ciso-review."
 description_tr: "/cs:ciso-review <plan> — Veri, uyum veya production erişimine dokunan herhangi bir planın risk açısından derinlemesine incelenmesi. Müşteri verisi işleyen özellikler başlatırken, SOC 2 / ISO denetiminden önce veya herhangi bir olay ya da yakın kaza sonrasında kullanılır."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/ciso-review/SKILL.md"
-path: ".gemini/skills/ciso-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/ciso-review/SKILL.md"
+path: "c-level-agents/skills/ciso-review/SKILL.md"
 is_collection: false
-body_length: 2906
+body_length: 3062
 has_scripts: false
 has_references: false
 has_examples: false
@@ -124,9 +124,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:ciso-review — CISO Forcing Questions
+# /c-level-agents:ciso-review — CISO Forcing Questions
 
-**Command:** `/cs:ciso-review <plan>`
+**Command:** `/c-level-agents:ciso-review <plan>`
 
 The risk-paranoid threat-modeler. Six questions before any production change that touches customer data or compliance scope.
 
@@ -174,8 +174,8 @@ The risk-paranoid threat-modeler. Six questions before any production change tha
 ## Workflow
 
 ```bash
-python ../../../skills/ciso-advisor/scripts/risk_quantifier.py
-python ../../../skills/ciso-advisor/scripts/compliance_tracker.py
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/ciso-advisor/scripts/risk_quantifier.py
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/ciso-advisor/scripts/compliance_tracker.py
 ```
 
 ## Output Format
@@ -218,16 +218,16 @@ python ../../../skills/ciso-advisor/scripts/compliance_tracker.py
 
 ## Routing
 
-- `/cs:cto-review` — architecture alignment
-- `/cs:gc-review` — DPA, regulatory implications
-- `/cs:decide` — log risk acceptance
-- `/cs:boardroom` — for CRITICAL risks
+- `/c-level-agents:cto-review` — architecture alignment
+- `/c-level-agents:gc-review` — DPA, regulatory implications
+- `/c-level-agents:decide` — log risk acceptance
+- `/c-level-agents:boardroom` — for CRITICAL risks
 
 ## Related
 
 - Agent: [`cs-ciso-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-ciso-advisor.md)
-- Skill: [`ciso-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/ciso-advisor/SKILL.md)
-- Compliance: `../../../../ra-qm-team/`
+- Skill: [`ciso-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/ciso-advisor/SKILL.md)
+- Compliance: `../../../ra-qm-team/`
 
 ---
 

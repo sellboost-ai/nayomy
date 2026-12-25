@@ -1,12 +1,12 @@
 ---
-name: "TheLunarCompany/lunar"
+name: "lunar"
 description: "MCPX is a production-ready, open-source gateway to manage MCP servers at scale—centralize tool discovery, access controls, call prioritization, and usage tracking to simplify agent workflows."
 description_tr: "MCPX, MCP sunucularını ölçekte yönetmek için production-ready bir açık kaynak gateway'dir—tool discovery'yi merkezileştirin, access control, call prioritization ve usage tracking ile agent workflow'larını basitleştirin."
 category: "Aggregators"
 repo: "TheLunarCompany/lunar"
-stars: 458
+stars: 511
 url: "https://github.com/TheLunarCompany/lunar"
-body_length: 2855
+body_length: 2583
 license: "MIT"
 language: "TypeScript"
 homepage: "https://lunar.dev"
@@ -87,14 +87,7 @@ Lunar.dev provides that layer—serving as a unified API Gateway for AI, deliver
 - **Cost & Performance Optimization:** Identify waste, smooth traffic peaks, and reduce overuse of costly APIs through smart gateway policies.
 - **Centralized MCP Aggregation:** Streamline operations by consolidating multiple MCP servers into a single gateway, enhancing security, observability, and management.
 
-## Choose Your Path
-
-Lunar.dev is composed of two major components:
-
-- [**Lunar Proxy**](https://github.com/TheLunarCompany/lunar/tree/main/proxy#readme) – our core API gateway and control layer
 - [**Lunar MCPX**](https://github.com/TheLunarCompany/lunar/tree/main/mcpx#readme) – a zero-code aggregator for multiple MCP servers with unified API access
-
-Explore the one that fits your needs—or use both for a full-stack solution.
 
 ## Open Source at the Core
 

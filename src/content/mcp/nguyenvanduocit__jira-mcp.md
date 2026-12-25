@@ -1,10 +1,10 @@
 ---
-name: "nguyenvanduocit/jira-mcp"
+name: "jira-mcp"
 description: "A Go-based MCP connector for Jira that enables AI assistants like Claude to interact with Atlassian Jira. This tool provides a seamless interface for AI models to perform common Jira operations including issue management, sprint planning, and workflow transitions."
 description_tr: "Go ile yazılmış, Claude gibi AI asistanlarının Atlassian Jira ile etkileşim kurmasını sağlayan bir MCP connector'ı. Bu araç, AI modellerine issue yönetimi, sprint planlama ve workflow geçişleri dahil olmak üzere yaygın Jira operasyonlarını gerçekleştirmesi için sorunsuz bir interface sağlar."
 category: "Support & Service Management"
 repo: "nguyenvanduocit/jira-mcp"
-stars: 90
+stars: 96
 url: "https://github.com/nguyenvanduocit/jira-mcp"
 body_length: 9121
 license: "MIT"

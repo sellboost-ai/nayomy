@@ -1,12 +1,12 @@
 ---
-name: "natsukium/mcp-servers-nix"
+name: "mcp-servers-nix"
 description: "A Nix-based configuration framework for Model Context Protocol (MCP) servers with ready-to-use packages."
 description_tr: "Model Context Protocol (MCP) sunucuları için Nix tabanlı bir konfigürasyon framework'ü, kullanıma hazır paketlerle birlikte."
 category: "Developer Tools"
 repo: "natsukium/mcp-servers-nix"
-stars: 264
+stars: 323
 url: "https://github.com/natsukium/mcp-servers-nix"
-body_length: 5298
+body_length: 5544
 license: "Apache-2.0"
 language: "Nix"
 body_tr: |-
@@ -204,10 +204,10 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 |--------|-----|-------------|--------|
 | `claude` | `mcpServers` | `claude_desktop_config.json` | Claude Desktop |
 | `claude-code` | `mcpServers` | `.mcp.json` | Claude Code |
-| `vscode` | `mcp.servers` | `settings.json` | VS Code |
+| `vscode` | `servers` | `<User>/mcp.json` | VS Code (user profile) |
 | `vscode-workspace` | `servers` | `.vscode/mcp.json` | VS Code (workspace) |
 | `codex` | `mcp_servers` | `.mcp.toml` | Codex CLI |
-| `opencode` | `mcp` | `opencode.json` | OpenCode |
+| `opencode` | `mcp.servers` | `opencode.json` | OpenCode |
 | `zed` | `context_servers` | (varies) | Zed |
 
 ## Available Modules
@@ -220,16 +220,21 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 - [everything](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/everything.nix)
 - [fetch](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/fetch.nix)
 - [filesystem](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/filesystem.nix)
+- [fluxcd-operator](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/fluxcd-operator.nix)
+- [forgejo](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/forgejo.nix)
 - [freee](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/freee.nix)
 - [git](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/git.nix)
+- [gitea](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/gitea.nix)
 - [github](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/github.nix)
 - [grafana](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/grafana.nix)
 - [home-assistant](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/home-assistant.nix)
+- [k8s](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/k8s.nix)
 - [mastra](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/mastra.nix)
 - [memory](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/memory.nix)
 - [netdata](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/netdata.nix)
 - [nixos](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/nixos.nix)
 - [notion](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/notion.nix)
+- [perplexity](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/perplexity.nix)
 - [playwright](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/playwright.nix)
 - [sequential-thinking](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/sequential-thinking.nix)
 - [serena](https://github.com/natsukium/mcp-servers-nix/blob/HEAD/modules/servers/serena.nix)

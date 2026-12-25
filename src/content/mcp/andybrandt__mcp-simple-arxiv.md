@@ -1,12 +1,12 @@
 ---
-name: "andybrandt/mcp-simple-arxiv"
+name: "mcp-simple-arxiv"
 description: "MCP for LLM to search and read papers from arXiv"
 description_tr: "LLM'lerin arXiv'den makale araması yapmasını ve okumasını sağlayan MCP"
 category: "Search & Data Extraction"
 repo: "andybrandt/mcp-simple-arxiv"
-stars: 196
+stars: 203
 url: "https://github.com/andybrandt/mcp-simple-arxiv"
-body_length: 3781
+body_length: 3843
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -154,7 +154,7 @@ body_tr: |-
 # mcp-simple-arxiv
 
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/andybrandt/mcp-simple-arxiv)](https://archestra.ai/mcp-catalog/andybrandt__mcp-simple-arxiv)
-[![smithery badge](https://smithery.ai/badge/mcp-simple-arxiv)](https://smithery.ai/server/mcp-simple-arxiv)
+[![Listed on LightNow](https://lightnow.ai/badge/io.github.andybrandt/mcp-simple-arxiv?variant=listed)](https://lightnow.ai/servers/io.github.andybrandt/mcp-simple-arxiv)
 [![Verified on MseeP](https://mseep.ai/badge.svg)](https://mseep.ai/app/dc95dba9-149a-4eaa-bf08-36e0cb0f3a5a)
 
 An MCP server that provides access to arXiv papers through their API.

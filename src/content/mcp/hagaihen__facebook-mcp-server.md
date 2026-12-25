@@ -1,12 +1,12 @@
 ---
-name: "HagaiHen/facebook-mcp-server"
+name: "facebook-mcp-server"
 description: "Integrates with Facebook Pages to enable direct management of posts, comments, and engagement metrics through the Graph API for streamlined social media management."
 description_tr: "Facebook Pages ile entegre olarak Graph API üzerinden gönderiler, yorumlar ve katılım metriklerini doğrudan yönetebilir, sosyal medya yönetimini kolaylaştırabilirsiniz."
 category: "Social Media"
 repo: "HagaiHen/facebook-mcp-server"
-stars: 171
+stars: 242
 url: "https://github.com/HagaiHen/facebook-mcp-server"
-body_length: 6515
+body_length: 6711
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -195,7 +195,7 @@ This MCP provides a suite of AI-callable tools that connect directly to a Facebo
 | `get_post_clicks`                | Get number of clicks on the post.                                   |
 | `get_post_reactions_like_total`  | Get total number of 'Like' reactions.                               |
 | `get_post_top_commenters`        | Get the top commenters on a post.                                   |
-| `post_image_to_facebook`         | Post an image with a caption to the Facebook page.                  |
+| `post_image_to_facebook`         | Post an image (remote HTTP(S) URL or local image file inside `FACEBOOK_UPLOAD_DIR`) with a caption to the Facebook page. |
 | `send_dm_to_user`                | Send a direct message to a user.                                    |
 | `update_post`                    | Updates an existing post's message.                                 |
 | `schedule_post`                  | Schedule a post for future publication.                     |
@@ -242,6 +242,8 @@ You can obtain these from  https://developers.facebook.com/tools/explorer
 ```bash
 FACEBOOK_ACCESS_TOKEN=your_facebook_page_access_token
 FACEBOOK_PAGE_ID=your_page_id
+# Optional: set to an existing directory to enable local image uploads in post_image_to_facebook
+# FACEBOOK_UPLOAD_DIR=/path/to/allowed/images
 ```
 
 ## 🧩 Using with Claude Desktop

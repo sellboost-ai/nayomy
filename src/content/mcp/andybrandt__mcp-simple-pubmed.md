@@ -1,12 +1,12 @@
 ---
-name: "andybrandt/mcp-simple-pubmed"
+name: "mcp-simple-pubmed"
 description: "MCP to search and read medical / life sciences papers from PubMed."
 description_tr: "PubMed'den tıbbi ve yaşam bilimleri makalelerini aramak ve okumak için MCP."
 category: "Search & Data Extraction"
 repo: "andybrandt/mcp-simple-pubmed"
-stars: 168
+stars: 174
 url: "https://github.com/andybrandt/mcp-simple-pubmed"
-body_length: 5029
+body_length: 5079
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -135,7 +135,7 @@ body_tr: |-
 
 # MCP Simple PubMed
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/andybrandt/mcp-simple-pubmed)](https://archestra.ai/mcp-catalog/andybrandt__mcp-simple-pubmed)
-[![smithery badge](https://smithery.ai/badge/mcp-simple-pubmed)](https://smithery.ai/server/mcp-simple-pubmed)
+[![LightNow capabilities](https://lightnow.ai/badge/io.github.andybrandt/mcp-simple-pubmed)](https://lightnow.ai/servers/io.github.andybrandt/mcp-simple-pubmed)
 
 An MCP server that provides access to PubMed articles through the Entrez API.
 

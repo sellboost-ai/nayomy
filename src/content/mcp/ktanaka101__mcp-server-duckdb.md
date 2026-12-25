@@ -4,7 +4,7 @@ description: "DuckDB database integration with schema inspection and query capab
 description_tr: "DuckDB veritabanı entegrasyonu şema inceleme ve sorgu yetenekleri ile"
 category: "Databases"
 repo: "ktanaka101/mcp-server-duckdb"
-stars: 177
+stars: 178
 url: "https://github.com/ktanaka101/mcp-server-duckdb"
 body_length: 4751
 license: "MIT"

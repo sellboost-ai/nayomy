@@ -1,16 +1,16 @@
 ---
 name: "agent-protocol"
-description_en: "Inter-agent communication protocol for C-suite agent teams. Defines invocation syntax, loop prevention, isolation rules, and response formats. Use when C-suite agents need to query each other, coordinate cross-functional analysis, or run board meetings with multiple agent roles."
+description_en: "Use when C-suite advisor agents need to call each other or run a multi-role meeting. Defines invocation syntax, loop prevention, isolation and response formats."
 description_tr: "C-suite agent ekipleri için inter-agent iletişim protokolü. Çağırma söz dizimi, döngü önleme, izolasyon kuralları ve response formatlarını tanımlar. C-suite agentlarının birbirini sorgulaması, fonksiyonlar arası analiz koordinasyonu veya birden fazla agent rolüyle board toplantıları yürütmesi gerektiğinde kullanılır."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/agent-protocol/SKILL.md"
-path: ".gemini/skills/agent-protocol/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/agent-protocol/SKILL.md"
+path: "c-level-advisor/skills/agent-protocol/SKILL.md"
 is_collection: false
-body_length: 15483
+body_length: 15531
 has_scripts: false
-has_references: false
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -580,7 +580,7 @@ Responses come back independently (no agent sees another's response before formi
 
 ## Decision Memory (Canonical Layout)
 
-All C-suite skills and `/cs:*` commands read and write decisions in **one** place — the two-layer model owned by `/cs:decide` and the decision-logger skill:
+All C-suite skills and `/cs-*` commands read and write decisions in **one** place — the two-layer model owned by `/c-level-agents:decide` and the decision-logger skill:
 
 ```
 ~/.claude/decisions/
@@ -592,8 +592,8 @@ All C-suite skills and `/cs:*` commands read and write decisions in **one** plac
 
 **Rules:**
 - **Layer 1 (raw)** stores everything, including rejected arguments. Reference only — never feeds future sessions automatically.
-- **Layer 2 (approved)** stores only founder-approved decisions. This is what board meetings, `/cs:office-hours`, and `/cs:founder-mode` load. Prevents hallucinated consensus.
-- Writers: `/cs:decide` and the Chief of Staff (post board-meeting Phase 5). Individual role agents never write decisions directly.
+- **Layer 2 (approved)** stores only founder-approved decisions. This is what board meetings, `/c-level-agents:office-hours`, and `/c-level-agents:founder-mode` load. Prevents hallucinated consensus.
+- Writers: `/c-level-agents:decide` and the Chief of Staff (post board-meeting Phase 5). Individual role agents never write decisions directly.
 - decision-logger, chief-of-staff, and board-meeting all use this layout. Their SKILL.md files link here rather than defining their own paths.
 
 **Migration:** earlier versions used `memory/board-meetings/` (decision-logger, board-meeting) and `~/.claude/decision-log.md` (chief-of-staff); read those for history if present, but write all new entries to `~/.claude/decisions/`.

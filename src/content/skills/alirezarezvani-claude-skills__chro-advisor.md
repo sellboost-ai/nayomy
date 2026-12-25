@@ -1,16 +1,16 @@
 ---
 name: "chro-advisor"
-description_en: "People leadership for scaling companies. Hiring strategy, compensation design, org structure, culture, and retention. Use when building hiring plans, designing comp frameworks, restructuring teams, managing performance, building culture, or when user mentions CHRO, HR, people strategy, talent, headcount, compensation, org design, retention, or performance management."
+description_en: "People strategy: hiring plans, comp bands, org structure, performance, retention. Use whenever the user asks who to hire, what to pay, how to structure teams or why staff leave."
 description_tr: "İnsan kaynakları ve organizasyon yönetimi çözümleri. İşe alım stratejisi, kompenzasyon tasarımı, org yapısı, şirket kültürü ve çalışan tutunumu konularında yardımcı olur. İşe alım planları oluştururken, kompenzasyon çerçeveleri tasarlarken, takımları yeniden yapılandırırken, performans yönetimi yaparken veya kültür geliştirirken kullanılır."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/chro-advisor/SKILL.md"
-path: ".gemini/skills/chro-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/chro-advisor/SKILL.md"
+path: "c-level-advisor/skills/chro-advisor/SKILL.md"
 is_collection: false
 body_length: 6494
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

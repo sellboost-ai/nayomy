@@ -4,11 +4,11 @@ description_en: "Use when receiving code review feedback, before implementing su
 description_tr: "Kod incelemesi geri bildirimi alırken, önerileri uygulamadan önce kullanın; özellikle geri bildirim belirsiz veya teknik olarak şüpheli görünüyorsa - performatif anlaşmadan veya körü körüne uygulamadan ziyade teknik titizlik ve doğrulama gerekir."
 category: "Design"
 repo: "obra/superpowers"
-stars: 235495
+stars: 343670
 url: "https://github.com/obra/superpowers/blob/HEAD/skills/receiving-code-review/SKILL.md"
 path: "skills/receiving-code-review/SKILL.md"
 is_collection: false
-body_length: 6058
+body_length: 5879
 has_scripts: false
 has_references: false
 has_examples: false
@@ -424,11 +424,3 @@ You understand 1,2,3,6. Unclear on 4,5.
 ## GitHub Thread Replies
 
 When replying to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.
-
-## The Bottom Line
-
-**External feedback = suggestions to evaluate, not orders to follow.**
-
-Verify. Question. Then implement.
-
-No performative agreement. Technical rigor always.

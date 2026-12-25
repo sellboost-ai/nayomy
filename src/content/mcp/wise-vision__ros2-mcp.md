@@ -1,15 +1,15 @@
 ---
-name: "wise-vision/ros2_mcp"
+name: "ros2_mcp"
 description: "MCP server for ROS2 enabling AI-driven robotics applications and services."
 description_tr: "ROS2 için MCP sunucusu, AI destekli robotik uygulamaları ve hizmetlerini etkinleştirir."
 category: "Developer Tools"
 repo: "wise-vision/ros2_mcp"
-stars: 81
+stars: 102
 url: "https://github.com/wise-vision/ros2_mcp"
-body_length: 11325
+body_length: 19363
 license: "MPL-2.0"
 language: "Python"
-homepage: "https://www.wisevision.tech/"
+homepage: "https://wisevision.tech"
 body_tr: |-
   # ROS2 MCP Server
   
@@ -175,104 +175,134 @@ body_tr: |-
   Bunu dahili olarak denedikten sonra, daha geniş ROS 2 topluluğunun yapay zeka ile daha hızlı inşa etmesine yardımcı olmak için projeyi açık kaynak hale getirdik. Şimdi yalnızca geliştirme için değil, aynı zamanda robotları kontrol etmek, QoS deneyleri çalıştırmak ve canlı verileri ve robot/sürü durumunu analiz etmek için de kullanışlıdır. Proje aktif olarak sürdürülüyor — özellikler ve geliştirmeler kullanıcı geri bildirimine dayanarak düzenli olarak sevk edilir. Bu proje size yardımcı olursa lütfen depoyu yıldızlayın ve kendi durumunuzu paylaşın!
 ---
 
-# ROS2 MCP Server
+# ROS2 MCP
 
+[![Tests](https://github.com/wise-vision/ros2_mcp/actions/workflows/server_tests.yml/badge.svg?branch=main&event=schedule)](https://github.com/wise-vision/ros2_mcp/actions/workflows/server_tests.yml)
+[![Release](https://img.shields.io/github/v/release/wise-vision/ros2_mcp)](https://github.com/wise-vision/ros2_mcp/releases)
+[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-brightgreen)](https://github.com/wise-vision/ros2_mcp/tree/HEAD/LICENSE)
+![ROS 2 Humble](https://img.shields.io/badge/ROS%202-Humble-blue)
+![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-purple)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Docker pulls](https://img.shields.io/docker/pulls/wisevision/ros2_mcp?logo=docker)](https://hub.docker.com/r/wisevision/ros2_mcp)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord)](https://discord.gg/9aSw6HbUaw)
-![ROS 2 Humble](https://img.shields.io/badge/ROS2-Humble-blue)
-![ROS 2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-purple)
-[![Docker](https://img.shields.io/badge/Docker-MCP-blue?logo=docker)](https://hub.docker.com/mcp/server/ros2/overview)
-[![GitHub stars](https://img.shields.io/github/stars/wise-vision/mcp_server_ros_2?style=social)](https://github.com/wise-vision/mcp_server_ros_2/stargazers)
+[![Docs](https://img.shields.io/badge/docs-wisevision.tech%2Fdocs-3CFFB4)](https://wisevision.tech/docs/)
+
+<!-- mcp-name: io.github.wise-vision/ros2_mcp -->
 
 ![Flow graph](https://raw.githubusercontent.com/wise-vision/ros2_mcp/HEAD/docs/assets/flow-graph.gif)
 
-A **Python** implementation of the **Model Context Protocol (MCP)** for **ROS 2**. This server enables AI tooling to connect with **ROS 2** nodes, topics, and services using the **MCP** standard over **stdio**. Designed to be **the easiest** **ROS 2** MCP server to configure.
+**ROS2 MCP** is an open-source (MPL-2.0) **Model Context Protocol** server that lets AI agents (Claude, Cursor, Codex and any other MCP client) list, subscribe to, publish on and call ROS 2 topics, services and actions on a live robot. It talks to ROS 2 directly through `rclpy`: no rosbridge, no changes to your robots. Transports: **stdio** (default), **Streamable HTTP** and SSE (deprecated by the MCP spec).
 
-# ✨ Tools
-- List available topics 
-- List available services
-- Lists available actions with their types and request fields 
-- Call services
-- Subscribe to topics to collect messages
-- Publish messages to topics
-- Echo messages on topics
-- Get fields from message types
-- Sends an action goal and optionally waits for the result
-- Requests the result of an action goal
-- Subscribes to feedback messages from an action
-- Subscribes to status updates of an action
-- Cancels a specific goal or all active goals
-- Get messages from [WiseVision Data Black Box](https://github.com/wise-vision/wisevision_data_black_box) ([InfluxDB](https://www.influxdata.com) alternative to [Rosbag2](https://github.com/ros2/rosbag2))
+Every tool is free and open source. [Commercial support](#-commercial-support--integration) is available if you want help putting it on a real machine.
 
+## ⚡ Quickstart (30 seconds, Docker)
 
-# 🤖 Available Prompts
-### 📘 Want to create a custom prompt? [Check the guide here](/docs/CREATE_PROMPT.md)
+You need Docker and an MCP client. ROS 2 itself does not have to be installed: the image contains it.
 
-## 📊 base.ros2-topic-echo-and-analyze
+```bash
+# Claude Code (use :humble for a ROS 2 Humble system). Read-only: the agent can look, not act.
+claude mcp add ros2 -- docker run -i --rm -e ROS2_MCP_READONLY=1 wisevision/ros2_mcp:jazzy
+```
 
-Subscribe to a ROS2 topic, collect messages for a specified duration, and provide statistical analysis of the collected data.
+Any other MCP client: run `docker run -i --rm -e ROS2_MCP_READONLY=1 wisevision/ros2_mcp:jazzy` as its stdio command. Then ask: *"List the ROS 2 topics"* and *"Read three messages from /chatter"*.
 
-➡️ Can auto-detect topic if only one is available. Analyzes message rates, counts, and statistics on numeric fields.
+No robot at hand? Start a demo publisher first:
 
-## 🔄 base.ros2-topic-relay
+```bash
+docker run -d --name demo-robot ros:jazzy-ros-base bash -c \
+  'source /opt/ros/jazzy/setup.bash && ros2 topic pub -r 2 /chatter std_msgs/msg/String "{data: hello from the robot}"'
+```
 
-Subscribe to one ROS2 topic and republish messages to another topic with optional transformations.
+Prefer `uv`? On a machine with ROS 2 installed and sourced (the server needs `rclpy`; use the Python that matches your distro, e.g. 3.12 on Jazzy):
 
-➡️ Supports identity relay, rate limiting, and change-based filtering.
+```bash
+source /opt/ros/jazzy/setup.bash
+uvx --python /usr/bin/python3 --from git+https://github.com/wise-vision/ros2_mcp mcp_ros_2_server
+```
 
-## 🏥 base.ros2-node-health-check
+Remove `-e ROS2_MCP_READONLY=1` (or the `--read-only` flag) only when you want the agent to be able to move things; see [Security](#-security-read-only-mode). Client-specific setup (VS Code Copilot, Claude Desktop, Warp, Codex CLI, custom messages): [installation guide](https://github.com/wise-vision/ros2_mcp/blob/HEAD/installation/README.md). Docs: [wisevision.tech/docs](https://wisevision.tech/docs/).
 
-Check if expected ROS2 topics and services are available and functioning correctly with optional publication rate monitoring.
+> `mcp/ros2` in Docker's official MCP catalog (13,750 pulls at the time of writing) is built by Docker and lags our releases: it was last updated on 2026-02-04 and predates read-only mode. `wisevision/ros2_mcp` is built and pushed by this repository's CI and is the one the commands above use.
 
-➡️ Provides comprehensive health report with status indicators and recommendations.
+## 🧰 Tools
 
-## 🔍 base.ros2-topic-diff-monitor
+24 tools. ⚠ marks tools that can change robot state; [read-only mode](#-security-read-only-mode) removes them. The complete, generated reference with input schemas is [`docs/generated/tools.md`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/docs/generated/tools.md) (a CI check keeps it in sync with the code).
 
-Compare two ROS2 topics and report differences in their messages with detailed field-by-field analysis.
+| Area | Tools |
+|---|---|
+| **Discover** | `ros2_topic_list`, `ros2_service_list`, `ros2_list_actions`, `ros2_interface_list`, `ros2_get_message_fields` (field names and types of a message type) |
+| **Topics** | `ros2_topic_subscribe`, `ros2_subscribe_multiple_topics` (images come back as PNG), ⚠ `ros2_topic_publish`, ⚠ `ros2_publish_multiple_topics` (set frequency and duration) |
+| **Services** | ⚠ `ros2_service_call` |
+| **Actions** | ⚠ `ros2_send_action_goal` (optionally waits for the result), `ros2_action_request_result`, `ros2_action_subscribe_feedback`, `ros2_action_subscribe_status`, ⚠ `ros2_cancel_action_goal` |
+| **Perception** | `ros2_get_map_as_image` (`nav_msgs/OccupancyGrid` to PNG), `ros2_get_pointcloud_as_bev` (`sensor_msgs/PointCloud2` to bird's-eye-view PNG) |
+| **History** | `ros2_get_messages_stored_in_influx_data_base` (past messages from the [WiseVision Data Black Box](https://github.com/wise-vision/wisevision_data_black_box), an [InfluxDB](https://www.influxdata.com)-based alternative to [Rosbag2](https://github.com/ros2/rosbag2)) |
+| **Viewer app** | `ros2_viewer_app`, `ros2_viewer_config`, `ros2_stream_start`, `ros2_stream_next`, `ros2_stream_next_image`, `ros2_stream_stop` (interactive image / point cloud / plot viewer for MCP clients that support Apps; the stream tools also serve clients that cannot render it) |
 
-➡️ Useful for comparing raw sensor data with filtered/processed versions or verifying topic synchronization.
+Also included: four built-in [prompts](#-prompts), automatic QoS selection for topics, nested message fields, and custom message types (source your package before starting; see the [installation guide](https://github.com/wise-vision/ros2_mcp/tree/HEAD/installation/README.md#add-custom-messages)).
 
-## ROS2 MCP has Prompts extension with additional prompts [See here](https://github.com/wise-vision/ros2_mcp_prompts)
+## 🧭 Supported ROS 2 distributions
 
+| Distro | Status |
+|---|---|
+| **Jazzy Jalisco** (Ubuntu 24.04, Python 3.12) | Supported. Tests run in CI on `ros:jazzy-ros-base`; Docker image `wisevision/ros2_mcp:jazzy`. |
+| **Humble Hawksbill** (Ubuntu 22.04, Python 3.10) | Supported. Tests run in CI on `ros:humble-ros-base`; Docker image `wisevision/ros2_mcp:humble`. |
+| Iron, Kilted, Rolling | Not tested and not shipped. It may work from source; we make no promise. [Open an issue](https://github.com/wise-vision/ros2_mcp/issues) if you need one. |
 
+ROS 1 is not supported (the server uses `rclpy`). Python 3.10 or newer.
 
-### 💡 Don’t know what prompts are? [See the MCP spec here](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts#user-interaction-model).
+## 🆚 How it compares
 
+Other open-source ROS MCP servers exist. They make different trade-offs; pick by what you need. Facts below were read from each project's README, `pyproject.toml` and GitHub page on 2026-10-14.
 
+| | **ROS2 MCP** (this repo) | [robotmcp/ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) | [LCAS/ros2_mcp](https://github.com/LCAS/ros2_mcp) |
+|---|---|---|---|
+| How it reaches ROS | `rclpy`, directly on the ROS 2 graph (runs where ROS 2 is sourced, or in the Docker image) | `rosbridge` WebSocket; the MCP server can run on a different machine from the robot | ROS 2 package built in your colcon workspace |
+| ROS versions | ROS 2 Humble, Jazzy | ROS 1 and ROS 2 | ROS 2 Humble, Iron, Jazzy (per its README) |
+| Install | Docker image `wisevision/ros2_mcp`, or `uvx`/`uv` from git | `uvx ros-mcp` (on PyPI) | `git clone`, `rosdep`, `colcon build`; Docker Compose with an SSE endpoint |
+| Transports | stdio, Streamable HTTP, SSE | stdio, `http`, `streamable-http` (`--transport`) | SSE endpoint documented |
+| Read-only mode | Yes: mutating tools are not registered, and a test enforces the classification | No such switch found in its code; tools carry the MCP `readOnlyHint` annotation | Its README lists observation features only |
+| Publish / services / actions | Yes, including goal, result, feedback, status and cancel | Yes (topics, services and actions tools) | Not listed in its README |
+| Nodes and parameters | **No** dedicated tools yet | Yes (node and parameter tools) | Node listing |
+| Images and maps | Image topics as PNG, occupancy-grid map, point-cloud bird's-eye view | Image tool | Image retrieval for VLM analysis |
+| License | MPL-2.0 | Apache-2.0 | Apache-2.0 |
+| GitHub stars | 90 | 1,493 | 9 |
 
+When to pick another one: you need **ROS 1**, node or parameter tools, or you want the MCP server **off the robot** with only rosbridge exposed there: use `robotmcp/ros-mcp-server`. We do not claim to be better on every axis. What we offer: native `rclpy` access (no bridge process between the agent and DDS), a read-only mode that fails closed (a tool is registered in that mode only if it was explicitly reviewed as read-only, and a test fails when a new tool is unclassified), images, maps and point clouds returned as PNGs, the complete action lifecycle (goal, result, feedback, status, cancel), and commercial support if you need it. Something here is wrong or out of date? [Open an issue](https://github.com/wise-vision/ros2_mcp/issues) and we will fix it.
 
-**Note:** To call a service with a custom (non-default) type, source the package that defines it before starting the server.
+## 🗺️ Roadmap (proposed, not committed)
 
-## 🎯 Why Choose This MCP Server?
+What users ask for that is **not** in ROS2 MCP today. No dates; open an issue or a Discussion to vote or to pay for one.
 
-**Save hours of development time** with native AI integration for your ROS 2 projects:
+- **Parameter tools**: get / set / list node parameters.
+- **TF tools**: transform lookup and frame tree.
+- **Authentication for Streamable HTTP** (bearer token or a documented reverse-proxy recipe). The transport itself is in [#55](https://github.com/wise-vision/ros2_mcp/pull/55); until auth exists, keep it on loopback or a private network.
+- **Node tools** (list nodes, node info), Nav2-specific helpers, a PyPI package, ROS 1 (not planned).
 
-## Why this ROS 2 MCP server ⭐
+## 🤖 For AI agents
 
-- **⚡ 1-minute setup** - World's easiest ROS 2 MCP configuration
-- **0️⃣ Zero-friction setup** - stdio transport, no brokers, no webserver.
-- **🔌 Auto type discovery** - a built-in “list interfaces” tool dynamically enumerates available topics and services together with their message/service definitions (fields, types, schema) — so the client always knows exactly what data can be published or called.
-- **✨ Nested field support**: Handle complex message structures with ease.
-- **🤖 AI-powered debugging** - Let AI help you troubleshoot ROS 2 issues in real time
-- **📊 Smart data analysis** - Query your robot's sensor data using natural language
-- **🚀 Boost productivity** - Control robots, analyze logs, and debug issues through AI chat
-- **💡 No ROS 2 expertise required** - AI translates your requests into proper ROS 2 commands
-- **🐋 Dockerized**: Ready-to-use Docker image for quick deployment.
-- **🔧 Auto QoS selection**: Automatically selects appropriate Quality of Service settings for topics and services, ensuring optimal communication performance without manual configuration.
+If you are an agent (or building one) using this server:
 
-**Perfect for:** Robotics developers, researchers, students, and anyone working with ROS 2 who wants to leverage AI for faster development and debugging.
+- **Discover before you act.** Call `ros2_topic_list`, `ros2_service_list`, `ros2_list_actions` and `ros2_interface_list`, then `ros2_get_message_fields` for the exact message type, before any publish, service call or action goal. Do not guess field names.
+- **Prefer read-only.** If `ros2_topic_publish`, `ros2_service_call`, `ros2_send_action_goal` are absent from `list_tools`, the operator started the server in read-only mode; do not try to work around it.
+- **Mutating tools move real machines.** Confirm intent with the human before calling a ⚠ tool, start with small values and a short duration, and keep `ros2_cancel_action_goal` in mind.
+- **Right after container start the graph may be incomplete** (DDS discovery). If a topic you expect is missing, retry once before concluding it does not exist; see [DDS discovery warm-up](#-dds-discovery-warm-up-docker).
+- **Machine-readable references:** [`docs/generated/tools.json`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/docs/generated/tools.json) (every tool and its input schema), [`server.json`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/server.json) (MCP registry manifest), [`AGENTS.md`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/AGENTS.md) (repo layout, how to build, test and add a tool), [wisevision.tech/llms.txt](https://wisevision.tech/llms.txt).
 
-If you find this useful, please ⭐ star the repo — it helps others discover it.
+## 🏢 Commercial support & integration
 
-🚀 **Enjoying this project?**  
-Feel free to contribute or reach out for support! Write issues, submit PRs, or join our [Discord community](https://discord.gg/9aSw6HbUaw) to connect with other ROS 2 and AI enthusiasts.
+ROS2 MCP is free software under the **MPL-2.0**: you can use it in a commercial product without asking us. Nothing in this section changes that.
 
-# 🚀 Drone Mission Using Prompts
-![Drone mission demo](https://raw.githubusercontent.com/wise-vision/ros2_mcp/HEAD/docs/assets/drone_mcp_prompts.gif)
+If you are putting it on a real robot or fleet and want more than the public issue tracker, WiseVision (the maintainers) can help with:
 
-# 🌍 Real-world examples:
-![Demo](https://raw.githubusercontent.com/wise-vision/ros2_mcp/HEAD/docs/assets/mcp-ros2-server.gif)
+- **Integration support**: getting the server running against your stack, your message types and your QoS constraints.
+- **Custom tools and prompts**: handlers for your own interfaces, beyond the built-in topic, service and action set.
+- **Priority fixes**: a defect that blocks your deployment, handled on a schedule instead of a backlog.
 
-# ⚙️ Installation
+**How to reach us:** use the form at [wisevision.tech/contact](https://wisevision.tech/contact/) (choose *ROS2 MCP on a real fleet*) or write to **hello@wisevision.tech**. Tell us the problem first: what robot, what stack, what is blocking you. We scope and quote per project; there is no price list, so please contact us. Questions that other users could learn from belong in [Discussions](https://github.com/wise-vision/ros2_mcp/discussions/categories/q-a) or [issues](https://github.com/wise-vision/ros2_mcp/issues).
+
+Want to see it on real data first? The [forklift rosbag demo](https://github.com/wise-vision/ros2_mcp/blob/HEAD/examples/forklift_rosbag_demo/README.md) replays a warehouse forklift recording and walks through three MCP calls in about ten minutes.
+
+## ⚙️ Installation
 
 Follow the [installation guide](https://github.com/wise-vision/ros2_mcp/blob/HEAD/installation/README.md) for step-by-step instructions:
 - [🧩 Install in Visual Studio Code Copilot](https://github.com/wise-vision/ros2_mcp/tree/HEAD/installation/README.md#configure-visual-studio-code-copilot)
@@ -280,42 +310,105 @@ Follow the [installation guide](https://github.com/wise-vision/ros2_mcp/blob/HEA
 - [💻 Install in Warp](https://github.com/wise-vision/ros2_mcp/tree/HEAD/installation/README.md#configure-warp)
 - [🐳 Build Docker Image locally](https://github.com/wise-vision/ros2_mcp/tree/HEAD/installation/README.md#build-docker-image-locally)
 
-## 💡 Want to try it in simulation?
-[Check out the Gazebo Drone Demo section](https://github.com/wise-vision/ros2_mcp/blob/HEAD/docs/DEMO_DRONE.md)
+## 🔒 Security: read-only mode
+
+An agent connected to a real robot can move it. Start the server in **read-only mode** to let the agent observe but not act:
+
+```bash
+ROS2_MCP_READONLY=1 uv run mcp_ros_2_server      # env var
+uv run mcp_ros_2_server --read-only              # or CLI flag
+docker run -i --rm -e ROS2_MCP_READONLY=1 mcp/ros2
+```
+
+In read-only mode the tools that change robot state are **not registered at all**: they do not appear in `list_tools`, and calling one returns an `Unknown tool` error. The hidden tools are:
+`ros2_topic_publish`, `ros2_publish_multiple_topics`, `ros2_service_call`, `ros2_send_action_goal`, `ros2_cancel_action_goal`.
+Read-only mode fails closed: only tools that were explicitly reviewed as read-only (listed in [`server/tool_safety.py`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/server/tool_safety.py)) are registered, and a test fails if a new tool is added without being classified.
+`ros2_service_call` is hidden because the server cannot know whether an arbitrary service has side effects.
+
+## 🌐 Streamable HTTP (remote / multi-client)
+
+stdio is the default and needs no network. To serve several clients, or a client on another machine, use **Streamable HTTP**, the transport the current MCP specification defines (the older `sse` transport is deprecated by the spec and kept only for existing clients).
+
+```bash
+uv run mcp_ros_2_server --transport streamable-http          # http://127.0.0.1:8123/mcp
+claude mcp add --transport http ros2 http://127.0.0.1:8123/mcp   # Claude Code; other clients: use the URL
+```
+
+Docker (publish the port on loopback only):
+
+```bash
+docker run --rm -p 127.0.0.1:8123:8123 \
+  -e ROS2_MCP_TRANSPORT=streamable-http -e ROS2_MCP_HOST=0.0.0.0 -e ROS2_MCP_READONLY=1 \
+  wisevision/ros2_mcp:jazzy                                 # http://127.0.0.1:8123/mcp
+```
+
+`ROS2_MCP_HOST=0.0.0.0` is needed inside the container (a loopback bind is unreachable through `-p`); the `127.0.0.1:` in `-p` keeps it off your network. If the first tool call lists no topics, DDS discovery is not crossing the container boundary; on Linux `--network host` (then drop `-p` and `ROS2_MCP_HOST`) is the usual fix, but that depends on your DDS and network setup.
+
+| Option | Env var | Default | |
+|---|---|---|---|
+| `--transport` | `ROS2_MCP_TRANSPORT` | `stdio` | `stdio`, `streamable-http`, `sse` |
+| `--host` | `ROS2_MCP_HOST` | `127.0.0.1` | `0.0.0.0` inside a container |
+| `--port` | `ROS2_MCP_PORT` | `8123` | |
+| `--allowed-host HOST[:PORT]` | `ROS2_MCP_ALLOWED_HOSTS` | localhost only on a loopback bind | accepted `Host` headers (DNS-rebinding protection); repeatable / comma-separated; `*` matches any port |
+| `--stateless`, `--json-response` | | off | no per-client session state; plain JSON instead of an event stream |
+
+> ⚠️ **There is no authentication.** Anyone who can reach the port can use every tool, including publishing to topics. Keep it on loopback or a private network, put an authenticating reverse proxy in front of anything wider, and consider [read-only mode](#-security-read-only-mode). The server prints a warning when it binds to a non-loopback address.
+
+## 🧭 DDS discovery warm-up (Docker)
+
+If the first tool call returns an incomplete list of topics/services right after container start, DDS discovery may still be in progress.
+The server performs a one-time warm-up on the first tool call in container environments; tune it via:
+
+- `MCP_ROS_DISCOVERY_STABLE_SEC` (default: `1.0`)
+- `MCP_ROS_DISCOVERY_TIMEOUT_SEC` (default: `5.0`)
+- `MCP_ROS_DISCOVERY_WARMUP=false` to disable
+
+## 🤖 Prompts
+### 📘 Want to create a custom prompt? [Check the guide here](https://github.com/wise-vision/ros2_mcp/blob/HEAD/docs/CREATE_PROMPT.md)
+
+### 📊 base.ros2-topic-echo-and-analyze
+
+Subscribe to a ROS2 topic, collect messages for a specified duration, and provide statistical analysis of the collected data.
+
+➡️ Can auto-detect topic if only one is available. Analyzes message rates, counts, and statistics on numeric fields.
+
+### 🔄 base.ros2-topic-relay
+
+Subscribe to one ROS2 topic and republish messages to another topic with optional transformations.
+
+➡️ Supports identity relay, rate limiting, and change-based filtering.
+
+### 🏥 base.ros2-node-health-check
+
+Check if expected ROS2 topics and services are available and functioning correctly with optional publication rate monitoring.
+
+➡️ Provides comprehensive health report with status indicators and recommendations.
+
+### 🔍 base.ros2-topic-diff-monitor
+
+Compare two ROS2 topics and report differences in their messages with detailed field-by-field analysis.
+
+➡️ Useful for comparing raw sensor data with filtered/processed versions or verifying topic synchronization.
+
+ROS2 MCP also has a prompts extension with additional prompts: [see here](https://github.com/wise-vision/ros2_mcp_prompts)
 
 
 
-### 🔧 ROS 2 Tools
+### 💡 Don’t know what prompts are? [See the MCP spec here](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts#user-interaction-model).
 
-#### 📋 **Topics**
-| Tool | Description | Inputs | Outputs |
-|------|-------------|--------|---------|
-| **`ros2_topic_list`** | Returns list of available topics | – | `topic_name` (string): Topic name <br> `topic_type` (string): Message type |
-| **`ros2_topic_subscribe`** | Subscribes to a ROS 2 topic and collects messages for a duration or message limit | `topic_name` (string) <br> `duration` (float) <br> `message_limit` (int) <br> *(defaults: first msg, 5s)* | `messages` <br> `count` <br> `duration` |
-| **`ros2_get_messages`** | Retrieves past messages from a topic (data black box) | `topic_name` (string) <br> `message_type` (string) <br> `number_of_messages` (int) <br> `time_start` (str) <br> `time_end` (str) | `timestamps` <br> `messages` |
-| **`ros2_get_message_fields`** | Gets field names and types for a message type | `message_type` (string) | Field names + types |
-| **`ros2_topic_publish`** | Publishes message to a topic | `topic_name` (string) <br> `message_type` (string) <br> `data` (dict) | `status` |
+**Note:** To call a service with a custom (non-default) type, source the package that defines it before starting the server.
 
----
+## 🎬 Demos
 
-#### 🛠 **Services**
-| Tool | Description | Inputs | Outputs |
-|------|-------------|--------|---------|
-| **`ros2_service_list`** | Returns list of available services | – | `service_name` (string) <br> `service_type` (string) <br> `request_fields` (array) |
-| **`ros2_service_call`** | Calls a ROS 2 service | `service_name` (string) <br> `service_type` (string) <br> `fields` (array) <br> `force_call` (bool, default: false) | `result` (string) <br> `error` (string, if any) |
+### 🚀 Drone mission using prompts
+![Drone mission demo](https://raw.githubusercontent.com/wise-vision/ros2_mcp/HEAD/docs/assets/drone_mcp_prompts.gif)
 
-#### 🎯 **Actions**
-| Tool | Description | Inputs | Outputs |
-|------|-------------|--------|---------|
-| **`ros2_list_actions`** | Returns list of available ROS 2 actions with their types and request fields | – | `actions[]` (array) <br> └ `name` (string) <br> └ `types[]` (array of string) <br> └ `request_fields` (array) |
-| **`ros2_send_action_goal`** | Sends a goal to an action. Optionally waits for the result. | `action_name` (string) <br> `action_type` (string) <br> `goal_fields` (object) <br> `wait_for_result` (bool, default: false) <br> `timeout_sec` (number, default: 60.0) | `accepted` (bool) <br> `goal_id` (string\|null) <br> `send_goal_stamp` (object\|null) <br> `waited` (bool) <br> `result_timeout_sec` (number\|null) <br> `status_code` (int\|null) <br> `status` (string\|null) <br> `result` (object\|null) \| `error` (string) |
-| **`ros2_cancel_action_goal`** | Cancels a specific goal or all goals for an action | `action_name` (string) <br> `goal_id_hex` (string, required if `cancel_all`=false) <br> `cancel_all` (bool, default: false) <br> `stamp_sec` (int, default: 0) <br> `stamp_nanosec` (int, default: 0) <br> `wait_timeout_sec` (number, default: 3.0) | `service` (string) <br> `return_code` (int) <br> `return_code_text` (string) <br> `goals_canceling[]` (array of {`goal_id`, `stamp`}) \| `error` (string) |
-| **`ros2_action_request_result`** | Waits for the RESULT of a given goal via GetResult | `action_name` (string) <br> `action_type` (string) <br> `goal_id_hex` (string, 32-char UUID) <br> `timeout_sec` (number\|null, default: 60.0) <br> `wait_for_service_sec` (number, default: 3.0) | `service` (string) <br> `goal_id` (string) <br> `waited` (bool) <br> `result_timeout_sec` (number\|null) <br> `status_code` (int\|null) <br> `status` (string\|null) <br> `result` (object\|null) \| `error` (string) |
-| **`ros2_action_subscribe_feedback`** | Subscribes to feedback messages for an action. Can filter by goal_id. Collects messages for duration or max count. | `action_name` (string) <br> `action_type` (string) <br> `goal_id_hex` (string\|null) <br> `duration_sec` (number, default: 5.0) <br> `max_messages` (int, default: 100) | `topic` (string) <br> `action_type` (string) <br> `goal_id_filter` (string\|null) <br> `duration_sec` (number) <br> `messages[]` (array of {`goal_id`, `feedback`, `recv_stamp`}) \| `error` (string) |
-| **`ros2_action_subscribe_status`** | Subscribes to an action's status topic and returns collected status frames | `action_name` (string) <br> `duration_sec` (number, default: 5.0) <br> `max_messages` (int, default: 100) | `topic` (string) <br> `duration_sec` (number) <br> `frames[]` (array of {`stamp`, `statuses[]`}) \| `error` (string) |
+### 🌍 Real-world example
+![Demo](https://raw.githubusercontent.com/wise-vision/ros2_mcp/HEAD/docs/assets/mcp-ros2-server.gif)
 
+Want to try it in simulation? See the [Gazebo drone demo](https://github.com/wise-vision/ros2_mcp/blob/HEAD/docs/DEMO_DRONE.md).
 
-# 🐞 Debugging
+## 🐞 Debugging
 
 Since MCP servers run over stdio, debugging can be challenging. For the best debugging
 experience, we strongly recommend using the [MCP Inspector](https://github.com/modelcontextprotocol/inspector).
@@ -328,7 +421,11 @@ npx @modelcontextprotocol/inspector uv --directory /path/to/ros2_mcp run mcp_ros
 
 Upon launching, the Inspector will display a URL that you can access in your browser to begin debugging.
 
-## 📚 Origins and evolution
+## 🤝 Contributing
+
+Contributions are welcome. Check the [open issues](https://github.com/wise-vision/ros2_mcp/issues), open a pull request, or drop by our [Discord](https://discord.gg/9aSw6HbUaw) to discuss ideas first. See [`AGENTS.md`](https://github.com/wise-vision/ros2_mcp/blob/HEAD/AGENTS.md) for dev setup and tests. By participating you agree to our [Code of Conduct](https://github.com/wise-vision/ros2_mcp/blob/HEAD/CODE_OF_CONDUCT.md).
+
+## 📚 Origins
 
 We built this server to make AI‑assisted ROS 2 development fast and reliable. Internally, we needed a simple way for agents to discover message types, publish/subscribe to topics, and call services—without boilerplate or flaky networking. That led to a few core design goals:
 - Handle all ROS 2 message types (including nested fields) so agents can write and test any code
@@ -336,4 +433,4 @@ We built this server to make AI‑assisted ROS 2 development fast and reliable. 
 - Work seamlessly with GitHub Copilot in VS Code and other MCP clients
 - Use a simple stdio transport to avoid network complexity
 
-After dogfooding it, we open‑sourced the project to help the broader ROS 2 community build faster with AI. It’s now useful not only for development, but also for controlling robots, running QoS experiments, and analyzing live data and robot/swarm state. The project is actively maintained—features and improvements ship regularly based on user feedback. If this project helps you, please star the repo and share your use case!
+After dogfooding it, we open‑sourced the project (MPL-2.0) to help the broader ROS 2 community build faster with AI. It’s now useful not only for development, but also for controlling robots, running QoS experiments, and analyzing live data and robot/swarm state. The project is actively maintained—features and improvements ship regularly based on user feedback. If this project helps you, share your use case in [Discussions](https://github.com/wise-vision/ros2_mcp/discussions)!

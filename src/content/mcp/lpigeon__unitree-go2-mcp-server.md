@@ -4,7 +4,7 @@ description: "The Unitree Go2 MCP Server is a server built on the MCP that enabl
 description_tr: "Unitree Go2 MCP Server, MCP üzerine inşa edilmiş ve kullanıcıların doğal dil komutları aracılığıyla LLM tarafından yorumlanan Unitree Go2 robotunu kontrol etmesini sağlayan bir sunucudur."
 category: "Developer Tools"
 repo: "lpigeon/unitree-go2-mcp-server"
-stars: 80
+stars: 91
 url: "https://github.com/lpigeon/unitree-go2-mcp-server"
 body_length: 4504
 license: "Apache-2.0"

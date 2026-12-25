@@ -1,10 +1,10 @@
 ---
-name: "tiianhk/MaxMSP-MCP-Server"
+name: "MaxMSP-MCP-Server"
 description: "A coding agent for Max (Max/MSP/Jitter), which is a visual programming language for music and multimedia."
 description_tr: "Max için bir kodlama aracısı. Max/MSP/Jitter, müzik ve multimedya için görsel bir programlama dilidir."
 category: "Coding Agents"
 repo: "tiianhk/MaxMSP-MCP-Server"
-stars: 233
+stars: 291
 url: "https://github.com/tiianhk/MaxMSP-MCP-Server"
 body_length: 2925
 license: "MIT"

@@ -1,12 +1,12 @@
 ---
-name: "wso2/fhir-mcp-server"
+name: "fhir-mcp-server"
 description: "Model Context Protocol server for Fast Healthcare Interoperability Resources (FHIR) APIs. Provides seamless integration with FHIR servers, enabling AI assistants to search, retrieve, create, update, and analyze clinical healthcare data with SMART-on-FHIR authentication support."
 description_tr: "FHIR API'leri için Model Context Protocol sunucusu. FHIR sunucularıyla sorunsuz entegrasyon sağlayarak, AI asistanlarının SMART-on-FHIR kimlik doğrulaması desteğiyle klinik sağlık verilerini arama, alma, oluşturma, güncelleme ve analiz etmelerini sağlar."
 category: "Biology Medicine and Bioinformatics"
 repo: "wso2/fhir-mcp-server"
-stars: 124
+stars: 145
 url: "https://github.com/wso2/fhir-mcp-server"
-body_length: 20322
+body_length: 23310
 license: "Apache-2.0"
 language: "Python"
 body_tr: |-
@@ -516,6 +516,9 @@ body_tr: |-
 [![X](https://img.shields.io/twitter/follow/wso2.svg?style=social&label=Follow)](https://twitter.com/intent/follow?screen_name=wso2)
 [![Listed on Spark](https://spark.entire.vc/badges/listed.svg)](https://spark.entire.vc/assets/vb-fhir?utm_source=github&utm_medium=readme)
 [![Install via Spark](https://spark.entire.vc/badges/vb-fhir/install.svg)](https://spark.entire.vc/assets/vb-fhir?utm_source=github&utm_medium=readme)
+[![Listed on MCP ServerList](https://mcp-serverlist.com/api/badge/fhir-mcp-server-1)](https://mcp-serverlist.com/mcp/fhir-mcp-server-1)
+![PyPI Downloads](https://img.shields.io/pypi/dm/fhir-mcp-server)
+
 
 ## Table of Contents
 - [Model Context Protocol (MCP) Server for Fast Healthcare Interoperability Resources (FHIR) APIs](#model-context-protocol-mcp-server-for-fast-healthcare-interoperability-resources-fhir-apis)
@@ -531,7 +534,8 @@ body_tr: |-
     - [Installing from Source](#installing-from-source)
     - [Installing using Docker](#installing-using-docker)
         - [Running the MCP Server with Docker](#running-the-mcp-server-with-docker)
-        - [Using Docker Compose with HAPI FHIR Server](#using-docker-compose-with-hapi-fhir-server)
+        - [Using Docker Compose with WSO2 FHIR Server](#using-docker-compose-with-wso2-fhir-server)
+          - [Configuring any FHIR Server](#configuring-any-fhir-server)
   - [Integration with MCP Clients](#integration-with-mcp-clients)
     - [VS Code](#vs-code)
     - [Claude Desktop](#claude-desktop)
@@ -661,8 +665,9 @@ You can run the MCP server using Docker for a consistent, isolated environment.
         ```
     * Pull from GitHub Container Registry:
         ```bash
-        docker pull wso2/fhir-mcp-server:latest
+        docker pull ghcr.io/wso2/fhir-mcp-server:latest
         ```
+        `latest` is built from the `main` branch. To use a release, pull its version tag instead, for example `ghcr.io/wso2/fhir-mcp-server:0.11.0`.
 
 2. Configure Environment Variables
 
@@ -678,37 +683,81 @@ You can run the MCP server using Docker for a consistent, isolated environment.
 3. Run the Container
 
     ```bash
-    docker run --env-file .env -p 8000:8000 fhir-mcp-server
+    docker run --env-file .env -p 8000:8000 ghcr.io/wso2/fhir-mcp-server:latest
     ```
 
     This will start the server and expose it on port 8000. Adjust the port mapping as needed.
 
-#### Using Docker Compose with HAPI FHIR Server
+#### Using Docker Compose with WSO2 FHIR Server
 
-For a quick setup that includes both the FHIR MCP server and a HAPI FHIR server (with PostgreSQL), use the provided `docker-compose.yml`. This sets up an instant development environment for testing FHIR operations.
+For a quick setup that includes both the FHIR MCP server and the [WSO2 FHIR Server](https://github.com/wso2/fhir-server) (with PostgreSQL), use the provided `docker-compose.yml`. This sets up an instant development environment for testing FHIR operations.
 
 1. **Prerequisites:**
    - Docker and Docker Compose installed.
 
-2. **Run the Stack:**
+2. **Set the Database Credentials:**
+
+   Copy the example environment file and set `DB_PASSWORD` in `.env`. If you already have a `.env`, add the `DB_USER`, `DB_PASSWORD` and `DB_NAME` lines from `.env.example` to it instead.
 
    ```bash
-   docker-compose up -d
+   cp .env.example .env
+   ```
+
+   Docker Compose reads `.env` automatically. `DB_USER` and `DB_NAME` default to `postgres` if not set. `.env` is excluded from Git; use a secrets manager for production deployments.
+
+3. **Run the Stack:**
+
+   ```bash
+   docker compose up -d
    ```
 
    This command will:
    - Start a PostgreSQL database container.
-   - Launch the HAPI FHIR server (connected to PostgreSQL) listening on http://localhost:8080.
-   - Build and run the FHIR MCP server container listening on http://localhost:8000, with `FHIR_SERVER_BASE_URL` set to http://hapi-r4-postgresql:8080/fhir.
+   - Launch the FHIR Server (connected to PostgreSQL) listening on http://localhost:8080/fhir/r4.
+   - Build and run the FHIR MCP server container listening on http://localhost:8000, with `FHIR_SERVER_BASE_URL` set to http://wso2-fhir-server:8080/fhir/r4.
 
-3. **Access the Services:**
+4. **Access the Services:**
    - FHIR MCP Server: http://localhost:8000
-   - HAPI FHIR Server: http://localhost:8080
-   - To stop run `docker-compose down`.
+   - FHIR Server: http://localhost:8080/fhir/r4
+   - To stop run `docker compose down`.
 
-4. **Configure Additional Environment Variables:**
+   `docker compose down` removes the database data; use `docker compose stop` to keep it between runs.
+
+5. **Configure Additional Environment Variables:**
 
    If you need to customize OAuth or other settings, adjust the env variables in the `docker-compose.yml`. The compose file sets basic configuration; refer to the [Configuration](#configuration) section for full options.
+
+#### Configuring any FHIR Server
+
+To use a different FHIR server, run the FHIR MCP server container with `FHIR_SERVER_BASE_URL` pointing to that server. The example below uses the [HAPI FHIR server](https://hapi.fhir.org/). Stop the default stack first if it's already running (`docker compose down`), as both use ports 8000 and 8080.
+
+1. **Create a network and start the HAPI FHIR server:**
+
+   ```bash
+   docker network create fhir-network
+   docker run -d --name hapi-fhir-server --network fhir-network -p 127.0.0.1:8080:8080 docker.io/hapiproject/hapi:v8.4.0-2
+   ```
+
+   HAPI FHIR listens on http://localhost:8080/fhir. This uses its built-in database, so data is lost when the container is removed.
+
+2. **Build and run the FHIR MCP server container:**
+
+   ```bash
+   docker build -t fhir-mcp-server .
+   docker run -d --name fhir-mcp-server-hapi --network fhir-network -p 127.0.0.1:8000:8000      -e FHIR_SERVER_BASE_URL=http://hapi-fhir-server:8080/fhir      -e FHIR_MCP_HOST=0.0.0.0      -e FHIR_SERVER_DISABLE_AUTHORIZATION=True      fhir-mcp-server
+   ```
+
+   The FHIR MCP server listens on http://localhost:8000.
+
+3. **Stop and clean up:**
+
+   ```bash
+   docker rm -f fhir-mcp-server-hapi hapi-fhir-server
+   docker network rm fhir-network
+   ```
+
+For any other FHIR server, set `FHIR_SERVER_BASE_URL` to its base URL. If the FHIR server runs on your host rather than in Docker, use `http://host.docker.internal:<port>/...` instead of `localhost`. 
+On Linux, also add `--add-host=host.docker.internal:host-gateway` to the `docker run` command, and make sure the FHIR server listens on an address reachable from containers (for example `0.0.0.0`, not only `127.0.0.1`).
 
 ## Integration with MCP Clients
 
@@ -924,6 +973,9 @@ These variables configure the MCP client's secure connection to the MCP server, 
 - `FHIR_SERVER_BASE_URL`: The base URL of the FHIR server (e.g., `https://hapi.fhir.org/baseR4`). This is used to generate tool URIs and to route FHIR requests.
 - `FHIR_SERVER_SCOPES`: A space-separated list of OAuth2 scopes to request from the FHIR authorization server (e.g., `user/Patient.read user/Observation.read`). Add `fhirUser openid` to enable retrieval of user context for the `get_user` tool. If these two scopes are not configured, the `get_user` tool returns an empty result because the ID token lacks the user's FHIR resource reference.
 - `FHIR_SERVER_ACCESS_TOKEN`: The access token to use for authenticating requests to the FHIR server. If this variable is set, the server will bypass the OAuth2 authorization flow and use this token directly for all requests.
+
+> [!NOTE]
+> `FHIR_SERVER_ACCESS_TOKEN` is intended for local `stdio` mode deployments only, as a convenience to bypass interactive OAuth authentication. Do not use this variable when the MCP server is exposed over a network or the public internet.
 
 ## Tools
 

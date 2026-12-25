@@ -1,16 +1,16 @@
 ---
 name: "cs-onboard"
-description_en: "Founder onboarding interview that captures company context across 7 dimensions. Invoke with /cs:setup for initial interview or /cs:update for quarterly refresh. Generates ~/.claude/company-context.md used by all C-suite advisor skills. Use when setting up the C-suite advisors for the first time, or when company context is missing or more than 90 days old — e.g. after a fundraise or pivot."
+description_en: "Use when setting up the C-suite advisors for the first time, or when company context is missing or stale after a raise or pivot. Interviews the founder across 7 dimensions and writes ~/.claude/company-context.md."
 description_tr: "Şirket bağlamını 7 boyut üzerinden yakalayan kurucu onboarding görüşmesi. İlk görüşme için /cs:setup, üç aylık güncelleme için /cs:update komutunu kullanın. Tüm C-suite danışman becerilerine sunulan ~/.claude/company-context.md dosyasını oluşturur. C-suite danışmanlarını ilk kez kurarken, şirket bağlamı eksikken veya 90 günden eski olduğunda — örneğin bir finansman turunda veya pivot sonrasında — kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-onboard/SKILL.md"
-path: ".gemini/skills/cs-onboard/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cs-onboard/SKILL.md"
+path: "c-level-advisor/skills/cs-onboard/SKILL.md"
 is_collection: false
-body_length: 4133
+body_length: 4165
 has_scripts: false
-has_references: false
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -117,8 +117,8 @@ Structured founder interview that builds the company context file powering every
 
 ## Commands
 
-- `/cs:setup` — Full onboarding interview (~45 min, 7 dimensions)
-- `/cs:update` — Quarterly refresh (~15 min, "what changed?")
+- `/cs-onboard setup` — Full onboarding interview (~45 min, 7 dimensions)
+- `/cs-onboard update` — Quarterly refresh (~15 min, "what changed?")
 
 ## Keywords
 cs:setup, cs:update, company context, founder interview, onboarding, company profile, c-suite setup, advisor setup
@@ -176,11 +176,11 @@ After the interview, generate `~/.claude/company-context.md` using `templates/co
 
 Fill every section. Write `[not captured]` for unknowns — never leave blank. Add timestamp, mark as `fresh`.
 
-Tell the founder: *"I've captured everything in your company context. Every advisor will use this to give specific, relevant advice. Run /cs:update in 90 days to keep it current."*
+Tell the founder: *"I've captured everything in your company context. Every advisor will use this to give specific, relevant advice. Run /cs-onboard update in 90 days to keep it current."*
 
 ---
 
-## /cs:update — Quarterly Refresh
+## /cs-onboard update — Quarterly Refresh
 
 **Trigger:** Every 90 days or after a major change. Duration: ~15 minutes.
 

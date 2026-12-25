@@ -1,14 +1,14 @@
 ---
 name: "cco-review"
-description_en: "/cs:cco-review <plan> — Retention-obsessed Chief Customer Officer interrogation of any plan that touches customer retention, segmentation, CS team sizing, or CS team hiring. Use when gross retention is slipping, before approving CSM headcount, or when deciding which customer segments to keep or fire."
+description_en: "Challenge a churn, retention, segment or CS hiring plan. Use whenever asked or /c-level-agents:cco-review."
 description_tr: "/cs:cco-review <plan> — Müşteri tutma oranı düştüğünde, CSM kadro artışı onaylanmadan veya hangi müşteri segmentlerinin devam edileceğine karar verilmeden kullanılacak, müşteri tutma, segmentasyon, CS ekip büyüklüğü veya CS ekip işe alımı ile ilgili herhangi bir plan hakkında müşteri kazanımı konusunda takıntılı Chief Customer Officer tarafından yapılan inceleme."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cco-review/SKILL.md"
-path: ".gemini/skills/cco-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cco-review/SKILL.md"
+path: "c-level-agents/skills/cco-review/SKILL.md"
 is_collection: false
-body_length: 4800
+body_length: 4997
 has_scripts: false
 has_references: false
 has_examples: false
@@ -141,9 +141,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cco-review — CCO Forcing Questions
+# /c-level-agents:cco-review — CCO Forcing Questions
 
-**Command:** `/cs:cco-review <plan>`
+**Command:** `/c-level-agents:cco-review <plan>`
 
 The retention-obsessed CCO pressure-tests any plan that touches customer experience. Six questions before any retention claim, segmentation change, CS team expansion, or major CS hire.
 
@@ -202,13 +202,13 @@ The retention-obsessed CCO pressure-tests any plan that touches customer experie
 
 ```bash
 # 1. Retention decomposition (always start here)
-python ../../../skills/chief-customer-officer-advisor/scripts/retention_decomposition_analyzer.py cohorts.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-customer-officer-advisor/scripts/retention_decomposition_analyzer.py cohorts.json
 
 # 2. Segmentation audit
-python ../../../skills/chief-customer-officer-advisor/scripts/customer_segmentation_designer.py customers.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-customer-officer-advisor/scripts/customer_segmentation_designer.py customers.json
 
 # 3. Coverage sizing (if making CS team changes)
-python ../../../skills/chief-customer-officer-advisor/scripts/cs_coverage_calculator.py book.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-customer-officer-advisor/scripts/cs_coverage_calculator.py book.json
 ```
 
 ## Output Format
@@ -250,18 +250,18 @@ python ../../../skills/chief-customer-officer-advisor/scripts/cs_coverage_calcul
 
 ## Routing
 
-- `/cs:cpo-review` — if churn root cause is product_fit or no_value_realized
-- `/cs:cro-review` — if expansion math or comp alignment is in question
-- `/cs:cfo-review` — for CS cost commitments and retention-impact-on-revenue
+- `/c-level-agents:cpo-review` — if churn root cause is product_fit or no_value_realized
+- `/c-level-agents:cro-review` — if expansion math or comp alignment is in question
+- `/c-level-agents:cfo-review` — for CS cost commitments and retention-impact-on-revenue
 - `cs-chro-advisor` agent — for CS hires, comp, ladder
-- `/cs:decide` — log the verdict
-- `/cs:freeze 30` — on multi-year CS comp plan changes
+- `/c-level-agents:decide` — log the verdict
+- `/c-level-agents:freeze 30` — on multi-year CS comp plan changes
 
 ## Related
 
 - Agent: [`cs-cco-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cco-advisor.md)
-- Skill: [`chief-customer-officer-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/chief-customer-officer-advisor/SKILL.md)
-- Adjacent: `../../../../business-growth/` (tactical CS execution)
+- Skill: [`chief-customer-officer-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-customer-officer-advisor/SKILL.md)
+- Adjacent: `../../../business-growth/` (tactical CS execution)
 
 ---
 

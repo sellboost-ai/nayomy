@@ -4,9 +4,9 @@ description: "PiAPI MCP server makes users able to generate media content with M
 description_tr: "PiAPI MCP server, Claude veya diğer MCP-uyumlu uygulamalardan doğrudan Midjourney/Flux/Kling/Hunyuan/Udio/Trellis ile medya içeriği oluşturmanızı sağlar."
 category: "Other Tools and Integrations"
 repo: "apinetwork/piapi-mcp-server"
-stars: 71
+stars: 77
 url: "https://github.com/apinetwork/piapi-mcp-server"
-body_length: 6460
+body_length: 9961
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -363,6 +363,61 @@ To disable the piapi server:
 2. Find the "piapi" entry in the server list
 3. Click the "Enabled" toggle button to switch it to "Disabled"
 
+## Keeping tools in sync with PiAPI (sync task)
+
+`src/index.ts` registers a contract-backed MCP tool for **every** committed
+PiAPI `(model, task_type)` capability.  Tool names are deterministic:
+`piapi_<model>_<task_type>` (for example,
+`piapi_qubico_flux1_schnell_txt2img`), and their input schemas are generated
+from the committed catalog.  The existing hand-written convenience tools remain
+available; the contract-backed tools ensure the exposed surface stays complete
+as the Manager catalog changes.
+
+The legacy convenience tools in `src/index.ts` remain hand-written, but the
+complete contract-backed surface is generated from the committed catalog. This
+repository includes a repeatable **drift detector** that compares that catalog
+baseline with PiAPI Manager's versioned API contract. It detects **new APIs**,
+**deprecated APIs**, **parameter changes**, and **description changes**.
+
+**Source of truth:** the `Go API.postman_collection.json` contract in the PiAPI
+Manager GitHub repository (`Gocyber-world/midjourney-http-v2`). The task fetches
+that versioned contract directly from GitHub and extracts the
+`POST /api/v1/task` examples into `(model, task_type)` capabilities. If the
+Manager repository is private, set the CI secret `MCP_SYNC_GITHUB_TOKEN` with
+least-privilege `contents: read` on that source repository (and only the
+separate approved write permissions needed for MCP update automation). It has
+no Apidog dependency and deliberately does **not** inspect or report pricing.
+
+### Commands
+
+```bash
+npm run build          # compile the MCP server and sync task
+npm run test:sync      # offline sync-engine tests (no network or credentials)
+npm run sync           # fetch contract and diff baseline; exit 0 = in sync, 2 = drift
+npm run sync:snapshot  # print the normalized current contract catalog
+npm run sync:report    # write the Markdown drift report to sync-report.md
+npm run sync:accept    # after updating src/index.ts, refresh the baseline
+```
+
+By default, `npm run sync` uses the Manager GitHub contract. For recovery or
+local development, an exported OpenAPI JSON file can be supplied instead:
+
+```bash
+node dist/sync/cli.js diff --file ./piapi-openapi.json
+```
+
+When a drift report is produced, a new capability is already represented by its
+contract-backed MCP tool after the baseline is accepted. Validate the MCP
+server, run `npm run sync:accept`, and commit the refreshed baseline. Update a
+hand-written convenience tool only when a curated model-specific UX is useful.
+
+### Automation
+
+`.github/workflows/sync-piapi.yml` is retained for manual dispatch only.
+Periodic synchronization is run from the approved local automation environment,
+which holds the separately owner-approved MCP credential and can validate,
+accept, and push catalog updates after its sensitive-information gate passes.
+
 ## Development
 
 ### Project Structure
@@ -372,6 +427,17 @@ piapi-mcp-server/
 ├── assets/
 ├── src/
 │   ├── index.ts        # Main server entry point
+│   └── sync/           # PiAPI -> MCP sync task
+│       ├── cli.ts          # CLI: snapshot / diff / accept / report-file
+│       ├── fetchers.ts     # GitHub Postman contract + local-file sources
+│       ├── normalize.ts    # OpenAPI -> (model, task_type) catalog
+│       ├── diff.ts         # catalog diff + Markdown report
+│       ├── catalog.ts      # baseline load/save
+│       ├── mcp_tools.ts    # catalog -> contract-backed FastMCP tool schemas
+│       ├── selftest.ts     # offline engine test (npm run test:sync)
+│       ├── types.ts
+│       └── baseline.piapi-catalog.json  # committed baseline
+├── .github/workflows/sync-piapi.yml     # weekly drift check
 ├── package.json
 ├── tsconfig.json
 └── .env.example

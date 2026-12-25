@@ -1,14 +1,15 @@
 ---
-name: "punkpeye/fastmcp"
+name: "fastmcp"
 description: "A high-level framework for building MCP servers in TypeScript"
 description_tr: "TypeScript'te MCP sunucuları geliştirmek için yüksek seviye bir framework'tür."
 category: "Other Tools and Integrations"
 repo: "punkpeye/fastmcp"
-stars: 3203
+stars: 3295
 url: "https://github.com/punkpeye/fastmcp"
-body_length: 67136
+body_length: 94677
 license: "MIT"
 language: "TypeScript"
+homepage: "https://glama.ai/mcp/servers"
 body_tr: |-
   # FastMCP
   
@@ -703,13 +704,14 @@ body_tr: |-
 
 A TypeScript framework for building [MCP](https://glama.ai/mcp) servers capable of handling client sessions.
 
-> [!NOTE]
+> [!IMPORTANT]
 >
-> For a Python implementation, see [FastMCP](https://github.com/jlowin/fastmcp).
+> FastMCP implements the legacy, handshake-based MCP revisions (`2025-11-25` and earlier). It does not support the current specification, [`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/), which made the protocol stateless — no `initialize` handshake and no `Mcp-Session-Id`. For a framework targeting the current spec, use [ViteMCP](https://github.com/vitemcp/server).
 
 ## Features
 
 - Simple Tool, Resource, Prompt definition
+- [OpenAPI to MCP conversion](#openapi)
 - [Authentication](#authentication)
 - [Passing headers through context](#passing-headers-through-context)
 - [Session ID and Request ID tracking](#session-id-and-request-id-tracking)
@@ -730,9 +732,11 @@ A TypeScript framework for building [MCP](https://glama.ai/mcp) servers capable 
 - [Typed server events](#typed-server-events)
 - [Prompt argument auto-completion](#prompt-argument-auto-completion)
 - [Sampling](#requestsampling)
+- [Elicitation](#elicitation)
 - [Configurable ping behavior](#configurable-ping-behavior)
 - [Health-check endpoint](#health-check-endpoint)
 - [Roots](#roots-management)
+- [In-memory transport](#unit-testing-with-an-in-memory-transport) for unit testing without binding a port
 - CLI for [testing](#test-with-mcp-cli) and [debugging](#inspect-with-mcp-inspector)
 
 ## When to use FastMCP over the official SDK?
@@ -815,8 +819,6 @@ npx fastmcp dev src/examples/addition.ts
 npx fastmcp inspect src/examples/addition.ts
 ```
 
-If you are looking for a boilerplate repository to build your own MCP server, check out [fastmcp-boilerplate](https://github.com/punkpeye/fastmcp-boilerplate).
-
 ### Remote Server Options
 
 FastMCP supports multiple transport options for remote communication, allowing an MCP hosted on a remote machine to be accessed over the network.
@@ -839,6 +841,8 @@ server.start({
 This will start the server and listen for HTTP streaming connections on `http://localhost:8080/mcp`.
 
 > **Note:** You can also customize the endpoint path using the `httpStream.endpoint` option (default is `/mcp`).
+
+> **Note:** To serve HTTP streaming and built-in OAuth routes under an issuer path, set `httpStream.basePath` (for example, `/issuer1`). This exposes authorization server metadata at `/.well-known/oauth-authorization-server/issuer1` per RFC 8414.
 
 > **Note:** This also starts an SSE server on `http://localhost:8080/sse`.
 
@@ -922,7 +926,11 @@ See the [https-server example](https://github.com/punkpeye/fastmcp/blob/HEAD/src
 
 ##### CORS Configuration
 
-By default, FastMCP enables CORS with a standard set of allowed headers. You can customize the CORS behavior by passing a `cors` option:
+By default, FastMCP enables CORS with a standard set of allowed headers.
+
+A server bound to a loopback address, which is the default (`localhost`), answers browser requests from loopback origins only, such as `http://localhost:6274`. A page served from any other origin cannot open a session or send a message: those requests are refused with a 403, as are its requests to the health endpoint, custom routes and the OAuth proxy. A local server is out of the network's reach but not out of a browser's: without this, any web page you visit could call its tools. Requests without an `Origin` header, which is every client that is not a web page, are not affected, and a server bound to another address answers every origin. Pages from the OAuth proxy's `baseUrl` are always answered, so its consent screen still works behind a tunnel or reverse proxy.
+
+To answer pages served from elsewhere, name their origins in `cors.origin`. That list replaces the loopback default, so include a local page's origin too if you use one. Credentials (`credentials: true`) are only granted to origins named there.
 
 ```ts
 server.start({
@@ -930,7 +938,7 @@ server.start({
   httpStream: {
     port: 8080,
     cors: {
-      origin: "http://localhost:3000",
+      origin: ["https://app.example.com", "http://localhost:6274"],
       allowedHeaders: [
         "Content-Type",
         "Authorization",
@@ -948,10 +956,10 @@ server.start({
 
 The `cors` option accepts:
 
-- `true` (default) - enable CORS with default settings
+- `true` - enable CORS for every origin
 - `false` - disable CORS entirely
 - An object with these fields:
-  - `origin` - a string, array of strings, or a function `(origin: string) => boolean`
+  - `origin` - a string, array of strings, or a function `(origin: string) => boolean`. On a server bound to loopback these are the origins it answers, and `"*"` answers all of them. An extension's or app's origin, such as `chrome-extension://…`, can be named as it is
   - `allowedHeaders` - a string or array of strings
   - `methods` - array of allowed HTTP methods
   - `exposedHeaders` - array of headers to expose
@@ -965,87 +973,108 @@ The `CorsOptions` type is exported from `fastmcp` for convenience.
 FastMCP allows you to add custom HTTP routes alongside MCP endpoints, enabling you to build comprehensive HTTP services that include REST APIs, webhooks, admin interfaces, and more - all within the same server process.
 
 ```ts
-// Add REST API endpoints
-server.addRoute("GET", "/api/users", async (req, res) => {
-  res.json({ users: [] });
+const app = server.getApp();
+
+// Add REST API endpoints with Hono's native API
+app.get("/api/users", async (c) => {
+  return c.json({ users: [] });
 });
 
 // Handle path parameters
-server.addRoute("GET", "/api/users/:id", async (req, res) => {
-  res.json({
-    userId: req.params.id,
-    query: req.query, // Access query parameters
+app.get("/api/users/:id", async (c) => {
+  return c.json({
+    userId: c.req.param("id"),
+    query: c.req.query(), // Access query parameters
   });
 });
 
 // Handle POST requests with body parsing
-server.addRoute("POST", "/api/users", async (req, res) => {
-  const body = await req.json();
-  res.status(201).json({ created: body });
+app.post("/api/users", async (c) => {
+  const body = await c.req.json();
+  return c.json({ created: body }, 201);
 });
 
 // Serve HTML content
-server.addRoute("GET", "/admin", async (req, res) => {
-  res.send("<html><body><h1>Admin Panel</h1></body></html>");
+app.get("/admin", async (c) => {
+  return c.html("<html><body><h1>Admin Panel</h1></body></html>");
 });
 
 // Handle webhooks
-server.addRoute("POST", "/webhook/github", async (req, res) => {
-  const payload = await req.json();
-  const event = req.headers["x-github-event"];
+app.post("/webhook/github", async (c) => {
+  const payload = await c.req.json();
+  const event = c.req.header("x-github-event");
 
   // Process webhook...
-  res.json({ received: true });
+  return c.json({ received: true });
 });
 ```
 
-Custom routes support:
+Custom routes use the underlying [Hono](https://hono.dev/) app returned by `server.getApp()` and support:
 
-- All HTTP methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+- Hono's HTTP methods: `get`, `post`, `put`, `delete`, `patch`, `options`, and more
 - Path parameters (`:param`) and wildcards (`*`)
 - Query string parsing
-- JSON and text body parsing
+- JSON, text, form, and other body helpers from `c.req`
 - Custom status codes and headers
-- Authentication via the same `authenticate` function as MCP
-- **Public routes** that bypass authentication
+- Middleware and route groups through Hono
 
 Routes are matched in the order they are registered, allowing you to define specific routes before catch-all patterns.
 
-##### Public Routes
+##### Public and Protected Routes
 
-By default, custom routes require authentication (if configured). You can make routes public by adding the `{ public: true }` option:
+Custom Hono routes are public unless you add your own route middleware or authentication checks. For protected custom routes, put your auth logic in a reusable helper and call it from both FastMCP's `authenticate` option and your Hono route handlers:
 
 ```ts
+import type { IncomingMessage } from "node:http";
+import type { Context } from "hono";
+import { FastMCP } from "fastmcp";
+
+async function authenticateRequest(request: IncomingMessage) {
+  const apiKey = request.headers["x-api-key"];
+  return apiKey === "123" ? { userId: "123" } : undefined;
+}
+
+const server = new FastMCP({
+  name: "My Server",
+  version: "1.0.0",
+  authenticate: authenticateRequest,
+});
+
+const app = server.getApp();
+
+async function requireAuth(c: Context) {
+  const auth = await authenticateRequest(c.env.incoming);
+
+  if (!auth) {
+    return c.json({ error: "Authentication required" }, 401);
+  }
+
+  return auth;
+}
+
 // Public route - no authentication required
-server.addRoute(
-  "GET",
-  "/.well-known/openid-configuration",
-  async (req, res) => {
-    res.json({
-      issuer: "https://example.com",
-      authorization_endpoint: "https://example.com/auth",
-      token_endpoint: "https://example.com/token",
-    });
-  },
-  { public: true },
-);
+app.get("/.well-known/openid-configuration", async (c) => {
+  return c.json({
+    issuer: "https://example.com",
+    authorization_endpoint: "https://example.com/auth",
+    token_endpoint: "https://example.com/token",
+  });
+});
 
 // Private route - requires authentication
-server.addRoute("GET", "/api/users", async (req, res) => {
-  // req.auth contains authenticated user data
-  res.json({ users: [] });
+app.get("/api/users", async (c) => {
+  const auth = await requireAuth(c);
+  if (auth instanceof Response) {
+    return auth;
+  }
+
+  return c.json({ users: [] });
 });
 
 // Public static files
-server.addRoute(
-  "GET",
-  "/public/*",
-  async (req, res) => {
-    // Serve static files without authentication
-    res.send(`File: ${req.url}`);
-  },
-  { public: true },
-);
+app.get("/public/*", async (c) => {
+  return c.text(`File: ${c.req.path}`);
+});
 ```
 
 Public routes are perfect for:
@@ -1081,17 +1110,19 @@ FastMCP supports edge runtimes like Cloudflare Workers, enabling deployment of M
 
 > **Note:** Built-in authentication for EdgeFastMCP is planned for a future release. Both FastMCP and EdgeFastMCP use Hono internally, so there's no technical barrier—EdgeFastMCP was simply written before OAuth was added to FastMCP. PRs are welcome to add an `authenticate` option that accepts web `Request` instead of Node.js `http.IncomingMessage`.
 >
-> In the meantime, use Hono middleware:
+> In the meantime, use Hono middleware. Middleware (a handler that takes `next`) runs in front of the MCP endpoint as well as your own routes, however it is registered, so this protects `/mcp`:
 >
 > ```ts
 > const app = server.getApp();
-> app.use("/api/*", async (c, next) => {
+> app.use("/mcp", async (c, next) => {
 >   if (c.req.header("authorization") !== "Bearer secret") {
 >     return c.json({ error: "Unauthorized" }, 401);
 >   }
 >   await next();
 > });
 > ```
+>
+> A handler that takes only the context is a route of its own and does not replace the MCP endpoint. The `/health` route is not covered by middleware.
 
 ##### Cloudflare Workers
 
@@ -1189,14 +1220,16 @@ server.start({
 
 > **Note:** Stateless mode is only available with HTTP streaming transport. Features that depend on persistent sessions (like session-specific state) will not be available in stateless mode.
 
+> **Legacy SSE:** the HTTP Stream transport also answers the legacy SSE endpoints (`GET /sse` and `POST /messages`) by default. Set `httpStream.sseEndpoint` to another path to move `GET /sse` (the path is not prefixed with `basePath`, and `POST /messages` stays where it is), or to `null` to turn both off — in stateless deployments a long-lived SSE session contradicts the stateless contract.
+
 You can also enable stateless mode using CLI arguments or environment variables:
 
 ```bash
 # Via CLI argument
-npx fastmcp dev src/server.ts --transport http-stream --port 8080 --stateless true
+npx tsx src/server.ts --transport http-stream --port 8080 --stateless true
 
 # Via environment variable
-FASTMCP_STATELESS=true npx fastmcp dev src/server.ts
+FASTMCP_TRANSPORT=httpStream FASTMCP_STATELESS=true npx tsx src/server.ts
 ```
 
 The `/ready` health check endpoint will indicate when the server is running in stateless mode:
@@ -1270,6 +1303,60 @@ server.addTool({
   },
 });
 ```
+
+**Plain JSON Schema Example:**
+
+If you already have a JSON Schema — from an OpenAPI document, a config file, or
+another server — `jsonSchemaAdapter` wraps it so it can be used directly, with
+no schema library in between.
+
+It requires the peer dependency `ajv`, which does the validation, plus
+`ajv-formats` if your schema uses `format` keywords such as `email` or `uri`.
+Both are imported the first time a tool is called, so servers that don't use
+this pay nothing for it.
+
+```bash
+npm install ajv ajv-formats
+```
+
+```typescript
+import { jsonSchemaAdapter } from "fastmcp";
+
+server.addTool({
+  name: "fetch-json-schema",
+  description: "Fetch the content of a url (using plain JSON Schema)",
+  parameters: jsonSchemaAdapter({
+    type: "object",
+    properties: {
+      url: { type: "string", format: "uri" },
+    },
+    required: ["url"],
+  }),
+  execute: async (args) => {
+    const { url } = args as { url: string };
+    return await fetchWebpageContent(url);
+  },
+});
+```
+
+A schema without `$schema` is validated as JSON Schema 2020-12, the MCP
+default. Declare `$schema` to use another draft, such as
+`"http://json-schema.org/draft-07/schema#"` for draft-07's array form of
+`items`.
+A draft-04 schema is converted to draft-07, and advertised that way: its
+boolean `exclusiveMinimum` and `exclusiveMaximum` become numbers.
+
+Works for `outputSchema` too. Note that FastMCP advertises input schemas with
+`additionalProperties: false`, whatever your schema said — the same treatment
+Zod and Valibot schemas get. The exception is an object made only of
+additional properties: a dictionary (no `properties` and an
+`additionalProperties` schema, like `z.record()`) keeps its value schema, and a
+free-form argument (`{ type: "object" }`, or `additionalProperties: true`)
+stays open. Output schemas keep whatever additional-properties rule your schema
+declared.
+
+Unlike the schema libraries above, a plain JSON Schema carries no TypeScript
+types, so `execute` receives `unknown` arguments. Cast or narrow them yourself.
 
 #### Tools Without Parameters
 
@@ -1380,6 +1467,48 @@ server.addTool({
 });
 ```
 
+`canAccess` is synchronous, and only a boolean `true` allows access. An `async`
+function returns a Promise, so the tool it guards is hidden from every session
+and a warning is logged.
+
+A server without an `authenticate` function has no auth to check, so every
+session sees every tool. With one, a session that still ends up without auth —
+on stdio, where the server carries on when `authenticate` throws or returns
+nothing — sees none of the tools that have `canAccess`.
+
+##### Scope challenges
+
+To keep a tool listed but require OAuth scopes to call it, list them in
+`scopes`. FastMCP reads the scopes a session was granted from `auth.scopes`, an
+array or a `Set`, the same way `requireScopes()` does.
+
+```typescript
+server.addTool({
+  name: "write-file",
+  description: "Writes a file",
+  scopes: ["files:write"],
+  execute: async () => "Written",
+});
+```
+
+A call without those scopes never runs. Over HTTP it gets MCP's
+[scope challenge](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#scope-challenge-handling),
+a `403` with:
+
+```http
+WWW-Authenticate: Bearer error="insufficient_scope", scope="files:read files:write", resource_metadata="…"
+```
+
+`scope` lists the scopes the session already has plus the ones the tool needs,
+so the client can get a token with all of them and retry. `resource_metadata`
+is included when `oauth.enabled` is set. On stdio and other transports without
+HTTP, the call fails with a JSON-RPC error instead: code `-32003`, with
+`data.error` set to `"insufficient_scope"`.
+
+To hide the tool from sessions without the scopes, use
+`canAccess: requireScopes(...)` instead. Like `canAccess`, `scopes` is not
+enforced on a server without an `authenticate` function.
+
 #### Returning a string
 
 `execute` can return a string:
@@ -1482,6 +1611,7 @@ server.addTool({
 The `imageContent` function takes the following options:
 
 - `url`: The URL of the image.
+- `timeoutMs`: Optional timeout for a URL download in milliseconds (defaults to 30 seconds).
 - `path`: The path to the image file.
 - `buffer`: The image data as a buffer.
 
@@ -1536,6 +1666,98 @@ By default, ping behavior is optimized for each transport type:
 
 This configurable approach helps reduce log verbosity and optimize performance for different usage scenarios.
 
+#### Keeping Long Tool Calls Alive (`streamKeepalive`)
+
+Pings travel on the standalone server-to-client stream, so they never keep an
+individual tool call's connection open — and in `stateless` mode that stream does
+not exist at all. A tool that runs for minutes without producing output leaves
+its response connection silent, and an idle-connection timeout in front of the
+server (AWS ALB defaults to 60 seconds) closes it before the result is written.
+
+This applies to **both** session modes. A stateful deployment keeps its
+standalone stream warm with pings while the connection carrying the tool call
+goes idle and is closed anyway; stateless has no standalone stream to begin
+with.
+
+`streamKeepalive` writes periodically to the in-flight tool call's own response
+stream, which is the connection that would otherwise be closed. It is opt-in:
+
+```ts
+const server = new FastMCP({
+  name: "My Server",
+  version: "1.0.0",
+  streamKeepalive: {
+    // Opt in; disabled by default
+    enabled: true,
+    // Keep comfortably below the shortest idle timeout on the path
+    intervalMs: 20000,
+  },
+});
+```
+
+Each keepalive is a `notifications/message` (level configurable via `logLevel`,
+default `debug`) tagged with the logger `fastmcp-keepalive`, related to the tool
+call being served. Keepalives start when a tool begins executing and stop when
+the request stops waiting for it — on success, error, timeout, or client
+cancellation — so idle connections stay quiet. Because the messages are related
+to the request, this works in stateful and `stateless` mode alike, and needs no
+client support beyond the standard logging notification.
+
+Limits worth knowing:
+
+- It has no effect with `httpStream.enableJsonResponse`, which buffers a single
+  JSON reply instead of streaming, so there is no open stream to write to.
+- It only covers tool calls. Other long-running requests (`resources/read`,
+  `prompts/get`) still write nothing until they finish.
+- On `stdio` there is no proxy to keep alive, so enabling it there only adds
+  notification traffic.
+
+#### Cancelling Long Tool Calls (`context.signal`)
+
+Every `execute` receives an `AbortSignal` that fires once its result can no
+longer reach anyone. Forward it to whatever does the real work so the work stops
+with the call instead of outliving it:
+
+```ts
+server.addTool({
+  name: "fetch_report",
+  parameters: z.object({ url: z.string() }),
+  timeoutMs: 30000,
+  execute: async (args, { signal }) => {
+    const response = await fetch(args.url, { signal });
+    return await response.text();
+  },
+});
+```
+
+It aborts on any of three events:
+
+- **The client cancelled the call** — it sent `notifications/cancelled`, which is
+  what the MCP SDK emits when a caller aborts its own request.
+- **The session ended** — the transport closed, or the session was closed
+  explicitly. No cancellation notification is involved here.
+- **`timeoutMs` elapsed** — `signal.reason` is the same `UserError` the caller
+  receives, so a tool can tell a timeout apart from a cancellation.
+
+The signal is never aborted after a call completes normally, so attaching
+cleanup to it is safe.
+
+Limits worth knowing:
+
+- **Nothing is killed for you.** FastMCP stops waiting for the tool, but the
+  promise `execute` returned keeps running until it settles. A tool that ignores
+  the signal still runs to completion — it just does so with nowhere to report.
+- **An HTTP client that vanishes mid-request is not detected.** The MCP SDK only
+  aborts a request's own signal for an explicit `notifications/cancelled`, and
+  `StreamableHTTPServerTransport` does not treat an abandoned response stream as
+  a session close. A caller that hangs up without terminating its session
+  (`DELETE`) leaves the tool running until it finishes or times out. Set
+  `timeoutMs` on anything expensive rather than relying on disconnect detection.
+- **`load` gets one without a timeout.** Resources, resource templates, and
+  prompts receive a `signal` that aborts when the client cancels the request or
+  the session ends. `embedded()` passes on the signal of the tool context it is
+  given.
+
 ### Health-check Endpoint
 
 When you run FastMCP with the `httpStream` transport you can optionally expose a
@@ -1551,7 +1773,7 @@ const server = new FastMCP({
   health: {
     // Enable / disable (default: true)
     enabled: true,
-    // Body returned by the endpoint (default: 'ok')
+    // Body returned by the endpoint (default: '✓ Ok')
     message: "healthy",
     // Path that should respond (default: '/health')
     path: "/healthz",
@@ -1570,7 +1792,7 @@ Now a request to `http://localhost:8080/healthz` will return:
 
 ```
 HTTP/1.1 200 OK
-content-type: text/plain
+content-type: text/plain; charset=utf-8
 
 healthy
 ```
@@ -1659,6 +1881,7 @@ server.addTool({
 The `audioContent` function takes the following options:
 
 - `url`: The URL of the audio.
+- `timeoutMs`: Optional timeout for a URL download in milliseconds (defaults to 30 seconds).
 - `path`: The path to the audio file.
 - `buffer`: The audio data as a buffer.
 
@@ -1790,7 +2013,7 @@ server.addTool({
   parameters: z.object({
     url: z.string(),
   }),
-  execute: async (args, { log }) => {
+  execute: async ({ url }, { log }) => {
     log.info("Downloading file...", {
       url,
     });
@@ -1810,6 +2033,17 @@ The `log` object has the following methods:
 - `error(message: string, data?: SerializableValue)`
 - `info(message: string, data?: SerializableValue)`
 - `warn(message: string, data?: SerializableValue)`
+
+A client can raise the minimum level it wants with the `logging/setLevel`
+request, and FastMCP then drops anything less severe instead of sending it — so
+after `logging/setLevel` with `error`, `log.debug` and `log.info` reach nobody.
+Until a client asks, every level is sent. The level in force is readable as
+[`session.loggingLevel`](#logginglevel).
+
+Each message travels on the stream of the request that logged it, so logging
+works in `stateless` mode too. With `httpStream.enableJsonResponse`, which
+answers each request with a single JSON body, messages logged while a request
+runs are dropped.
 
 #### Errors
 
@@ -1863,15 +2097,32 @@ server.addTool({
 });
 ```
 
+`reportProgress` accepts an optional human-readable `message` alongside the numeric fields, which clients can display next to the progress indicator:
+
+```js
+await reportProgress({
+  progress: 40,
+  total: 100,
+  message: "Downloading chunk 4 of 10…",
+});
+```
+
+Progress notifications are only emitted when the client opts in by supplying a `progressToken` on the tool call; otherwise `reportProgress` is a no-op. Because `notifications/progress` is part of the MCP specification (the `message` field since revision 2025-03-26), this is the portable way to send incremental updates during a long-running tool call — see [Streaming Output](#streaming-output) below for the difference.
+
 #### Streaming Output
 
-FastMCP supports streaming partial results from tools while they're still executing, enabling responsive UIs and real-time feedback. This is particularly useful for:
+FastMCP can stream partial results from tools while they're still executing, enabling responsive UIs and real-time feedback. This is particularly useful for:
 
 - Long-running operations that generate content incrementally
 - Progressive generation of text, images, or other media
 - Operations where users benefit from seeing immediate partial results
 
-To enable streaming for a tool, add the `streamingHint` annotation and use the `streamContent` method:
+> [!IMPORTANT]
+> `streamContent` is a **FastMCP extension, not part of the MCP specification**. It emits a `notifications/tool/streamContent` notification, which the MCP specification does not define — as of revision `2025-11-25` there is no standard mechanism for streaming tool output ([SEP-2998](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2998) is the in-progress proposal to add one).
+>
+> Clients discard notifications they have no handler registered for, silently and without error. A client only sees streamed content if it registers a handler for the method (or sets a `fallbackNotificationHandler`), and **no client is known to render it as tool output** — MCP Inspector, for example, logs it in its notifications pane via a fallback handler, but the tool result itself still shows only what `execute` returned. Streaming is therefore mainly useful when you also control the client — see [Consuming streamed content](#consuming-streamed-content) below. If you need incremental updates that work on any client, use [`reportProgress`](#progress) with a `message` instead.
+
+To stream from a tool, use the `streamContent` method:
 
 ```js
 server.addTool({
@@ -1881,7 +2132,7 @@ server.addTool({
     prompt: z.string(),
   }),
   annotations: {
-    streamingHint: true, // Signals this tool uses streaming
+    streamingHint: true, // Advisory only; see below
     readOnlyHint: true,
   },
   execute: async (args, { streamContent }) => {
@@ -1895,18 +2146,44 @@ server.addTool({
       await new Promise((resolve) => setTimeout(resolve, 300)); // Simulate delay
     }
 
-    // When using streamContent, you can:
-    // 1. Return void (if all content was streamed)
-    // 2. Return a final result (which will be appended to streamed content)
-
-    // Option 1: All content was streamed, so return void
-    return;
-
-    // Option 2: Return final content that will be appended
-    // return "Generation complete!";
+    // Always return a final result. Returning nothing sends an empty tool
+    // result, so clients that ignore the streamed notifications see no output
+    // at all.
+    return "The quick brown fox jumps over the lazy dog.";
   },
 });
 ```
+
+> [!WARNING]
+> Returning `undefined` from `execute` produces a tool result with empty `content`. If you stream everything and return nothing, the tool call resolves to an empty result with no indication that anything was lost — including on clients that do log the notification. Return the complete result as well, and treat streamed content purely as a progressive-rendering enhancement.
+
+The `streamingHint` annotation is advisory metadata. It is forwarded verbatim to clients in `tools/list`, but it does not enable or gate `streamContent`, and FastMCP itself never reads it. No client is known to act on it today, though [SEP-2998](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2998) proposes standardizing the same annotation name.
+
+##### Consuming streamed content
+
+A client sees these notifications only if it registers a handler for the method (or sets a `fallbackNotificationHandler`):
+
+```ts
+import { z } from "zod";
+
+const StreamContentNotificationSchema = z.object({
+  method: z.literal("notifications/tool/streamContent"),
+  params: z.object({
+    content: z.array(z.any()),
+    toolName: z.string(),
+  }),
+});
+
+client.setNotificationHandler(
+  StreamContentNotificationSchema,
+  (notification) => {
+    const { content, toolName } = notification.params;
+    // Render the partial content however you like.
+  },
+);
+```
+
+Note that notifications carry only `toolName`, not a request or progress token, so concurrent calls to the same tool on one session cannot be told apart.
 
 Streaming works with all content types (text, image, audio) and can be combined with progress reporting:
 
@@ -1924,10 +2201,14 @@ server.addTool({
     const total = args.datasetSize;
 
     for (let i = 0; i < total; i++) {
-      // Report numeric progress
-      await reportProgress({ progress: i, total });
+      // Standard progress notification: reaches every spec-compliant client
+      await reportProgress({
+        progress: i,
+        total,
+        message: `Processed ${i} of ${total} items`,
+      });
 
-      // Stream intermediate results
+      // Richer partial content: only reaches clients that opt in
       if (i % 10 === 0) {
         await streamContent({
           type: "text",
@@ -1939,6 +2220,69 @@ server.addTool({
     }
 
     return "Processing complete!";
+  },
+});
+```
+
+#### Elicitation
+
+Tools can request additional information from the user mid-execution via [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), using the `elicit` method in the context object. The client must advertise the matching `elicitation` capability mode — `elicitation: { form: {} }` for form requests (the default) and/or `elicitation: { url: {} }` for url requests.
+
+```js
+server.addTool({
+  name: "delete-file",
+  description: "Delete a file",
+  parameters: z.object({
+    path: z.string(),
+  }),
+  execute: async (args, { elicit }) => {
+    const response = await elicit({
+      message: `Are you sure you want to delete ${args.path}?`,
+      requestedSchema: {
+        type: "object",
+        properties: {
+          confirmed: {
+            type: "boolean",
+          },
+        },
+        required: ["confirmed"],
+      },
+    });
+
+    if (response.action !== "accept" || !response.content?.confirmed) {
+      return "Deletion cancelled.";
+    }
+
+    // ...
+
+    return `Deleted ${args.path}`;
+  },
+});
+```
+
+The response `action` is `"accept"`, `"decline"`, or `"cancel"`; on accept, `content` holds the user's answers matching `requestedSchema`. Elicitation is also available outside of tools via [`session.requestElicitation`](#requestelicitation).
+
+When the client supports `url` elicitation, a tool that cannot run until the user has visited a URL can throw the SDK's `UrlElicitationRequiredError` instead of waiting for an answer. The client gets it as a JSON-RPC error with code `-32042` and the list of URLs, and can call the tool again once the user is done. This also works in `stateless` mode:
+
+```js
+import { UrlElicitationRequiredError } from "@modelcontextprotocol/sdk/types.js";
+
+server.addTool({
+  name: "list-files",
+  description: "List files in the connected account",
+  execute: async () => {
+    if (!(await isAccountConnected())) {
+      throw new UrlElicitationRequiredError([
+        {
+          mode: "url",
+          elicitationId: "550e8400-e29b-41d4-a716-446655440000",
+          url: "https://mcp.example.com/connect",
+          message: "Connect your account to continue.",
+        },
+      ]);
+    }
+
+    return await listFiles();
   },
 });
 ```
@@ -2028,6 +2372,43 @@ async load() {
 }
 ```
 
+`load` also receives `auth` (the value returned by your `authenticate` function, if any) and a `context` object as its second and third arguments. `context` mirrors the `client`, `log`, `session`, and `sessionId` fields available to `tool.execute` (see [Session ID and Request ID Tracking](#session-id-and-request-id-tracking)); `reportProgress` and `streamContent` are not included since they are tied to a tool call's progress token:
+
+```ts
+server.addResource({
+  uri: "file:///logs/app.log",
+  name: "Application Logs",
+  mimeType: "text/plain",
+  async load(auth, context) {
+    context.log.info("loading application logs", { requestedBy: auth?.userId });
+
+    return {
+      text: await readLogFile(),
+    };
+  },
+});
+```
+
+#### Subscribing to resource updates
+
+Clients can subscribe to a resource with the MCP [`resources/subscribe`](https://modelcontextprotocol.io/specification/2025-06-18/server/resources#subscriptions) method to be notified whenever its contents change. FastMCP advertises the `subscribe` capability automatically for any server that exposes resources, tracks each client's subscriptions, and lets you emit an update with `sendResourceUpdated`:
+
+```ts
+server.addResource({
+  uri: "file:///logs/app.log",
+  name: "Application Logs",
+  mimeType: "text/plain",
+  async load() {
+    return { text: await readLogFile() };
+  },
+});
+
+// Whenever the underlying data changes, notify subscribed clients:
+await server.sendResourceUpdated("file:///logs/app.log");
+```
+
+`sendResourceUpdated` only notifies clients that have subscribed to the given URI, so it is safe to call whenever your data changes. To change which resources exist, see [Adding and removing at runtime](#adding-and-removing-at-runtime).
+
 ### Resource templates
 
 You can also define resource templates:
@@ -2052,9 +2433,15 @@ server.addResourceTemplate({
 });
 ```
 
+Like plain resources, `load` also receives `auth` and `context` as its second and third arguments (see [Resources](#resources)).
+
+A `{name}` expression matches within one path segment, as in RFC 6570, so `file:///logs/a/b.log` does not match the template above. Use `{+name}` for a value that spans segments, e.g. `file:///{+path}`. Values arrive percent-decoded (`file:///logs/..%2Fsecret.log` gives `name: "../secret"`), so validate them before using them as paths.
+
 #### Resource template argument auto-completion
 
-Provide `complete` functions for resource template arguments to enable automatic completion:
+Provide `complete` functions for resource template arguments to enable automatic completion.
+
+An argument-level callback receives an optional third parameter, `context`. A callback on the resource template receives it as the fourth parameter. Use `context?.arguments` to look up values the client has already filled in.
 
 ```ts
 server.addResourceTemplate({
@@ -2195,6 +2582,27 @@ server.addTool({
 });
 ```
 
+#### Loaders that use auth
+
+`embedded()` is called on the server, not on a session, so by default the loader gets no `auth`. Pass the tool's `context` and the loader sees the same `auth` and load context it would get from `resources/read`:
+
+```js
+server.addTool({
+  name: "get_my_profile",
+  parameters: z.object({}),
+  execute: async (args, context) => {
+    return {
+      content: [
+        {
+          type: "resource",
+          resource: await server.embedded("user://me", context),
+        },
+      ],
+    };
+  },
+});
+```
+
 ### Prompts
 
 [Prompts](https://modelcontextprotocol.io/docs/concepts/prompts) enable servers to define reusable prompt templates and workflows that clients can easily surface to users and LLMs. They provide a powerful way to standardize and share common LLM interactions.
@@ -2216,9 +2624,32 @@ server.addPrompt({
 });
 ```
 
+Like resources, `load` also receives `auth` and `context` as its second and third arguments (see [Resources](#resources)):
+
+```ts
+server.addPrompt({
+  name: "git-commit",
+  description: "Generate a Git commit message",
+  arguments: [
+    {
+      name: "changes",
+      description: "Git diff or description of changes",
+      required: true,
+    },
+  ],
+  load: async (args, auth, context) => {
+    context.log.debug("generating git commit prompt", { user: auth?.userId });
+
+    return `Generate a concise but descriptive commit message for these changes:\n\n${args.changes}`;
+  },
+});
+```
+
 #### Prompt argument auto-completion
 
-Prompts can provide auto-completion for their arguments:
+Prompts can provide auto-completion for their arguments.
+
+An argument-level callback receives an optional third parameter, `context`. A callback on the prompt receives it as the fourth parameter. Use `context?.arguments` to look up values the client has already filled in.
 
 ```js
 server.addPrompt({
@@ -2269,6 +2700,50 @@ server.addPrompt({
   ],
 });
 ```
+
+### Adding and removing at runtime
+
+You can add or remove tools, resources, resource templates, and prompts while the server is running:
+
+```ts
+await server.start({ transportType: "stdio" });
+
+server.addTools([searchTool, exportTool]);
+
+server.removeTool("export");
+```
+
+| Kind               | Add                                           | Remove                                              |
+| ------------------ | --------------------------------------------- | --------------------------------------------------- |
+| Tools              | `addTool`, `addTools`                         | `removeTool`, `removeTools`                         |
+| Resources          | `addResource`, `addResources`                 | `removeResource`, `removeResources`                 |
+| Resource templates | `addResourceTemplate`, `addResourceTemplates` | `removeResourceTemplate`, `removeResourceTemplates` |
+| Prompts            | `addPrompt`, `addPrompts`                     | `removePrompt`, `removePrompts`                     |
+
+- Adding an item whose name is already registered replaces it. A resource also replaces one with the same `uri`.
+- The remove methods take names. This includes resources: `removeResource("file:///logs/app.log")` does nothing, use `removeResource("Application Logs")`. Names that are not registered are ignored.
+- `hasTool`, `hasResource`, and `hasResourceTemplate` tell you whether a name is registered.
+
+FastMCP advertises the `listChanged` capability for tools, resources and prompts, and every add or remove call emits `notifications/tools/list_changed`, `notifications/resources/list_changed` or `notifications/prompts/list_changed` to connected clients. The plural methods emit one notification for the whole batch.
+
+One session cannot be shown a kind of primitive it never negotiated. MCP settles capabilities during `initialize` and they hold for the life of the session, so a client that connected while the server had no resources at all will not see resources added later — FastMCP logs a warning naming the capability and leaves that session alone. Register one of each kind you intend to add before `start()`, or have the client reconnect; sessions that connect afterwards see everything.
+
+### OpenAPI
+
+`fromOpenAPI()` (from `fastmcp/openapi`) converts an OpenAPI 3.x document into a FastMCP server, one tool per operation — handling external `$ref`s (multi-file specs), relative `servers[0].url` resolution, and parameter-flattening collisions along the way:
+
+```ts
+import { fromOpenAPI } from "fastmcp/openapi";
+
+const server = await fromOpenAPI({
+  spec: "https://petstore3.swagger.io/api/v3/openapi.json",
+  include: (operation) => operation.tags.includes("pet"),
+});
+
+await server.start({ transportType: "stdio" });
+```
+
+See [OpenAPI to MCP](https://github.com/punkpeye/fastmcp/blob/HEAD/docs/openapi.md) for the full option reference, authentication, and known limitations.
 
 ### Authentication
 
@@ -2357,7 +2832,8 @@ server.addTool({
   // ...
 });
 
-// Require specific OAuth scopes
+// Require specific OAuth scopes (hides the tool; see "Scope challenges" to
+// keep it listed and answer calls with a 403 instead)
 server.addTool({
   canAccess: requireScopes("read:user", "write:data"),
   name: "scoped-tool",
@@ -2502,20 +2978,23 @@ For more control over OAuth behavior, you can use the `oauth` option directly:
 import { FastMCP } from "fastmcp";
 import { GoogleProvider } from "fastmcp/auth";
 
-const authProxy = new GoogleProvider({
-  clientId: process.env.GOOGLE_CLIENT_ID,
-  clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+const authProvider = new GoogleProvider({
   baseUrl: "https://your-server.com",
+  clientId: process.env.GOOGLE_CLIENT_ID!,
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
   scopes: ["openid", "profile", "email"],
 });
 
 const server = new FastMCP({
   name: "My Server",
   oauth: {
+    authorizationServer: authProvider
+      .getProxy()
+      .getAuthorizationServerMetadata(),
     enabled: true,
-    authorizationServer: authProxy.getAuthorizationServerMetadata(),
-    proxy: authProxy,
+    proxy: authProvider.getProxy(),
   },
+  version: "1.0.0",
 });
 ```
 
@@ -2530,14 +3009,9 @@ const server = new FastMCP({
 FastMCP also supports OAuth discovery endpoints for direct integration with OAuth providers, supporting both **MCP Specification 2025-03-26** and **MCP Specification 2025-06-18**. This provides standard discovery endpoints that comply with RFC 8414 (OAuth 2.0 Authorization Server Metadata) and RFC 9470 (OAuth 2.0 Protected Resource Metadata):
 
 ```ts
-import { FastMCP, DiscoveryDocumentCache } from "fastmcp";
-import { buildGetJwks } from "get-jwks";
-import fastJwt from "fast-jwt";
-
-// Create a cache for discovery documents (reuse across requests)
-const discoveryCache = new DiscoveryDocumentCache({
-  ttl: 3600000, // Cache for 1 hour (default)
-});
+import { FastMCP } from "fastmcp";
+import buildGetJwks from "get-jwks";
+import fastJwt, { type DecodedJwt } from "fast-jwt";
 
 const server = new FastMCP({
   name: "My Server",
@@ -2570,39 +3044,20 @@ const server = new FastMCP({
 
     // Validate OAuth JWT access token using OpenID Connect discovery
     try {
-      // Fetch and cache the discovery document
-      const discoveryUrl =
-        "https://auth.example.com/.well-known/openid-configuration";
-      // Alternative: Use OAuth authorization server metadata endpoint
-      // const discoveryUrl = 'https://auth.example.com/.well-known/oauth-authorization-server';
+      // Create JWKS client for token verification
+      const getJwks = buildGetJwks();
 
-      const config = (await discoveryCache.get(discoveryUrl)) as {
-        jwks_uri: string;
-        issuer: string;
-      };
-      const jwksUri = config.jwks_uri;
-      const issuer = config.issuer;
-
-      // Create JWKS client for token verification using discovered endpoint
-      const getJwks = buildGetJwks({
-        jwksUrl: jwksUri,
-        cache: true,
-        rateLimit: true,
-      });
-
-      // Create JWT verifier with JWKS and discovered issuer
+      // Create JWT verifier
       const verify = fastJwt.createVerifier({
-        key: async (token) => {
-          const { header } = fastJwt.decode(token, { complete: true });
-          const jwk = await getJwks.getJwk({
+        async key({ header }: DecodedJwt) {
+          const publicKey = await getJwks.getPublicKey({
             kid: header.kid,
             alg: header.alg,
+            domain: "https://auth.example.com",
           });
-          return jwk;
+          return publicKey;
         },
-        algorithms: ["RS256", "ES256"],
-        issuer: issuer,
-        audience: "mcp://my-server",
+        algorithms: ["RS256"],
       });
 
       // Verify the JWT token
@@ -2624,9 +3079,29 @@ const server = new FastMCP({
 });
 ```
 
+If your MCP server is published below an issuer path, configure the HTTP
+stream base path as well:
+
+```ts
+server.start({
+  transportType: "httpStream",
+  httpStream: {
+    basePath: "/issuer1",
+    endpoint: "/mcp",
+    port: 8080,
+  },
+});
+```
+
+With this configuration, FastMCP serves the issuer-path authorization server
+metadata at `/.well-known/oauth-authorization-server/issuer1`, while protected
+resource metadata remains available for the MCP endpoint at
+`/.well-known/oauth-protected-resource/issuer1/mcp`.
+
 This configuration automatically exposes OAuth discovery endpoints:
 
 - `/.well-known/oauth-authorization-server` - Authorization server metadata (RFC 8414)
+- `/.well-known/oauth-authorization-server<basePath>` - Authorization server metadata when `httpStream.basePath` is set (RFC 8414 Section 3)
 - `/.well-known/oauth-protected-resource` - Protected resource metadata (RFC 9728)
 - `/.well-known/oauth-protected-resource<endpoint>` - Protected resource metadata at sub-path (MCP 2025-11-25)
 
@@ -2640,7 +3115,7 @@ Clients discover protected resource metadata using the following search order:
 
 Both the sub-path and root endpoints return identical metadata, ensuring compatibility with all MCP client implementations.
 
-For JWT token validation, you can use libraries like [`get-jwks`](https://github.com/nearform/get-jwks) and [`@fastify/jwt`](https://github.com/fastify/fastify-jwt) for OAuth JWT tokens.
+For JWT token validation, you can use libraries like [`get-jwks`](https://github.com/nearform/get-jwks) and [`fast-jwt`](https://github.com/nearform/fast-jwt) for OAuth JWT tokens.
 
 #### Passing Headers Through Context
 
@@ -2852,6 +3327,27 @@ const server = new FastMCP({
 });
 ```
 
+### Server icons and metadata
+
+You can advertise icons and related metadata for your server. Clients that support icons can show them in their UI:
+
+```ts
+const server = new FastMCP({
+  name: "My Server",
+  version: "1.0.0",
+  websiteUrl: "https://example.com",
+  icons: [
+    {
+      src: "https://example.com/icon.png",
+      mimeType: "image/png",
+      sizes: ["48x48"],
+    },
+  ],
+});
+```
+
+An optional `title` is also passed through to MCP `initialize` (`serverInfo`), for clients that prefer a display name over the server `name`.
+
 ### Sessions
 
 The `session` object is an instance of `FastMCPSession` and it describes active client sessions.
@@ -2881,6 +3377,25 @@ server.on("disconnect", (event) => {
 `FastMCPSession` represents a client session and provides methods to interact with the client.
 
 Refer to [Sessions](#sessions) for examples of how to obtain a `FastMCPSession` instance.
+
+### `requestElicitation`
+
+`requestElicitation` creates an [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation) request to collect additional information from the user via the client and returns the response. The client must advertise the matching `elicitation` capability mode — `elicitation: { form: {} }` for form requests (the default) and/or `elicitation: { url: {} }` for url requests.
+
+```ts
+await session.requestElicitation({
+  message: "What is your name?",
+  requestedSchema: {
+    type: "object",
+    properties: {
+      name: { type: "string" },
+    },
+    required: ["name"],
+  },
+});
+```
+
+Inside a tool, prefer the `elicit` method from the [context object](#elicitation).
 
 ### `requestSampling`
 
@@ -2962,7 +3477,9 @@ session.clientCapabilities;
 
 ### `loggingLevel`
 
-The `loggingLevel` property describes the logging level as set by the client.
+The `loggingLevel` property describes the logging level as set by the client. It
+reads `info` until the client sends `logging/setLevel`; messages less severe than
+the level the client did set are dropped rather than sent.
 
 ```ts
 session.loggingLevel;
@@ -3000,6 +3517,51 @@ session.on("error", (event) => {
 
 ## Running Your Server
 
+### Unit testing with an in-memory transport
+
+`server.connect(transport)` attaches the server to a transport you construct yourself, instead of letting `start()` create one. Paired with the SDK's `InMemoryTransport`, this lets you drive a server in-process — no port to bind, no subprocess to spawn — which is usually what you want for testing a `stdio` server:
+
+```ts
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+
+async function createTestClient(server: FastMCP) {
+  const [clientTransport, serverTransport] =
+    InMemoryTransport.createLinkedPair();
+
+  const client = new Client({ name: "test-client", version: "0.0.0" });
+
+  const [session] = await Promise.all([
+    server.connect(serverTransport),
+    client.connect(clientTransport),
+  ]);
+
+  return { client, session };
+}
+
+test("adds two numbers", async () => {
+  const { client } = await createTestClient(server);
+
+  expect(
+    await client.callTool({ arguments: { a: 2, b: 3 }, name: "add" }),
+  ).toEqual({
+    content: [{ text: "5", type: "text" }],
+  });
+
+  await client.close();
+});
+```
+
+The session is built from the tools, resources and prompts registered on the instance, exactly as `start()` builds it, so your tests exercise the same wiring the real server uses — including `canAccess` filtering and the `connect`/`disconnect` events.
+
+Pass session auth as the second argument, equivalent to what your `authenticate` function would return:
+
+```ts
+await server.connect(serverTransport, { id: 7, role: "admin" });
+```
+
+`connect` returns the [`FastMCPSession`](#fastmcpsession), so you can assert on `session.clientCapabilities`, `session.roots`, and the rest. The transport's lifecycle belongs to you: `stop()` does not close transports passed to `connect`, so close the client (and the session, if you need `disconnect` to fire) when the test finishes.
+
 ### Test with `mcp-cli`
 
 The fastest way to test and debug your server is with `fastmcp dev`:
@@ -3009,7 +3571,15 @@ npx fastmcp dev server.js
 npx fastmcp dev server.ts
 ```
 
-This will run your server with [`mcp-cli`](https://github.com/wong2/mcp-cli) for testing and debugging your MCP server in the terminal.
+This will run your server with [`mcp-cli`](https://github.com/wong2/mcp-cli) for testing and debugging your MCP server in the terminal. The server gets the environment variables of your shell, except `FASTMCP_TRANSPORT`, because `mcp-cli` talks to it over stdio. If your server switches to HTTP because of a variable of its own, unset that variable for this command.
+
+To call a tool non-interactively (for example, in scripts or automated tests), pass `--tool` and optional JSON `--args`:
+
+```bash
+npx fastmcp dev server.ts --tool add --args '{"a":1,"b":2}'
+```
+
+This prints the tool result as JSON and exits, instead of opening the interactive inspector. `--watch` has no effect in this mode, since the server is started for a single call. In this mode the server gets only a few basic environment variables, such as `PATH` and `HOME`.
 
 ### Inspect with `MCP Inspector`
 
@@ -3049,13 +3619,8 @@ Refer to this [issue](https://github.com/punkpeye/fastmcp/issues/25#issuecomment
 >
 > If you've developed a server using FastMCP, please [submit a PR](https://github.com/punkpeye/fastmcp) to showcase it here!
 
-> [!NOTE]
->
-> If you are looking for a boilerplate repository to build your own MCP server, check out [fastmcp-boilerplate](https://github.com/punkpeye/fastmcp-boilerplate).
-
 - [apinetwork/piapi-mcp-server](https://github.com/apinetwork/piapi-mcp-server) - generate media using Midjourney/Flux/Kling/LumaLabs/Udio/Chrip/Trellis
 - [domdomegg/computer-use-mcp](https://github.com/domdomegg/computer-use-mcp) - controls your computer
-- [LiterallyBlah/Dradis-MCP](https://github.com/LiterallyBlah/Dradis-MCP) – manages projects and vulnerabilities in Dradis
 - [Meeting-Baas/meeting-mcp](https://github.com/Meeting-Baas/meeting-mcp) - create meeting bots, search transcripts, and manage recording data
 - [drumnation/unsplash-smart-mcp-server](https://github.com/drumnation/unsplash-smart-mcp-server) – enables AI agents to seamlessly search, recommend, and deliver professional stock photos from Unsplash
 - [ssmanji89/halopsa-workflows-mcp](https://github.com/ssmanji89/halopsa-workflows-mcp) - HaloPSA Workflows integration with AI assistants

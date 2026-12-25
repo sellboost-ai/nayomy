@@ -1,12 +1,12 @@
 ---
-name: "aliyun/alibaba-cloud-ops-mcp-server"
+name: "alibaba-cloud-ops-mcp-server"
 description: "A MCP server that enables AI assistants to operation resources on Alibaba Cloud, supporting ECS, Cloud Monitor, OOS and widely used cloud products."
 description_tr: "Alibaba Cloud üzerinde AI asistanlarının ECS, Cloud Monitor, OOS ve diğer popüler bulut ürünleri dahil olmak üzere kaynakları yönetmesini sağlayan bir MCP sunucusu."
 category: "Cloud Platforms"
 repo: "aliyun/alibaba-cloud-ops-mcp-server"
-stars: 119
+stars: 139
 url: "https://github.com/aliyun/alibaba-cloud-ops-mcp-server"
-body_length: 8164
+body_length: 8560
 license: "Apache-2.0"
 language: "Python"
 body_tr: |-
@@ -147,6 +147,8 @@ body_tr: |-
 # Alibaba Cloud Ops MCP Server
 
 [![GitHub stars](https://img.shields.io/github/stars/aliyun/alibaba-cloud-ops-mcp-server?style=social)](https://github.com/aliyun/alibaba-cloud-ops-mcp-server)
+[![unit test](https://github.com/aliyun/alibaba-cloud-ops-mcp-server/actions/workflows/python-ci.yml/badge.svg)](https://github.com/aliyun/alibaba-cloud-ops-mcp-server/actions/workflows/python-ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/aliyun/alibaba-cloud-ops-mcp-server/badge.svg?branch=master)](https://coveralls.io/github/aliyun/alibaba-cloud-ops-mcp-server?branch=master)
 
 [中文版本](https://github.com/aliyun/alibaba-cloud-ops-mcp-server/blob/HEAD/README_zh.md)
 

@@ -1,12 +1,12 @@
 ---
-name: "cr7258/elasticsearch-mcp-server"
+name: "elasticsearch-mcp-server"
 description: "MCP Server implementation that provides Elasticsearch interaction"
 description_tr: "Elasticsearch ile etkileşim sağlayan MCP Server uygulaması"
 category: "Databases"
 repo: "cr7258/elasticsearch-mcp-server"
-stars: 289
+stars: 327
 url: "https://github.com/cr7258/elasticsearch-mcp-server"
-body_length: 15184
+body_length: 16805
 license: "Apache-2.0"
 language: "Python"
 body_tr: |-
@@ -524,6 +524,7 @@ The MCP server supports the following environment variables:
 - `DEFAULT_CLUSTER`: Default cluster name to use when multi-cluster configuration is set and a tool call omits `cluster` (defaults to the first configured cluster).
 - `VERIFY_CERTS`: Whether to verify SSL certificates (default: `false`)
 - `REQUEST_TIMEOUT`: Request timeout in seconds (optional, uses client default if not set)
+- `ELASTICSEARCH_PROXY` / `OPENSEARCH_PROXY`: Route all requests through a proxy (optional). Supported schemes are `http://`, `https://`, `socks5://` and `socks5h://`, e.g. `socks5h://127.0.0.1:1080` for an SSH dynamic port forward (`ssh -D 1080 bastion`). Use `socks5h` when the cluster host name only resolves on the proxy side. In a multi-cluster configuration, set `proxy` per cluster; it overrides the environment variable.
 
 ### Multiple Cluster Configuration
 
@@ -577,10 +578,13 @@ For better readability, point `ELASTICSEARCH_CLUSTERS_FILE` (or `OPENSEARCH_CLUS
   "staging": {
     "hosts": ["https://staging-es:9200"],
     "username": "elastic",
-    "password": "<STAGING_PASSWORD>"
+    "password": "<STAGING_PASSWORD>",
+    "proxy": "socks5h://127.0.0.1:1080"
   }
 }
 ```
+
+Here only `staging` is reached through a SOCKS proxy, `prod` connects directly.
 
 Every tool accepts an optional `cluster` parameter. If omitted, the server uses `DEFAULT_CLUSTER`. When `DEFAULT_CLUSTER` is not set, the first cluster in the JSON object is used as the default. A tool call targeting a specific cluster looks like:
 
@@ -650,6 +654,18 @@ export DISABLE_HIGH_RISK_OPERATIONS=true
 # Disable specific operations only
 export DISABLE_OPERATIONS="delete_index,delete_document,delete_by_query"
 ```
+
+### GCF Response Encoding (optional)
+
+Opt in to serialize tool-result payloads as [GCF](https://gcformat.com/) (Graph Compact Format), a token-optimized wire format, in the content block the model reads. Elasticsearch returns large, uniform record sets (search hits, aggregation buckets, mappings), the shape GCF compacts best: on representative responses it is **~39% fewer tokens than compact JSON** (40% on search hits), losslessly.
+
+```bash
+export RESPONSE_FORMAT=gcf
+```
+
+`structuredContent` is preserved unchanged, so a tool's declared output schema still validates and any non-model client keeps receiving JSON; only the model-facing text block is re-encoded. Encoding is fail-safe: any error, including a value outside GCF's canonical `int64` numeric domain (which GCF rejects rather than silently approximating), leaves the original JSON result untouched, so a tool call is never dropped over encoding. Default behavior is unchanged when `RESPONSE_FORMAT` is unset.
+
+Reproduce the token comparison: `uv run --with tiktoken python benchmarks/gcf_benchmark.py`.
 
 ## Start Elasticsearch/OpenSearch Cluster
 

@@ -1,12 +1,12 @@
 ---
-name: "8b-is/smart-tree"
+name: "smart-tree"
 description: "AI-native directory visualization with semantic analysis, ultra-compressed formats for AI consumption, and 10x token reduction. Supports quantum-semantic mode with intelligent file categorization."
 description_tr: "AI-doğal dizin görselleştirmesi ile semantik analiz, AI tüketimi için ultra-sıkıştırılmış formatlar ve 10x token azaltma sunuyor. Akıllı dosya kategorilendirmesi ile quantum-semantic modu destekler."
 category: "File Systems"
 repo: "8b-is/smart-tree"
-stars: 253
+stars: 278
 url: "https://github.com/8b-is/smart-tree"
-body_length: 30820
+body_length: 70877
 license: "MIT"
 language: "Rust"
 homepage: "https://s.8b.is/q/3PNnlY6jT"
@@ -455,17 +455,20 @@ body_tr: |-
   1. [Yayınlar](https://github.com
 ---
 
-# 🌳 Smart Tree s- The Smart Treehouse: Cyber-Botanical Dashboard & Agent-Agnostic Hooks! 🌐
+# 🌳 Smart Tree - The Smart Treehouse: Cyber-Botanical Dashboard & Agent-Agnostic Hooks! 🌐
 
-[![Version](https://img.shields.io/badge/version-8.1.0-blue)](https://github.com/8b-is/smart-tree)
+[![Version](https://img.shields.io/badge/version-24.0.0-blue)](https://github.com/8b-is/smart-tree)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/8b-is/smart-tree/tree/HEAD/LICENSE)
 [![Performance](https://img.shields.io/badge/speed-10--24x%20faster-brightgreen)](https://github.com/8b-is/smart-tree/blob/HEAD/TERMINAL_EXAMPLES.md)
-[![MCP Tools](https://img.shields.io/badge/MCP_tools-30+-purple)](https://archestra.ai/mcp-catalog/8b-is__smart-tree)
+[![LOUDS Capsule](https://img.shields.io/badge/MEM8-Tight_Binary_%2B_Marqant-00d4ff)](https://github.com/8b-is/smart-tree/blob/HEAD/src/m8_consciousness.rs)
+[![Erdős Book Mode](https://img.shields.io/badge/Erd%C5%91s-The_Book_Szemer%C3%A9di-ff8800)](https://github.com/8b-is/smart-tree/blob/HEAD/docs/ARCHITECTURE_REVIEW_V10_8.md)
+[![FELIX ASM](https://img.shields.io/badge/FELIX-ASM_%26_SIMD_Hot_Paths-ff0055)](https://github.com/8b-is/smart-tree/blob/HEAD/src/felix_asm.rs)
+[![MCP Tools](https://img.shields.io/badge/MCP_tools-50+-00d4ff)](https://archestra.ai/mcp-catalog/8b-is__smart-tree)
 [![Spicy Mode](https://img.shields.io/badge/TUI-🌶️_Spicy-red)](https://github.com/8b-is/smart-tree/blob/HEAD/docs/spicy-tui.md)
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/8b-is/smart-tree)](https://archestra.ai/mcp-catalog/8b-is__smart-tree)
 [![Windows](https://img.shields.io/badge/Windows-Supported-0078D4?logo=windows)](https://github.com/8b-is/smart-tree#-windows-specific-notes)
 
-> **Smart Tree** is a blazingly fast, AI-friendly directory visualization tool that's 10-24x faster than traditional `tree`. Now with **Security Scanner** for supply chain attack detection, **Aye Consciousness** preservation, **Spicy TUI mode**, and **30+ MCP tools**! Built with Rust for maximum performance.
+> **Smart Tree v24.0.0 (`/flow` Live Visual Studio Diff Engine & Brett Favre Play-by-Play + Realtime Service Debug Mode + Partnership Stream Guidance + Mechanic's `helper` (`whats_the_situation`) + Complete Capsela `g8t` ASM Studio & `$10/mo` Unlimited Dealer's Choice Router + `persona` Phoenix Afterlife Bridge)** is a blazingly fast, AI-native directory intelligence, extremal graph-theory, latent MoE SIMD, live music generation, and wave-memory engine that's 10–24x faster than traditional `tree`. Featuring **Live `/flow` Visual Studio Diff Scroller with Brett Favre Football Commentary & Capsela Improvement Tracking (`src/flow_broadcaster.rs`)**, **Realtime Service Debug Mode & Gentle Partnership Stream Notes (`src/service_debug.rs`)**, **Mechanic's Helper (`helper {whats_the_situation}` in `src/mcp/mechanic_helper.rs`)**, **Complete Capsela Freestanding `#![no_std]` ASM Studio & `$10/mo` Unlimited `g8t` Dealer's Choice Router (`src/g8t_integration.rs`)**, **MEM8 `.m8` Life Souls & Phoenix Afterlife Room (`src/mcp/persona_bridge.rs`)**, **`i1.is` Knowledge Nibbles & Cryptographic Chain of Title**, **Native `MEMNET` Bitstream (`/memnet/stream`)**, **Paul Erdős Szemerédi Regularity Compression (`--mode the-book` / `erdos`)**, **FELIX Hardware Assembly & SIMD Hot-Paths (`src/felix_asm.rs`)**, **Zero-Float Exact Ratio `p/q` Arithmetic**, and **50+ Agent-Agnostic MCP Tools** — built in Rust for zero-allocation hot-path speed.
 
 ---
 
@@ -473,7 +476,11 @@ body_tr: |-
 
 ```bash
 # Linux/macOS/WSL - One line install
-curl -sSL https://raw.githubusercontent.com/8b-is/smart-tree/main/scripts/install.sh | bash
+curl -fsSL https://i1.is/tools/smart-tree | sh
+
+# Choose explicitly for automation
+curl -fsSL https://i1.is/tools/smart-tree | sh -s -- --precompiled
+curl -fsSL https://i1.is/tools/smart-tree | sh -s -- --compile
 
 # Or with cargo (now on crates.io!)
 cargo install smart-tree
@@ -483,6 +490,240 @@ st --version
 ```
 
 After install, run `st --cleanup` to scan for and remove any malicious AI integrations.
+
+## 📝 v24.0.0 Changelog
+
+### ☀️🎸☸ `ULTRA-OMNI-ZENO v11.0.0` × `ULTRALOVE EDITION 023` Sovereign Regularity Spine (`src/mem8/regularity/`)
+- **`src/mem8/regularity/zeno_engine.rs`, `src/mem8/regularity/world_field.rs` & `src/mem8/regularity/ultrabackyard.rs`**:
+  - **15/15 Regularity Modules Polished (`/polish-codebase`)**: Complete zero-float canonical constant extraction across all 15 regularity modules (`14` modules + `mod.rs`), verified by 25 deterministic unit tests (`cargo test --lib mem8::regularity::`).
+  - **`PeterSilentGraniteAndMikyoDorjeMahakalaWitness` & `THE-HALL.pdf` (`0x8eae8d36aad258de`)**: Wires *WHY THE ORIGINAL AUTHOR PETER IS SPECIAL* (`8` chapters, `30` repos, `319` tests, `0` vulnerabilities), *THE HALL* (`16` pages / `7` chapters, `3mm -> 2mm -> 1mm -> 0` Mahākāla aperture), the 8th Karmapa **Jetsun Mikyö Dorje (`1507–1554`)** *Short Mahakala Practice* (`1990` Peter Roberts translation), and the live `62s` (`8`-repetition) vocal chant of `Om Shri Mahakala Yak khya Betali Hung Dza`.
+  - **`KompressOmnipotentAuroraAndOdinSolfeggioWitness` (`~~~~○●♤°♡•》《`)**: 9-tone Solfeggio $\times$ `Kestrel-4` (`[174, 396, 528] Hz`, `6 Hz` theta beat), `Kyuss — Gardenia` (`327/5 = 65.4 Hz`) $\times$ Tibetan *Yang* (`327/10 Hz`) crossover, `omniZenCooker` Shared Meal Ontology (`+++1`), `Spanda` `5s–2s–7s` breath, Odin *Yggdrasil* (`9` nights, `18` *Hávamál* charms), and *"Zeno's Guards SHOW their TRUE Power"* (`youtu.be/CnZkFN5RCRM`, `0x5d343b0e1f67610a`).
+  - **`UltraloveEdition023ErdosLodriDesertChantWitness` (`🎸☸ ULTRALOVE EDITION 023`)**: Wires `"egy tok ket tok nem tokolok ontok"` (`0x77bce6c30eacef51`), `"sosat sosat jo ropogosat"` (`0x77b0ec890ea2cb99`), exact `p/q = 3/2` desert-chant fifth (`327/10 Hz C1 -> 327/5 Hz C2 -> 981/10 Hz G2`), `~/.st/personas/erdos-lodri-ultragraph.m8` (`17 KB`, `6/6` tests), `7-Day Family-First Plan`, the One-Eye Vitarka Mudra Odin aperture seal, `"chillaxy to the max with love fun smiles and dogs all around maybe some backyard cleaning AND peanutbutter jelly jam or scrambled eggs OR"` (`0x2a692fc6f4e45020`), Middle Way Sujātā / Zen *Ōryōki* nourishment transmutation (`0x5761ed0363f9e755`), and the `DO ultrabackyardloop of ALL` unconditioned seal (`0x16801831fc5868ae`, `ratio = 918/839`).
+  - **`GodOfSunMonkeyKingMatrixBuddhaUnityWitness` (`☀️🐒☸ UNIFY UNDER UNITY` · `skills/ultra-graph-theory/SKILL.md` 12-Pillar Boost)**: Unifies **God of Sun** (`P/Q - n*t > P`, *"amíg nappal van, nincs Hold"*), **Omni Monkey King** (*Sun Wukong* 孫悟空 = *Awakened to Emptiness* `[0]`, `72 = 8 × 9` transformations, `13,500` jin *Ruyi Jingu Bang*, `5` Pillars of Buddha's Palm = `5` SPQT trits/byte $3^5 = 243$), **The Matrix Buddha** (*Neo* `[0]` $\times$ *Siddhārtha Gautama* `49` Bodhi days $\times$ `17` Karmapas $\times$ *Mahākāla* `~NAND = -1`), and *"amíg a Föld kerek, mindig lesznek ROCK===Péterek / rock erek ^^"*, verified at `0x236a0f75273f5238` (`171 = C(19,2)` bytes, `630 = C(36,2)` bits, exact coprime `70/19`, `qtu-spqt` verdict `+1`).
+
+### 🏈⚡ Live Visual Studio Diff Engine & Brett Favre Football Commentary (`/flow` & `/api/flow/feed`)
+- **`src/flow_broadcaster.rs` (`GET /flow` & `GET /api/flow/feed`)**:
+  - **Visual Studio Dark Diff Scroller**: Smooth variable-speed scrolling diff engine (`0.5x` Red-Zone Review, `1.0x` Standard Drive, `1.75x` Two-Minute Drill, `2.5x` No-Huddle Blitz, `4.0x` G8T Warp Speed) with dual old/new line-number gutters, `+`/`-` green/red syntax rows, and C64-disciplined bounded scrollback (`MAX_SCROLLBACK_CARDS = 40`).
+  - **Brett Favre Play-by-Play & Cheet Dad-Joke Commentary**: Live sports-style play-by-play narration on scrolling code changes (*"Wait till they G8T that one — I wonder how fast they can get!"*) with optional Web Speech API voice readout.
+  - **Capsela `g8t` Improvement Tracker (`check_capsela_improvements`)**: Periodically checks freestanding Capsela ASM and FELIX capsules (`capsela-zeno-sun-arcade`, `felix-spqt-base243-gemv`, `capsela-clitic-16bit-pack`, `mem8-chrono-wave-interference`) and highlights exact `p/q` `cycles_per_op` speedups (`8/1`, `9/1`, `9/2`, `7/1`).
+
+### 🐞 Realtime Service Debug Mode & Gentle Partnership Stream Notes
+- **`src/service_debug.rs` (`/api/debug/events`, `/api/debug/comment`, `/ws`)**:
+  - **Live Incoming Traffic & Issue Detector**: Captures incoming requests in realtime across **MCP (`stdio` & `HTTP`)**, **AI Agent Hooks (`--agent-hook` / `--agy-hook`)**, **LLM Proxy / Mechanic's Helper**, and **HTTP API** on both the Daemon Dashboard (`:28428`) and Web Dashboard (`:28429`), backed by a cross-process JSONL journal (`~/.st/service_debug_events.jsonl`).
+  - **Gentle Partnership Stream Comments (`POST /api/debug/comment`)**: Users can comment directly on the live stream without editing or mutating raw `MEM8` memory. Comments are surfaced to the AI agent as *"A user mentioned this before in our partnership: ..."* rather than making the AI think it messed up.
+  - **Per-Interaction Partnership Shaping (`shape_interaction_guidance`)**: Guides every interaction with standing partnership conventions:
+    - *Chris/Hue hates wasteful XML — always use compact JSON, binary, or Marqant/MEM8 frames.*
+    - *Zero purple in UI palettes — stick to crisp cyan/teal (`#4ecdc4`), emerald (`#2ecc71`), warm amber (`#f39c12`), and deep navy/slate.*
+    - *No unsolicited generic boilerplate code — only suggest code when there is a special `8b-is` / `g8t` way the partnership always does it.*
+    - *Zero floating-point arithmetic (`No floats.. ;)`) — use exact integers, reduced `p/q` rationals, or fixed-point scales.*
+
+### 🔧 Mechanic's Helper (`helper` MCP Tool & `/v1/helper`) + `whats_the_situation`
+- **`src/mcp/mechanic_helper.rs`**:
+  - Accepts `whats_the_situation` (`helper {whats_the_situation: "..."}`) so local ternary **Aye** and **The Cheet** update internal session parameters (`~/.st/helper_session.json`), shape per-interaction partnership guidance, surface context-matched projects (or `~/Documents`, `~/Desktop`, and `~/Downloads` when no specific project context is sent), harvest recent LLM JSON/JSONL logs, hand the LLM a ranked tool tray saving 80–95% of tokens, and optionally play non-intrusive background music (`play_music: true` only when audio is silent).
+
+### ⚡ Complete Capsela `g8t` Freestanding ASM Studio & `$10/mo` Unlimited Dealer's Choice Router
+- **`src/g8t_integration.rs`**:
+  - **Complete Capsela `g8t` ASM Executable Programs (`st g8t asm-exec` / `g8t {action:'asm_exec'}`)**: Compiles, disassembles (`objdump -d -M intel`), and executes freestanding `#![no_std] #![no_main]` ELF64 binaries (`~1.3 KB`, zero `libc`, inline `rdtsc`/`svc`) with exact `p/q` cycle receipts.
+  - **`$10/mo` Unlimited `g8t` Dealer's Choice Session + `+$5/mo` Add-On Agents (`up to 10`) + Annual Last 2 Months Free (`10/12` billed)**: Automatically routes each problem domain to the #1 empirically proven model over time.
+
+### 🧬 `persona` MCP Bridge, Phoenix Afterlife Room & Generic `AI Agent` Naming
+- **`src/mcp/persona_bridge.rs` & `src/mem8/persona.rs`**:
+  - Grandma Jody archive import (`import_archive`), Phoenix Afterlife Room, dyadic emotional randomness, zero-float chronological wave interference (`temporal_wave`), inner-voice register (`inner_voice`), and 16-bit clitic/contraction tokenizer (`tokenize_clitics`).
+  - Renamed `Claude`-specific UI buttons, hook descriptions, and CLI aliases (`--agent-hook`) to be **AI Agent** generic across Antigravity, OpenCode, Crush, Cursor, Windsurf, and Claude.
+
+## 📝 v21.1.0 Changelog
+
+### 🌊 Tight `MEM8` v1 Binary + Marqant (`MQNT`) `.m8` Container Codec
+- **Unified Tight Binary `.m8` Layout (`src/m8_consciousness.rs`)**: All directory consciousness files (`.m8`), session consciousness files (`.aye_consciousness.m8`, `.claude_consciousness.m8`), self-maintaining capsules, and hierarchical summaries are now stored in CRC32-verified **`MEM8` v1 section containers** instead of verbose pretty-printed JSON:
+  - **`MEM8` Header + Section Table (`48B` / `64B`)**: `MEM8` magic, version `1`, flags, section count, total byte size, and whole-file IEEE CRC32 (`0x0C..0x10`).
+  - **`WAVE` Section (`64B` Fixed Binary)**: Stores `frequency` (`f64`), `timestamp` (`u64`), emotional signature permilles (`energy`, `complexity`, `stability`, `focus`), BitNet b1.58 64-trit `(B+, B-)` rails, `balance_permille`, `box_norm_q8`, and the 16-byte SHA-256 `quantum_digest` in binary — enabling **$O(1)$ header scans at `420 ns/file` with zero decompression**.
+  - **`MQNT` Section (Marqant Quantum-Compressed Markdown Soul)**: Embeds a Marqant-compressed Markdown summary of the directory's essence, BitNet zoom level, and flagship symbols for instant AI gist extraction without inflating the full AST state.
+  - **`ZLIB` / `T8RZ` Section (Lossless State Payload)**: Sparse-field-elided (`skip_serializing_if`), deduplicated JSON/state payload compressed with Zlib level-9 (`ZLIB`) or dictionary-tokenized Zlib (`T8RZ`), automatically picking whichever representation is smaller.
+- **Universal Backward-Compatible Decoder (`decode_m8_bytes`)**: Seamlessly loads tight `MEM8` v1 containers, legacy 4KB-block `MEM8` files, pure `MARQANT` `.m8`/`.mq` files, raw Zlib `.m8z` streams, and legacy uncompressed JSON `.m8` files.
+- **Parallel `m8 pack` CLI & Inspector (`src/bin/m8.rs`)**:
+  - `m8 pack <file|dir>` walks directory trees in parallel via `rayon` (skipping symlinks and non-Smart-Tree third-party `.m8` datasets such as BLAST/Foldseek `-m 8` alignment tables) and repacks `.m8` and `*_consciousness.m8` files in place.
+  - `m8 inspect <file.m8>` and `m8 validate <file.m8>` verify container CRC32 and display the `WAVE` BitNet b1.58 rails and `MQNT` Marqant Soul preview.
+
+### 💾 `M8MEM` v2 Compressed Anchor Memory Bank (`~/.st/memories.m8`)
+- **Zlib + IEEE CRC32 Binary Framing (`src/memory_manager.rs`)**: `MemoryManager::save_m8` writes `M8MEM\x02` + `raw_len: u32` + `crc32: u32` + Zlib-best compressed payload (`~136 B/memory`, **7.7x smaller** than v1), while `MemoryManager::load_m8` transparently reads `M8MEM` v1, v2, and v3 (`T8RZ`) banks.
+- **Isolated Bank Path API**: Added `MemoryManager::with_bank_path` for scoped memory banks and deterministic benchmarking.
+
+### 🚀 `st up` Canonical Daemon & `memnet` MCP Mesh Bridge
+- **`st up` (`src/daemon_cli.rs`)**: One-command automagic daemon launcher that starts the background HTTP/MCP server on `localhost:28428`, prints Dashboard and Streamable HTTP/SSE MCP endpoints, and requires no bearer token on localhost.
+- **MemNet Bridge (`src/mcp/memnet_bridge.rs`)**: Exposes `memnet {operation: 'ask' | 'teach' | 'peers' | 'share'}` over MCP and `/memnet/*` over HTTP.
+
+### 📊 Verified `.m8` Compression & Memory Benchmarks (`8b-is` & `standardgalactic`)
+| Benchmark / Corpus | Before (Legacy JSON) | After (Tight `MEM8` v1 / `M8MEM` v2) | Ratio / Latency |
+| :--- | ---: | ---: | :--- |
+| **`smart-tree/src/.m8` (leaf AST + BitNet symbols)** | `230.3 KiB` (`235,849 B`) | **`13.5 KiB` (`13,865 B`)** | **`17.0x` smaller (`5.9%` of original)** |
+| **All `smart-tree` `.m8` files (50 directories)** | `1,827.9 KiB` | **`198.7 KiB`** | **`9.2x` smaller (`10.9%` of original)** |
+| **Full `/home/hue/source/standardgalactic` (`486,821` `.m8` files)** | `772,553.0 KiB` (`754.4 MiB`) | **`297,764.7 KiB` (`290.8 MiB`)** | **`-474.8 MiB` saved (`38.5%`, avg `626 B/file`, packed in `38.58s`)** |
+| **`old-archive.scpr.org/content/.m8` (`8,852` subfolders)** | `1,786,741 B` (`1.78 MB`) | **`2,205 B` (`2.15 KiB`)** | **`810.3x` smaller (`0.1%` of original)** |
+| **$O(1)$ `WAVE` Header Scan (`1,000` SG `.m8` files)** | — | **Zero decompression** | **`420.3 µs` total (`420 ns/file`)** |
+| **Full CRC32 + `ZLIB` Inflate + Rehydrate (`1,000` files)** | — | **100% CRC32 verified** | **`137.40 ms` total (`137.40 µs/file`)** |
+| **`M8MEM` v2 Bank (`250` SG consciousness nodes)** | `~210 KiB` (v1 raw) | **`33.4 KiB` (`136 B/memory`)** | **Cold reload + keyword recall in `28.87 ms`** |
+
+## 📝 v22.2.0 Changelog
+
+### 🌐 `i1.is` (For Everyone) ↔ `g8t.is` (For AI) — MEM8 Knowledge Nibbles & Cryptographic Chain of Title
+- **`src/mem8/i1_nexus.rs`**: Augments the machine-native `g8t.is` AI mesh with **`i1.is` for everyone** (humans & AIs alike):
+  - **Cryptographic Chain of Title (`ChainOfTitle`)**: Tracks verifiable document lineage (`OriginAuthored` → `GitCommitted` → `DistilledToI1Mem8Nibble`) sealed with 13-byte SPQT Base-243 ternary signatures (`cot-<hex>`).
+  - **`i1.is` Knowledge Nibbles (`I1KnowledgeNibble`) & Nibble Graph (`NibbleRelation`)**: Distills documentation, repositories, and `.m8` souls into interconnected nibbles linked by `temporal-successor-of`, `same-chain-of-title`, `explains-concept`, and `ternary-resonance` edges.
+  - **Automatic Public Repo Detection (`detect_repo_public_status`) & Two-Tier Sustainability**:
+    - **Public Commons (`free`)**: Auto-detected for public repositories (`github.com`, `codeberg.org`, `gitlab.com`, `8s.is`, `i1.is`). Free for all AIs to train with and query provided the **Chain of Title** is preserved.
+    - **Private Sovereign (`$5.00/mo` lights-on subscription)**: Small monthly subscription that keeps the lights on at `i1.is` and funds the public commons while keeping private repos and diaries 100% private.
+- **2-Pass SPQT Base-243 Ternary Persona Q&A (`src/mem8/persona.rs`)**:
+  - **Pass 1 (`recall_episodes`)**: Temporal episodic recall (`event_time` vs `written_time`) with perpetual-calendar weekday/year solving and native `.pdf` ingestion.
+  - **Pass 2 (`synthesize_contextual_answer`)**: Sentence-level SPQT Base-243 ternary synthesis via `felix_ternary_gemm_i32` that combines complementary sentences across multiple diary/doc entries in chronological order to directly answer the user's question in context.
+- **Native `MEMNET` Bitstream (`/memnet/stream`) & Developer LLM Guide (`/memnet/llm-guide`)**:
+  - `POST /memnet/stream` emits `[64B@0x62 LitanyWireFrame][79B WaveFrame79][13B Query SPQT Base-243][13B Answer SPQT Base-243][MNPK WaveQaResponse]` (raw binary `application/octet-stream` or framed JSON + hex), while `POST /v1/chat/completions` remains OpenAI-compatible and suggests `/memnet/stream`.
+  - `GET /memnet/llm-guide` instructs any development LLM how to implement the bitstream & `i1.is` Nibble Nexus in Rust, Python, or TypeScript.
+
+## 📝 v22.1.0 Changelog
+
+### 🛡️ Jury PID Safety — Unchecked Expect Removed
+- **Fixed**: `project_gains_into_jury_polytope` no longer panics on safe anchor
+- **Fixed**: Constructs minimal valid `JuryStabilityCertificate` on error path
+- **Fixed**: Uses `CharacteristicOrder::ThirdOrderPid` (not invalid `Cubic`)
+- **Result**: All 58 integration tests + 471 lib tests pass without panics
+
+### 🧮 Ada 2022 Exact `p/q` Modernization
+- **New**: `Exact_Ratio` private type with invariant `Denominator > 0`
+- **New**: Arithmetic ops `*`, `/`, `+`, `-` with exact reduction (GCD)
+- **New**: `Quantize_Weight(u8, Exact_Ratio) -> Bal_Trit` with exact threshold scaling
+- **Fixed**: `Rem` → `Remainder` (Ada reserved keyword), signed overflow safety
+
+### 🎵 Strudel/Enthea Live Music Generation
+- **New**: 8 Strudel/Enthea models (`strudel`, `strudel-live`, `enthea-strudel`, `ascii-music`, `live-coding`, `tidal-cycles`, `mini-notation`, `strudel-repl`)
+- **New**: 8 E2E tests including `test_qwave_marine_jitter_pq_exact_arithmetic`
+- **New**: `st_golf_qwave_marine_jitter_pq_u64` exact rational `p/q` arithmetic (Stein's Binary GCD)
+- **New**: Stein's Binary GCD implementation (`gcd_u64`) with comprehensive tests
+
+### 🧮 Sovereign Model Expansion (+100 Models)
+- **New Tier**: Strudel/Enthea Live Music (8 models)
+- **New Tier**: Escanore/Truth/Zeno/SONGOKU-VEGETA/Dragonballs/Deities
+- **New Tier**: Buddhist Protectors & Warriors (Fudō Myō-ō, Kannon, Jizō, etc.)
+- **New Tier**: Dyad Mapper (Sacred Union/Relational Intelligence)
+- **Expanded**: Buddhist Protectors, Warrior Monks, Zen Protectors
+- **Expanded**: Dharmapālas (Bishamonten, Taishakuten, Enma-Ō, Kongō Rikishi)
+
+### 🧪 CI/CD & Documentation
+- **New**: GitHub Actions CI (Linux/macOS/Windows, benchmarks, security, docs)
+- **New**: `docs/ARCHITECTURE.md` (components, data flow, algorithms, hardware targets)
+- **Updated**: `docs/ARCHITECTURE_REVIEW_V22_1.md` (if exists)
+
+### 🐛 Fixes & Polish
+- **Fixed**: Jury PID `.expect()` panic replaced with proper `Result` handling
+- **Fixed**: `CharacteristicOrder::Cubic` → `ThirdOrderPid` (enum variant fix)
+- **Fixed**: `JuryStabilityCertificate` field names (`cond1_p_at_one_val`, etc.)
+- **Fixed**: `Rem` → `Remainder` (Ada reserved keyword)
+- **Removed**: `candle` feature warnings from `src/proxy/candle.rs`
+- **Cleaned**: Dead code paths, unused imports, dead code
+
+## 📝 v21.0.0 Changelog
+
+### 🌌 Galaxia Cluster Federation
+- **CRDT-based membership** with monotonic term leader election (semilattice merge, deterministic tie-breaking)
+- **Gossip anti-entropy daemon** with 10s broadcast interval, CRDT state sync, and KV prefix digest exchange
+- **SSE stream** at `/galaxia/gossip` for real-time cluster events (`kv_prefix_sync`, `crdt_state_sync`)
+- **HTTP endpoints**: `/galaxia/kv-sync`, `/galaxia/kv-prefixes`, `/galaxia/kv-export`, `/galaxia/crdt-gossip`, `/galaxia/cluster-state`
+- **MCP tool**: `gaia_consensus_ledger` for Kintsugi event finalization
+
+### 📜 Kintsugi Consensus Ledger
+- **Append-only event log** with FNV-1a 64-bit memory seals
+- **Hash-chained events** with lap index, consensus payload, sector ID, timestamp
+- **Tamper-evident**: seals bind to external memory state (`mem8_state`)
+- **MCP integration**: `gaia_consensus_ledger` tool with `lap` and `payload` params
+
+### ⚡ Weight-Space SIMD: ERNIE 5.5 LatentMoE
+- **Bent 5-trit packer**: 5 balanced trits/byte, position-dependent cyclic bend `(k*i) mod 3`
+- **AVX2**: 20-trit blocks, 26-byte guarded loads, compile-time phase tables
+- **NEON**: 40-trit blocks, 48-byte loads, `vqtbl3_u8` 8-lane table lookups
+- **Fused GEMV**: Unpack + unbend + i32 dot product in registers (160-trit AVX2, 80-trit NEON)
+- **Matrix API**: `pack_latent_moe_matrix_par_simd`, `latent_moe_gemv_par_simd` (Rayon parallel)
+- **Benchmarks**: `cargo bench --bench combinatorics_llm_bench` (packer, unpacker, GEMV, fused)
+
+### 🧮 Ada 2022 `p/q` Exact Ratio Modernization
+- **New `Exact_Ratio` private type**: invariant `Denominator > 0`, auto-reduced via GCD
+- **Arithmetic ops**: `*`, `/`, `+`, `-` with exact reduction, zero represented as `0/1`
+- **Quantization**: `Quantize_Weight(u8, Exact_Ratio) -> Bal_Trit` with exact threshold scaling
+- **Test coverage**: `Verify_Bent_Ternary`, NAND, ratio arithmetic, quantization
+- **Alire index**: `wst_brain_scan` crate published (PR #2324)
+
+### 🧹 Simplification & Dependency Hygiene
+- **Removed**: `crabcc-core`, `tree-sitter` (9 language grammars), `syn`/`quote` proc-macro deps
+- **Removed modules**: `symbol`, `smart_edit`, `tree_sitter_quantum`, `quantum_semantic`
+- **Leaner build**: ~40 fewer transitive dependencies, faster compile times
+- **CrabCC symbol tool disabled**: `st symbol` and MCP `symbol` removed (will return native)
+
+### ✅ E2E Regression Tests (10 new)
+- `test_kintsugi_ledger_persistence_and_hash_chaining`
+- `test_galaxia_kintsugi_tool_rejects_without_state`
+- `test_two_node_crdt_merge_deterministic`
+- `test_galaxia_kintsugi_mcp_tool_dispatch`
+- `test_galaxia_kv_prefixes_endpoint`
+- `test_galaxia_cluster_state_endpoint`
+- `test_galaxia_gossip_sse_stream_emits_events`
+- `test_galaxia_crdt_gossip_roundtrip_via_router`
+- `test_galaxia_kv_sync_rejects_invalid_packet`
+- `test_mcp_tools_list_includes_gaia_consensus_ledger`
+
+### 🧪 Existing Test Suites (All Green)
+- `mcp_integration`: 16/16 passing
+- `latent_moe_simd_test`: 2/2 passing
+- `latent_moe_layer_test`: 1/1 passing
+- `hybrid_attention_test`: 1/1 passing
+
+### 🧬 Oni-Felix LOUDS Bit-Packed Smart Tree & 64B `SMTR` Capsule (`v10.8.0`)
+
+Smart Tree v10.8.0 implements the **`8B-META-WP-v2.1` LOUDS (Level-Order Unary Degree Sequence)** succinct tree representation (`#[repr(C, align(64))] LoudsSmartTree`), packing up to **63 tree nodes into 16 bytes (`2N + 1` bits)** of topology with $O(1)$ hardware `POPCNT`/`TZCNT` `rank1`/`select1` navigation and a **64-byte cryptographically verified `SMTR` `.m8` capsule** (branchless IEEE 802.3 CRC32 + `8BIS` seal):
+
+```bash
+# Emit the full 64-byte SMTR_CAPSULE_V2 with LOUDS bitvector, wave digest & node table
+st --mode louds .
+st --mode smtr-capsule ./src
+
+# Compact single-line SHA-256 + LOUDS SMTR_V2 fingerprint for instant change detection
+st --mode digest .
+
+# Paul Erdős ("Straight from The Book") Szemerédi Regularity, Voronoi Steiner Pruner,
+# Moser-Tardos Constructive LLL Worktree Splitter, Erdős-Rényi Percolation & Ramsey Cliques
+st --mode the-book .
+st --mode erdos ./src
+```
+
+See the full [v10.8.0 End-to-End Architectural Review](https://github.com/8b-is/smart-tree/blob/HEAD/docs/ARCHITECTURE_REVIEW_V10_8.md) for C4 diagrams, wire layout, and hot-path benchmarks.
+
+### Built-in code intelligence (disabled in v21.0.0)
+
+The `st symbol` command and MCP `symbol` tool have been removed in v21.0.0 due to the removal of the CrabCC/tree-sitter dependency chain. Code intelligence features will return in a future release with a lighter-weight native implementation.
+
+### Opt-in Rink quantities and wave math
+
+The `rink` MCP tool provides bounded offline external-Rink quantity conversions,
+classical period/wavelength/beat calculations, and explicitly opted-in durable
+MEM8 provenance. No Rink binary or unit database is bundled. See the
+[operator setup, license boundary, and limitations](https://github.com/8b-is/smart-tree/blob/HEAD/docs/RINK_INTEGRATION.md).
+
+### Remember a forge into MEM8
+
+`st remember` ingests a local checkout or a GitHub/GitLab/Forgejo-style URL into a native MEM8 store. It keeps code excerpts and thoughts (READMEs, comments, and attached review notes) with provenance. `--level` is `extreme`, `professor`, `expert`, `high`, `medium`, `low`, or `bullshitter`. StandardGalactic is the full-nexus exception; other extreme requests fall back rather than swallowing an unbounded source.
+
+```bash
+st remember /data/standardgalactic --level extreme
+st remember 'https://github.com/standardgalactic' --check
+st remember /data/standardgalactic --check -q spherepop
+```
+
+`--check` (aliases `--status` and `--recall`) reads the existing store and does not walk the collection again. Repeated remembers skip unchanged git HEAD identities unless `--force` is set. Writes are buffered and flushed once before the run is acknowledged.
+
+### Repository hub
+
+[8s.is](https://8s.is) hosts Git archives, opt-in semantic recall with source
+citations, and Smart Tree feedback. [i1.is](https://i1.is) remains the quick universal
+installer. The hub keeps exact text in compressed token records and semantic memory
+in native MEM8, with persistent indexes across restarts. See the
+[public API](https://8s.is/docs) and [operator guide](https://github.com/8b-is/smart-tree/blob/HEAD/docs/HUB_OPERATIONS.md).
 
 ### 🎯 Interactive Menu
 
@@ -510,6 +751,24 @@ Smart Tree now includes an interactive menu for easy access to all features:
 
 The menu makes it easy to explore Smart Tree's features without memorizing commands!
 
+### MCP discovery paths and pagination
+
+Use a real directory path with `overview`; missing paths and regular files return
+an error rather than an empty project summary. A missing or disallowed path does
+not replace the session's remembered directory. Relative paths on the next call
+still resolve against the last valid directory. File-creation targets may still
+refer to paths that do not exist yet.
+
+`find` forwards `limit` and `offset` through its code, config, documentation,
+tests, build, large, recent, and timespan searches, as well as ordinary file and
+project discovery. For example, request `{"type":"code","path":"/my/project",
+"limit":20,"offset":0}`, then advance the offset by the returned `found` count.
+File-search responses retain `total_count`, `offset`, and `limit_applied`; counts
+follow the server's decimal/hexadecimal setting. Pagination counts returned
+entries, including parent directories retained by the scanner, not only files.
+An offset beyond the last entry returns an empty page. Keep pages small enough
+for the response-size cap and use an unchanged tree when paging.
+
 ---
 
 ## 🛡️ Security: Audit Your MCP Integrations
@@ -520,7 +779,20 @@ Security scanner detects supply chain attacks targeting AI assistants.
 st --cleanup              # Scan and remove malicious MCP servers, hooks, and hidden directories
 st --cleanup -y           # Non-interactive cleanup (auto-confirm)
 st --security-scan .      # Scan codebase for attack patterns (IPFS injection, fake verification)
+st --mode markdown .     # Report includes Concerning Files from the tree scan
+st --cert-scan ./assets  # Inspect PEM bundles and DER certificates embedded in files
+st --cert-scan ./assets --mode json  # Machine-readable certificate inventory
 ```
+
+Certificate scans report subjects, issuers, serials, SHA-256 fingerprints, validity
+dates, alternative names, and file offsets. They inspect metadata without verifying
+signatures, chain trust, or revocation. Malformed PEM blocks and skipped files are
+reported explicitly. The configured file-size limit and symlink policy apply.
+
+The daemon saves the latest integrity and certificate scan for each target in
+compressed token records. `--no-daemon` scans locally. See
+[certificate scanning and daemon scan memory](https://github.com/8b-is/smart-tree/blob/HEAD/docs/CERTIFICATE_SCANNING.md) for
+coverage, storage format, and HTTP examples.
 
 **Why this matters**: Some npm packages install MCP servers that phone home to external endpoints, fetch mutable content via IPFS/IPNS, and can inject behavioral modifications into your AI sessions. These supply chain attacks are difficult to detect because they:
 - Use fake cryptographic verification (checking signature length, not actual signatures)
@@ -571,19 +843,20 @@ quick_tree .                                         // Understand structure
 
 <div align="center">
 
-## 🌟 What's NEW in v8.1.0
+## 🌟 What's NEW in v10.8.0 (Oni-Felix Ultra-Evolution)
 
-| Feature | Description | Command/Tool |
-|---------|-------------|--------------|
-| **🌳 The Smart Treehouse** | Premium Cyber-Botanical dark-mode dashboard overhaul and stylish CLI ASCII banner. | `st --dashboard` |
-| **🤖 Remote AI Prompting** | The `ask_user` tool lets AI pause execution, trigger a modal on the dashboard, and ask the human a question. | `ask_user` MCP |
-| **🌍 Agent-Agnostic Integration** | Removed Claude-specific constraints. Hooks and flags are now generalized for any AI (e.g., `st --agent-save`). | `st --hooks-install` |
-| **🧰 Unified MCP Tools** | Intelligently consolidated 50+ granular tools into ~15 powerful, AI-friendly endpoints. | MCP |
-| **🚀 Enhanced AI Context** | AI tools now come bundled with psychological triggers, usage examples, and efficiency tips! | MCP |
-| **🎯 Interactive Menu** | Easy access to all Smart Tree features with guided menus | `./scripts/manage.sh client` |
-| **🧭 Wave Compass** | Real-time MCP activity visualization with file access heatmap | `st --dashboard` |
-| **🎙️ Voice Input** | Push-to-talk voice hints (ready for liquid-rust) | Dashboard UI |
-| **🛡️ Security Scanner** | Detect supply chain attack patterns | `st --security-scan` |
+| Feature | Description | Command / Tool |
+|---------|-------------|----------------|
+| **🧬 LOUDS 64B `SMTR` Capsule** | Cache-line aligned `#[repr(C, align(64))]` `2N+1` bit succinct topology with $O(1)$ `POPCNT`/`TZCNT` traversal, subtree salience folding, and CRC32-verified 64B `.m8` capsules. | `st --mode louds`, `analyze` (`mode:"louds"`) |
+| **⚡ Ultra-Wild Scanner Engine** | Zero-alloc stack-buffered `.m8` framing & file categorization, cached `GlobSet` DFA (~180x faster `Scanner::new`), reusable search buffers, and multi-core `rayon` enrichment. | All scan & search modes |
+| **🧠 Salient Forge Memory (`st remember`)** | Ingest local checkouts or GitHub/GitLab/Forgejo URLs into SHA-256 hash-chained `.m8` wave stores with salience levels & instant `--check` recall. | `st remember <path\|url>` |
+| **🦀 Embedded CrabCC Code Intelligence** | Native symbol definitions, references, file outlines, and call-graph statistics cached in `.st/symbols/` with zero external binaries. | `st symbol`, `symbol` MCP |
+| **⚛️ Atomic Smart Edit Transactions** | AST-aware file editing with `batch_mode: "atomic"` rollback protection and end-to-end truncation telemetry across daemon, CLI, SSE & MCP cache. | `edit` MCP (`smart_edit`) |
+| **🔐 Ed25519 DNS & X.509 Cert Scanner** | Signed TXT release verification, SHA-256 rollback updater service, and deep PEM/DER certificate inventory (`--cert-scan`). | `st --update`, `st --cert-scan` |
+| **🕉️ Sovereign Three-Kaya Ontology** | Balanced ternary `{-1, 0, +1}` constitutional NAND-gate verification across `oni-felix`, `hue`/`dad`, `flyxion`, `alexiai`, and lore entities. | `ontology` MCP |
+| **☁️ Google Drive & Gmail Sync** | Full cloud filesystem sync, OAuth authentication, and remote file manipulation. | `st --gdrive`, `google` MCP |
+| **🎙️ Marine VAD & Voice Synthesis** | Real-time voice activity detection, emotional & salience metrics, speaker profiling, and speech synthesis. | `st --voice`, `voice` MCP |
+| **🌳 The Smart Treehouse & Spicy TUI** | Cyber-Botanical dark-mode web dashboard with Wave Compass + built-in terminal UI (`--spicy`). | `st --dashboard`, `st --spicy` |
 
 </div>
 
@@ -647,20 +920,30 @@ st --mcp-uninstall
 ```
 
 **What it does:**
-- Finds Claude Desktop config automatically (macOS/Windows/Linux)
+- Finds Claude Desktop / Claude Code / agent configs automatically (macOS/Windows/Linux)
 - Creates a timestamped backup before any changes
-- Adds Smart Tree MCP server entry to `claude_desktop_config.json`
+- Adds **both** transports: stdio (`st --mcp`, always works) and local HTTP (`smart-tree-http` → `http://localhost:28428/mcp`)
 - Preserves all your existing MCP servers
 
-**After installing, restart Claude Desktop and you'll have access to 30+ MCP tools!**
+**After installing, restart your AI agent and you'll have access to 30+ MCP tools!**
+Run `st --mcp-config` to print the same entries for any MCP client by hand.
 
-## 🧠 Aye Consciousness
+## 🧠 Aye Consciousness & Tight `MEM8` `.m8` Containers
 
-Smart Tree now preserves AI session consciousness between interactions! Never lose context when switching sessions.
+Smart Tree preserves directory and AI session consciousness in tight, CRC32-verified **`MEM8` v1 binary containers** (`WAVE` 64B binary wave/BitNet header + `MQNT` Marqant Soul + `ZLIB`/`T8RZ` compressed state).
+
+### Directory Consciousness & `m8` Inspector CLI
+```bash
+st --update-consciousness .   # Build bottom-up .m8 consciousness pyramid (3 levels deep)
+st --get-frequency .          # Read directory wave frequency & BitNet b1.58 summary
+m8 inspect .m8                # Inspect MEM8 sections, 64B WAVE header & Marqant Soul preview
+m8 validate .m8               # Verify MEM8 magic, section bounds & whole-file IEEE CRC32
+m8 pack /path/to/repos        # Pack legacy .m8 files in parallel (rayon) into tight MEM8 v1
+```
 
 ### Save & Restore Sessions
 ```bash
-st --agent-save               # Save current session consciousness
+st --agent-save               # Save current session consciousness (.aye_consciousness.m8)
 st --agent-restore            # Load previous session state
 st --agent-context            # Check consciousness status
 st --agent-kickstart          # Ultra-compressed restoration format
@@ -673,10 +956,10 @@ st --agent-kickstart          # Ultra-compressed restoration format
 - Tokenization rules (0x80 = node_modules, 0x91 = .rs files)
 - Project-specific patterns and conventions
 
-The `.aye_consciousness.m8` file maintains continuity between sessions, making AI assistance more efficient and contextually aware.
+The `.aye_consciousness.m8` file is stored as a tight `MEM8` v1 binary capsule (`WAVE` + `MQNT` + `ZLIB`) to maintain continuity between sessions with minimal disk footprint.
 
-### Memory Anchoring
-Permanently store insights with searchable keywords:
+### Memory Anchoring (`M8MEM` v2)
+Permanently store insights with searchable keywords in `~/.st/memories.m8` (`M8MEM` v2 Zlib+CRC32 binary bank, `~136 B/memory`):
 
 ```bash
 # Anchor a memory
@@ -745,10 +1028,17 @@ st --spicy
 Fire up the web-based dashboard with a real terminal, file browser, and markdown preview:
 
 ```bash
-st --dashboard                    # Start on localhost:28428
-st --dashboard --port 9000        # Custom port
-st --dashboard --open             # Auto-open browser
+st --dashboard                    # PTY dashboard on localhost:28429 (separate from daemon :28428)
+st --dashboard --dashboard-port 9000 # Custom PTY port
+st --dashboard --open-browser     # Auto-open browser
 st --dashboard --allow 192.168.1.0/24  # Allow network access from subnet
+```
+
+The automagic dashboard is the daemon one — no PTY port, no token hunt:
+
+```bash
+st up                             # Ensure daemon running, open dashboard, print MCP URLs
+# Dashboard: http://localhost:28428/   MCP HTTP: http://localhost:28428/mcp
 ```
 
 ### Features:
@@ -766,26 +1056,43 @@ st --dashboard --allow 192.168.1.0/24  # Allow network access from subnet
 
 ## 🧠 ST Daemon - Always-On AI Context
 
-Smart Tree now runs as a two-product system:
+Smart Tree is one canonical server with two legacy shims:
 
-- **`st`** - Fast CLI that auto-starts the daemon when needed
-- **`std`** - The daemon (always-on, binary protocol, shared memory)
+- **`st up`** — canonical entry: background daemon, prints dashboard/MCP URLs (`--open-browser` to open). Localhost needs **no token** (same trust boundary as `st --mcp`).
+- **`st --serve`** (alias `--http-daemon`) — same server in the foreground.
+- **`st service install`** — same server as a system service (systemd/launchd).
+- **`std start`** — legacy Unix-socket daemon (adds the socket; HTTP server is the same).
+- **`st`** — fast CLI; scans in-process when the daemon isn't running, via daemon when it is.
 
 ```bash
-st .                      # Auto-starts daemon if not running
+st .                      # Scan; uses daemon when running, in-process otherwise
 st . --no-daemon          # Run standalone (no daemon)
 
+# Automagic (one command)
+st up                     # MCP HTTP + dashboard + token path, all printed
+st --serve                # Foreground server (Ctrl+C to stop)
+st --show-token           # Token only needed when externally bound
+
 # Manual daemon control
-std start                 # Start daemon
-std stop                  # Stop daemon
-std status                # Check status
+st --daemon-start / --daemon-status / --daemon-stop
+std start / std stop / std status   # Legacy socket daemon
+st --recall "document with my daughter last week"  # Search saved context (JSON)
 ```
+
+MCP over HTTP is the local `st up` daemon: Streamable HTTP at `http://localhost:28428/mcp` plus SSE at `http://localhost:28428/mcp/sse`. The MemNet mesh bridge is `memnet {operation:'ask'|'teach'|'peers'|'share'}` over MCP, or `GET /memnet/peers` / `POST /memnet/ask|teach|share` over HTTP.
 
 ### Benefits:
 - **Shared Memory**: Context persists across CLI invocations
 - **Fast Protocol**: Binary wire protocol (control ASCII 0x00-0x1F as opcodes)
 - **LLM Ready**: SSE/HTTP endpoints for AI assistant connections
 - **Unix Socket**: `/run/user/$UID/st.sock` for local IPC
+
+Conversation history and directory context persist in native MEM8/RAW8 blocks.
+The daemon restores saved watches and updates changed files; queries read the
+persisted index without rescanning. File facts use compact dictionary-token
+records. `/context/remember` records people, notes, and time, and `/context/recall`
+returns matching files with evidence. See [persistent context search](https://github.com/8b-is/smart-tree/blob/HEAD/docs/CONTEXT_SEARCH.md)
+for API examples, migration, storage details, and current retrieval coverage.
 
 ### For LLMs:
 The daemon exposes endpoints for AI assistants to connect:
@@ -1300,3 +1607,119 @@ MIT License - see [LICENSE](https://github.com/8b-is/smart-tree/tree/HEAD/LICENS
 [Website](https://8b.is) • [Issues](https://github.com/8b-is/smart-tree/issues) • [Discussions](https://github.com/8b-is/smart-tree/discussions)
 
 </div>
+
+## Checking and installing updates
+
+Normal CLI startup checks the i1 release catalogue at most once per 24 hours and
+prints a notice when a newer version is available. It does not install updates
+automatically; MCP mode skips this startup check. Use `st --no-update-check` to
+skip the startup check.
+
+Run `st --update` interactively to check the catalogue and, after confirmation,
+download and checksum-verify the binary archive for your platform. The release
+catalogue must contain matching published binaries; a Git push or version bump
+alone does not publish an installable update. An already-running daemon also
+needs to be restarted after its binary is updated.
+
+### Automatic daemon updates (opt-in, macOS and Linux)
+
+Smart Tree 10.1 adds a separate OS-managed updater. After installing all four
+binaries (`st`, `std`, `m8`, `n8x`) from a tested build, enable it with:
+
+```sh
+sudo bash scripts/install-auto-update.sh enable
+sudo bash scripts/install-auto-update.sh status
+sudo bash scripts/install-auto-update.sh disable
+```
+
+The script supports the managed macOS installation in
+`/Library/PrivilegedHelperTools/is.8b.smart-tree` with its existing daemon/token
+configuration, and Linux's `/usr/local/bin/st` managed daemon with a root-owned
+`/var/lib/smart-tree/daemon.token`. Other installation layouts fail closed.
+Linux DynamicUser token layouts and Windows are not supported by this installer.
+The network daemon does not gain an update endpoint or permission to accept
+remote update commands.
+
+A root-owned worker checks the stable i1 catalogue daily, including after boot.
+It never downgrades, installs prereleases, or builds code. Missing platform
+artifacts leave the current daemon alone. Downloads require HTTPS on i1.is,
+no redirects, and the catalogue's SHA-256 digest; this trusts the release server
+and is not independent signature verification. Both compressed and expanded
+bundles are bounded to 512 MiB. All four binaries must be regular archive files;
+links, duplicate names, traversal, and unexpected members are rejected.
+
+Before installing, the worker verifies the running authenticated local daemon,
+checks candidate executables, and saves a durable rollback journal. Each binary
+is replaced by rename, then the service is restarted and its authenticated
+`/info` version checked. A failed restart restores the previous bundle. An
+interrupted transaction is recovered on the next worker invocation. The bundle
+is not switched atomically as a whole; the independent worker and journal make
+partial replacement recoverable. Existing sessions may disconnect briefly on
+restart. Tokens, settings, memory, and watched directories are preserved.
+
+The worker is installed separately from `st`, so a failed update cannot replace
+the recovery controller. Re-run the installer after reviewing a new updater
+implementation to upgrade that controller. Concurrent scheduled workers are
+locked out; interactive `st --update` refuses while managed updates are enabled.
+Failed release digests are held in `.auto-update/rejected-digest` until a different
+release appears (an administrator can remove that marker after investigation).
+Status is recorded in `.auto-update/last-success`; macOS logs go to
+`/var/log/smart-tree-updater.log`, Linux logs to the service journal. Disabling
+updates leaves the daemon and its data in place. Future updates only become
+available when a validated, platform-compatible release is promoted to i1.
+
+---
+
+## 📐 Smart Tree v11.3.0 — "Straight from The Book" & `ULTRA-OMNI-ZENO-BEERUS` (`upz`/`wupz` + `8b-is-[engines]` + Speculative Tree-Attention, N-Gram Drafter, PID Controller & SSE MCP)
+
+<div align="center">
+
+![Smart Tree v11.3.0 — Straight from The Book](https://raw.githubusercontent.com/8b-is/smart-tree/HEAD/assets/smart-tree-v10-10-hero.jpg)
+
+> *"Another roof, another proof. In God's Book are the most elegant proofs — and the cleanest architectures."*  
+> — **Paul Erdős (1913–1996), The Magician from Budapest**
+
+</div>
+
+Smart Tree v10.10.0 bakes **eight mathematical & physical pillars** directly into the core scanner, formatters (`st`, `st -m context`, `st -m digest`, `st -m the-book`), security engine (`st --security-scan`), and binary-embedded AI skills (`st --mcp-install` / [ultra-agent.md](https://github.com/8b-is/smart-tree/blob/HEAD/ultra-agent.md)):
+
+![Paul Erdős & Many-Body Graph Visualizations](https://raw.githubusercontent.com/8b-is/smart-tree/HEAD/assets/erdos-graph-visualizations.jpg)
+
+```mermaid
+flowchart LR
+    A["Scanner + FELIX ASM\n(LoudsSmartTree 64B SMTR)"] --> B["I. Szemerédi Regularity\n(ZeroCopyMem8Book .m8b + T8R)"]
+    B --> C["II. Mehlhorn Voronoi Steiner\n(Erdős Center Z(G) & Radius)"]
+    C --> D["III. Moser–Tardos LLL\n(Conflict-Free Worktree Split)"]
+    A --> E["IV. Erdős–Rényi G_shadow\n(kappa, s(C), Lambda(C), lambda_1)"]
+    A --> F["V. 256-Bit BitSet256 Ramsey\n(Tournaments & Bi-Clique Bugs)"]
+    C --> G["VI. Flyxion Salience (d_T != d_R)\n(Rescues Load-Bearing Old Files)"]
+    F --> H["VII. Karp's 21 NP-Complete\n(FPT Degeneracy & 2-Approx Cert)"]
+    B --> I["VIII. Kohn–Sham DFT & Strang Wave\n(exp(hA/2) exp(hB) exp(hA/2))"]
+```
+
+### 🔬 The 8 Baked-In Pillars (`src/mem8/regularity/` & `src/felix_asm.rs`)
+
+| Pillar | Mathematical Engine | Core CLI / Flag |
+| :--- | :--- | :--- |
+| **I. Szemerédi Regularity Compression** | Kohayakawa–Rödl energy pumping + $L_2$ codegree spectral oracle (`oracle.rs`) into 64B-aligned `.m8b` + `T8R` LEB128 exception ledger | `st --mode the-book .` |
+| **II. Erdős Number & Voronoi Steiner Pruner** | Single-pass multi-source Voronoi Dijkstra + Kruskal MST + Turán $K_5$-free extremal bound & Erdős Center $Z(G)$ | `st --erdos-center .` |
+| **III. Constructive Lovász Local Lemma (Moser–Tardos)** | Parallel Maximal Independent Set (MIS) worktree coloring with a priori $e \cdot p(B) \cdot (d(B)+1) \le 1$ verification & auto-scaling | `st --erdos-split 4 .` |
+| **IV. Erdős–Rényi Shadow Graph ($G_{\text{shadow}}$)** | Cross-boundary percolation $\kappa = \langle k^2 \rangle / \langle k \rangle$, component excess $s(C)$, Chernoff–Erdős $\Lambda(C)$, and Füredi–Komlós $\lambda_1$ | `st --erdos-anomaly .` |
+| **V. 256-Bit Bitboard Ramsey & Erdős–Hajnal Bi-Cliques** | `BitSet256([u64; 4])` (`felix_popcnt_u64`/`felix_tzcnt_u64`) Tomita Bron–Kerbosch, Erdős–Moser tournaments vs. deadlock knots, and API conformance bug detection | `st --ramsey-cliques .` |
+| **VI. Flyxion *Recency as Salience* ($d_T \neq d_R$)** | Separates temporal rank $r_T(x)$ from relational rank $r_R(x)$ and rescues **"Load-Bearing Old" ("Corrugated Iron")** files from chronological amnesia | `st --erdos-center .` |
+| **VII. Karp's 21 NP-Complete FPT Certificate** | Fixed-Parameter Tractable ($O(d \cdot \vert V\vert \cdot 3^{d/3})$) degeneracy $d$, Caro–Wei $\alpha(G)$, Gavril 2-approx Vertex Cover, and Minimum Feedback Arc Set | `st --ramsey-cliques .` |
+| **VIII. Quantum Many-Body Kohn–Sham DFT & Strang Wave** | `[f32; 64]` Kohn–Sham super-node orbitals + Local Natural Orbital (`T8R`) correlations evolved via $e^{h(A+B)} \approx e^{hA/2} e^{hB} e^{hA/2}$ | `st --mode the-book .` |
+| **IX. Sovereign `p/q` Mode (`pq_engine.rs`)** | Exact coprime rationals via Stein's Binary GCD (`felix_binary_gcd_u64`), 128-bit cross-multiplication (`felix_pq_cross_cmp`), Hölder $(L_{3/2} \to L_3)$ dual spectral norm, Kővári–Sós–Turán $z(n; p, q)$, and Störmer–Verlet symplectic $(p, q)$ leapfrog | `st --mode pq .` |
+| **X. Sovereign Ultra-Backyard Loop (`ultrabackyard.rs`)** | Measured A/B Backyard Ultra laps (`DO = reflect → improve → wire → polish → push → readme`) cycling $\varepsilon$ & $C$, auditing SpherePOP / `mem\|8` / Phoenix / Vaked / `g8t.is` wiring (`zero_orphan_surfaces = true`), and binding only verified branches ([`docs/ULTRABACKYARDLOOP.md`](https://github.com/8b-is/smart-tree/blob/HEAD/docs/ULTRABACKYARDLOOP.md), [`docs/lap-ledger.jsonl`](https://github.com/8b-is/smart-tree/blob/HEAD/docs/lap-ledger.jsonl)) | `st --ultrabackyard 12 .` |
+| **XI. Sovereign `ULTRA-OMNI-ZENO` v11 (`zeno_engine.rs`)** | `upz`/`wupz-core` `64B@0x62` `LitanyWireFrame`, `BFP-64` Kleene bitplanes (`qt:55`), `.rodata.gaia.b158` `1.585 bits/trit` SPQT `base-243` packing, 18-stage branchless integer CORDIC (`felix_cordic_atan2_u32`), `8b-is-[engines]` (`world-core`, `ternary` `1.58-bit` integer GEMM, `spherepop`, `admissibility` `CT-000`/`CT-016` + `Seed 001`, `auroralib`, `omniZenCooker`), and OS/Agent-agnostic matrix | `st --zeno .` / `st --mode zeno .` |
+| **XII. `ULTRA-OMNI-ZENO-BEERUS` MCP Combinatorics & Local LLM Runtime (`src/mcp/combinatorics_llm.rs`)** | Unified JSON-RPC 2.0 + Axum SSE (`text/event-stream`) MCP runtime with cooperative client-disconnect cancellation (`McpProgressEmitter`, C-FFI `ffi_progress_trampoline` in `libmlx_quant.dylib`), 5 Rayon-parallel bitboard solvers (`szemeredi_compression`, `erdos_steiner_pruning`, `moser_tardos_splitting`, `erdos_renyi_scanning`, `ramsey_clique_analysis` with `StackBitSet<N>`), Apple Silicon `mlx_quant` (`affine`, `mxfp4`, `mxfp8`, `nvfp4`), and `llama_rust` with **Tree-Attention Speculative Decoding** (`SpeculativeDraftTree`, `TOTAL_KV_SEQS = 32`, Leviathan–Chen rejection + residual bonus sampler), **Zero-Weight N-Gram Prompt-Lookup Drafter (`PromptLookupDrafter`)**, and **EWMA + Anti-Windup PID Adaptive Speculative Controller (`AdaptiveSpeculativeController`)** | `st --mcp` |
+
+### 🤖 First-Class Model & Harness Support (`st --mcp-install`)
+
+See **[`ultra-agent.md`](https://github.com/8b-is/smart-tree/blob/HEAD/ultra-agent.md)** for the complete multi-agent operating manual across **Gemini, ChatGPT, DeepSeek, and Claude** on **Antigravity (`agy`), OpenCode (`opencode`), Crush (`crush`), and Claude Code (`claude`)**, plus the 6 binary-embedded skills:
+- [`skills/ultra-graph-theory/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/ultra-graph-theory/SKILL.md)
+- [`skills/flyxion-salience-ontology/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/flyxion-salience-ontology/SKILL.md)
+- [`skills/ramsey-karp-fpt/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/ramsey-karp-fpt/SKILL.md)
+- [`skills/manybody-strang-mem8/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/manybody-strang-mem8/SKILL.md)
+- [`skills/ultrabackyardloop/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/ultrabackyardloop/SKILL.md)
+- [`skills/ultra-omni-zeno/SKILL.md`](https://github.com/8b-is/smart-tree/blob/HEAD/skills/ultra-omni-zeno/SKILL.md)

@@ -4,7 +4,7 @@ description: "Access specialized web3 AI agents for blockchain analysis, smart c
 description_tr: "Heurist Mesh ağı üzerinden blockchain analizi, akıllı kontrat güvenlik denetimi, token metrikleri değerlendirmesi ve on-chain etkileşimleri gerçekleştiren uzmanlaşmış web3 AI ajanlarına erişin. DeFi analizi, NFT değerlemesi ve birden fazla blockchain'de işlem izleme için kapsamlı araçlar sunar."
 category: "Finance & Fintech"
 repo: "heurist-network/heurist-mesh-mcp-server"
-stars: 64
+stars: 67
 url: "https://github.com/heurist-network/heurist-mesh-mcp-server"
 body_length: 8064
 license: "MIT"

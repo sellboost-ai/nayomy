@@ -1,12 +1,12 @@
 ---
-name: "mbailey/voicemode"
+name: "voicemode"
 description: "Complete voice interaction server supporting speech-to-text, text-to-speech, and real-time voice conversations through local microphone, OpenAI-compatible APIs, and LiveKit integration"
 description_tr: "Konuşmayı metne, metni konuşmaya dönüştüren ve yerel mikrofon, OpenAI-compatible API'ler ile LiveKit entegrasyonu üzerinden gerçek zamanlı sesli sohbetleri destekleyen eksiksiz bir voice interaction sunucusu."
 category: "Text-to-Speech"
 repo: "mbailey/voicemode"
-stars: 1235
+stars: 1546
 url: "https://github.com/mbailey/voicemode"
-body_length: 6039
+body_length: 7362
 license: "MIT"
 language: "Python"
 homepage: "https://voicemode.dev"
@@ -239,6 +239,10 @@ body_tr: |-
 
 > Natural voice conversations with Claude Code (and other MCP capable agents)
 
+**New, 9 Nov 2026: [Session Kit](https://github.com/sessionkit/sessionkit)**,
+from the people who brought you VoiceMode. A voice, a phone line and mail for
+your Claude Code sessions. Works on macOS; preliminary testing on Linux.
+
 [![PyPI Downloads](https://static.pepy.tech/badge/voice-mode)](https://pepy.tech/project/voice-mode)
 [![PyPI Downloads](https://static.pepy.tech/badge/voice-mode/month)](https://pepy.tech/project/voice-mode)
 [![PyPI Downloads](https://static.pepy.tech/badge/voice-mode/week)](https://pepy.tech/project/voice-mode)
@@ -292,9 +296,14 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uvx voice-mode-install
 
 # Add to Claude Code
-claude mcp add --scope user voicemode -- uvx --refresh --from voice-mode voicemode-mcp-launcher
+claude mcp add --scope user voicemode -- uvx --from voice-mode voicemode-mcp-launcher
 
-# Optional: Add OpenAI API key as fallback for local services
+# To update VoiceMode later, run this once (not on every launch: see #584)
+uvx --refresh --from voice-mode voicemode --version
+
+# Optional: Add an OpenAI API key as a fallback for local services.
+# A Kokoro voice (af_sky, ...) is not swapped for an OpenAI one by default;
+# set VOICEMODE_TTS_VOICE_SUBSTITUTION=true if you want that.
 export OPENAI_API_KEY=your-openai-key
 
 # Start a conversation
@@ -313,7 +322,7 @@ For manual setup, see the [Getting Started Guide](https://github.com/mbailey/voi
 
 ## Compatibility
 
-**Platforms:** Linux, macOS, Windows (WSL), NixOS
+**Platforms:** Linux, macOS, Windows (native or WSL), NixOS
 **Python:** 3.10-3.14
 
 ## Configuration
@@ -416,6 +425,22 @@ environment.systemPackages = [
 
 </details>
 
+## Uninstall
+
+```bash
+voicemode uninstall --dry-run    # see what would be removed; nothing changes
+voicemode uninstall              # print the plan, then ask before removing
+```
+
+This removes VoiceMode's services, Claude Code hooks and MCP registration, and the
+`voice-mode` package. Models and your data are kept unless you add `--remove-models` or
+`--remove-all-data`. Voice clones are never removed. Installed the Claude Code plugin?
+Also run `claude plugin uninstall voicemode@voicemode`. Installed `voice-mode` with pipx or
+from source? Remove the package the way you installed it.
+
+See [Uninstalling VoiceMode](https://github.com/mbailey/voicemode/blob/HEAD/docs/reference/uninstall.md) for the full list of what it
+removes, keeps and leaves for you, and for Windows.
+
 ## Troubleshooting
 
 
@@ -440,6 +465,7 @@ export VOICEMODE_SAVE_AUDIO=true
 - [Configuration](https://github.com/mbailey/voicemode/blob/HEAD/docs/guides/configuration.md) - All environment variables
 - [Whisper Setup](https://github.com/mbailey/voicemode/blob/HEAD/docs/guides/whisper-setup.md) - Local speech-to-text
 - [Kokoro Setup](https://github.com/mbailey/voicemode/blob/HEAD/docs/guides/kokoro-setup.md) - Local text-to-speech
+- [Uninstall](https://github.com/mbailey/voicemode/blob/HEAD/docs/reference/uninstall.md) - What `voicemode uninstall` removes and keeps
 - [Development Setup](https://github.com/mbailey/voicemode/blob/HEAD/docs/tutorials/development-setup.md) - Contributing guide
 
 Full documentation: [voicemode.dev](https://voicemode.dev)
@@ -458,4 +484,4 @@ Full documentation: [voicemode.dev](https://voicemode.dev)
 MIT - A [Failmode](https://failmode.com) Project
 
 ---
-mcp-name: com.failmode/voicemode
+mcp-name: dev.voicemode/voicemode

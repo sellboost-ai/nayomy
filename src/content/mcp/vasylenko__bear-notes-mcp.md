@@ -1,10 +1,10 @@
 ---
-name: "vasylenko/bear-notes-mcp"
+name: "bear-notes-mcp"
 description: "Search, read, create, and update Bear Notes directly from Claude. Local-only with complete privacy."
 description_tr: "Bear Notes'u Claude'dan doğrudan arayabilir, okuyabilir, oluşturabilir ve güncelleyebilirsiniz. Tamamen lokal ve tam gizlilik ile çalışır."
 category: "Workplace & Productivity"
 repo: "vasylenko/bear-notes-mcp"
-stars: 199
+stars: 206
 url: "https://github.com/vasylenko/bear-notes-mcp"
 body_length: 13545
 license: "Apache-2.0"

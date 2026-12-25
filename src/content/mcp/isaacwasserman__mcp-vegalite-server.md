@@ -4,7 +4,7 @@ description: "Generate visualizations from fetched data using the VegaLite forma
 description_tr: "Getirilen verilerden VegaLite formatı ve renderer'ı kullanarak görselleştirmeler oluşturun."
 category: "Other Tools and Integrations"
 repo: "isaacwasserman/mcp-vegalite-server"
-stars: 97
+stars: 101
 url: "https://github.com/isaacwasserman/mcp-vegalite-server"
 body_length: 1727
 language: "Python"

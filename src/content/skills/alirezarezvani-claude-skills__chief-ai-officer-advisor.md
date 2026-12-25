@@ -1,16 +1,16 @@
 ---
 name: "chief-ai-officer-advisor"
-description_en: "Chief AI Officer advisory for startups: model build-vs-buy decisions (API vs fine-tune vs in-house), AI risk classification under EU AI Act + US state patchwork, AI cost economics (API-to-self-hosted breakeven), and AI team org evolution. Use when deciding whether to call an API or fine-tune, classifying AI use cases for regulatory risk, calculating when self-hosting pays off, sequencing AI hires,"
+description_en: "Use for AI strategy decisions: API vs fine-tune vs build, EU AI Act or US state risk classification, when self-hosting pays off, or AI hiring order. Runs model_buildvsbuy_calculator.py, ai_risk_classifier.py and ai_cost_economics.py."
 description_tr: "Startuplar için Chief AI Officer danışmanlığı: model build-vs-buy kararları (API vs fine-tune vs in-house), EU AI Act ve US eyalet düzenlemeleri kapsamında AI risk sınıflandırması, API'den self-hosted'a geçiş ekonomisi, ve AI ekip yapısı. API çağırmanız mı yoksa fine-tune mi yapmanız gerektiğine karar verirken, AI use case'lerinizi düzenleyici riske göre sınıflandırırken, self-hosting'in ne zaman karlı hale geldiğini hesaplarken ve AI pozisyon açmalarını planlırken kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/chief-ai-officer-advisor/SKILL.md"
-path: ".gemini/skills/chief-ai-officer-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md"
+path: "c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md"
 is_collection: false
-body_length: 13200
-has_scripts: false
-has_references: false
+body_length: 13489
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -304,7 +304,7 @@ The decision is not "use AI or not" — it's **API vs fine-tune vs in-house** fo
 
 The 2026 question every founder is facing: **does this AI use case trigger high-risk regulatory obligations?**
 
-**EU AI Act (in force 2026) tiers:**
+**EU AI Act tiers** (high-risk obligations apply from 2 Dec 2027 for Annex III and 2 Aug 2028 for Annex I, per the 2026 AI Omnibus; transparency from 2 Aug 2026):
 
 | Tier | Examples | Obligations |
 |---|---|---|
@@ -318,7 +318,7 @@ The 2026 question every founder is facing: **does this AI use case trigger high-
 **US state patchwork (non-exhaustive):**
 
 - NYC LL 144 — Automated Employment Decision Tools (AEDTs) require annual bias audit + candidate notice
-- Colorado AI Act / SB 21-169 — AI in consumer decisions (credit, insurance, employment, housing)
+- Colorado SB 26-189 (effective 1 Jan 2027, replaced SB 24-205) — notice, adverse-outcome explanation, data correction and human review for AI in consequential consumer decisions; no impact assessment
 - Illinois HB 53 — AI in interview/hiring
 - California SB 1001 — Bot disclosure
 - Texas TCPA — Biometric identifier capture
@@ -386,7 +386,7 @@ python scripts/model_buildvsbuy_calculator.py use_case.json
 # 2. Review 3-year TCO + breakeven
 # 3. Cross-check with cs-cfo-advisor on budget commitment
 # 4. Cross-check with cs-cto-advisor on engineering capacity (esp. for fine-tune)
-# 5. Log via /cs:decide; consider /cs:freeze 60 on multi-year vendor commitment
+# 5. Log via /c-level-agents:decide; consider /c-level-agents:freeze 60 on multi-year vendor commitment
 ```
 
 ### Workflow 2: AI Risk Classification (2-4 hours)
@@ -399,7 +399,7 @@ python scripts/ai_risk_classifier.py use_case.json
 # 3. For LIMITED-RISK: implement transparency requirements
 # 4. Cross-check with cs-general-counsel-advisor on contractual implications
 # 5. Cross-check with cs-ciso-advisor on technical safeguards
-# 6. Log via /cs:decide
+# 6. Log via /c-level-agents:decide
 ```
 
 ### Workflow 3: API-to-Self-Hosted Breakeven (1 day)
@@ -412,7 +412,7 @@ python scripts/ai_cost_economics.py workload.json
 # 3. Estimate migration cost (engineering time + risk)
 # 4. Cross-check with cs-cfo-advisor on capex commitment
 # 5. Cross-check with cs-cto-advisor on platform readiness
-# 6. Log via /cs:decide; pair with /cs:freeze if signing GPU commitment
+# 6. Log via /c-level-agents:decide; pair with /c-level-agents:freeze if signing GPU commitment
 ```
 
 ### Workflow 4: AI Team Roadmap (1 week)

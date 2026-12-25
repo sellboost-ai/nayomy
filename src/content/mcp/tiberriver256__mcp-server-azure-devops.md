@@ -1,12 +1,12 @@
 ---
-name: "Tiberriver256/mcp-server-azure-devops"
+name: "mcp-server-azure-devops"
 description: "Azure DevOps integration for repository management, work items, and pipelines."
 description_tr: "Azure DevOps entegrasyonu ile repository yönetimi, work items ve pipeline'larınızı tek yerden kontrol edin."
 category: "Version Control"
 repo: "Tiberriver256/mcp-server-azure-devops"
-stars: 376
+stars: 409
 url: "https://github.com/Tiberriver256/mcp-server-azure-devops"
-body_length: 13407
+body_length: 3198
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -277,272 +277,45 @@ body_tr: |-
   MIT
 ---
 
+![Azure DevOps MCP Server](https://raw.githubusercontent.com/Tiberriver256/mcp-server-azure-devops/HEAD/docs/assets/banner.svg)
+
 # Azure DevOps MCP Server
 
-A Model Context Protocol (MCP) server implementation for Azure DevOps, allowing AI assistants to interact with Azure DevOps APIs through a standardized protocol.
+[![CI](https://github.com/Tiberriver256/mcp-server-azure-devops/actions/workflows/main.yml/badge.svg)](https://github.com/Tiberriver256/mcp-server-azure-devops/actions/workflows/main.yml)
+[![npm version](https://badgen.net/npm/v/@tiberriver256/mcp-server-azure-devops)](https://www.npmjs.com/package/@tiberriver256/mcp-server-azure-devops)
+[![Node.js >=24.0.0](https://img.shields.io/badge/node-%3E%3D24.0.0-brightgreen)](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/package.json)
 
-> **Looking for the official server?** Microsoft maintains a product-supported Azure DevOps MCP at [microsoft/azure-devops-mcp](https://github.com/microsoft/azure-devops-mcp). If you use Azure DevOps Services (cloud), start there.
->
-> This community server remains a good fit when you need **Azure DevOps Server (on-premises)** support — especially older versions that may not work with Microsoft's MCP — or features not yet available in the official server. See [Discussion #237](https://github.com/Tiberriver256/mcp-server-azure-devops/discussions/237) for more context.
+<!-- doc-meta: mode=tutorial, audience=USER, OPS, CONTRIB, AGENT-REPO, AGENT-MCP -->
 
-## Overview
+Connect AI assistants to Azure DevOps Server (on-premises) and Azure DevOps Services over stdio or Streamable HTTP. The server exposes 105 tools across 13 toolsets, workflow prompts, argument completions, `ado://` resources, and Model Context Protocol (MCP) events.
 
-This server implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) for Azure DevOps, enabling AI assistants like Claude to interact with Azure DevOps resources securely. The server acts as a bridge between AI models and Azure DevOps APIs, providing a standardized way to:
+> **Official server versus community server:** Microsoft maintains the official cloud-focused server at [microsoft/azure-devops-mcp](https://github.com/microsoft/azure-devops-mcp). Choose this community server when you need Azure DevOps Server 2019, 2020, or 2022 support, self-hosted Streamable HTTP with `entra-obo`, or `--read-only` tool scoping.
 
-- Access and manage projects, work items, repositories, and more
-- Create and update work items, branches, and pull requests
-- Execute common DevOps workflows through natural language
-- Access repository content via standardized resource URIs
-- Safely authenticate and interact with Azure DevOps resources
+## Quickstart
 
-## Server Structure
-
-The server is structured around the Model Context Protocol (MCP) for communicating with AI assistants. It provides tools for interacting with Azure DevOps resources including:
-
-- Projects
-- Work Items
-- Repositories
-- Pull Requests
-- Branches
-- Pipelines
-
-### Core Components
-
-- **AzureDevOpsServer**: Main server class that initializes the MCP server and registers tools
-- **Feature Modules**: Organized by feature area (work-items, projects, repositories, etc.)
-- **Request Handlers**: Each feature module provides request identification and handling functions
-- **Tool Handlers**: Modular functions for each Azure DevOps operation
-- **Configuration**: Environment-based configuration for organization URL, PAT, etc.
-
-The server uses a feature-based architecture where each feature area (like work-items, projects, repositories) is encapsulated in its own module. This makes the codebase more maintainable and easier to extend with new features.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v16+)
-- npm or yarn
-- Azure DevOps account with appropriate access
-- Authentication credentials (see [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md) for details):
-  - Personal Access Token (PAT), or
-  - Azure Identity credentials, or
-  - Azure CLI login
-
-### Running from npm (npx)
-
-If you just want to run the **published** server package, you **do not** need to clone or build this repository:
+Requires Node.js `>=24.0.0`. Run the interactive setup wizard:
 
 ```bash
-npx -y @tiberriver256/mcp-server-azure-devops
+npx -y @tiberriver256/mcp-server-azure-devops init
 ```
 
-### Running locally (from source)
+The wizard detects your Git remote, checks your Server or Cloud connection live, and writes a self-documenting `ado-mcp.env` file. It configures Claude Desktop, Cursor, VS Code, Claude Code, or Docker using `--config` so secrets stay out of client JSON.
 
-From a checkout of this repository:
+Verify your configuration at any time with `npx -y @tiberriver256/mcp-server-azure-devops doctor`, or follow [Quickstart and Manual Client Setup](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/quickstart.md).
 
-```bash
-npm ci
-cp .env.example .env   # then edit values
-npm run build
-npm start              # runs: node dist/index.js
-```
+## Highlights
 
-For iterative development (auto-reload):
+- **On-premises first:** Supports Azure DevOps Server 2019, 2020, and 2022 with `/tfs` and non-`/tfs` collection URLs.
+- **105 tools across 13 toolsets:** Every tool declares an object-rooted `outputSchema` with `structuredContent` and optional MCP Tasks (`tasks/*`). Scope exposure with `--toolsets` (`pr-review`, `ci-debug`, `boards`, `core`) and fail-closed `--read-only`.
+- **Four authentication methods:** Supports `pat`, `azure-identity`, `azure-cli`, and `entra-obo` for stateless multi-user HTTP.
+- **Streamable HTTP and MCP events:** Ships with Host and Origin checks, reverse-proxy rate limiting, Spotlighting nonces, and webhooks.
 
-```bash
-npm run dev            # runs src/index.ts via ts-node-dev
-```
+## Documentation
 
-### Usage with Claude Desktop/Cursor AI
-
-To integrate with Claude Desktop or Cursor AI, add one of the following configurations to your configuration file.
-
-#### Azure Identity Authentication
-
-Be sure you are logged in to Azure CLI with `az login` then add the following:
-
-```json
-{
-  "mcpServers": {
-    "azureDevOps": {
-      "command": "npx",
-      "args": ["-y", "@tiberriver256/mcp-server-azure-devops"],
-      "env": {
-        "AZURE_DEVOPS_ORG_URL": "https://dev.azure.com/your-organization",
-        "AZURE_DEVOPS_AUTH_METHOD": "azure-identity",
-        "AZURE_DEVOPS_DEFAULT_PROJECT": "your-project-name"
-      }
-    }
-  }
-}
-```
-
-#### Personal Access Token (PAT) Authentication
-
-```json
-{
-  "mcpServers": {
-    "azureDevOps": {
-      "command": "npx",
-      "args": ["-y", "@tiberriver256/mcp-server-azure-devops"],
-      "env": {
-        "AZURE_DEVOPS_ORG_URL": "https://dev.azure.com/your-organization",
-        "AZURE_DEVOPS_AUTH_METHOD": "pat",
-        "AZURE_DEVOPS_PAT": "<YOUR_PAT>",
-        "AZURE_DEVOPS_DEFAULT_PROJECT": "your-project-name"
-      }
-    }
-  }
-}
-```
-
-Azure DevOps Server (on-prem) requires PAT authentication. Example:
-
-```json
-{
-  "mcpServers": {
-    "azureDevOps": {
-      "command": "npx",
-      "args": ["-y", "@tiberriver256/mcp-server-azure-devops"],
-      "env": {
-        "AZURE_DEVOPS_ORG_URL": "https://server:8080/tfs/DefaultCollection",
-        "AZURE_DEVOPS_AUTH_METHOD": "pat",
-        "AZURE_DEVOPS_PAT": "<YOUR_PAT>",
-        "AZURE_DEVOPS_DEFAULT_PROJECT": "your-project-name"
-      }
-    }
-  }
-}
-```
-
-For detailed configuration instructions and more authentication options, see the [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md).
-
-## Authentication Methods
-
-This server supports multiple authentication methods for connecting to Azure DevOps APIs. For detailed setup instructions, configuration examples, and troubleshooting tips, see the [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md).
-
-### Supported Authentication Methods
-
-1. **Personal Access Token (PAT)** - Simple token-based authentication
-2. **Azure Identity (DefaultAzureCredential)** - Flexible authentication using the Azure Identity SDK
-3. **Azure CLI** - Authentication using your Azure CLI login
-
-Example configuration files for each authentication method are available in the [examples directory](https://github.com/tiberriver256/mcp-server-azure-devops/tree/main/docs/examples).
-
-Azure DevOps Server (on-prem) supports PAT authentication only. Azure Identity and Azure CLI are supported for Azure DevOps Services.
-
-## Environment Variables
-
-For a complete list of environment variables and their descriptions, see the [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md#configuration-reference).
-
-Key environment variables include:
-
-| Variable                       | Description                                                                        | Required                     | Default          |
-| ------------------------------ | ---------------------------------------------------------------------------------- | ---------------------------- | ---------------- |
-| `AZURE_DEVOPS_AUTH_METHOD`     | Authentication method (`pat`, `azure-identity`, or `azure-cli`) - case-insensitive | No                           | `azure-identity` |
-| `AZURE_DEVOPS_ORG_URL`         | Full URL to your Azure DevOps organization or Server collection (e.g., `https://server:8080/tfs/DefaultCollection`) | Yes                          | -                |
-| `AZURE_DEVOPS_PAT`             | Personal Access Token (for PAT auth)                                               | Only with PAT auth           | -                |
-| `AZURE_DEVOPS_DEFAULT_PROJECT` | Default project if none specified                                                  | No                           | -                |
-| `AZURE_DEVOPS_API_VERSION`     | API version to use                                                                 | No                           | Latest           |
-| `AZURE_TENANT_ID`              | Azure AD tenant ID (for service principals)                                        | Only with service principals | -                |
-| `AZURE_CLIENT_ID`              | Azure AD application ID (for service principals)                                   | Only with service principals | -                |
-| `AZURE_CLIENT_SECRET`          | Azure AD client secret (for service principals)                                    | Only with service principals | -                |
-| `LOG_LEVEL`                    | Logging level (debug, info, warn, error)                                           | No                           | info             |
-
-## Troubleshooting Authentication
-
-For detailed troubleshooting information for each authentication method, see the [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md#troubleshooting-authentication-issues).
-
-Common issues include:
-
-- Invalid or expired credentials
-- Insufficient permissions
-- Network connectivity problems
-- Configuration errors
-
-## Authentication Implementation Details
-
-For technical details about how authentication is implemented in the Azure DevOps MCP server, see the [Authentication Guide](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/authentication.md) and the source code in the `src/auth` directory.
-
-## Available Tools
-
-The Azure DevOps MCP server provides a variety of tools for interacting with Azure DevOps resources. For detailed documentation on each tool, please refer to the corresponding documentation.
-
-### User Tools
-
-- `get_me`: Get details of the authenticated user (id, displayName, email) (Azure DevOps Services only)
-
-### Organization Tools
-
-- `list_organizations`: List all accessible organizations (Azure DevOps Services only)
-
-### Project Tools
-
-- `list_projects`: List all projects in an organization
-- `get_project`: Get details of a specific project
-- `get_project_details`: Get comprehensive details of a project including process, work item types, and teams
-
-### Repository Tools
-
-- `list_repositories`: List all repositories in a project
-- `get_repository`: Get details of a specific repository
-- `get_repository_details`: Get detailed information about a repository including statistics and refs
-- `get_file_content`: Get content of a file or directory from a repository
-- `get_repository_tree`: List a repository's file tree from any path and depth
-- `create_branch`: Create a new branch from an existing one
-- `create_commit`: Commit multiple file changes to a branch using unified diffs or search/replace instructions
-
-### Work Item Tools
-
-- `get_work_item`: Retrieve a work item by ID
-- `create_work_item`: Create a new work item
-- `update_work_item`: Update an existing work item
-- `list_work_items`: List work items in a project
-- `manage_work_item_link`: Add, remove, or update links between work items
-
-### Search Tools
-
-- `search_code`: Search for code across repositories in a project
-- `search_wiki`: Search for content across wiki pages in a project
-- `search_work_items`: Search for work items across projects in Azure DevOps
-
-### Pipelines Tools
-
-- `list_pipelines`: List pipelines in a project
-- `get_pipeline`: Get details of a specific pipeline
-- `list_pipeline_runs`: List recent runs for a pipeline with optional filters
-- `get_pipeline_run`: Get detailed run information and artifact summaries
-- `download_pipeline_artifact`: Download a single artifact file as text
-- `pipeline_timeline`: Retrieve the stage and job timeline for a run
-- `get_pipeline_log`: Retrieve raw or JSON-formatted log content
-- `trigger_pipeline`: Trigger a pipeline run with customizable parameters
-
-### Wiki Tools
-
-- `get_wikis`: List all wikis in a project
-- `get_wiki_page`: Get content of a specific wiki page as plain text
-
-### Pull Request Tools
-
-- [`create_pull_request`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#create_pull_request) - Create a new pull request
-- [`get_pull_request`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#get_pull_request) - Get a pull request by ID
-- [`list_pull_requests`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#list_pull_requests) - List pull requests in a repository
-- [`add_pull_request_comment`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#add_pull_request_comment) - Add a comment to a pull request
-- [`get_pull_request_comments`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#get_pull_request_comments) - Get comments from a pull request
-- [`update_pull_request`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#update_pull_request) - Update an existing pull request (title, description, status, draft state, reviewers, work items)
-- [`get_pull_request_changes`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#get_pull_request_changes) - List changes in a pull request and policy evaluation status
-- [`get_pull_request_checks`](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/docs/tools/pull-requests.md#get_pull_request_checks) - Summarize status checks, policy evaluations, and their related pipelines
-
-For comprehensive documentation on all tools, see the [Tools Documentation](https://github.com/tiberriver256/mcp-server-azure-devops/tree/main/docs/tools).
-
-## Contributing
-
-Contributions are welcome! Please see [CONTRIBUTING.md](https://github.com/tiberriver256/mcp-server-azure-devops/blob/main/CONTRIBUTING.md) for contribution guidelines.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=tiberriver256/mcp-server-azure-devops&type=Date)](https://www.star-history.com/#tiberriver256/mcp-server-azure-devops&Date)
-
-## License
-
-MIT
+- **Quickstart and manual client setup:** [docs/quickstart.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/quickstart.md)
+- **Tools reference (all 105 tools):** [docs/tools/README.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/tools/README.md)
+- **Configuration, environment variables, and CLI flags:** [docs/configuration.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/configuration.md)
+- **Authentication (`pat`, `azure-identity`, `azure-cli`, `entra-obo`):** [docs/authentication.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/authentication.md)
+- **Self-hosted HTTP and Docker runbook:** [docs/deployment/http-and-docker.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/deployment/http-and-docker.md)
+- **Resources, prompts, and completions:** [docs/tools/resources.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/tools/resources.md)
+- **Contributing:** [CONTRIBUTING.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/CONTRIBUTING.md) and [docs/testing/README.md](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/docs/testing/README.md)

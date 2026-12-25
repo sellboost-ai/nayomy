@@ -4,7 +4,7 @@ description: "Chat with any other OpenAI SDK Compatible Chat Completions API, li
 description_tr: "Perplexity, Groq, xAI ve daha birçok OpenAI SDK uyumlu Chat Completions API'leri ile sohbet edin."
 category: "Other Tools and Integrations"
 repo: "pyroprompts/any-chat-completions-mcp"
-stars: 153
+stars: 166
 url: "https://github.com/pyroprompts/any-chat-completions-mcp"
 body_length: 4971
 license: "MIT"

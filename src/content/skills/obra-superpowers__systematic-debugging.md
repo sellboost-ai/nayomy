@@ -4,15 +4,15 @@ description_en: "Use when encountering any bug, test failure, or unexpected beha
 description_tr: "Herhangi bir hata, test başarısızlığı veya beklenmeyen davranışla karşılaştığınızda, çözüm önerisi sunmadan önce kullanın."
 category: "Development"
 repo: "obra/superpowers"
-stars: 235495
+stars: 343670
 url: "https://github.com/obra/superpowers/blob/HEAD/skills/systematic-debugging/SKILL.md"
 path: "skills/systematic-debugging/SKILL.md"
 is_collection: false
-body_length: 9719
+body_length: 9370
 has_scripts: false
 has_references: false
 has_examples: false
-related_files: ["CREATION-LOG.md", "condition-based-waiting-example.ts", "condition-based-waiting.md", "defense-in-depth.md", "find-polluter.sh", "root-cause-tracing.md", "test-academic.md", "test-pressure-1.md", "test-pressure-2.md", "test-pressure-3.md"]
+related_files: ["condition-based-waiting-example.ts", "condition-based-waiting.md", "defense-in-depth.md", "find-polluter.sh", "root-cause-tracing.md"]
 body_tr: |-
   # Sistematik Hata Ayıklama
   
@@ -311,8 +311,6 @@ body_tr: |-
 
 ## Overview
 
-Random fixes waste time and create new bugs. Quick patches mask underlying issues.
-
 **Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
 
 **Violating the letter of this process is violating the spirit of debugging.**
@@ -394,11 +392,11 @@ You MUST complete each phase before proceeding to the next.
    ```bash
    # Layer 1: Workflow
    echo "=== Secrets available in workflow: ==="
-   echo "IDENTITY: ${IDENTITY:+SET}${IDENTITY:-UNSET}"
+   echo "IDENTITY: $([ -n "${IDENTITY:-}" ] && echo SET || echo UNSET)"
 
    # Layer 2: Build script
    echo "=== Env vars in build script: ==="
-   env | grep IDENTITY || echo "IDENTITY not in environment"
+   printenv IDENTITY >/dev/null 2>&1 && echo "IDENTITY in environment" || echo "IDENTITY not in environment"
 
    # Layer 3: Signing script
    echo "=== Keychain state: ==="
@@ -492,6 +490,7 @@ You MUST complete each phase before proceeding to the next.
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
+   - Use the `superpowers:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**
    - STOP
@@ -533,7 +532,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Question the architecture (see Phase 4.5)
+**If 3+ fixes failed:** Question the architecture (see Phase 4, step 5)
 
 ## your human partner's Signals You're Doing It Wrong
 
@@ -586,15 +585,3 @@ These techniques are part of systematic debugging and available in this director
 - **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
 - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
-
-**Related skills:**
-- **superpowers:test-driven-development** - For creating failing test case (Phase 4, Step 1)
-- **superpowers:verification-before-completion** - Verify fix worked before claiming success
-
-## Real-World Impact
-
-From debugging sessions:
-- Systematic approach: 15-30 minutes to fix
-- Random fixes approach: 2-3 hours of thrashing
-- First-time fix rate: 95% vs 40%
-- New bugs introduced: Near zero vs common

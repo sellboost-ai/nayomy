@@ -1,12 +1,12 @@
 ---
 name: "coverage"
-description_en: ">- Analyze test coverage gaps. Use when user says \"test coverage\", \"what's not tested\", \"coverage gaps\", \"missing tests\", \"coverage report\", or \"what needs testing\"."
+description_en: "Find what is not tested: map untested pages and flows and coverage gaps. Use whenever the user asks what needs tests, about missing tests or test coverage."
 description_tr: "Test kapsamı boşluklarını analiz edin. \"test coverage\", \"hangisi test edilmemiş\", \"coverage boşlukları\", \"eksik testler\", \"coverage raporu\" veya \"neyin test edilmesi gerekiyor\" gibi ifadeler kullanıldığında kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/coverage/SKILL.md"
-path: ".gemini/skills/coverage/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/coverage/SKILL.md"
+path: "engineering-team/playwright-pro/skills/coverage/SKILL.md"
 is_collection: false
 body_length: 2463
 has_scripts: false

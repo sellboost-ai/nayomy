@@ -1,13 +1,13 @@
 ---
-name: "boltmcp/boltmcp"
+name: "boltmcp"
 description: "Enterprise-grade MCP orchestration platform to create, deploy, and manage custom MCP servers on-premises"
 description_tr: "Şirket içi ortamında özel MCP sunucuları oluşturmak, dağıtmak ve yönetmek için kurumsal düzeyde MCP orkestrasyonu platformu."
 category: "Aggregators"
 repo: "boltmcp/boltmcp"
-stars: 356
+stars: 374
 url: "https://github.com/boltmcp/boltmcp"
 body_length: 994
-language: "Shell"
+language: "HCL"
 homepage: "https://install.boltmcp.io"
 body_tr: |-
   # BoltMCP

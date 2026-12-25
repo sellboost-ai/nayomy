@@ -1,10 +1,10 @@
 ---
-name: "idosal/git-mcp"
+name: "git-mcp"
 description: "gitmcp.io is a generic remote MCP server to connect to ANY GitHub repository or project for documentation"
 description_tr: "gitmcp.io, herhangi bir GitHub repository veya projeye bağlanıp belgelendirme yapabilen genel amaçlı bir remote MCP server'ıdır."
 category: "Developer Tools"
 repo: "idosal/git-mcp"
-stars: 8197
+stars: 8585
 url: "https://github.com/idosal/git-mcp"
 body_length: 15830
 license: "Apache-2.0"

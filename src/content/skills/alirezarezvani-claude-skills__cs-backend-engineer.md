@@ -4,11 +4,11 @@ description_en: "Backend-engineering orchestrator. Walks the 7 Matt Pocock forci
 description_tr: "Backend mimarı asistanı. Matt Pocock'un 7 kritik sorusunu (okuma/yazma oranı + QPS, çok kiracılılık, senkron/asenkron, veri hassasiyeti, pattern, RPO/RTO, SLO) sorar, uygun dili ve pattern profilini seçer, sonra uzmanlaşmış ajanlar (api-design-reviewer, database-designer, migration-architect, observability-designer, slo-architect) tarafından paralel çalışılmasını koordine eder."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
+stars: 31629
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-backend-engineer/SKILL.md"
 path: ".gemini/skills/cs-backend-engineer/SKILL.md"
 is_collection: false
-body_length: 8076
+body_length: 8044
 has_scripts: false
 has_references: false
 has_examples: false
@@ -266,12 +266,12 @@ python ../../engineering/karpathy-coder/skills/karpathy-coder/scripts/diff_surge
 - [cs-frontend-engineer](https://github.com/alirezarezvani/claude-skills/blob/HEAD/cs-frontend-engineer.md) — fork into for API consumers
 - [cs-karpathy-reviewer](https://github.com/alirezarezvani/claude-skills/blob/HEAD/cs-karpathy-reviewer.md) — invoke before every commit
 - [cs-cto-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level/cs-cto-advisor.md) — escalate strategic build-vs-buy
-- [cs-vpe-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/c-level-agents/agents/cs-vpe-advisor.md) — escalate throughput / org / DORA
-- [cs-ciso-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/c-level-agents/agents/cs-ciso-advisor.md) — escalate regulated-data exposure
+- [cs-vpe-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/agents/cs-vpe-advisor.md) — escalate throughput / org / DORA
+- [cs-ciso-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/agents/cs-ciso-advisor.md) — escalate regulated-data exposure
 
 ## Invocation Contract
 
-1. `/cs:backend-review <prompt>`
+1. `/cs-backend-review <prompt>`
 2. `Agent({subagent_type:"cs-backend-engineer", prompt:"..."})`
 3. Direct skill use: `engineering-team/senior-backend` (skips conversational grill).
 

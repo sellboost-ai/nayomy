@@ -1,16 +1,16 @@
 ---
 name: "cfo-advisor"
-description_en: "Financial leadership for startups and scaling companies. Financial modeling, unit economics, fundraising strategy, cash management, and board financial packages. Use when building financial models, analyzing unit economics, planning fundraising, managing cash runway, preparing board materials, or when user mentions CFO, burn rate, runway, fundraising, unit economics, LTV, CAC, term sheets, or fina"
+description_en: "Startup finance: runway and burn, unit economics (LTV, CAC, payback), fundraising and dilution. Load whenever the user asks how long the cash lasts, if burn is too high, or shares cash, ARR or CAC numbers."
 description_tr: "Startuplar ve hızlı büyüyen şirketler için finansal liderlik. Financial modeling, unit economics, fundraising strategy, cash management ve board financial packages sunuyor. Financial model oluştururken, unit economics analiz ederken, fundraising planlama, cash runway yönetimi, board materyalleri hazırlama ya da CFO, burn rate, runway, fundraising, unit economics, LTV, CAC, term sheet gibi finansal konularla karşılaştığında kullan."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cfo-advisor/SKILL.md"
-path: ".gemini/skills/cfo-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cfo-advisor/SKILL.md"
+path: "c-level-advisor/skills/cfo-advisor/SKILL.md"
 is_collection: false
 body_length: 6504
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

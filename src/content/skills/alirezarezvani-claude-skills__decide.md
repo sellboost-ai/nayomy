@@ -1,14 +1,14 @@
 ---
 name: "decide"
-description_en: "/cs:decide <memo> — Log a decision to two-layer memory via decision-logger. Approved memo becomes durable; raw transcripts kept for reference. Use when the founder has approved a boardroom memo and the decision must become durable company memory — e.g. right after /cs:boardroom concludes."
+description_en: "Use for /c-level-agents:decide, or right after the founder approves a boardroom memo, to log it as a durable decision."
 description_tr: "/cs:decide <memo> — Bir kararı decision-logger aracılığıyla iki katmanlı belleğe kaydeder. Onaylanan memo kalıcı hale gelir; ham transkriptler referans için tutulur. Kurucu bir boardroom memosu onayladığında ve karar şirketin kalıcı belleğine geçmesi gerektiğinde kullanılır — örneğin /cs:boardroom sonlandıktan hemen sonra."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/decide/SKILL.md"
-path: ".gemini/skills/decide/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/decide/SKILL.md"
+path: "c-level-agents/skills/decide/SKILL.md"
 is_collection: false
-body_length: 3136
+body_length: 3357
 has_scripts: false
 has_references: false
 has_examples: false
@@ -115,16 +115,16 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:decide — Log the Decision
+# /c-level-agents:decide — Log the Decision
 
-**Command:** `/cs:decide <memo-path>`
+**Command:** `/c-level-agents:decide <memo-path>`
 
 Logs the founder's decision via the `decision-logger` skill. This is the gate where in-session deliberation becomes durable company memory.
 
 ## Pipeline Position
 
 ```
-/cs:office-hours  →  /cs:brief  →  /cs:boardroom  →  /cs:decide  →  /cs:execute  →  /cs:post-mortem
+/c-level-agents:office-hours  →  /c-level-agents:brief  →  /c-level-agents:boardroom  →  /c-level-agents:decide  →  /c-level-agents:execute  →  /c-level-agents:post-mortem
                                                        ↑ you are here
 ```
 
@@ -133,13 +133,13 @@ Logs the founder's decision via the `decision-logger` skill. This is the gate wh
 The `decision-logger` skill maintains two layers:
 
 1. **Raw transcripts** — every boardroom session, every advisor's Phase 2 position, every dissent. Stored under `~/.claude/decisions/raw/`. Reference only, never feeds back automatically.
-2. **Approved decisions** — only the founder-signed memos. Stored under `~/.claude/decisions/approved/`. Feeds into future `/cs:office-hours` and `/cs:founder-mode` calls.
+2. **Approved decisions** — only the founder-signed memos. Stored under `~/.claude/decisions/approved/`. Feeds into future `/c-level-agents:office-hours` and `/c-level-agents:founder-mode` calls.
 
 This split prevents the system from "remembering" unresolved debates as if they were decisions.
 
 ## Input
 
-A board memo file (output of `/cs:boardroom`).
+A board memo file (output of `/c-level-agents:boardroom`).
 
 ## Workflow
 
@@ -182,7 +182,7 @@ A board memo file (output of `/cs:boardroom`).
 - (preserved verbatim; dissent never erased)
 
 ## Next Action
-- `/cs:execute` → 90-day plan due <date>
+- `/c-level-agents:execute` → 90-day plan due <date>
 
 ## Status History
 - YYYY-MM-DD: APPROVED
@@ -194,20 +194,20 @@ The biggest risk in approved decisions is forgetting why someone disagreed. When
 
 ## Routing
 
-- `/cs:execute <decision>` — build the 90-day plan
-- `/cs:freeze <decision> <days>` — lock if irreversible
-- (Auto-scheduled) `/cs:post-mortem <decision>` — at 90-day checkpoint
+- `/c-level-agents:execute <decision>` — build the 90-day plan
+- `/c-level-agents:freeze <decision> <days>` — lock if irreversible
+- (Auto-scheduled) `/c-level-agents:post-mortem <decision>` — at 90-day checkpoint
 
 ## Stale-Decision Audit
 
 `cs-chief-of-staff` runs a weekly stale audit:
-- Decisions > 90 days without revisit → flag for `/cs:post-mortem`
+- Decisions > 90 days without revisit → flag for `/c-level-agents:post-mortem`
 - Decisions with kill criteria triggered → flag immediately
 - Decisions whose company-context.md basis has changed → flag for re-examination
 
 ## Related
 
-- Skill: [`decision-logger`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/decision-logger/SKILL.md)
+- Skill: [`decision-logger`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/decision-logger/SKILL.md)
 - Agent: [`cs-chief-of-staff`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-chief-of-staff.md)
 - Bridge: [`../../references/llm-wiki-bridge.md`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/references/llm-wiki-bridge.md)
 

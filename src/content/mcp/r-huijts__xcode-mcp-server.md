@@ -1,10 +1,10 @@
 ---
-name: "r-huijts/xcode-mcp-server"
+name: "xcode-mcp-server"
 description: "Xcode integration for project management, file operations, and build automation"
 description_tr: "Xcode entegrasyonu ile proje yönetimi, dosya işlemleri ve build otomasyonunu sağlar."
 category: "Developer Tools"
 repo: "r-huijts/xcode-mcp-server"
-stars: 380
+stars: 386
 url: "https://github.com/r-huijts/xcode-mcp-server"
 body_length: 15515
 license: "MIT"

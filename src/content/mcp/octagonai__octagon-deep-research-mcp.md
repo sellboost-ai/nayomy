@@ -1,10 +1,10 @@
 ---
-name: "OctagonAI/octagon-deep-research-mcp"
+name: "octagon-deep-research-mcp"
 description: "Lightning-Fast, High-Accuracy Deep Research Agent"
 description_tr: "Işık hızında çalışan, yüksek doğruluklu derin araştırma ajanı."
 category: "Search & Data Extraction"
 repo: "OctagonAI/octagon-deep-research-mcp"
-stars: 92
+stars: 96
 url: "https://github.com/OctagonAI/octagon-deep-research-mcp"
 body_length: 11535
 license: "MIT"

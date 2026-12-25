@@ -1,12 +1,12 @@
 ---
-name: "baserow/baserow"
+name: "baserow"
 description: "Baserow database integration with table search, list, and row create, read, update, and delete capabilities."
 description_tr: "Baserow veritabanı entegrasyonu ile tablo arama, listeleme ve satır oluşturma, okuma, güncelleme ve silme işlemlerini gerçekleştirebilirsiniz."
 category: "Databases"
 repo: "baserow/baserow"
-stars: 5128
+stars: 6601
 url: "https://github.com/baserow/baserow"
-body_length: 5445
+body_length: 5407
 license: "NOASSERTION"
 language: "Python"
 homepage: "https://baserow.io"
@@ -134,26 +134,33 @@ body_tr: |-
   GitHub Sponsor olun [burada](https://github.com/sponsors/bram2w).
 ---
 
-## Baserow: build databases, automations, apps & agents with AI — no code
+## Baserow: the open-source no-code platform for your data, AI agents, and apps
 
-Baserow is the secure, open-source platform for building databases, applications,
-automations, and AI agents — all without code. Trusted by over 150,000 users, Baserow
-delivers enterprise-grade security with GDPR, HIPAA, and SOC 2 Type II compliance, plus
-cloud and self-hosted deployments for full data control. With a built-in AI Assistant
-that lets you create databases and workflows using natural language, Baserow empowers
-teams to structure data, automate processes, build internal tools, and create custom
-dashboards. Fully extensible and API-first, Baserow integrates seamlessly with your
-existing tools and performs at any scale.
+Baserow is an open-source no-code platform where your team and AI agents work on the
+same data. Organize your data in a shared database, then build AI agents,
+automations, applications, and dashboards on top of it, all without writing code. Use
+Baserow Cloud or self-host it on your own infrastructure to keep full control of your
+data. Baserow is trusted by over 200,000 users and is GDPR, HIPAA, and SOC 2 Type II
+compliant.
 
-* A spreadsheet database hybrid combining ease of use and powerful data organization.
-* Create applications and portals, and publish them on your own domain.
-* Automate repetitive workflows with automations.
-* Visualize your data with dashboards.
-* Kuma, powerful AI-assistant to builds complete solutions.
-* GDPR, HIPAA, and SOC 2 Type II compliant.
+Baserow has five builders that work together:
+
+* **Databases**: a spreadsheet-like database that combines ease of use with powerful
+  data organization.
+* **AI agents**: give agents tasks to carry out on your data, alongside your team.
+* **Automations**: replace repetitive manual work with automated workflows.
+* **Applications**: build apps and portals, and publish them on your own domain.
+* **Dashboards**: visualize your data with charts and summaries.
+
+Why teams choose Baserow:
+
 * Easily self-hosted with no storage restrictions or sign-up on https://baserow.io to
   get started immediately.
-* Best Alternative to Airtable.
+* Kuma, the built-in AI assistant, builds complete solutions from a single prompt.
+* Powerful MCP server that connects easily via OAuth. Everything Kuma can do, and most
+  other actions, are available as MCP tools, with plugins for Claude, ChatGPT, and more.
+* GDPR, HIPAA, and SOC 2 Type II compliant.
+* An open-source alternative to Airtable.
 * Open-core with all non-premium and non-enterprise features under
   the [MIT License](https://choosealicense.com/licenses/mit/) allowing commercial and
   private use.
@@ -164,34 +171,25 @@ existing tools and performs at any scale.
 [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/baserow/baserow/tree/master)
 
 ```bash
-docker run -v baserow_data:/baserow/data -p 80:80 -p 443:443 baserow/baserow:2.2.2
+docker run -v baserow_data:/baserow/data -p 80:80 -p 443:443 baserow/baserow:3.0.2
 ```
 
-![Baserow database screenshot](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot.png "Baserow database screenshot")
+![Baserow database builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot.png "Baserow database builder screenshot")
 
-![Baserow form screenshot](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_kuma_form.png "Baserow form view and Kuma screenshot")
+![Baserow Kuma AI assistant](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_kuma.png "Baserow Kuma AI assistant screenshot")
 
-![Baserow kanban screenshot](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_kanban.png "Baserow kanban view screenshot")
+![Baserow agent builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_agent_builder.png "Baserow agent builder screenshot")
+
+![Baserow automation builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_automation_builder.png "Baserow automation builder screenshot")
 
 ![Baserow application builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_application_builder.png "Baserow application builder screenshot")
 
-![Baserow application builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_automations.png "Baserow automations screenshot")
-
-![Baserow application builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_dashboard.png "Baserow dashboard screenshot")
-
-## 🚨 Repository Migration Notice
-
-Baserow has moved from GitLab to GitHub. All issues have been successfully migrated,
-but merged and closed merge requests (PRs) were not imported. You can still browse the
-old repository and its history at: https://gitlab.com/baserow/baserow.
-
-Please use this GitHub repository  for all new issues, discussions, and contributions
-going forward at: https://github.com/baserow/baserow.
+![Baserow dashboard builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot_dashboard_builder.png "Baserow dashboard builder screenshot")
 
 ## Get Involved
 
 Join our forum at https://community.baserow.io/. See
-[CONTRIBUTING.md](https://github.com/baserow/baserow/blob/HEAD/CONTRIBUTING.md) on how to become a contributor.
+[CONTRIBUTING.md](https://github.com/baserow/baserow/blob/HEAD/CONTRIBUTING.md) for how to get involved.
 
 ## Installation
 
@@ -234,9 +232,10 @@ found at [https://baserow.io/docs/development/development-environment](https://g
 
 ## Why Baserow?
 
-Unlike proprietary tools like Airtable, Baserow gives you **full data ownership**,
-**infinite scalability**, and **no vendor lock-in** — all while keeping the simplicity
-of a spreadsheet interface.
+Baserow is open source and can be self-hosted. That gives you **full data ownership**,
+**no vendor lock-in**, and **room to scale**, which closed tools like Airtable can't
+offer. Start with your data in a simple spreadsheet-like interface, and build your
+AI agents, automations, apps, and dashboards from there.
 
 ## Meta
 
@@ -244,7 +243,7 @@ Created by Baserow B.V. - bram@baserow.io.
 
 Distributes under the MIT license. See `LICENSE` for more information.
 
-Version: 2.2.2
+Version: 3.0.2
 
 The official repository can be found at https://github.com/baserow/baserow.
 

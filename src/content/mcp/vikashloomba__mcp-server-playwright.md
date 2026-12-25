@@ -4,7 +4,7 @@ description: "A Model Context Protocol server that provides browser automation c
 description_tr: "Playwright kullanarak tarayıcı otomasyon yetenekleri sağlayan bir Model Context Protocol sunucusu"
 category: "Browser Automation"
 repo: "VikashLoomba/MCP-Server-Playwright"
-stars: 295
+stars: 298
 url: "https://github.com/VikashLoomba/MCP-Server-Playwright"
 body_length: 6301
 license: "MIT"

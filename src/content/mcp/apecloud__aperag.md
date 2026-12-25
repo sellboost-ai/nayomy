@@ -1,14 +1,15 @@
 ---
-name: "apecloud/ApeRAG"
+name: "ApeRAG"
 description: "Production-ready RAG platform combining Graph RAG, vector search, and full-text search. Best choice for building your own Knowledge Graph and for Context Engineering"
 description_tr: "Grafik RAG, vektör arama ve tam metin aramasını birleştiren, üretime hazır RAG platformu. Kendi Knowledge Graph'ınızı oluşturmak ve Context Engineering için en iyi seçim."
 category: "Knowledge & Memory"
 repo: "apecloud/ApeRAG"
-stars: 1193
+stars: 1332
 url: "https://github.com/apecloud/ApeRAG"
 body_length: 10516
 license: "Apache-2.0"
 language: "Python"
+homepage: "https://apemind.ai"
 body_tr: |-
   # ApeRAG
   [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/apecloud/ApeRAG)](https://archestra.ai/mcp-catalog/apecloud__aperag)

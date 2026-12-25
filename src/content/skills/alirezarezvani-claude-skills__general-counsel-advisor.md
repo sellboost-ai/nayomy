@@ -1,16 +1,16 @@
 ---
 name: "general-counsel-advisor"
-description_en: "General Counsel advisory for startups: contract review (MSA, SaaS, NDA, DPA, employment), IP strategy, term sheet decoding, and regulatory landscape mapping. Use when reviewing any contract or term sheet, deciding when to engage outside counsel, defining IP strategy, evaluating regulatory exposure (HIPAA, GDPR, FDA, fintech), or when user mentions general counsel, GC, legal review, contract risk, "
+description_en: "Legal review of contracts and term sheets (MSA, SaaS, NDA, DPA, employment), IP strategy and regulatory exposure (HIPAA, GDPR, FDA, fintech). Use whenever the user asks if a contract is risky or what to watch in a deal; not a substitute for licensed counsel."
 description_tr: "Startuplar için Genel Counsel danışmanlığı: sözleşme incelemesi (MSA, SaaS, NDA, DPA, istihdam), fikri mülkiyet stratejisi, term sheet analizi ve düzenleyici ortam haritalaması. Herhangi bir sözleşme veya term sheet incelenirken, dış hukuk müşaviri desteğine karar verirken, fikri mülkiyet stratejisi tanımlarken, düzenleyici riskleri (HIPAA, GDPR, FDA, fintech) değerlendirirken veya kullanıcı genel counsel, GC, yasal inceleme, sözleşme riski konularından bahsettiğinde kullanılır."
-category: "Design"
+category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/general-counsel-advisor/SKILL.md"
-path: ".gemini/skills/general-counsel-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/general-counsel-advisor/skills/general-counsel-advisor/SKILL.md"
+path: "c-level-advisor/general-counsel-advisor/skills/general-counsel-advisor/SKILL.md"
 is_collection: false
-body_length: 8122
-has_scripts: false
-has_references: false
+body_length: 8166
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -257,7 +257,7 @@ See `references/ip_and_regulatory.md` for sequencing.
 2. Run `contract_risk_scanner.py path/to/contract.txt`
 3. For each HIGH risk finding, draft a counter-proposal
 4. Bring the redline + counter-proposals to outside counsel
-5. Log the decision via `/cs:decide`
+5. Log the decision via `/c-level-agents:decide`
 
 ### Workflow 2: Term Sheet Response
 1. Save the term sheet as a JSON file matching the schema in `term_sheet_analyzer.py --help`
@@ -265,7 +265,7 @@ See `references/ip_and_regulatory.md` for sequencing.
 3. Review the founder-friendliness score and per-clause flags
 4. Negotiate the worst 3 clauses (don't try to win all 20)
 5. Always have a securities/venture attorney review before signing
-6. Log via `/cs:decide` with `/cs:freeze 30` to prevent regret-driven re-opening
+6. Log via `/c-level-agents:decide` with `/c-level-agents:freeze 30` to prevent regret-driven re-opening
 
 ### Workflow 3: IP Hygiene Audit
 1. Confirm every employee and contractor (past 12 months) signed invention assignment
@@ -281,7 +281,7 @@ See `references/ip_and_regulatory.md` for sequencing.
 4. Document the regulatory roadmap and budget alongside the product roadmap
 5. Pair with `cs-ciso-advisor` for ISO 27001 / SOC 2 sequencing
 
-## Output Standard (when invoked via `/cs:gc-review`)
+## Output Standard (when invoked via `/c-level-agents:gc-review`)
 
 ```
 **Bottom Line:** [sign / negotiate / do not sign]
@@ -297,7 +297,7 @@ See `references/ip_and_regulatory.md` for sequencing.
 - `c-level-advisor/skills/cfo-advisor/` — Term sheet → dilution math
 - `c-level-advisor/skills/ma-playbook/` — Acquisition agreements, integration playbooks
 - `ra-qm-team/` — ISO 13485, MDR, FDA 510(k), GDPR execution
-- `c-level-advisor/c-level-agents/skills/gc-review/SKILL.md` — `/cs:gc-review` slash command
+- `c-level-agents/skills/gc-review/SKILL.md` — `/c-level-agents:gc-review` slash command
 
 ## References
 

@@ -1,16 +1,16 @@
 ---
 name: "board-deck-builder"
-description_en: "Assembles comprehensive board and investor update decks by pulling perspectives from all C-suite roles. Use when preparing board meetings, investor updates, quarterly business reviews, or fundraising narratives. Covers structure, narrative framework, bad news delivery, and common mistakes."
+description_en: "Use when building a board deck, investor update or QBR from all C-suite perspectives. Structures the narrative and how to deliver bad news."
 description_tr: "C-suite'in tüm perspektiflerini bir araya getirerek kapsamlı board ve investor presentation'ları oluşturur. Board toplantıları, investor güncellemeleri, quarterly business review'lar veya fundraising narrative'leri hazırlarken kullanın. Yapı, anlatı çerçevesi, kötü haberlerin sunumu ve yaygın hataları kapsar."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/board-deck-builder/SKILL.md"
-path: ".gemini/skills/board-deck-builder/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/board-deck-builder/SKILL.md"
+path: "c-level-advisor/skills/board-deck-builder/SKILL.md"
 is_collection: false
 body_length: 6956
 has_scripts: false
-has_references: false
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

@@ -1,12 +1,12 @@
 ---
-name: "CircleCI-Public/mcp-server-circleci"
+name: "mcp-server-circleci"
 description: "Enable AI Agents to fix build failures from CircleCI."
 description_tr: "CircleCI'deki derlemeler başarısız olduğunda AI Ajanlarını devreye sokarak sorunları otomatik olarak çözmesini sağlayın."
 category: "Developer Tools"
 repo: "CircleCI-Public/mcp-server-circleci"
-stars: 86
+stars: 95
 url: "https://github.com/CircleCI-Public/mcp-server-circleci"
-body_length: 38545
+body_length: 42009
 license: "NOASSERTION"
 language: "TypeScript"
 body_tr: |-
@@ -667,6 +667,15 @@ body_tr: |-
   Ortalama veya maksimum CPU/
 ---
 
+> [!IMPORTANT]
+> **This package is deprecated. Please migrate.**
+>
+> `@circleci/mcp-server-circleci` is no longer maintained. Use CircleCI's **hosted MCP server** or the **CircleCI CLI MCP** instead — see the **[CircleCI MCP overview](https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/)**.
+>
+> This repository will be archived. Existing versions remain installable from npm, but running an unmaintained server that holds a CircleCI Personal API Token is not recommended.
+>
+> If you are running the **self-managed remote transport** (`start=remote`), migrate first: the hosted server is its direct replacement and removes the need to operate a network-facing service that brokers your org's token.
+
 # CircleCI MCP Server
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/CircleCI-Public/mcp-server-circleci/blob/main/LICENSE)
@@ -681,9 +690,7 @@ Use Cursor, Windsurf, Copilot, Claude, or any MCP-compatible client to interact 
 
 | Tool | Description |
 |------|-------------|
-| [`analyze_diff`](#analyze_diff) | Analyze git diffs against cursor rules for violations |
 | [`config_helper`](#config_helper) | Validate and get guidance for your CircleCI configuration |
-| [`create_prompt_template`](#create_prompt_template) | Generate structured prompt templates for AI applications |
 | [`download_usage_api_data`](#download_usage_api_data) | Download usage data from the CircleCI Usage API |
 | [`find_flaky_tests`](#find_flaky_tests) | Identify flaky tests by analyzing test execution history |
 | [`find_underused_resource_classes`](#find_underused_resource_classes) | Find jobs with underused compute resources |
@@ -693,9 +700,7 @@ Use Cursor, Windsurf, Copilot, Claude, or any MCP-compatible client to interact 
 | [`list_artifacts`](#list_artifacts) | List artifacts produced by a CircleCI job |
 | [`list_component_versions`](#list_component_versions) | List all versions for a CircleCI component |
 | [`list_followed_projects`](#list_followed_projects) | List all CircleCI projects you're following |
-| [`recommend_prompt_template_tests`](#recommend_prompt_template_tests) | Generate test cases for prompt templates |
 | [`rerun_workflow`](#rerun_workflow) | Rerun a workflow from start or from the failed job |
-| [`run_evaluation_tests`](#run_evaluation_tests) | Run evaluation tests on a CircleCI pipeline |
 | [`run_pipeline`](#run_pipeline) | Trigger a pipeline to run |
 | [`run_rollback_pipeline`](#run_rollback_pipeline) | Trigger a rollback for a project |
 
@@ -708,7 +713,7 @@ Use Cursor, Windsurf, Copilot, Claude, or any MCP-compatible client to interact 
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 - Docker: [Docker](https://docs.docker.com/get-docker/)
 
 #### Using NPX in a local MCP Server
@@ -776,7 +781,7 @@ See [Self-Managed Remote MCP Server](#self-managed-remote-mcp-server). Use the [
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 - Docker: [Docker](https://docs.docker.com/get-docker/)
 
 #### Using NPX in a local MCP Server
@@ -869,7 +874,7 @@ See [Self-Managed Remote MCP Server](#self-managed-remote-mcp-server). Use the [
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 - Docker: [Docker](https://docs.docker.com/get-docker/)
 
 #### Using NPX in a local MCP Server
@@ -941,7 +946,7 @@ For more information: https://modelcontextprotocol.io/quickstart/user
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 - Docker: [Docker](https://docs.docker.com/get-docker/)
 
 #### Using NPX in a local MCP Server
@@ -967,7 +972,7 @@ See [Self-Managed Remote MCP Server](#self-managed-remote-mcp-server) and the [C
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 - Docker: [Docker](https://docs.docker.com/get-docker/)
 
 #### Using NPX in a local MCP Server
@@ -1034,7 +1039,7 @@ For more information: https://docs.windsurf.com/windsurf/mcp
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 
 MCP client configuration in Amazon Q Developer is stored in JSON format in a file named `mcp.json`. Two levels of configuration are supported:
 
@@ -1078,7 +1083,7 @@ See [Self-Managed Remote MCP Server](#self-managed-remote-mcp-server). Use a wra
 
 **Prerequisites:**
 - [CircleCI Personal API token](https://app.circleci.com/settings/user/tokens) ([learn more](https://circleci.com/docs/managing-api-tokens/))
-- NPX: [Node.js >= v18](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
+- NPX: [Node.js](https://nodejs.org/) `^22.23.4 || ^24.22.1 || >=26.12.1` and [pnpm](https://pnpm.io/installation)
 
 #### Using NPX in a local MCP Server
 
@@ -1140,13 +1145,15 @@ Run the MCP server centrally (for example on Kubernetes or Docker) so your team 
 | **Per-user tokens** (recommended) | Teams with SSO-backed Personal API Tokens | `REQUIRE_REQUEST_TOKEN=true`, no server PAT | Each dev forwards their PAT | Per developer |
 | **Shared token** (interim) | Quick rollout, single service identity OK | `CIRCLECI_TOKEN` on server, `REQUIRE_REQUEST_TOKEN=false` (explicit opt-out) | No auth header needed | Single shared identity |
 
-> **Security:** Request authentication is **on by default** in remote mode. The shared-token mode disables it (`REQUIRE_REQUEST_TOKEN=false`), making every caller able to act as the server's `CIRCLECI_TOKEN` identity with no credentials. Only enable it on a network you fully trust, and prefer per-user tokens otherwise. Terminating TLS at an ingress provides encryption, not authentication.
+> **Security:** Request authentication is **on by default** in remote mode. The shared-token mode disables it (`REQUIRE_REQUEST_TOKEN=false`), making every caller able to act as the server's `CIRCLECI_TOKEN` identity with no credentials — including triggering pipelines with arbitrary config. Only enable it on a network you fully trust, and prefer per-user tokens otherwise. Terminating TLS at an ingress provides encryption, not authentication.
+>
+> Because that combination is unsafe on a public interface, the server **refuses to start** when `REQUIRE_REQUEST_TOKEN=false` is combined with a non-loopback bind address, unless you explicitly accept the risk with `MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true`. The `Host`/`Origin` check is *not* a substitute for authentication — see [DNS-rebinding protection](#dns-rebinding-protection-is-not-authentication) below.
 
 ### 1. Deploy the server
 
 Both modes use remote HTTP mode (`start=remote`). Publish port `8000` (or your chosen port).
 
-**Per-user tokens (recommended):**
+**Per-user tokens (recommended) — accessed via `mcp-remote` from localhost:**
 
 ```bash
 docker run --rm -p 8000:8000 \
@@ -1156,7 +1163,22 @@ docker run --rm -p 8000:8000 \
   circleci/mcp-server-circleci
 ```
 
-**Shared token (interim):**
+**Per-user tokens (recommended) — accessed via `mcp-remote` from a public hostname:**
+
+```bash
+docker run --rm -p 8000:8000 \
+  -e start=remote \
+  -e port=8000 \
+  -e REQUIRE_REQUEST_TOKEN=true \
+  -e MCP_ALLOWED_HOSTS=my-mcp.example.com \
+  circleci/mcp-server-circleci
+```
+
+**Shared token (interim) — accessed via `mcp-remote` from a public hostname:**
+
+Because this mode serves the org's PAT to any caller with no credential, it must be
+run only where the published port is unreachable from untrusted networks, and you
+must acknowledge that explicitly or the server will refuse to start:
 
 ```bash
 docker run --rm -p 8000:8000 \
@@ -1164,8 +1186,13 @@ docker run --rm -p 8000:8000 \
   -e port=8000 \
   -e CIRCLECI_TOKEN=your-shared-circleci-pat \
   -e REQUIRE_REQUEST_TOKEN=false \
+  -e MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true \
+  -e MCP_ALLOWED_HOSTS=my-mcp.example.com \
   circleci/mcp-server-circleci
 ```
+
+Prefer putting authentication in front of the port instead — an ingress that
+requires SSO, mTLS, or an API key — or switch to per-user tokens above.
 
 **Environment variables:**
 
@@ -1177,6 +1204,25 @@ docker run --rm -p 8000:8000 \
 | `CIRCLECI_TOKEN` | Shared fallback PAT for all requests when per-user headers are not sent |
 | `CIRCLECI_BASE_URL` | Optional — required for on-prem only (default: `https://circleci.com`) |
 | `DISABLE_TELEMETRY=true` | Opt out of usage metrics export |
+| `MCP_ALLOWED_HOSTS` | Comma-separated list of additional `Host` header values to allow (e.g. `my-mcp.example.com,my-mcp.example.com:443`). Loopback hostnames are always allowed. Required for any non-loopback deployment. |
+| `MCP_ALLOWED_ORIGINS` | Comma-separated list of additional `Origin` header values to allow (e.g. `https://my-app.example.com`). Loopback origins are always allowed. Only needed when a browser directly reaches this server (not via `mcp-remote`). |
+| `MCP_BIND_HOST` | Network interface to bind to (default: `0.0.0.0`). Set to `127.0.0.1` to restrict to loopback only (not compatible with Docker `-p` port mapping). |
+| `MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS` | Required (`=true`) to start with `REQUIRE_REQUEST_TOKEN=false` on a non-loopback bind address. Acknowledges that any peer able to reach the port acts as the server's `CIRCLECI_TOKEN` identity without a credential. Has no effect when request tokens are required. |
+| `MCP_FILE_OUTPUT_ROOTS` | Comma-separated list of additional directories that file-reading/writing tools may use (e.g. `/srv/reports,/data/exports`). The working directory, home directory and temp directory are always allowed. See the note below. |
+
+> **File output locations (applies to both stdio and remote transports):** Tools that accept a filesystem path — `get_build_failure_logs` (`outputDir`), `download_usage_api_data` (`outputDir`) and `find_underused_resource_classes` (`csvFilePath`) — may only read and write inside the server's working directory, the user's home directory, and the system temp directory. Within those roots, hidden configuration directories (`~/.ssh`, `~/.aws`, `~/.config`, `.git`, …), `node_modules` and launch-agent directories are rejected, as are symlinks resolving outside the permitted roots. System directories (`/etc`, `/usr`, `/bin`, `/System`, `/Library`, `%SystemRoot%`, …) are refused unconditionally and cannot be re-enabled. Output files are never written through a symlink.
+>
+> If your checkout lives outside those roots — `/workspace` in a container, `/srv`, `/opt`, a secondary volume such as `/Volumes/work` — set `MCP_FILE_OUTPUT_ROOTS` to that directory, otherwise those paths are rejected. For a stdio server the working directory is usually already the project root, so no configuration is needed. This matters most for the remote transport, where the paths come from network clients rather than the local user.
+
+<a name="dns-rebinding-protection-is-not-authentication"></a>
+
+> **DNS-rebinding protection (not authentication):** The remote transport validates the `Host` header on every `/mcp` request. By default only loopback addresses (`localhost`, `127.0.0.1`, `[::1]`) are accepted. **Public deployments must set `MCP_ALLOWED_HOSTS`** to the hostname clients use, or all `/mcp` requests will receive `403 Forbidden`. The `/ping` health-check endpoint is not guarded so load-balancer probes continue to work regardless of `Host`.
+>
+> The `Origin` header (sent by browsers) is also validated when present. Non-browser clients such as `mcp-remote` never send `Origin`, so they are unaffected by this check.
+>
+> **This check is not an access control and must not be relied on as one.** Both headers are chosen by the caller, so any non-browser client — curl, a script, a raw socket — can send an allowed `Host` and omit `Origin` to satisfy it. Its only purpose is to stop a *browser* from being aimed at the server by attacker-controlled DNS, which is the DNS-rebinding threat. Authenticating callers is the job of `REQUIRE_REQUEST_TOKEN` (or an authenticating proxy in front of the port). Requiring an `Origin` header would break every legitimate CLI client while stopping no attacker.
+>
+> **Behind a reverse proxy:** If your proxy rewrites `Host` to the backend address (nginx's default), add `proxy_set_header Host $host;` to pass the original hostname through, then set `MCP_ALLOWED_HOSTS` to that public hostname. Alternatively, set `MCP_ALLOWED_HOSTS` to whatever hostname the proxy does forward.
 
 The server accepts per-request tokens via:
 
@@ -1234,7 +1280,7 @@ Replace `http://localhost:8000/mcp` with your team's server URL. Cursor and VS C
 
 #### Client configuration: shared token
 
-When the server has `CIRCLECI_TOKEN` set and is started with `REQUIRE_REQUEST_TOKEN=false` (request auth is on by default and must be explicitly disabled), clients do not need to send a token:
+When the server has `CIRCLECI_TOKEN` set and is started with `REQUIRE_REQUEST_TOKEN=false` (request auth is on by default and must be explicitly disabled, and a non-loopback bind additionally requires `MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true`), clients do not need to send a token:
 
 ```json
 {
@@ -1318,24 +1364,6 @@ https://github.com/user-attachments/assets/3c765985-8827-442a-a8dc-5069e01edb74
 ## Tool Details
 
 <details>
-<summary id="analyze_diff"><strong><code>analyze_diff</code></strong></summary>
-
-Analyzes git diffs against cursor rules to identify rule violations.
-
-Provide:
-- **Git diff content** (e.g. `git diff --cached`, `git diff HEAD`)
-- **Repository rules** from `.cursorrules` or `.cursor/rules`
-
-Returns detailed violation reports with confidence scores and explanations.
-
-Useful for:
-- Pre-commit code quality checks
-- Ensuring consistency with team coding standards
-- Catching rule violations before code review
-
-</details>
-
-<details>
 <summary id="config_helper"><strong><code>config_helper</code></strong></summary>
 
 Assists with CircleCI configuration tasks by providing guidance and validation.
@@ -1343,17 +1371,6 @@ Assists with CircleCI configuration tasks by providing guidance and validation.
 - Validates your `.circleci/config.yml` for syntax and semantic errors
 - Provides detailed validation results and configuration recommendations
 - Example: "Validate my CircleCI config"
-
-</details>
-
-<details>
-<summary id="create_prompt_template"><strong><code>create_prompt_template</code></strong></summary>
-
-Generates structured prompt templates for AI-enabled applications based on feature requirements.
-
-- Transforms user requirements into optimized prompt templates
-- Returns a structured template and a context schema defining required input parameters
-- Example: "Create a prompt template for generating bedtime stories by age and topic"
 
 </details>
 
@@ -1556,47 +1573,11 @@ Projects followed:
 </details>
 
 <details>
-<summary id="recommend_prompt_template_tests"><strong><code>recommend_prompt_template_tests</code></strong></summary>
-
-Generates test cases for prompt templates to ensure they produce expected results.
-
-- Creates diverse test scenarios based on your prompt template and context schema
-- Returns an array of recommended test cases with various parameter combinations
-- Example: "Generate tests for my bedtime story prompt template"
-
-</details>
-
-<details>
 <summary id="rerun_workflow"><strong><code>rerun_workflow</code></strong></summary>
 
 Reruns a workflow from its start or from the failed job.
 
 Returns the ID of the newly-created workflow and a link to monitor it.
-
-</details>
-
-<details>
-<summary id="run_evaluation_tests"><strong><code>run_evaluation_tests</code></strong></summary>
-
-Runs evaluation tests (also known as "Prompt Tests") on a CircleCI pipeline. Generates an appropriate CircleCI configuration and triggers a pipeline using it.
-
-This tool can be used in three ways:
-
-1. **Using Project Slug and Branch (Recommended):**
-   - First use `list_followed_projects` to get your projects, then:
-   - Example: "Run evaluation tests for my-project on the main branch"
-
-2. **Using CircleCI URL:**
-   - Project URL, Pipeline URL, Workflow URL, or Job URL
-   - Example: "Run evaluation tests for https://app.circleci.com/pipelines/gh/organization/project/123"
-
-3. **Using Local Project Context:**
-   - Works from your local workspace by providing workspace root, git remote URL, and branch name
-
-The tool accepts prompt template files and returns a URL to monitor the triggered pipeline.
-
-> [!NOTE]
-> If the project has multiple pipeline definitions, the tool will return a list of available pipelines for you to choose from.
 
 </details>
 
@@ -1679,7 +1660,7 @@ Triggers a rollback for a CircleCI project. The tool interactively guides you th
 <details>
 <summary><strong>System Requirements</strong></summary>
 
-- **Node.js version:** Ensure >= 18.0.0 with `node --version`
+- **Node.js version:** Ensure it satisfies `^22.23.4 || ^24.22.1 || >=26.12.1` with `node --version`
 - **Update Node.js:** Consider latest LTS if experiencing compatibility issues
 - **Package manager:** Verify npm/pnpm is working: `npm --version`
 

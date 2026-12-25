@@ -1,12 +1,12 @@
 ---
-name: "jae-jae/fetcher-mcp"
+name: "fetcher-mcp"
 description: "MCP server for fetching web page content using Playwright headless browser, supporting Javascript rendering and intelligent content extraction, and outputting Markdown or HTML format."
 description_tr: "Playwright headless browser kullanan MCP sunucusu, Javascript rendering ve akıllı içerik çıkarma desteği ile web sayfası içeriğini alır ve Markdown veya HTML formatında çıktı verir."
 category: "Search & Data Extraction"
 repo: "jae-jae/fetcher-mcp"
-stars: 1059
+stars: 1087
 url: "https://github.com/jae-jae/fetcher-mcp"
-body_length: 9300
+body_length: 11598
 license: "MIT"
 language: "TypeScript"
 homepage: "https://1team.top"
@@ -320,6 +320,14 @@ MCP server for fetch web page content using Playwright headless browser.
 
 > 🌟 **Recommended**: [OllaMan](https://ollaman.com/) - Powerful Ollama AI Model Manager.
 
+## Sponsors
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools.
+
+Use code `JAEJAE`: 10% off residential proxies. [Get your proxies now →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## Advantages
 
 - **JavaScript Support**: Unlike traditional web scrapers, Fetcher MCP uses Playwright to execute JavaScript, making it capable of handling dynamic web content and modern web applications.
@@ -362,8 +370,12 @@ After startup, the server provides the following endpoints:
 
 - `/mcp` - Streamable HTTP endpoint (modern MCP protocol)
 - `/sse` - SSE endpoint (legacy MCP protocol)
+- `/openapi.json` - OpenAPI 3.1 specification for the REST tool API (HTTP mode only)
+- `POST /tools/{name}` - REST endpoint for each tool (`fetch_url`, `fetch_urls`, `browser_install`)
 
-Clients can choose which method to connect based on their needs.
+Clients can choose which method to connect based on their needs. Stdio mode does not serve the HTTP, SSE, or REST routes.
+
+> **No authentication.** `/openapi.json` and `POST /tools/{name}` do not authenticate callers. That includes `browser_install`, which installs a browser on the host. Use these endpoints only on localhost or a trusted internal network. Do not expose them on an untrusted network (for example by binding `--host=0.0.0.0` where the port is reachable from outside that network).
 
 ### Debug Mode
 
@@ -448,6 +460,7 @@ docker-compose up -d
     - `extractContent`: Whether to intelligently extract the main content, default is true
     - `maxLength`: Maximum length of returned content (in characters), default is no limit
     - `returnHtml`: Whether to return HTML content instead of Markdown, default is false
+    - `returnText`: Whether to return plain text (`innerText` of the page body) instead of Markdown. Skips Readability extraction and Markdown conversion. Default is false. When omitted, the response is the same Markdown output as before
     - `waitForNavigation`: Whether to wait for additional navigation after initial page load (useful for sites with anti-bot verification), default is false
     - `navigationTimeout`: Maximum time to wait for additional navigation in milliseconds, default is 10000 (10 seconds)
     - `disableMedia`: Whether to disable media resources (images, stylesheets, fonts, media), default is true
@@ -511,6 +524,18 @@ docker-compose up -d
   Please return the content in HTML format
   ```
   Sets `returnHtml: true`.
+
+- **Return Visible Text Only**: When Markdown markup is unnecessary:
+  ```
+  Please return only the visible text
+  ```
+  Sets `returnText: true`.
+
+### Request targets
+
+`fetch_url` and `fetch_urls` accept only `http:` and `https:` URLs. Loopback, private, link-local, and cloud-metadata targets are blocked by default, including numeric IP spellings (decimal, hex, octal, and short forms) and names such as `localhost` and `metadata.google.internal`. Set `FETCHER_MCP_ALLOW_PRIVATE_IPS=true` to allow those targets, including blocked hostnames.
+
+A hostname that is not itself on the block list is not looked up before the browser fetches it, and redirects are not checked again. A name that resolves to a private address, or a redirect onto an internal address, can still reach that address.
 
 ### Debugging and Authentication
 

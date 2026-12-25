@@ -4,7 +4,7 @@ description: "A suite of marketing tools from Open Strategy Partners including w
 description_tr: "Open Strategy Partners tarafından sunulan, yazı stilini analiz eden, düzenleme kodları içeren ve ürün pazarlaması değer haritası oluşturmayı sağlayan pazarlama araçları seti."
 category: "Marketing"
 repo: "open-strategy-partners/osp_marketing_tools"
-stars: 267
+stars: 271
 url: "https://github.com/open-strategy-partners/osp_marketing_tools"
 body_length: 8746
 license: "CC-BY-SA-4.0"

@@ -1,14 +1,14 @@
 ---
 name: "challenge"
-description_en: "Pre-mortem plan analysis. Imagine the plan failed 12 months from now and work backwards to find the weaknesses. Surfaces assumptions, dependencies, and execution risks before committing resources. Use when before significant resource commitment, before presenting to a board or investors, when feedback has been one-sidedly positive, or when there is pressure to move fast and figure it out later."
+description_en: "Pre-mortem a plan: assume it failed in 12 months and work back to the assumptions, dependencies and execution risks. Use whenever the user will commit serious resources or feedback seems too positive."
 description_tr: "Planın 12 ay sonra başarısız olduğunu hayal edip geriye doğru çalışarak zayıflıkları bulma analizi. Kaynakları tahsis etmeden önce varsayımları, bağımlılıkları ve uygulama risklerini ortaya çıkarır. Büyük kaynak yatırımı öncesinde, yönetim kurulu veya yatırımcılara sunmadan önce, geri bildirimlerin tek taraflı pozitif olduğu durumlarda veya hızlı hareket etme baskısı olduğunda kullanın."
-category: "Business"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/challenge/SKILL.md"
-path: ".gemini/skills/challenge/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/challenge/SKILL.md"
+path: "c-level-advisor/executive-mentor/skills/challenge/SKILL.md"
 is_collection: false
-body_length: 6342
+body_length: 6384
 has_scripts: false
 has_references: false
 has_examples: false
@@ -192,9 +192,9 @@ body_tr: |-
   Bilinmeyen riskler tehlikelidir. Bilinen riskler yönetilebilirdir.
 ---
 
-# /em:challenge — Pre-Mortem Plan Analysis
+# /executive-mentor:challenge — Pre-Mortem Plan Analysis
 
-**Command:** `/em:challenge <plan>`
+**Command:** `/executive-mentor:challenge <plan>`
 
 Systematically finds weaknesses in any plan before reality does. Not to kill the plan — to make it survive contact with reality.
 
@@ -365,6 +365,6 @@ These are the ones people skip:
 
 ## Deliverable
 
-The output of `/em:challenge` is not permission to stop. It's a vulnerability map. Now you can make conscious decisions: validate the risky assumptions, hedge the critical ones, or accept the bets you're making knowingly.
+The output of `/executive-mentor:challenge` is not permission to stop. It's a vulnerability map. Now you can make conscious decisions: validate the risky assumptions, hedge the critical ones, or accept the bets you're making knowingly.
 
 Unknown risks are dangerous. Known risks are manageable.

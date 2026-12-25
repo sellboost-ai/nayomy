@@ -1,16 +1,16 @@
 ---
 name: "google-workspace-cli"
-description_en: "Google Workspace administration via the gws CLI (github.com/googleworkspace/cli). Install, authenticate, and automate Gmail, Drive, Sheets, Calendar, Docs, Chat, and Tasks. Run security audits and use local recipe templates and persona bundles. Use for Google Workspace admin, gws CLI setup, Gmail automation, Drive management, or Calendar scheduling."
+description_en: "Use for Google Workspace admin or automation from the gws CLI (Gmail, Drive, Sheets, Calendar, Docs, Chat, Tasks). Sets up auth with auth_setup_guide.py, diagnoses with gws_doctor.py, runs recipes with gws_recipe_runner.py and audits security with workspace_audit.py."
 description_tr: "gws CLI (github.com/googleworkspace/cli) ile Google Workspace yönetimini otomatikleştirin. Gmail, Drive, Sheets, Calendar, Docs, Chat ve Tasks'ı kurulum, kimlik doğrulama ve otomasyon ile yönetin; güvenlik denetimi çalıştırın ve yerel recipe şablonları ile persona bundle'ları kullanın. Google Workspace admin, gws CLI kurulumu, Gmail otomasyonu, Drive yönetimi ve Calendar planlama için ideal."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/google-workspace-cli/SKILL.md"
-path: ".gemini/skills/google-workspace-cli/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/google-workspace-cli/skills/google-workspace-cli/SKILL.md"
+path: "engineering-team/google-workspace-cli/skills/google-workspace-cli/SKILL.md"
 is_collection: false
-body_length: 11632
-has_scripts: false
-has_references: false
+body_length: 12028
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -758,3 +758,11 @@ python3 scripts/auth_setup_guide.py --scopes gmail,drive,calendar,sheets
 | Calendar | `calendar`, `calendar.events` |
 | Admin | `admin.directory.user.readonly`, `admin.directory.group` |
 | Tasks | `tasks` |
+
+## More in this skill
+
+Load these only when the task needs them.
+
+- [references/gws-command-reference.md](https://github.com/alirezarezvani/claude-skills/blob/HEAD/references/gws-command-reference.md) — Google Workspace CLI Command Reference
+- [references/recipes-cookbook.md](https://github.com/alirezarezvani/claude-skills/blob/HEAD/references/recipes-cookbook.md) — Google Workspace CLI Recipes Cookbook
+- [references/troubleshooting.md](https://github.com/alirezarezvani/claude-skills/blob/HEAD/references/troubleshooting.md) — Google Workspace CLI Troubleshooting

@@ -4,7 +4,7 @@ description: "A Model Context Protocol (MCP) server that enables AI models to in
 description_tr: "Bitcoin ile etkileşim kurmak için AI modellerine olanak sağlayan bir Model Context Protocol (MCP) sunucusu. Anahtar üretme, adres doğrulama, işlem çözümleme ve blockchain sorgulama gibi işlemleri gerçekleştirebilir."
 category: "Other Tools and Integrations"
 repo: "AbdelStark/bitcoin-mcp"
-stars: 74
+stars: 77
 url: "https://github.com/AbdelStark/bitcoin-mcp"
 body_length: 16815
 license: "MIT"

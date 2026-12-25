@@ -1,14 +1,15 @@
 ---
-name: "ferdousbhai/investor-agent"
+name: "investor-agent"
 description: "Yahoo Finance integration to fetch stock market data including options recommendations"
 description_tr: "Yahoo Finance entegrasyonu ile hisse senedi piyasası verilerini ve opsiyon önerilerini kolayca çekebilirsiniz."
 category: "Finance & Fintech"
 repo: "ferdousbhai/investor-agent"
-stars: 338
+stars: 351
 url: "https://github.com/ferdousbhai/investor-agent"
-body_length: 912
+body_length: 2636
 license: "MIT"
 language: "TypeScript"
+homepage: "https://spicy.trade"
 body_tr: |-
   # investor-agent
   
@@ -56,14 +57,40 @@ body_tr: |-
 
 Financial research MCP server for long-term investors.
 
+## Trading options?
+
+**[spicy.trade](https://spicy.trade)** is the options and brokerage MCP built on top of this: live quotes, IV rank, term structure, Greeks, catalysts, daily options briefs, and direct tastytrade OAuth for Claude and Gemini (web and mobile).
+
+- **1-click tastytrade on Claude / Gemini:** connect `https://spicy.trade/mcp/tastytrade` (no API keys or refresh tokens to paste).
+- **Public market data + CLI (no account needed):**
+
+```bash
+claude mcp add --transport http spicytrade https://spicy.trade/mcp
+codex mcp add spicytrade --url https://spicy.trade/mcp
+agy mcp add spicytrade https://spicy.trade/mcp
+```
+
+Free covers public market data and 1 read-only brokerage account. [SpicyTrade Pro](https://spicy.trade/pricing) (`$10/mo` or `$99/yr`, 14-day free trial) adds multi-account / multi-broker MCP and guarded defined-risk order execution. For the local OS-keyring CLI, see [spicy.trade/connect](https://spicy.trade/connect). Nothing it returns is investment advice.
+
 ## Setup
+
+This package is not published to npm. Do not run `npx investor-agent`: nothing under that npm name is published by this project. Build from this repository instead:
+
+```bash
+git clone https://github.com/ferdousbhai/investor-agent.git
+cd investor-agent
+pnpm install
+pnpm run build
+```
+
+Then point your client at the built entry point:
 
 ```json
 {
   "mcpServers": {
     "investor-agent": {
-      "command": "npx",
-      "args": ["-y", "investor-agent"]
+      "command": "node",
+      "args": ["/absolute/path/to/investor-agent/dist/index.js"]
     }
   }
 }
@@ -78,7 +105,7 @@ Financial research MCP server for long-term investors.
 | `get_options` | Options contracts sorted by open interest (default: top 25 per type) |
 | `market_movers` | Top gaining, losing, or most active stocks |
 | `earnings_calendar` | Upcoming earnings reports from NASDAQ |
-| `fear_greed_index` | CNN stock market or crypto Fear & Greed index |
+| `fear_greed_index` | Fear & Greed index (CNN for stocks, Alternative.me for crypto) |
 | `technical_indicator` | SMA, EMA, RSI, MACD, or Bollinger Bands |
 
 ## Development
@@ -88,6 +115,17 @@ pnpm install
 pnpm run test
 pnpm run typecheck
 ```
+
+## Deploy to Cloudflare Workers
+
+The server also runs as a remote MCP server on Workers (`src/worker.ts`). `cloudflare.config.ts` is ready to deploy as-is with the `cf` CLI:
+
+```bash
+pnpm install
+pnpm run deploy
+```
+
+Point your client at `https://investor-agent.<your-subdomain>.workers.dev/mcp`, or attach a custom domain in the Cloudflare dashboard.
 
 ## License
 

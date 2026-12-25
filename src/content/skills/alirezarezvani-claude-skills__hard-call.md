@@ -1,14 +1,14 @@
 ---
 name: "hard-call"
-description_en: "/em:hard-call — Framework for decisions with no good options. Use when every option is painful and a structured 10/10/10 + regret-minimization pass is needed — e.g. choosing between a layoff and a down round, or killing a beloved product line."
+description_en: "Use for a decision where every option hurts (layoff vs down round, killing a loved product). Runs 10/10/10 and regret minimization."
 description_tr: "/em:hard-call — Hiçbir seçeneği iyi olmayan kararlar için framework. Her opsiyon ağrılı olduğunda ve yapılandırılmış bir 10/10/10 analizi ile pişmanlık minimizasyonu gerektiğinde kullanın — örneğin, işten çıkarma ile down round arasında seçim yapmak ya da sevilen bir ürün serisini sonlandırmak gibi."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/hard-call/SKILL.md"
-path: ".gemini/skills/hard-call/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/hard-call/SKILL.md"
+path: "c-level-advisor/executive-mentor/skills/hard-call/SKILL.md"
 is_collection: false
-body_length: 7028
+body_length: 7056
 has_scripts: false
 has_references: false
 has_examples: false
@@ -168,9 +168,9 @@ body_tr: |-
   Çağrıyı yapın. Açık bir şekilde yapın. Haysiyetle yapın.
 ---
 
-# /em:hard-call — Framework for Decisions With No Good Options
+# /executive-mentor:hard-call — Framework for Decisions With No Good Options
 
-**Command:** `/em:hard-call <decision>`
+**Command:** `/executive-mentor:hard-call <decision>`
 
 For the decisions that keep you up at 3am. Firing a co-founder. Laying off 20% of the team. Killing a product that customers love. Pivoting. Shutting down.
 

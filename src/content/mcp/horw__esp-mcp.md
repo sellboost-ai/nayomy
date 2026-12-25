@@ -4,7 +4,7 @@ description: "Workflow for fixing build issues in ESP32 series chips using ESP-I
 description_tr: "ESP32 serisi çipler için ESP-IDF kullanarak build sorunlarını çözmek için iş akışı."
 category: "Embedded System"
 repo: "horw/esp-mcp"
-stars: 151
+stars: 164
 url: "https://github.com/horw/esp-mcp"
 body_length: 5962
 language: "Python"

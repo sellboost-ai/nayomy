@@ -1,12 +1,12 @@
 ---
-name: "MigoXLab/dingo"
+name: "dingo"
 description: "MCP server for the Dingo: a comprehensive data quality evaluation tool. Server Enables interaction with Dingo's rule-based and LLM-based evaluation capabilities and rules&prompts listing."
 description_tr: "Dingo için MCP sunucusu: kapsamlı veri kalitesi değerlendirme aracı. Sunucu, Dingo'nun kural tabanlı ve LLM tabanlı değerlendirme yetenekleri ile kurallar ve promptlar listesine erişimi sağlar."
 category: "Data Science Tools"
 repo: "MigoXLab/dingo"
-stars: 717
+stars: 773
 url: "https://github.com/MigoXLab/dingo"
-body_length: 25071
+body_length: 27097
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://dingo.openxlab.org.cn/"
@@ -606,6 +606,7 @@ body_tr: |-
   <a href="https://deepwiki.com/MigoXLab/dingo"></a>
   <a href="https://archestra.ai/mcp-catalog/dataeval__dingo"></a>
   <a href="https://clawhub.ai/e06084/dingo"></a>
+  <a href="https://mcptoplist.com/server/glama%2FMigoXLab%2Fdingo"></a>
 </p>
 
 </div>
@@ -674,7 +675,7 @@ Need a **production-grade data quality platform**? Try [Dingo SaaS](https://ding
 
 ### 📝 How to Get Free SaaS Code
 
-👉 **[Apply for Dingo SaaS Repository Access](https://aicarrier.feishu.cn/share/base/form/shrcnr19E0upfiA92Wm5i2eic7g)** 
+👉 **[Apply for Dingo SaaS Repository Access](https://aicarrier.feishu.cn/share/base/form/shrcn9RqYttByQ5H1np6Yrnmhuf)** 
 
 Review time: 1-5 business days | Suitable for enterprise data governance, team collaboration
 
@@ -711,7 +712,10 @@ pip install dingo-python
 # With HHEM hallucination detection model (requires transformers + torch)
 pip install "dingo-python[hhem]"
 
-# With all features (HHEM + Agent)
+# With retrieval benchmark evaluation (MTEB + pytrec-eval-terrier)
+pip install "dingo-python[retrieval]"
+
+# With all features (HHEM + Agent + Retrieval)
 pip install "dingo-python[all]"
 ```
 
@@ -1234,6 +1238,64 @@ result = executor.execute()
 ```
 
 **Best For**: Production pipelines, distributed processing, datasets > 1M rows
+
+### Retrieval Benchmark Executor
+
+Evaluate search APIs against MTEB standard retrieval benchmarks (SciFact, SCIDOCS, etc.) with metrics like NDCG, Recall, and MRR.
+
+**CLI:**
+
+```bash
+pip install dingo-python[retrieval]
+
+dingo eval-retrieval --backend agentic --tasks SciFact \
+    --api-url https://api.sciverse.space \
+    --api-token YOUR_TOKEN --limit 100 --max-workers 8
+
+dingo eval-retrieval --backend meta_search --tasks SciFact \
+    --api-url https://api.sciverse.space \
+    --api-token YOUR_TOKEN --limit 100 --rate-limit 1.0 \
+    --freshness-boost MILD \
+    --filters-json '[{"field": "publication_published_year", "operator": "FILTER_OP_GTE", "value": 2010}]'
+
+dingo eval-retrieval --backend google_scholar --tasks SciFact \
+    --api-token YOUR_SERPAPI_KEY --limit 100 --rate-limit 1.0
+
+dingo eval-retrieval --backend openalex --tasks SciFact \
+    --api-token YOUR_OPENALEX_API_KEY --limit 100
+
+dingo eval-retrieval --backend openalex --tasks SciFact \
+    --api-token YOUR_OPENALEX_API_KEY --limit 50 \
+    --search-type semantic --rate-limit 1.0 --max-workers 1
+```
+
+**SDK:**
+
+```python
+from dingo.config import InputArgs
+from dingo.exec import Executor
+
+input_data = {
+    "input_path": "SciFact",
+    "output_path": "outputs/retrieval_eval",
+    "executor": {
+        "retrieval": {
+            "backend": "agentic",
+            "api_url": "https://api.sciverse.space",
+            "api_token": "YOUR_TOKEN",
+            "limit": 100,
+            "max_workers": 8,
+        }
+    },
+}
+
+input_args = InputArgs(**input_data)
+executor = Executor.exec_map["retrieval"](https://github.com/MigoXLab/dingo/tree/HEAD/input_args)
+result = executor.execute()
+print(result)
+```
+
+**Best For**: Evaluating search/retrieval APIs against academic benchmarks, comparing retrieval backends
 
 ## Evaluation Reports
 

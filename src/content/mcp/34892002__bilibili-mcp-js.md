@@ -1,14 +1,14 @@
 ---
-name: "34892002/bilibili-mcp-js"
+name: "bilibili-mcp-js"
 description: "A MCP server that supports searching for Bilibili content. Provides LangChain integration examples and test scripts."
 description_tr: "Bilibili içeriğinde arama yapabilmesini sağlayan bir MCP sunucusu. LangChain entegrasyonu örnekleri ve test scriptlerini içerir."
 category: "Browser Automation"
 repo: "34892002/bilibili-mcp-js"
-stars: 174
+stars: 199
 url: "https://github.com/34892002/bilibili-mcp-js"
 body_length: 2332
 license: "MIT"
-language: "JavaScript"
+language: "TypeScript"
 body_tr: |-
   # Bilibili MCP
   

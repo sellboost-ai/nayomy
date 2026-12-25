@@ -4,7 +4,7 @@ description: "An integration that allows LLMs to interact with Raindrop.io bookm
 description_tr: "LLM'lerin Model Context Protocol (MCP) üzerinden Raindrop.io yer işaretleriyle etkileşim kurmasını sağlayan bir entegrasyon."
 category: "Other Tools and Integrations"
 repo: "hiromitsusasaki/raindrop-io-mcp-server"
-stars: 74
+stars: 75
 url: "https://github.com/hiromitsusasaki/raindrop-io-mcp-server"
 body_length: 2918
 language: "TypeScript"

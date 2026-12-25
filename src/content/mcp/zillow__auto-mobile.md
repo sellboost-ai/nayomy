@@ -1,10 +1,10 @@
 ---
-name: "zillow/auto-mobile"
+name: "auto-mobile"
 description: "Tool suite built around an MCP server for Android automation for developer workflow and testing"
 description_tr: "Android otomasyonu için MCP server tabanlı geliştirici araç seti, geliştirme akışı ve test süreçlerini optimize eder."
 category: "Developer Tools"
 repo: "zillow/auto-mobile"
-stars: 78
+stars: 80
 url: "https://github.com/zillow/auto-mobile"
 body_length: 2438
 license: "Apache-2.0"

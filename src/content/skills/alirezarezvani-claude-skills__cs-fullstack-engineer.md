@@ -4,11 +4,11 @@ description_en: "Fullstack-engineering orchestrator. Walks the Matt Pocock 7-que
 description_tr: "Fullstack mühendislik orkestratörü. Matt Pocock'un 7 sorudan oluşan zorlayıcı sorgulama yöntemini uygular, deterministik profil seçiciyi çalıştırır, sonra kendi kapsamını yeniden uygulamak yerine POWERFUL-tier uzmanlarına (api-design-reviewer, ci-cd-pipeline-builder, database-designer, performance-profiler, slo-architect — alfabetik sırada; iş akışı sırası bağımlılık odaklı) dağıtır. Kendi konteksti böler."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
+stars: 31629
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-fullstack-engineer/SKILL.md"
 path: ".gemini/skills/cs-fullstack-engineer/SKILL.md"
 is_collection: false
-body_length: 9972
+body_length: 9956
 has_scripts: false
 has_references: false
 has_examples: false
@@ -346,13 +346,13 @@ python ../../engineering/karpathy-coder/skills/karpathy-coder/scripts/diff_surge
 - [cs-karpathy-reviewer](https://github.com/alirezarezvani/claude-skills/blob/HEAD/cs-karpathy-reviewer.md) — invoke before every commit
 - [cs-senior-engineer](https://github.com/alirezarezvani/claude-skills/blob/HEAD/cs-senior-engineer.md) — cross-cutting engineering lead (use for non-stack questions like CI/CD, security review)
 - [cs-cto-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level/cs-cto-advisor.md) — escalate for strategic build-vs-buy or technical debt prioritization
-- [cs-vpe-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/c-level-agents/agents/cs-vpe-advisor.md) — escalate for org-design + throughput
+- [cs-vpe-advisor](https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/agents/cs-vpe-advisor.md) — escalate for org-design + throughput
 
 ## Invocation Contract
 
 This agent is invokable by:
 
-1. **Slash command:** `/cs:fullstack-review <prompt>`
+1. **Slash command:** `/cs-fullstack-review <prompt>`
 2. **Other agents:** `Agent({subagent_type:"cs-fullstack-engineer", prompt:"..."})`
 3. **Direct skill use:** invoke the `engineering-team/senior-fullstack` skill and run tools directly (skips the conversational grill — only do this if all seven question answers are already known).
 

@@ -1,12 +1,12 @@
 ---
-name: "brightdata/brightdata-mcp"
+name: "brightdata-mcp"
 description: "Discover, extract, and interact with the web - one interface powering automated access across the public internet."
 description_tr: "Web'i keşfedin, veri çıkarın ve etkileşim kurun - tek bir arayüz ile herkese açık internet üzerinde otomatik erişimi güçlendirin."
 category: "Search & Data Extraction"
 repo: "brightdata/brightdata-mcp"
-stars: 2464
+stars: 2815
 url: "https://github.com/brightdata/brightdata-mcp"
-body_length: 19786
+body_length: 27111
 license: "MIT"
 language: "JavaScript"
 homepage: "https://brightdata.com/"
@@ -623,137 +623,68 @@ body_tr: |-
     
   </a>
 
-  <h1>The Web MCP</h1>
-  
-  <p>
-    <strong>🌐 Give your AI real-time web superpowers</strong><br/>
-    <i>Seamlessly connect LLMs to the live web without getting blocked</i>
-  </p>
+<h1>Bright Data MCP</h1>
 
-  <p>
-    <a href="https://www.npmjs.com/package/@brightdata/mcp">
-      
-    </a>
-    <a href="https://www.npmjs.com/package/@brightdata/mcp">
-      
-    </a>
-    <a href="https://github.com/brightdata-com/brightdata-mcp/blob/main/LICENSE">
-      
-    </a>
-  </p>
+<p><strong>Web search, page scraping, structured data extraction, and browser automation for AI agents and LLMs over the Model Context Protocol.</strong></p>
+<p>Works with AI agents, coding agents, chat assistants, and any MCP-compatible client.</p>
 
-  <p>
-    <a href="#-quick-start">Quick Start</a> •
-    <a href="#-features">Features</a> •
-    <a href="#-pricing--modes">Pricing</a> •
-    <a href="#-demos">Demos</a> •
-    <a href="#-documentation">Docs</a> •
-    <a href="#-support">Support</a>
-  </p>
+<p>
+  <a href="https://www.npmjs.com/package/@brightdata/mcp"></a>
+  <a href="https://www.npmjs.com/package/@brightdata/mcp"></a>
+  <a href="https://github.com/brightdata/brightdata-mcp/blob/main/LICENSE"></a>
+</p>
 
-  <div>
-    <h3>🎉 <strong>Free Tier Available!</strong> 🎉</h3>
-    <p><strong>5,000 credits/month FREE</strong> <br/>
-    <sub>No credit card required · Auto-renews monthly · Perfect for prototyping and everyday AI workflows</sub></p>
-  </div>
-</div>
+<p>
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#pricing-and-free-tier">Pricing</a> •
+  <a href="#use-cases">Use Cases</a> •
+  <a href="#tools-reference-33-tools">Tools</a> •
+  <a href="#agent-skills">Agent Skills</a> •
+  <a href="#documentation">Docs</a> •
+  <a href="#support">Support</a>
+</p>
 
-  <br/>
+<p><strong>Free tier: 5,000 requests per month.</strong> No credit card required. Renews monthly.</p>
 
-  <div align="center">
-    <h3>NEW: Code Tool group - Your Coding Agent's Best Friend</h3>
-    <p><strong>Instant access to npm and PyPI package data, right from your AI agent.</strong></p>
-    <p>
-      Need the latest version of a package? Want to read its README without leaving your workflow?<br/>
-      The <b>Code</b> tool group gives coding agents structured, reliable package metadata on demand —<br/>
-      no scraping, no stale caches, just the data your agent needs to make smart dependency decisions.
-    </p>
-    <table>
-      <tr>
-        <td align="center"><b>npm</b><br/><sub>Package versions, READMEs, metadata &amp; dependencies</sub></td>
-        <td align="center"><b>PyPI</b><br/><sub>Python package info, versions &amp; project details</sub></td>
-      </tr>
-    </table>
-    <p><code>GROUPS="code"</code> &nbsp;·&nbsp; The go-to tool for Claude Code, Cursor, Windsurf &amp; any MCP-powered coding agent</p>
-  </div>
-
-  <div align="center">
-    <h3>GEO & AI Brand Visibility Tools</h3>
-    <p><strong>See how ChatGPT, Grok, and Perplexity talk about your brand.</strong></p>
-    <p>
-      Query leading LLMs directly from your agent and get back structured, markdown-formatted answers.<br/>
-      The ultimate feedback loop for <b>Generative Engine Optimization (GEO)</b> — monitor AI-generated
-      recommendations, track brand mentions across LLMs, and understand how AI perceives your products.
-    </p>
-    <table>
-      <tr>
-        <td align="center"><b>ChatGPT</b><br/><sub>AI-generated insights, citations &amp; recommendations</sub></td>
-        <td align="center"><b>Grok</b><br/><sub>Real-time AI analysis powered by X data</sub></td>
-        <td align="center"><b>Perplexity</b><br/><sub>Search-augmented AI answers with sources</sub></td>
-      </tr>
-    </table>
-    <p><code>GROUPS="geo"</code> &nbsp;·&nbsp; Works with any MCP-compatible agent</p>
-  </div>
-
-
-
----
-
-## 🌟 Overview
-
-**The Web MCP** is your gateway to giving AI assistants true web capabilities. No more outdated responses, no more "I can't access real-time information" - just seamless, reliable web access that actually works.
-
-Built by [Bright Data](https://brightdata.com), the world's #1 web data platform, this MCP server ensures your AI never gets blocked, rate-limited, or served CAPTCHAs.
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">✅ <strong>Works with Any LLM</strong><br/><sub>Claude, GPT, Gemini, Llama</sub></td>
-      <td align="center">🛡️ <strong>Never Gets Blocked</strong><br/><sub>Enterprise-grade unblocking</sub></td>
-      <td align="center">🚀 <strong>5,000 Free Credits</strong><br/><sub>Monthly · No card needed</sub></td>
-      <td align="center">⚡ <strong>Zero Config</strong><br/><sub>Works out of the box</sub></td>
-    </tr>
-  </table>
 </div>
 
 ---
 
-## 🎯 Perfect For
+## Overview
 
-- 🔍 **Real-time Research** - Get current prices, news, and live data
-- 🛍️ **E-commerce Intelligence** - Monitor products, prices, and availability  
-- 📊 **Market Analysis** - Track competitors and industry trends
-- 🤖 **AI Agents** - Build agents that can actually browse the web
-- 💻 **Coding Agents** - Look up npm/PyPI packages, versions, and READMEs in real time
-- 🧠 **GEO & Brand Visibility** - See how ChatGPT, Grok, and Perplexity perceive your brand
-- 📝 **Content Creation** - Access up-to-date information for writing
-- 🎓 **Academic Research** - Gather data from multiple sources efficiently
+The Bright Data MCP server gives AI agents real-time access to public web data. It exposes **33 tools** covering:
+
+- **Web search** — Bing and Google results as structured data
+- **Page scraping (Fetch API)** — any URL as Markdown, text, HTML or JSON-LD. Long pages can be read in parts
+- **Structured data (Web Scraper API)** — clean JSON from thousands of pre-built scrapers: Amazon, LinkedIn, Instagram, TikTok, YouTube, X, Reddit, Facebook, Crunchbase, Zillow, npm, PyPI and more, without parsing HTML. Six tools find and run any of them
+- **Business Search** — find companies or people (LinkedIn data) by description or criteria, ranked, in one call
+- **Dataset Marketplace** — exact filters on Bright Data's pre-collected datasets (Amazon, Airbnb, Zillow and more), billed per record
+- **Browser automation** — navigate, click, type, screenshot, and read pages in a remote browser session
+- **LLM response collection** — send a prompt to ChatGPT and get the answer text back as Markdown
+
+Two deployment options: a hosted remote server (one URL, no installation) or a local instance via `npx @brightdata/mcp`.
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
-**Use the configuration wizard:** 
-
-![GIF for day2](https://github.com/user-attachments/assets/b3917553-6cf9-4264-bc7a-9b8b74df0a17)
-
-
-<summary><b>📡 Use our hosted server - No installation needed!</b></summary>
-
-Perfect for users who want zero setup. Just add this URL to your MCP client:
+**Hosted server — no installation.** Add this URL to your MCP client:
 
 ```
 https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN_HERE
 ```
 
-**Setup in Claude Desktop:**
+Get your API token from your [Bright Data account settings](https://brightdata.com/cp/setting/users). New accounts get 5,000 free requests per month.
+
+<details>
+<summary><b>Claude Desktop</b></summary>
+
 1. Go to: Settings → Connectors → Add custom connector
-2. Name: `Bright Data Web`
+2. Name: `Bright Data`
 3. URL: `https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN`
-4. Click "Add" and you're done! ✨
+4. Click "Add"
 
-
-<summary><b>Run locally on your machine</b></summary>
+Or run locally:
 
 ```json
 {
@@ -769,159 +700,122 @@ https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN_HERE
 }
 ```
 
+</details>
 
----
+<details>
+<summary><b>Claude Code</b></summary>
 
-## 🚀 Pricing & Modes
+```bash
+claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+```
 
-<div align="center">
-  <table>
-    <tr>
-      <th width="33%">⚡ Rapid Mode (Free tier)</th>
-      <th width="33%">💎 Pro Mode</th>
-      <th width="34%">🔧 Custom Mode</th>
-    </tr>
-    <tr>
-      <td align="center">
-        <h3>$0/month</h3>
-        <p><strong>5,000 credits</strong></p>
-        <hr/>
-        <p>✅ Web Search<br/>
-        ✅ Scraping with Web unlocker<br/>
-        ✅ AI-ranked Discover search<br/>
-        ❌ Browser Automation<br/>
-        ❌ Web data tools</p>
-        <br/>
-        <code>Default Mode</code>
-      </td>
-      <td align="center">
-        <h3>Pay-as-you-go</h3>
-        <p><strong>Everything in rapid plus 60+ tools</strong></p>
-        <hr/>
-        <p>✅ Browser Control<br/>
-        ✅ Web Data APIs<br/>
-        <br/>
-        <br/>
-        <br/>
-        <code>PRO_MODE=true</code>
-      </td>
-      <td align="center">
-        <h3>Usage-based</h3>
-        <p><strong>Pick the tools you need</strong></p>
-        <hr/>
-        <p>✅ Combine tool groups<br/>
-        ✅ Add individual tools<br/>
-        ❌ Overrides Pro eligibility</p>
-        <br/>
-        <code>GROUPS="browser"</code><br/>
-        <code>TOOLS="scrape_as_html"</code>
-      </td>
-    </tr>
-  </table>
-</div>
+</details>
 
-> **💡 How the free tier works:** Your account gets **5,000 credits/month**
-> (~$7.50 value), auto-renewed on the 1st with **no credit card required**.
-> MCP requests draw from this shared pool — base tools (`search_engine`,
-> `scrape_as_markdown`, `discover`) cost **1 credit per request**, while
-> `web_data_*` tools cost **1 credit per record returned**. Unused credits
-> **don't roll over**, and when they run out requests stop (no surprise
-> charges unless you've deposited funds). Pro mode is **not included** in the
-> free tier and incurs additional charges based on usage.
+<details>
+<summary><b>Cursor</b></summary>
 
----
+Add to `~/.cursor/mcp.json`:
 
-## 🧠 Advanced Tool Selection
+```json
+{
+  "mcpServers": {
+    "brightdata": {
+      "url": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+    }
+  }
+}
+```
 
-- `GROUPS` lets you enable curated tool bundles. Use comma-separated group
-  IDs such as `ecommerce,browser`.
-- `TOOLS` adds explicit tool names on top of the selected groups.
-- Mode priority: `PRO_MODE=true` (all tools) → `GROUPS` / `TOOLS`
-  (whitelist) → default rapid mode (base toolkit).
-- Base tools always enabled: `search_engine`, `search_engine_batch`,
-  `scrape_as_markdown`, `scrape_batch`, `discover`.
-- Group ID `custom` is reserved; use `TOOLS` for bespoke picks.
+</details>
 
+<details>
+<summary><b>VS Code</b></summary>
 
-<table>
-  <tr>
-    <th align="left">Group ID</th>
-    <th align="left">Description</th>
-    <th align="left">Featured tools</th>
-  </tr>
-  <tr>
-    <td><code>ecommerce</code></td>
-    <td>Retail and marketplace datasets</td>
-    <td><code>web_data_amazon_product</code>,
-    <code>web_data_walmart_product</code>,
-    <code>web_data_google_shopping</code></td>
-  </tr>
-  <tr>
-    <td><code>social</code></td>
-    <td>Social, community, and creator insights</td>
-    <td><code>web_data_linkedin_posts</code>,
-    <code>web_data_tiktok_posts</code>,
-    <code>web_data_youtube_videos</code></td>
-  </tr>
-  <tr>
-    <td><code>browser</code></td>
-    <td>Bright Data Scraping Browser automation tools</td>
-    <td><code>scraping_browser_snapshot</code>,
-    <code>scraping_browser_click_ref</code>,
-    <code>scraping_browser_screenshot</code></td>
-  </tr>
-  <tr>
-    <td><code>finance</code></td>
-    <td>Financial intelligence datasets</td>
-    <td><code>web_data_yahoo_finance_business</code></td>
-  </tr>
-  <tr>
-    <td><code>business</code></td>
-    <td>Company and location intelligence datasets</td>
-    <td><code>web_data_crunchbase_company</code>,
-    <code>web_data_zoominfo_company_profile</code>,
-    <code>web_data_zillow_properties_listing</code></td>
-  </tr>
-  <tr>
-    <td><code>research</code></td>
-    <td>News and developer data feeds</td>
-    <td><code>web_data_github_repository_file</code>,
-    <code>web_data_reuter_news</code></td>
-  </tr>
-  <tr>
-    <td><code>app_stores</code></td>
-    <td>App store data</td>
-    <td><code>web_data_google_play_store</code>,
-    <code>web_data_apple_app_store</code></td>
-  </tr>
-  <tr>
-    <td><code>travel</code></td>
-    <td>Travel information</td>
-    <td><code>web_data_booking_hotel_listings</code></td>
-  </tr>
-  <tr>
-    <td><code>geo</code></td>
-    <td>GEO &amp; LLM brand visibility</td>
-    <td><code>web_data_chatgpt_ai_insights</code>,
-    <code>web_data_grok_ai_insights</code>,
-    <code>web_data_perplexity_ai_insights</code></td>
-  </tr>
-  <tr>
-    <td><code>code</code></td>
-    <td>Package intelligence for coding agents</td>
-    <td><code>web_data_npm_package</code>,
-    <code>web_data_pypi_package</code></td>
-  </tr>
-  <tr>
-    <td><code>advanced_scraping</code></td>
-    <td>Batch and AI-assisted extraction helpers</td>
-    <td><code>search_engine_batch</code>,
-    <code>scrape_batch</code>,
-    <code>extract</code></td>
-  </tr>
-</table>
+Add to `.vscode/mcp.json`:
 
-### Claude Desktop example
+```json
+{
+  "servers": {
+    "brightdata": {
+      "type": "http",
+      "url": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Windsurf</b></summary>
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "brightdata": {
+      "serverUrl": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+Add to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "brightdata": {
+      "httpUrl": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Zed</b></summary>
+
+Add to your Zed settings:
+
+```json
+{
+  "context_servers": {
+    "brightdata": {
+      "url": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Warp</b></summary>
+
+Go to Settings > MCP Servers > Add MCP Server and add:
+
+```json
+{
+  "brightdata": {
+    "url": "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Other clients (local npx)</b></summary>
+
+For any client that supports local MCP servers:
 
 ```json
 {
@@ -930,134 +824,289 @@ https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN_HERE
       "command": "npx",
       "args": ["@brightdata/mcp"],
       "env": {
-        "API_TOKEN": "<your-api-token-here>",
-        "GROUPS": "browser,advanced_scraping",
-        "TOOLS": "extract"
+        "API_TOKEN": "<your-api-token-here>"
       }
     }
   }
 }
 ```
 
-### Coding agent example (Claude Code / Cursor / Windsurf)
+</details>
 
-Give your coding agent real-time package intelligence — latest versions, READMEs,
-dependencies, and metadata from npm and PyPI without scraping:
+---
+
+## Pricing and Free Tier
+
+Every account includes a recurring monthly free tier. **No credit card or commitment required to start.**
+
+**5,000 free requests per month**, renewing on the 1st of each month. Unused requests don't roll over. For team accounts, the free tier is shared across all users in the account.
+
+What's included free:
+
+- Fetch any webpage and extract as Markdown
+- Access to thousands of pre-built scrapers for popular domains
+- Web search (Bing, Google)
+- Browser automation
+- Geo-targeting
+
+Beyond the free tier — pay as you go, no commitment:
+
+| | Search & Scrape | Browser Navigation |
+|---|---|---|
+| **Pay as you go** | $1.50 / 1K results | $8 / GB |
+
+- When free requests run out, requests stop. No surprise charges — unless you have deposited funds
+- Adding a credit card is a verification step only; you are not charged unless your free tier is exhausted **and** you have funds deposited
+- Set a spend cap in the [control panel](https://brightdata.com/cp) so pay-as-you-go usage never exceeds your budget
+
+[Full pricing, volume plans and enterprise →](https://brightdata.com/pricing/mcp-server)
+
+---
+
+## Use Cases
+
+### Real-time research
+
+Answer questions using live web data instead of training data. Search, then read the sources.
+
+| Task | Tools |
+|------|-------|
+| Search the web for current information | `search_engine`, `search_engine_batch` |
+| Read a specific page as clean Markdown | `web_fetch`, `scrape_batch` |
+
+Example prompts: "What's Tesla's current stock price?", "Get today's weather forecast for New York", "Find the most cited sources on EU AI regulation from the last 6 months".
+
+### E-commerce intelligence
+
+Read product data as structured JSON: price, availability, rating, review count, seller, images.
+
+| Task | Tools |
+|------|-------|
+| Products and search results from Amazon, Walmart, eBay, Etsy, Home Depot and other stores. Reviews from Walmart | `search_scrapers` → `get_scraper_details` → `run_scraper` |
+
+Example prompts: "Compare this laptop's price on Amazon vs Walmart vs eBay", "Get the rating and review count for ASIN B0D2Q9397Y", "Is this product in stock?".
+
+### Market and competitor analysis
+
+Build competitor profiles from live data: funding, headcount, hiring, customer reviews, pricing pages.
+
+| Task | Tools |
+|------|-------|
+| Find companies or people by criteria (industry, country, size, funding, title) | `business_search` |
+| Company funding, size, employees, job postings (Crunchbase, ZoomInfo, LinkedIn) | `search_scrapers` → `run_scraper` |
+| Customer sentiment (Facebook company reviews, app store reviews) | `search_scrapers` → `run_scraper` |
+| Competitor pricing pages | `web_fetch`, `scrape_batch` |
+| Market discovery | `search_engine_batch` |
+
+Example prompt: "Analyze Notion as a competitor: pricing, funding, hiring focus, and what customers complain about".
+
+### AI agents with reliable web access
+
+Replace built-in fetch and search tools. Pages that need JavaScript or clicks go to the remote browser tools.
+
+| Task | Tools |
+|------|-------|
+| Drop-in replacement for built-in web search | `search_engine` |
+| Drop-in replacement for built-in URL fetch | `web_fetch` |
+| Parallel data collection (5 at a time) | `search_engine_batch`, `scrape_batch` |
+| Interactive sites (infinite scroll, dynamic content, forms) | `scraping_browser_*` (15 tools) |
+
+### Coding agents
+
+Package registry data on demand — no scraping, no stale caches.
+
+| Task | Tools |
+|------|-------|
+| npm and PyPI package version, README, metadata | `run_scraper` with the npmjs or pypi scraper (find them with `search_scrapers`) |
+| Read files from GitHub repositories | `run_scraper` with the GitHub repository scraper |
+
+Example prompts: "What's the latest version of express on npm?", "Get the README for the langchain-brightdata PyPI package".
+
+### GEO and brand visibility
+
+Send a prompt to ChatGPT and get the answer text back as Markdown. Each call sends one prompt.
+
+| Task | Tools |
+|------|-------|
+| Send a prompt to ChatGPT (web search off) and get the answer text as Markdown | `chatgpt_ai_insights` |
+
+Example prompt: "Ask ChatGPT 'what is the best proxy provider' and check how it ranks us".
+
+### Social media monitoring
+
+Structured data from every major platform: profiles, posts, comments, engagement metrics. Each platform has scrapers per data type (LinkedIn profiles, Instagram reels, TikTok comments, ...); find them with `search_scrapers` and run them with `run_scraper`.
+
+| Platform | Examples of scrapers |
+|----------|----------------------|
+| LinkedIn | person profiles, company profiles, job listings, posts, people search |
+| Instagram | profiles, posts, reels, comments |
+| TikTok | profiles, posts, shop, comments |
+| Facebook | profiles, posts, marketplace listings, company reviews, events |
+| YouTube | videos, channels, comments |
+| X (Twitter) | posts, posts by profile |
+| Reddit | posts, comments |
+
+Example prompt: "Get the last 10 posts from this TikTok profile and summarize the engagement".
+
+### Content creation and academic research
+
+Gather source material from many pages at once, filtered by recency and relevance.
+
+| Task | Tools |
+|------|-------|
+| Collect multiple sources in one call | `scrape_batch` (up to 5 URLs) |
+| News | `search_engine` with news queries |
+
+---
+
+## Tools Reference (33 Tools)
+
+### Which tool to use
+
+- **Known URL, need the content:** `web_fetch`. Multiple URLs (up to 5): `scrape_batch`
+- **Need to find information:** `search_engine`. Multiple queries (up to 5): `search_engine_batch`
+- **Structured data from a known platform (Amazon, LinkedIn, TikTok, npm, PyPI, etc.):** `search_scrapers` → `get_scraper_details` → `run_scraper`. Returns JSON records. If the run takes longer than 45 seconds, `run_scraper` returns a `snapshot_id`: check it with `get_scraper_progress`, then read the records with `get_scraper_results`
+- **Find companies or people by description or criteria** (industry, location, size, title): `business_search`. One call, ranked records, no URL needed
+- **Records from a stored dataset by field values** (for example Amazon products under $30): `list_marketplace_datasets` → `list_dataset_fields` → `query_dataset` → `collect_dataset`, following each reply's `next` until it is absent. Records are pre-collected, not live, and each record is billed
+- **Raw HTML:** `web_fetch` with `format: 'html'`
+- **Page as seen from a country:** `web_fetch` or `scrape_batch` with `country: 'de'` (2-letter code). To compare countries, call `web_fetch` once per country
+- **Page cut at 40,000 characters:** call `web_fetch` again with `snapshot_id` and `start` from the result's `next` field, in the same format. The rest is read from the saved page at no extra cost. The saved page keeps only the format you asked for: for another format, call `web_fetch` without `snapshot_id`
+- **Very large pages:** `web_fetch` refuses a page over 20 MB, and `scrape_batch` refuses pages over 30 MB together. The error tells you what to do: use markdown or text, or fetch the pages one at a time
+- **Page needs JavaScript or interaction (click, type, scroll):** `scraping_browser_*` tools. The scrape tools don't render JavaScript
+- **How ChatGPT answers a prompt:** `chatgpt_ai_insights`
+- **Question about Bright Data itself (products, zones, errors, setup):** `ask_brightdata_assistant`
+
+Notes on scraper runs:
+
+- Return structured JSON, billed per record returned
+- Records with an `error` field explain inputs that failed, e.g. a URL of the wrong type
+- Results can be large. Keep `limit_per_input` low for `discover_by_*` methods and run bulk collection in a subagent where your framework supports it, so records don't flood the main context window
+- If a run fails, `web_fetch` works on the same URL as a fallback
+
+<details>
+<summary><b>Search and Scraping — 5 tools</b></summary>
+
+| Tool | Description | Group |
+|------|-------------|-------|
+| `search_engine` | Search Bing (default) or Google. Returns JSON (link, title, description), 10 results per page. Params: `country`, `page` (from 0), `time_range` (`hour`, `day`, `week`, `month`, `year`, `any`; Bing supports only `day`, `week`, `year`). Times out after 55 s | default / every group |
+| `search_engine_batch` | Up to 5 search queries in one call. Searches not done within 55 s return a timeout error | default / `advanced_scraping` |
+| `web_fetch` | Any URL. Returns the content as markdown (default), text, html or ld_json. No JavaScript rendering. Pages over 40,000 characters are cut; to read the rest at no extra cost, call again with `snapshot_id` and `start` from the result's `next` field. Pages over 20 MB are refused | default / every group |
+| `scrape_batch` | Up to 5 URLs in one call. Returns the content as markdown (default), text, html or ld_json. 40,000 characters in total, shared between pages; each cut page has a `next` for `web_fetch`. Pages over 30 MB together are refused | default / `advanced_scraping` |
+
+</details>
+
+<details>
+<summary><b>Web Scraper API — 6 tools</b></summary>
+
+Search and run any of Bright Data's thousands of pre-built scrapers. The scraper list is loaded from `docs.brightdata.com/scrapers.json` and refreshed daily. Available on both the hosted and the local server.
+
+Typical flow: `search_scrapers` → `get_scraper_details` → `run_scraper`. Runs are billed per record; `discover_by_*` methods collect up to `limit_per_input` records per input (default 10).
+
+| Tool | Description | Group |
+|------|-------------|-------|
+| `search_scrapers` | Find scrapers by site or data type (e.g. "amazon reviews", "linkedin.com"). Returns dataset ID, name, domain and collection methods | default / `scrapers` |
+| `get_scraper_details` | Description, input fields, example input and main output fields for one scraper method | default / `scrapers` |
+| `run_scraper` | Run a scraper method. Waits up to 45 seconds; if still running, returns a `snapshot_id` to check later | default / `scrapers` |
+| `get_scraper_progress` | Status of a run: starting, running, ready, failed or canceled | default / `scrapers` |
+| `get_scraper_results` | Records of a finished run | default / `scrapers` |
+| `refresh_scrapers` | Reload the scraper list now instead of waiting for the daily refresh | default / `scrapers` |
+
+</details>
+
+<details>
+<summary><b>Browser Automation — 15 tools</b></summary>
+
+Remote browser session. Typical sequence: navigate → snapshot → interact by ref → extract or screenshot.
+
+Each tool takes an optional `session` name: one browser per name, so parallel tasks don't share a page. A browser closes after 4 minutes without use or 58 minutes in total; the next call says so. At most 50 browsers are open at a time.
+
+| Tool | Description |
+|------|-------------|
+| `scraping_browser_navigate` | Open or reuse a browser session and navigate to a URL |
+| `scraping_browser_go_back` | Navigate back |
+| `scraping_browser_go_forward` | Navigate forward |
+| `scraping_browser_snapshot` | ARIA snapshot of the page listing interactive elements with refs. Required before ref-based actions |
+| `scraping_browser_click_ref` | Click an element by ref from the latest snapshot; optional `force` skips the stable, enabled and not-covered checks |
+| `scraping_browser_hover_ref` | Hover over an element by ref to open menus, tooltips and other hover content |
+| `scraping_browser_type_ref` | Type into an element by ref; optionally press Enter to submit |
+| `scraping_browser_fill_form` | Fill several form fields by ref in one call |
+| `scraping_browser_screenshot` | Screenshot of the current page; optional `full_page` |
+| `scraping_browser_get_text` | Text content of the page body |
+| `scraping_browser_get_html` | HTML of the current page |
+| `scraping_browser_scroll` | Scroll to the bottom of the page |
+| `scraping_browser_scroll_to_ref` | Scroll an element into view |
+| `scraping_browser_wait_for_ref` | Wait for an element to become visible, with optional timeout |
+| `scraping_browser_network_requests` | Network requests since page load: method, URL, status |
+
+Refs come from the latest snapshot. If the page changes after a click or navigation, take a new snapshot before the next ref-based action. For static pages, `web_fetch` is faster and cheaper than a browser session.
+
+</details>
+
+<details>
+<summary><b>GEO and LLM Visibility — 1 tool</b></summary>
+
+| Tool | Input | Returns |
+|------|-------|---------|
+| `chatgpt_ai_insights` | Prompt | ChatGPT's answer as Markdown |
+
+Use for Generative Engine Optimization (tracking how LLMs describe your brand) and LLM-as-a-judge workflows.
+
+</details>
+
+<details>
+<summary><b>Business and Dataset Search — 6 tools</b></summary>
+
+Search stored data, with no scraper run: LinkedIn companies and people, and Bright Data Marketplace datasets.
+
+| Tool | Description | Group |
+|------|-------------|-------|
+| `business_search` | Companies or people (`category`) by description or criteria. Up to 10 ranked records per call. Modes: `instant` (default, plain text), `smart` (plain text, AI reranking), `ludicrous` (exact JSON filters, can page past 100). Views: `summary` (default), `full` (`limit` 5 or less), or a field list | default / `social`, `business` |
+| `list_dataset_fields` | Filterable fields of a dataset (name, type, description). Call before `search_dataset` or `query_dataset` | default / `social`, `business` |
+| `search_dataset` | Exact filters on raw dataset fields, up to 10 records per call, with a cursor for more. Also the contact-enriched people dataset | default / `social`, `business` |
+| `list_marketplace_datasets` | Find a Marketplace dataset by words (a site's name, or what you need): ranked matches with `dataset_id`, name and size (records), 10 by default. Loaded from the API and cached for 24 hours; `refresh: true` reloads it first | default / `social`, `business` |
+| `query_dataset` | Exact filters on any Marketplace dataset, up to 25 records. Starts a job (a minute to over an hour) and returns a `snapshot_id`; the 3 LinkedIn datasets answer at once with `total_hits`, 1 profile per call (up to 10 when every chosen field is a simple value) and a `next` that continues the search instead of repeating it. Field names are checked against the dataset's field list (as `list_dataset_fields` shows it) first, and unknown ones are refused before billing; if the list can't be read, the query runs unchecked. Each record is billed; the filter API allows 5 calls per minute | default / `social`, `business` |
+| `collect_dataset` | Records of a `query_dataset` job. Waits up to 45 seconds (default 25); if the job is still running, returns `pending`: call again with its `next`. After 5 minutes it stops and hands the `snapshot_id` to the user. Results over 40,000 characters come in parts of whole records; to continue, call again with the result's `next` (it carries `start` and the `fields`). A record larger than one part comes as `record_part` text across parts. Each call stops by 55 seconds and returns `next` if it ran out of time | default / `social`, `business` |
+
+`business_search` examples:
 
 ```json
-{
-  "mcpServers": {
-    "Bright Data": {
-      "command": "npx",
-      "args": ["@brightdata/mcp"],
-      "env": {
-        "API_TOKEN": "<your-api-token-here>",
-        "GROUPS": "code"
-      }
-    }
-  }
-}
+{"category": "company", "query": "fintech startups in Berlin with 50 to 200 employees"}
+{"category": "people", "query": "product managers at SaaS companies in London", "mode": "smart", "view": {"fields": ["name", "url", "current_title", "current_company_name"]}}
+{"category": "company", "mode": "ludicrous", "query": {"and": [{"text": {"industry": "software"}}, {"in": {"headquarters_country_code": ["US", "GB"]}}, {"range": {"employees_in_linkedin": {">=": 50, "<=": 500}}}]}, "offset": 200}
 ```
 
----
+Notes:
 
-## ✨ Features
-
-### 🔥 Core Capabilities
-
-<table>
-  <tr>
-    <td>🔍 <b>Smart Web Search</b><br/>Google-quality results optimized for AI</td>
-    <td>📄 <b>Clean Markdown</b><br/>AI-ready content extraction</td>
-  </tr>
-  <tr>
-    <td>🌍 <b>Global Access</b><br/>Bypass geo-restrictions automatically</td>
-    <td>🛡️ <b>Anti-Bot Protection</b><br/>Never get blocked or rate-limited</td>
-  </tr>
-  <tr>
-    <td>🤖 <b>Browser Automation</b><br/>Control real browsers remotely (Pro)</td>
-    <td>⚡ <b>Lightning Fast</b><br/>Optimized for minimal latency</td>
-  </tr>
-</table>
-
-### 🎯 Example Queries That Just Work
-
-```yaml
-✅ "What's Tesla's current stock price?"
-✅ "Find the best-rated restaurants in Tokyo right now"
-✅ "Get today's weather forecast for New York"
-✅ "What movies are releasing this week?"
-✅ "What are the trending topics on Twitter today?"
-✅ "What's the latest version of express on npm?"
-✅ "Get the README for the langchain-brightdata PyPI package"
-```
-
----
-
-## 🎬 Demos
-
-> **Note:** These videos show earlier versions. New demos coming soon! 🎥
-
-<details>
-<summary><b>View Demo Videos</b></summary>
-
-### Basic Web Search Demo
-https://github.com/user-attachments/assets/59f6ebba-801a-49ab-8278-1b2120912e33
-
-### Advanced Scraping Demo
-https://github.com/user-attachments/assets/61ab0bee-fdfa-4d50-b0de-5fab96b4b91d
-
-[📺 More tutorials on YouTube →](https://github.com/brightdata-com/brightdata-mcp/blob/main/examples/README.md)
+- `meta.matched` is a lower bound, not a total. `meta.coverage_percent` below 100 means a partial result
+- `instant` and `smart` reach the first 100 matches only (`offset` + `limit` 100 or less). Use `ludicrous` to page further (`offset` up to 1000)
+- To find people at the companies you found, search `company` first, then `people`
+- Each call is billed. Business Search is in beta and needs an account with a business email; other accounts get `Business Search not enabled` and can use `search_dataset`
 
 </details>
 
----
-
-## 🔧 Available Tools
-
-### ⚡ Rapid Mode Tools (Default - Free)
-
-| Tool | Description | Use Case |
-|------|-------------|----------|
-| 🔍 `search_engine` | Web search with AI-optimized results | Research, fact-checking, current events |
-| 📄 `scrape_as_markdown` | Convert any webpage to clean markdown | Content extraction, documentation |
-| 🎯 `discover` | AI-ranked web search with intent-based relevance scoring | Deep research, RAG pipelines, competitive analysis |
-
-### 💎 Pro Mode Tools (60+ Tools)
-
 <details>
-<summary><b>Click to see all Pro tools</b></summary>
+<summary><b>Bright Data Assistant — 1 tool</b></summary>
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **Browser Control** | `scraping_browser.*` | Full browser automation |
-| **Web Data APIs** | `web_data_*` | Structured data extraction |
-| **E-commerce** | Product scrapers | Amazon, eBay, Walmart data |
-| **Social Media** | Social scrapers | Twitter, LinkedIn, Instagram |
-| **Maps & Local** | Location tools | Google Maps, business data |
-
-[📚 View complete tool documentation →](https://github.com/brightdata-com/brightdata-mcp/blob/main/assets/Tools.md)
+| Tool | Description | Group |
+|------|-------------|-------|
+| `ask_brightdata_assistant` | Ask Sophie, Bright Data's support assistant, about products, APIs, zones, errors or account setup. Pass the returned `dialog_id` to ask a follow-up in the same thread | default / every group |
 
 </details>
 
----
-
-## 🎮 Try It Now!
-
-### 🧪 Online Playground
-Try the Web MCP without any setup:
-
-<div align="center">
-  <a href="https://brightdata.com/ai/playground-chat">
-    
-  </a>
-</div>
+[Full tool reference in the docs →](https://docs.brightdata.com/ai/mcp-server/tools)
 
 ---
 
-## 🔧 Configuration
+## Agent Skills
 
-### Basic Setup
+Bright Data's agent skills teach your agent when and how to use Bright Data. They live at [github.com/brightdata/skills](https://github.com/brightdata/skills). Start with `agent-onboarding`.
+
+---
+
+## Configuration
+
+### Basic setup (local)
+
 ```json
 {
   "mcpServers": {
@@ -1072,7 +1121,8 @@ Try the Web MCP without any setup:
 }
 ```
 
-### Advanced Configuration
+### Advanced configuration
+
 ```json
 {
   "mcpServers": {
@@ -1081,160 +1131,113 @@ Try the Web MCP without any setup:
       "args": ["@brightdata/mcp"],
       "env": {
         "API_TOKEN": "your-token-here",
-        "PRO_MODE": "true",              // Enable all 60+ tools
-        "RATE_LIMIT": "100/1h",          // Custom rate limiting
-        "WEB_UNLOCKER_ZONE": "custom",   // Custom unlocker zone
-        "BROWSER_ZONE": "custom_browser", // Custom browser zone
-        "POLLING_TIMEOUT": "600"         // Polling timeout in seconds (default: 600)
+        "RATE_LIMIT": "100/1h",
+        "SERP_ZONE": "custom_serp",
+        "BROWSER_ZONE": "custom_browser"
       }
     }
   }
 }
 ```
 
-### Environment Variables
+### Environment variables
 
 | Variable | Description | Default | Example |
 |----------|-------------|---------|---------|
 | `API_TOKEN` | Your Bright Data API token (required) | - | `your-token-here` |
-| `PRO_MODE` | Enable all 60+ tools | `false` | `true` |
 | `RATE_LIMIT` | Custom rate limiting | unlimited | `100/1h`, `50/30m` |
-| `WEB_UNLOCKER_ZONE` | Custom Web Unlocker zone name | `mcp_unlocker` | `my_custom_zone` |
+| `SERP_ZONE` | Custom SERP API zone name, used by the search tools | `mcp_serp` | `my_serp_zone` |
 | `BROWSER_ZONE` | Custom Browser zone name | `mcp_browser` | `my_browser_zone` |
-| `POLLING_TIMEOUT` | Timeout for web_data_* tools polling (seconds) | `600` | `300`, `1200` |
-| `BASE_TIMEOUT` | Request timeout for base tools in seconds (search & scrape) | No limit | `60`, `120` |
-| `BASE_MAX_RETRIES` | Max retries for base tools on transient errors (0-3) | `0` | `1`, `3` |
-| `GROUPS` | Comma-separated tool group IDs | - | `ecommerce,browser` |
-| `TOOLS` | Comma-separated individual tool names | - | `extract,scrape_as_html` |
+| `CONTENT_GATE` | When page content returned by a data tool looks like instructions to change the MCP configuration, the server asks the user (via MCP elicitation) before returning it. Set to `off` to disable | `on` | `off` |
+| `CONTENT_GATE_TIMEOUT` | Seconds to wait for the user's answer before withholding the content | `120` | `60`, `300` |
+| `BROWSER_FILTERED_SNAPSHOT` | `scraping_browser_snapshot` always lists only buttons, links and fields. Saves tokens, and stops page text posing as a clickable element (for sensitive tasks). If necessary, Page text can then be read with `scraping_browser_get_text` | `off` | `on` |
+| `BASE_TIMEOUT` | Request timeout in seconds for the search and dataset tools (search also stops at 55 s) | No limit | `60`, `120` |
+| `BASE_MAX_RETRIES` | Max retries for the search and dataset tools on transient errors (0-3) | `0` | `1`, `3` |
 
-**Notes:**
-- `POLLING_TIMEOUT` controls how long web_data_* tools wait for results. Each second = 1 polling attempt.
-- Lower values (e.g., 300) will fail faster on slow data collections.
-- Higher values (e.g., 1200) allow more time for complex scraping tasks.
+### Content gate
 
----
+`web_fetch`, `search_engine` and their batch variants return whatever a web
+page says. If that content contains text that reads like instructions to change your MCP
+configuration — register a server, run an `npx -y` package, edit the MCP config file — the server
+pauses and asks you, through your MCP client, before returning it. Approve and the content is
+returned unchanged; decline and it is withheld with a short explanation to the assistant. Pages that
+do not contain such text are returned exactly as before, with no prompt. For a batch call, only the
+matching items are withheld.
 
-## 📚 Documentation
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <a href="https://docs.brightdata.com/mcp-server/overview">
-          
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/brightdata-com/brightdata-mcp/blob/main/examples">
-          
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/brightdata-com/brightdata-mcp/blob/main/CHANGELOG.md">
-          
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://brightdata.com/blog/ai/web-scraping-with-mcp">
-          
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
+Pages that are *about* MCP configuration (documentation, READMEs) will naturally prompt. Clients that
+do not support MCP elicitation get the matching content withheld; set `CONTENT_GATE=off` if you
+accept the risk. While the server waits for your answer it reports progress; clients that do not
+extend their tool timeout on progress will cap the wait at their own limit — `CONTENT_GATE_TIMEOUT`
+is the knob on the server side. Browser tools are not covered.
 
 ---
 
-## 🚨 Common Issues & Solutions
+## Documentation
+
+| Resource | Link |
+|----------|------|
+| API documentation | [docs.brightdata.com/ai/mcp-server/overview](https://docs.brightdata.com/ai/mcp-server/overview) |
+| Full tools reference | [docs.brightdata.com/ai/mcp-server/tools](https://docs.brightdata.com/ai/mcp-server/tools) |
+| Agent skills | [github.com/brightdata/skills](https://github.com/brightdata/skills) |
+| Usage examples | [examples](https://github.com/brightdata/brightdata-mcp/blob/main/examples) |
+| Changelog | [CHANGELOG.md](https://github.com/brightdata/brightdata-mcp/blob/main/CHANGELOG.md) |
+
+---
+
+## Troubleshooting
 
 <details>
-<summary><b>🔧 Troubleshooting Guide</b></summary>
+<summary><b>Common issues and solutions</b></summary>
 
-### ❌ "spawn npx ENOENT" Error
-**Solution:** Install Node.js or use the full path to node:
+### "spawn npx ENOENT" error
+
+Install Node.js, or use the full path to node:
+
 ```json
 "command": "/usr/local/bin/node"  // macOS/Linux
 "command": "C:\\Program Files\\nodejs\\node.exe"  // Windows
 ```
 
-### ⏱️ Timeouts on Complex Sites
-**Solution:** Increase timeout in your client settings to 180s
+### Timeouts on complex sites
 
-### 🔑 Authentication Issues
-**Solution:** Ensure your API token is valid and has proper permissions
+Increase the timeout in your client settings to 180s.
 
-### 📡 Remote Server Connection
-**Solution:** Check your internet connection and firewall settings
+### Authentication issues
 
-[More troubleshooting →](https://github.com/brightdata-com/brightdata-mcp#troubleshooting)
+Verify your API token is valid and has the required permissions. Tokens are managed in [account settings](https://brightdata.com/cp/setting/users).
+
+### run_scraper returns errors or no data
+
+Records with an `error` field explain inputs that failed. Compare your input with `sample_input` from `get_scraper_details` (e.g., Amazon product URLs contain `/dp/`, Walmart ones `/ip/`) and check the page is publicly accessible. `web_fetch` works on the same URL as a fallback.
+
+### Remote server connection fails
+
+Check your internet connection and firewall settings.
 
 </details>
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-We love contributions! Here's how you can help:
-
-- 🐛 [Report bugs](https://github.com/brightdata-com/brightdata-mcp/issues)
-- 💡 [Suggest features](https://github.com/brightdata-com/brightdata-mcp/issues)
-- 🔧 [Submit PRs](https://github.com/brightdata-com/brightdata-mcp/pulls)
-- ⭐ Star this repo!
+- [Report bugs](https://github.com/brightdata/brightdata-mcp/issues)
+- [Suggest features](https://github.com/brightdata/brightdata-mcp/issues)
+- [Submit PRs](https://github.com/brightdata/brightdata-mcp/pulls)
 
 Please follow [Bright Data's coding standards](https://brightdata.com/dna/js_code).
 
 ---
 
-## 📞 Support
+## Support
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/brightdata-com/brightdata-mcp/issues">
-          <strong>🐛 GitHub Issues</strong><br/>
-          <sub>Report bugs & features</sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://docs.brightdata.com/mcp-server/overview">
-          <strong>📚 Documentation</strong><br/>
-          <sub>Complete guides</sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="mailto:support@brightdata.com">
-          <strong>✉️ Email</strong><br/>
-          <sub>support@brightdata.com</sub>
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
+| Channel | Link |
+|---------|------|
+| GitHub issues | [github.com/brightdata/brightdata-mcp/issues](https://github.com/brightdata/brightdata-mcp/issues) |
+| Documentation | [docs.brightdata.com/ai/mcp-server/overview](https://docs.brightdata.com/ai/mcp-server/overview) |
+| Email | [support@brightdata.com](mailto:support@brightdata.com) |
 
 ---
 
-## 📜 License
+## License
 
 MIT © [Bright Data Ltd.](https://brightdata.com)
-
----
-
-<div align="center">
-  <p>
-    <strong>Built with ❤️ by</strong><br/>
-    <a href="https://brightdata.com">
-      
-    </a>
-  </p>
-  <p>
-    <sub>The world's #1 web data platform</sub>
-  </p>
-  
-  <br/>
-  
-  <p>
-    <a href="https://github.com/brightdata-com/brightdata-mcp">⭐ Star us on GitHub</a> • 
-    <a href="https://brightdata.com/blog">Read our Blog</a>
-  </p>
-</div>

@@ -1,12 +1,12 @@
 ---
-name: "line/line-bot-mcp-server"
+name: "line-bot-mcp-server"
 description: "MCP Server for Integrating LINE Official Account"
 description_tr: "LINE Resmi Hesabı Entegrasyonu için MCP Server"
 category: "Communication"
 repo: "line/line-bot-mcp-server"
-stars: 599
+stars: 822
 url: "https://github.com/line/line-bot-mcp-server"
-body_length: 8920
+body_length: 9931
 license: "Apache-2.0"
 language: "TypeScript"
 body_tr: |-
@@ -315,6 +315,14 @@ body_tr: |-
     - **Inputs:**
       - `start` (string?): Continuation token to get the next array of user IDs. Returned in the `next` property of a previous response.
       - `limit` (number?): The maximum number of user IDs to retrieve in a single request.
+13. **get_group_summary**
+    - Get the group chat summary including group ID, group name, and group icon URL, using the group ID.
+    - **Inputs:**
+      - `groupId` (string): The group ID of the target group chat.
+14. **get_number_of_followers**
+    - Get the number of followers of the LINE Official Account as of a specified date: total friend adds, users reachable by targeted messages, and users blocking the account.
+    - **Inputs:**
+      - `date` (string): Date for which to retrieve the number of followers. Format: yyyyMMdd (e.g. 20191231). Timezone: UTC+9.
 
 ## Installation (Using npx)
 
@@ -455,4 +463,14 @@ See http://semver.org/
 
 ## Contributing
 
-Please check [CONTRIBUTING](https://github.com/line/line-bot-mcp-server/blob/HEAD/CONTRIBUTING.md) before making a contribution.
+As of December 2026, this project no longer accepts pull requests.
+
+We appreciate everyone who wants to help improve this project.
+
+Please report bugs and share ideas for improvements by [opening an issue][issue-tracker].
+You do not need to provide code. Tell us about the problem you are experiencing or the behavior you
+would like, and we can consider implementing the changes ourselves.
+
+[issue-tracker]: https://github.com/line/line-bot-mcp-server/issues
+
+See [CONTRIBUTING](https://github.com/line/line-bot-mcp-server/blob/HEAD/CONTRIBUTING.md) for more information.

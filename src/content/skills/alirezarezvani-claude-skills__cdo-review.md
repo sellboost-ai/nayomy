@@ -1,14 +1,14 @@
 ---
 name: "cdo-review"
-description_en: "/cs:cdo-review <plan> — Decision-driven Chief Data Officer interrogation of any plan that touches training data, data architecture, data productization, or data team hiring. Use when validating training-data rights before model work, choosing warehouse vs lakehouse vs mesh, or valuing data assets for productization or M&A."
+description_en: "Use for /c-level-agents:cdo-review, or to challenge a plan touching training-data rights, data architecture or data monetization."
 description_tr: "/cs:cdo-review <plan> — Eğitim verisi, veri mimarisi, veri ürünleştirme veya veri ekibi işe alımı ile ilgili herhangi bir planın Chief Data Officer tarafından karar odaklı değerlendirilmesi. Model çalışmasından önce eğitim verisi haklarını doğrulamak, warehouse vs lakehouse vs mesh arasında seçim yapmak veya veri varlıklarını ürünleştirme ya da M&A için değerlemek istediğinizde kullanılır."
-category: "Design"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cdo-review/SKILL.md"
-path: ".gemini/skills/cdo-review/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cdo-review/SKILL.md"
+path: "c-level-agents/skills/cdo-review/SKILL.md"
 is_collection: false
-body_length: 4653
+body_length: 4911
 has_scripts: false
 has_references: false
 has_examples: false
@@ -137,9 +137,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cdo-review — CDO Forcing Questions
+# /c-level-agents:cdo-review — CDO Forcing Questions
 
-**Command:** `/cs:cdo-review <plan>`
+**Command:** `/c-level-agents:cdo-review <plan>`
 
 The decision-driven CDO pressure-tests any plan that touches data strategy. Six questions before any commitment to a data architecture, AI training run, data productization, or data team hire.
 
@@ -194,13 +194,13 @@ The decision-driven CDO pressure-tests any plan that touches data strategy. Six 
 
 ```bash
 # 1. AI training audit (if any ML / AI use case)
-python ../../../skills/chief-data-officer-advisor/scripts/ai_training_data_audit.py sources.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-data-officer-advisor/scripts/ai_training_data_audit.py sources.json
 
 # 2. Architecture decision (if changing the stack)
-python ../../../skills/chief-data-officer-advisor/scripts/data_product_strategy_picker.py profile.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-data-officer-advisor/scripts/data_product_strategy_picker.py profile.json
 
 # 3. Data asset valuation (if productizing or pre-M&A)
-python ../../../skills/chief-data-officer-advisor/scripts/data_asset_valuator.py corpus.json
+python ${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-data-officer-advisor/scripts/data_asset_valuator.py corpus.json
 ```
 
 ## Output Format
@@ -242,18 +242,18 @@ python ../../../skills/chief-data-officer-advisor/scripts/data_asset_valuator.py
 
 ## Routing
 
-- `/cs:gc-review` — for any productization or licensing path
-- `/cs:ciso-review` — for any architecture change touching customer data
-- `/cs:cfo-review` — for build-vs-buy TCO and M&A valuation math
+- `/c-level-agents:gc-review` — for any productization or licensing path
+- `/c-level-agents:ciso-review` — for any architecture change touching customer data
+- `/c-level-agents:cfo-review` — for build-vs-buy TCO and M&A valuation math
 - `cs-chro-advisor` agent — for data team hires (comp, ladder, leveling)
-- `/cs:decide` — log the verdict
-- `/cs:freeze 90` — on multi-year infrastructure contracts
+- `/c-level-agents:decide` — log the verdict
+- `/c-level-agents:freeze 90` — on multi-year infrastructure contracts
 
 ## Related
 
 - Agent: [`cs-cdo-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/agents/cs-cdo-advisor.md)
-- Skill: [`chief-data-officer-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/chief-data-officer-advisor/SKILL.md)
-- Adjacent: `../../../skills/general-counsel-advisor/` (contractual constraints), `../../../skills/cto-advisor/` (architecture capacity)
+- Skill: [`chief-data-officer-advisor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/chief-data-officer-advisor/SKILL.md)
+- Adjacent: `${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/general-counsel-advisor/` (contractual constraints), `${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/cto-advisor/` (architecture capacity)
 
 ---
 

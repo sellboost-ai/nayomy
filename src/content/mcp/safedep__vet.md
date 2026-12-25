@@ -1,12 +1,12 @@
 ---
-name: "safedep/vet"
+name: "vet"
 description: "vet-mcp checks open source packages—like those suggested by AI coding tools—for vulnerabilities and malicious code. It supports npm and PyPI, and runs locally via Docker or as a standalone binary for fast, automated vetting."
 description_tr: "vet-mcp, yapay zeka kodlama araçları tarafından önerilen npm ve PyPI paketleri gibi açık kaynak paketleri güvenlik açıkları ve kötü amaçlı kodlar açısından kontrol eder. Docker üzerinde veya bağımsız bir binary olarak yerel olarak çalışarak hızlı ve otomatik doğrulama sağlar."
 category: "Security"
 repo: "safedep/vet"
-stars: 1080
+stars: 1138
 url: "https://github.com/safedep/vet"
-body_length: 11481
+body_length: 8878
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://safedep.io"
@@ -363,343 +363,180 @@ body_tr: |-
   </a>
 </p>
 
-<div align="center">
-  <p>
-    <a href="#quick-start"><strong>Quick Start</strong></a> •
-    <a href="https://docs.safedep.io/"><strong>Documentation</strong></a> •
-    <a href="#community--support"><strong>Community</strong></a>
-  </p>
-</div>
+<p align="center">
+  <strong>Find malicious packages, vulnerabilities and risky CI workflows before they reach production.</strong>
+</p>
 
 <div align="center">
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/safedep/vet)](https://goreportcard.com/report/github.com/safedep/vet)
-[![License](https://img.shields.io/github/license/safedep/vet)](https://github.com/safedep/vet/blob/main/LICENSE)
-[![Release](https://img.shields.io/github/v/release/safedep/vet)](https://github.com/safedep/vet/releases)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/safedep/vet/badge)](https://api.securityscorecards.dev/projects/github.com/safedep/vet)
-[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
-[![CodeQL](https://github.com/safedep/vet/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/safedep/vet/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/safedep/vet?include_prereleases&filter=v2.*&label=v2)](https://github.com/safedep/vet/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/safedep/vet/release-edge.yml?branch=v2&label=build)](https://github.com/safedep/vet/actions/workflows/release-edge.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/safedep/vet/badge)](https://scorecard.dev/viewer/?uri=github.com/safedep/vet)
+[![License](https://img.shields.io/github/license/safedep/vet)](https://github.com/safedep/vet/tree/HEAD/LICENSE)
+[![Discord](https://img.shields.io/discord/1090352019379851304?label=Discord&logo=discord&logoColor=white)](https://discord.gg/kAGEj25dCn)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/safedep/vet)
+[Install](https://github.com/safedep/vet/blob/HEAD/docs/install.md) • [Docs](https://github.com/safedep/vet/blob/HEAD/docs/README.md) • [Commands](https://github.com/safedep/vet/blob/HEAD/docs/cmd/README.md) • [Policy](https://github.com/safedep/vet/blob/HEAD/docs/policy.md) • [Discord](https://discord.gg/kAGEj25dCn)
 
 </div>
-
----
 
 > [!NOTE]
-> `vet` supports special mode for Agent Skills.
-> Run `vet scan --agent-skill <owner/repo>` to scan an Agent Skill hosted in a GitHub repository.
+> This branch is vet v2, in alpha. vet v1 is on [`main`](https://github.com/safedep/vet/tree/main)
+> and stays the latest release. The [v2.0.0 release notes](https://github.com/safedep/vet/blob/HEAD/docs/release-notes/v2.0.0.md) map each
+> v1 command and flag to v2.
 
-## Why vet?
+## Why vet
 
-> **70-90% of modern software is open source code** — how do you know it's safe?
+Your dependencies, your GitHub Actions workflows and your AI agent configs run code that you did
+not write. vet finds the risk in them.
 
-Traditional SCA tools drown you in CVE noise. **vet** takes a different approach:
+- **Malicious packages.** vet checks each package against SafeDep Threat Intel. Threat Intel
+  analyzes new package versions when the registries publish them.
+- **Known vulnerabilities**, with the fixed version to upgrade to.
+- **Risky workflows.** Dangerous triggers, template injection, exposed secrets and actions with no
+  pinned commit SHA.
+- **Lockfile tampering and fresh versions.** Entries from an untrusted registry, and versions
+  inside the cooldown window.
+- **Policy as code.** Rules in CEL decide when a scan fails. You can test a rule on a saved scan.
+- **AI and crypto inventory.** vet lists the AI libraries and the crypto algorithms that your code
+  calls, and writes a CycloneDX xBOM and CBOM.
 
-- **Shadow AI discovery** — Discover AI tool usage signals across various tools and configurations
-- **Catch malware before it ships** — Zero-day detection through static and dynamic behavioral analysis (requires SafeDep Cloud access)
-- **Cut through vulnerability noise** — Analyzes actual code usage to surface only the risks that matter
-- **Enforce policy as code** — Express security, license, and quality requirements as [CEL](https://cel.dev/) expressions
-- **CI/CD integration** — Zero-config security guardrails in CI/CD
+vet needs no account and sends no source code.
 
-Free for open source. Hosted SaaS available at [SafeDep](https://safedep.io).
-
-## Quick Start
-
-**Install in seconds:**
-
-```bash
-# macOS & Linux
-brew install safedep/tap/vet
-
-# Using npm
-npm install -g @safedep/vet
-```
-
-or download a [pre-built binary](https://github.com/safedep/vet/releases)
-
-**Get started immediately:**
+## Quick start
 
 ```bash
-# Scan for malware in your dependencies
-vet scan -D . --malware-query
-
-# Fail CI on critical vulnerabilities
-vet scan -D . --filter 'vulns.critical.exists(p, true)' --filter-fail
-
-# Get API key for advanced malware detection
-vet cloud quickstart
+brew install --cask safedep/tap/vet@edge
+vet scan
 ```
 
-## Architecture
-
-`vet` follows a pipeline architecture: **readers** ingest package manifests from diverse sources (directories, repositories, container images, SBOMs), **enrichers** augment each package with vulnerability, malware, and scorecard data from SafeDep Cloud, the **CEL policy engine** evaluates security policies against enriched data, and **reporters** produce actionable output in formats like SARIF, JSON, and Markdown.
-
-<details>
-<summary>View architecture diagram</summary>
-
-```mermaid
-graph TB
-    subgraph "OSS Ecosystem"
-        R1[npm Registry]
-        R2[PyPI Registry]
-        R3[Maven Central]
-        R4[Other Registries]
-    end
-
-    subgraph "SafeDep Cloud"
-        M[Continuous Monitoring]
-        A[Real-time Code Analysis<br/>Malware Detection]
-        T[Threat Intelligence DB<br/>Vulnerabilities • Malware • Scorecard]
-    end
-
-    subgraph "vet CLI"
-        S[Source Repository<br/>Scanner]
-        P[CEL Policy Engine]
-        O[Reports & Actions<br/>SARIF/JSON/CSV]
-    end
-
-    R1 -->|New Packages| M
-    R2 -->|New Packages| M
-    R3 -->|New Packages| M
-    R4 -->|New Packages| M
-    M -->|Behavioral Analysis| A
-    A -->|Malware Signals| T
-
-    S -->|Query Package Info| T
-    T -->|Security Intelligence| S
-    S -->|Analysis Results| P
-    P -->|Policy Decisions| O
-
-    style M fill:#7CB9E8,stroke:#5A8DB8,color:#1a1a1a
-    style A fill:#E8A87C,stroke:#B88A5A,color:#1a1a1a
-    style T fill:#7CB9E8,stroke:#5A8DB8,color:#1a1a1a
-    style S fill:#90C695,stroke:#6B9870,color:#1a1a1a
-    style P fill:#E8C47C,stroke:#B89B5A,color:#1a1a1a
-    style O fill:#B8A3D4,stroke:#9478AA,color:#1a1a1a
-```
-
-</details>
-
-## Key Features
-
-### **Malicious Package Detection**
-
-Real-time protection against malicious packages powered by [SafeDep Cloud](https://docs.safedep.io/cloud/malware-analysis).
-Free for open source projects. Detects zero-day malware through active code analysis.
-
-### **Vulnerability Analysis**
-
-Unlike dependency scanners that flood you with noise, `vet` analyzes your **actual code usage** to prioritize real risks.
-See [dependency usage evidence](https://docs.safedep.io/vet/guides/dependency-usage-identification) for details.
-
-### **Policy as Code**
-
-Define security policies using CEL expressions to enforce context specific requirements:
+<p align="center">
+  
+</p>
 
 ```bash
-# Block packages with critical CVEs
-vet scan --filter 'vulns.critical.exists(p, true)' --filter-fail
-
-# Enforce license compliance
-vet scan --filter 'licenses.contains_license("GPL-3.0")' --filter-fail
-
-# Require minimum OpenSSF Scorecard scores
-vet scan --filter 'scorecard.scores.Maintained < 5' --filter-fail
+vet scan --fail-on high                         # exit 1 on a high or critical finding
+vet scan --base-ref origin/main --fail-on high  # report only what a pull request changes
+vet report show --report sarif=vet.sarif        # write SARIF from the saved scan, with no new scan
 ```
 
-### **Multi-Ecosystem Support**
+## Install
 
-Package managers: **npm**, **PyPI**, **Maven**, **Go**, **Ruby**, **Rust**, **PHP**
-Container images: **Docker**, **OCI**
-SBOM formats: **CycloneDX**, **SPDX**
-Source repositories: **GitHub**, **GitLab**
+| Channel | Command |
+| --- | --- |
+| Homebrew | `brew install --cask safedep/tap/vet@edge` |
+| mise | `mise use -g 'github:safedep/vet[prerelease=true]@2'` |
+| Go | `go install github.com/safedep/vet/v2/cmd/vet@latest` |
+| Container | `docker run --rm -v "$PWD:/src" -w /src ghcr.io/safedep/vet:v2-latest scan` |
 
-## Malicious Package Detection
+mise installs a release one day after its publication. [install.md](https://github.com/safedep/vet/blob/HEAD/docs/install.md) has the
+command for the newest build, the release binaries and the build attestations.
 
-**Real-time protection against malicious packages** with active scanning and behavioral analysis.
+## What vet scans
 
-### Quick Setup
+| Target | Example |
+| --- | --- |
+| A directory (the default) | `vet scan`, `vet scan ./service` |
+| A git repository | `vet scan https://github.com/safedep/vet` |
+| A container image | `vet scan oci://alpine:3.20`, `vet scan image.tar` |
+| An SBOM (CycloneDX or SPDX) | `vet scan sbom.cdx.json` |
+| One package | `vet scan pkg:npm/express@4.19.2` |
+| The tools on this machine | `vet endpoint audit` |
 
-```bash
-# One-time setup for advanced scanning
-vet cloud quickstart
+vet reads the lockfiles and manifests of npm, PyPI, Go, Maven, Gradle, Cargo, RubyGems, NuGet,
+Packagist, Pub and more. It also reads the GitHub Actions workflows, the AI agent configs and the
+model files (GGUF, safetensors, pickle and chat templates) of the target. It does not install or run
+any of them. Controls turn this data into findings. See
+[controls.md](https://github.com/safedep/vet/blob/HEAD/docs/controls.md).
 
-# Scan for malware with active scanning (requires API key)
-vet scan -D . --malware
+## Policy
 
-# Query known malicious packages (no API key needed)
-vet scan -D . --malware-query
-```
-
-**Example detections:**
-
-- [MAL-2025-3541: express-cookie-parser](https://safedep.io/malicious-npm-package-express-cookie-parser/)
-- [MAL-2025-4339: eslint-config-airbnb-compat](https://safedep.io/digging-into-dynamic-malware-analysis-signals/)
-- [MAL-2025-4029: ts-runtime-compat-check](https://safedep.io/digging-into-dynamic-malware-analysis-signals/)
-
-**Key security features:**
-
-- Real-time analysis against known malware databases
-- Behavioral analysis using static and dynamic analysis
-- Zero-day protection through active code scanning
-- Human-in-the-loop triaging for high-impact findings
-- Public [analysis log](https://vetpkg.dev/mal) for transparency
-
-### Advanced Usage
-
-```bash
-# Specialized scans
-vet scan --vsx --malware                    # VS Code extensions
-vet scan -D .github/workflows --malware     # GitHub Actions
-vet scan --image nats:2.10 --malware        # Container images
-
-# Analyze specific packages
-vet inspect malware --purl pkg:npm/nyc-config@10.0.0
-```
-
-## Production Ready Integrations
-
-### GitHub Actions
-
-Zero-config security guardrails in CI/CD:
+A policy decides when a scan fails. Save this file as `vet-policy.yml`:
 
 ```yaml
-- uses: safedep/vet-action@v1
-  with:
-    policy: ".github/vet/policy.yml"
+version: 2
+rules:
+  - id: no-malware
+    description: A malicious or suspicious package fails the build.
+    when: finding.family == "malware"
+    action: fail
+  - id: no-workflow-injection
+    when: finding.control_id in ["dangerous-trigger", "template-injection"]
+    action: fail
+  - id: no-critical-vulnerability
+    when: finding.control_id == "vulnerability" && finding.severity == "critical"
+    action: fail
+  - id: new-dependency-age
+    description: A pull request cannot add a version that is less than 14 days old.
+    when: package.change == "ADDED" && has(package.days_since_publish) && package.days_since_publish < 14
+    action: fail
+suppressions:
+  - purl: pkg:npm/lodash@4.17.20
+    reason: The upgrade to 4.18.1 is in pull request 42.
+    expires: 2026-12-31
 ```
 
-See [vet-action](https://github.com/safedep/vet-action) documentation.
-
-### GitLab CI
-
-Enterprise scanning with [vet CI Component](https://docs.safedep.io/vet/guides/gitlab-dependency-scanning):
-
-```yaml
-include:
-  - component: gitlab.com/safedep/ci-components/vet/scan@main
-```
-
-### Container Integration
-
-Run `vet` anywhere using our container image:
+Test it on the last scan, with no new scan. Then apply it to a pull request:
 
 ```bash
-docker run --rm -v $(pwd):/app ghcr.io/safedep/vet:latest scan -D /app --malware
+vet report show last --policy vet-policy.yml
+vet scan --base-ref origin/main --policy vet-policy.yml
 ```
 
-## Installation
+After its expiry date, the suppression no longer hides the finding. Read
+[policy.md](https://github.com/safedep/vet/blob/HEAD/docs/policy.md) for the rule fields, more rules and the
+[Agent Skill](https://github.com/safedep/vet/blob/HEAD/.claude/skills/vet-policy-authoring/SKILL.md) that writes a policy for you.
 
-### Homebrew (Recommended)
+## Use cases
 
-```bash
-brew install safedep/tap/vet
-```
+- **Pull request check.** The [vet GitHub Action](https://github.com/safedep/vet/blob/HEAD/docs/github-action.md) comments on a pull
+  request that adds a package, a workflow or a finding, and fails the check on an attack. `vet ci init` adds it to a repository.
+- **CI gate.** Exit codes, SARIF for GitHub code scanning, GitLab and Bitbucket reports. See
+  [ci.md](https://github.com/safedep/vet/blob/HEAD/docs/ci.md).
+- **Pull request review.** `--base-ref` reports only the packages and workflows that a change adds.
+- **xBOM and CBOM.** A CycloneDX 1.7 inventory of the AI libraries and the crypto that your code
+  uses. See [inventory.md](https://github.com/safedep/vet/blob/HEAD/docs/inventory.md).
+- **AI agents.** vet finds Claude Code and other agents, and then writes JSON and never prompts.
+- **Endpoint audit.** `vet endpoint audit` lists the AI tools, MCP servers, editor extensions and
+  installed packages on a developer machine, and checks them for malware.
 
-### npm
+## Documentation
 
-```bash
-npm install @safedep/vet
-```
-
-### Direct Download
-
-See [releases](https://github.com/safedep/vet/releases) for pre-built binaries.
-
-### Go Install
-
-```bash
-go install github.com/safedep/vet@latest
-```
-
-### Container Image
-
-```bash
-# Quick test
-docker run --rm ghcr.io/safedep/vet:latest version
-
-# Scan local directory
-docker run --rm -v $(pwd):/workspace ghcr.io/safedep/vet:latest scan -D /workspace
-```
-
-### Verify Installation
-
-```bash
-vet version
-# Should display version and build information
-```
-
-## Advanced Features
-
-**Learn more in our comprehensive documentation:**
-
-- **[AI Usage Discovery](https://github.com/safedep/vet/blob/HEAD/docs/ai-discovery.md)** - Discover AI tool usage signals across various tools and configurations
-- **[AI Agent Mode](https://github.com/safedep/vet/blob/HEAD/docs/agent.md)** - Run vet as an AI agent
-- **[MCP Server](https://github.com/safedep/vet/blob/HEAD/docs/mcp.md)** - Run vet as an MCP server for AI-assisted code analysis
-- **[Reporting](https://github.com/safedep/vet/blob/HEAD/docs/reporting.md)** - SARIF, JSON, CSV, HTML, Markdown formats
-- **[SBOM Support](https://docs.safedep.io/vet/guides/cyclonedx-sbom)** - CycloneDX, SPDX import/export
-- **[Query Mode](https://docs.safedep.io/cloud/quickstart#query-your-data)** - Scan once, analyze multiple times
-- **[GitHub Integration](https://docs.safedep.io/)** - Repository and organization scanning
-- **[GitHub Actions Pinning](https://github.com/safedep/vet/blob/HEAD/docs/github-actions-pinning.md)** - Pin GitHub Actions to commit SHAs to prevent supply chain attacks
+| Page | Read it for |
+| --- | --- |
+| [Install](https://github.com/safedep/vet/blob/HEAD/docs/install.md) | All channels and how to verify a release |
+| [Commands](https://github.com/safedep/vet/blob/HEAD/docs/cmd/README.md) | Every command, its flags and its exit codes |
+| [Controls](https://github.com/safedep/vet/blob/HEAD/docs/controls.md) | The controls and their options |
+| [Policy](https://github.com/safedep/vet/blob/HEAD/docs/policy.md) | Rules, suppressions and the gate |
+| [Output](https://github.com/safedep/vet/blob/HEAD/docs/output.md) | Report formats, saved scans and configuration |
+| [CI and AI agents](https://github.com/safedep/vet/blob/HEAD/docs/ci.md) | GitHub Actions, GitLab, Bitbucket and agent mode |
+| [Inventory](https://github.com/safedep/vet/blob/HEAD/docs/inventory.md) | Code usage, AI and crypto, xBOM and CBOM |
 
 ## Privacy
 
-`vet` collects anonymous usage telemetry to improve the product. **Your code and package information is never transmitted.**
+vet sends the identity of each package (its ecosystem, name and version) to SafeDep to get the data
+about it. vet sends no source code and no file content. SafeDep has no data about Hugging Face models yet, so
+vet does not send the name of a model today. A later version can send it when SafeDep checks models.
 
-```bash
-# Disable telemetry (optional)
-export VET_DISABLE_TELEMETRY=true
-```
+With credentials, `vet endpoint audit` also sends the inventory of the machine to SafeDep Cloud: the
+AI tools, MCP servers, skills and extensions, their config paths, and the user name of each home
+directory. On macOS and Linux, vet also sends the uid of each home directory. An MCP server record
+holds its command, its arguments and its URL with known secrets redacted, and the names of its
+variables and headers, never their values.
+`plugins.cloud-inventory.enabled: false` turns this off. You can also turn it off in the SafeDep
+cloud config (`cloud.yml`) with `cloud.enabled: false`, `tools.vet.cloud: false` or
+`use_cases.inventory.enabled: false`. See [endpoint-audit.md](https://github.com/safedep/vet/blob/HEAD/docs/cmd/endpoint-audit.md).
 
-## Community & Support
+## Community
 
-<div align="center">
+- Ask questions and share ideas on [Discord](https://discord.gg/kAGEj25dCn) or in
+  [GitHub Discussions](https://github.com/safedep/vet/discussions).
+- Report a bug in the [issue tracker](https://github.com/safedep/vet/issues).
+- Read the [contributing guide](https://github.com/safedep/vet/blob/HEAD/CONTRIBUTING.md) before you open a pull request.
 
-### Join the Community
-
-[![Discord](https://img.shields.io/discord/1090352019379851304?color=7289da&label=Discord&logo=discord&logoColor=white)](https://rebrand.ly/safedep-community)
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-green?logo=github)](https://github.com/safedep/vet/discussions)
-[![Twitter Follow](https://img.shields.io/twitter/follow/safedepio?style=social)](https://twitter.com/safedepio)
-
-</div>
-
-### Get Help & Share Ideas
-
-- **[Interactive Tutorial](https://killercoda.com/safedep/scenario/101-intro)** - Learn vet hands-on
-- **[Complete Documentation](https://docs.safedep.io/)** - Comprehensive guides
-- **[Discord Community](https://rebrand.ly/safedep-community)** - Real-time support
-- **[Issue Tracker](https://github.com/safedep/vet/issues)** - Bug reports & feature requests
-- **[Contributing Guide](https://github.com/safedep/vet/blob/HEAD/CONTRIBUTING.md)** - Join the development
-
----
-
-<div align="center">
-
-### Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=safedep/vet&type=Date)](https://star-history.com/#safedep/vet&Date)
-
-### Built With Open Source
-
-vet stands on the shoulders of giants:
-
-[OSV](https://osv.dev) • [OpenSSF Scorecard](https://securityscorecards.dev/) • [SLSA](https://slsa.dev/) • [OSV-SCALIBR](https://github.com/google/osv-scalibr) • [Syft](https://github.com/anchore/syft)
-
-### Contributors
-
-Thank you to all contributors ❤️
+vet also runs in the cloud. [SafeDep Cloud](https://safedep.io/) runs vet on your repositories, with
+no infrastructure to manage. With credentials, `vet endpoint audit` sends the AI tools, MCP servers
+and extensions of each machine to SafeDep Cloud.
 
 <a href="https://github.com/safedep/vet/graphs/contributors">
   
 </a>
-
----
-
-<p><strong>Secure your supply chain today. Star the repo and get started!</strong></p>
-
-Created with love by [SafeDep](https://safedep.io) and the open source community
-
-</div>
-
-

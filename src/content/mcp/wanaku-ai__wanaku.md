@@ -1,14 +1,14 @@
 ---
-name: "wanaku-ai/wanaku"
+name: "wanaku"
 description: "The Wanaku MCP Router is a SSE-based MCP server that provides an extensible routing engine that allows integrating your enterprise systems with AI agents."
 description_tr: "Wanaku MCP Router, SSE tabanlı bir MCP sunucusu olup, AI ajanlarını kurumsal sistemlerinizle entegre etmenizi sağlayan genişletilebilir bir routing engine sunmaktadır."
 category: "Other Tools and Integrations"
 repo: "wanaku-ai/wanaku"
-stars: 122
+stars: 139
 url: "https://github.com/wanaku-ai/wanaku"
-body_length: 3330
+body_length: 5526
 license: "Apache-2.0"
-language: "Java"
+language: "Rust"
 homepage: "https://wanaku.ai"
 body_tr: |-
   # Wanaku - Her şeyi birleştiren bir MCP Router
@@ -91,70 +91,83 @@ body_tr: |-
   Bu proje Apache 2.0 Lisansı altında lisanslanmıştır - detaylar için [LICENSE](https://github.com/wanaku-ai/wanaku/tree/HEAD/LICENSE) dosyasına bakın.
 ---
 
-# Wanaku - A MCP Router that connects everything
+# Wanaku — A Governed Action Proxy for AI Agents
+
+[Documentation](https://wanaku.ai/docs/latest/) · [Releases](https://github.com/wanaku-ai/wanaku/releases) · [Discussions](https://github.com/wanaku-ai/wanaku/discussions)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/wanaku-ai/wanaku/tree/HEAD/LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/wanaku-ai/wanaku/main-build.yml?branch=main)](https://github.com/wanaku-ai/wanaku/actions)
 [![Release](https://img.shields.io/github/v/release/wanaku-ai/wanaku)](https://github.com/wanaku-ai/wanaku/releases)
 
-The Wanaku MCP Router is a router for AI-enabled applications powered by the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+Wanaku is a governed action proxy for AI agents. It sits between agents and the systems they act on, intercepting
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tool calls, agent-to-agent messages, and inference
+traffic. Before version 0.2.0, the project was named Wanaku MCP Router.
 
-This protocol is an open protocol that standardizes how applications provide context to LLMs.
+Wanaku supports open standards for AI agents and provides first-class integration with enterprise frameworks,
+including [Apache Camel](https://camel.apache.org/) and [Quarkus](https://quarkus.io/). For example, integration
+developers build Apache Camel routes and use Wanaku's [Camel Integration Capability](https://github.com/wanaku-ai/camel-integration-capability)
+to publish them as tools. Agents call those tools with parameters, but Wanaku runs the work. Agents never access backend
+systems directly. The proxy enforces policy, identity, data controls, and audit requirements.
 
-The project name comes from the origins of the word [Guanaco](https://en.wikipedia.org/wiki/Guanaco), a camelid native to
-South America.
+The project name comes from the origin of [guanaco](https://en.wikipedia.org/wiki/Guanaco), a camelid native to South America.
 
 ## Key Features
 
-- **Unified Access** - Centralized routing and resource management for AI agents
-- **MCP-to-MCP Bridge** - Act as a gateway or proxy for other MCP servers
-- **Extensive Connectivity** - Leverage 400+ Apache Camel components for integration
-- **Secure by Default** - Built-in authentication and authorization via Keycloak (optional — can run without auth)
-- **Kubernetes-Native** - First-class support for OpenShift and Kubernetes deployments
-- **Extensible Architecture** - Easy to add custom tools and resource providers
-- **Multi-Namespace Support** - Organize tools and resources across isolated namespaces
+- **Agent Isolation** — Agents call tools through Wanaku; they never reach backend systems directly
+- **Policy Enforcement** — LLM-powered evaluators + WASM action scripts classify, filter, and block tool calls in the proxy layer
+- **Identity & Auth** — Authentication and authorization via oauth2-proxy and Keycloak, enforced before actions reach backends
+- **Tool Discovery** — Auto-discover tools from upstream MCP servers; integration developers publish Camel routes as tools
+- **Namespace Isolation** — Organize tools and resources across isolated namespaces per team, tenant, or environment
+- **Extensible Architecture** — Feature crates, a composable filter pipeline, and Admin UI plugins
+- **Admin Dashboard** — Web UI for managing tools, resources, prompts, and forwards
+- **Container-Ready** — Multi-arch images (x86_64, aarch64) published automatically
 
 ## Quick Start
 
-Getting started is a single command. Download the CLI from **[releases page](https://github.com/wanaku-ai/wanaku/releases)**, unpack,
-and then just run:
+### Install
 
-```shell
-wanaku start local
+On Linux or macOS with Apple Silicon, use this command to install the latest stable release.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wanaku-ai/wanaku/main/get-wanaku.sh | bash
 ```
 
-Access <http://localhost:8080> to enter the dashboard:
+The installer puts `wanaku-server` in `$HOME/bin`.
+
+This README describes the Rust-based Wanaku server. The releases up to v0.2.0 contain the Java-based Wanaku, which is deprecated. To move from it, read [Migrate from Classic Wanaku](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/get-started/migration-from-classic.md).
+
+Other install methods are available. You can download the archive manually, use a container image, run Wanaku as a systemd service, or deploy it on Kubernetes or OpenShift. Read the [Quickstart](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/get-started/quickstart.md) for the details of each method.
+
+Run `wanaku-server`. Open <http://localhost:8080> to see the dashboard:
 
 ![Wanaku Dashboard](https://raw.githubusercontent.com/wanaku-ai/wanaku/HEAD/docs/imgs/wanaku-dashboard.png)
 
-### Learn Wanaku
-
-The easiest way to learn Wanaku is by following the **[guided tutorial](https://wanaku.ai/docs/demos/)**.
-
-### Basic Usage
-
-The reference documentation, including the complete installation and configuration instructions, is available on the [usage guide](https://wanaku.ai/docs/version/).
+If you prefer a text interface, you may also download and use the Wanaku CLI from the [Wanaku Barn](https://github.com/wanaku-ai/wanaku-barn) project.
 
 ## Documentation
 
-The **[Wanaku Documentation](https://wanaku.ai/docs/)** website contains additional documentation, covering several of
-components that are part of the project - some of which are hosted in different repositories (i.e.: such as the
-[Camel Integration Capability](https://github.com/wanaku-ai/camel-integration-capability/),
-the [Java SDK](https://github.com/wanaku-ai/wanaku-capabilities-java-sdk/), etc.).
+The documentation for the latest release is on the [Wanaku website](https://wanaku.ai/docs/latest/):
+
+- [Get started](https://wanaku.ai/docs/latest/get-started/): install Wanaku, run your first governed MCP proxy, and learn the architecture.
+- [Deploy and operate](https://wanaku.ai/docs/latest/operate/): run Wanaku on Kubernetes, persist state, add authentication, and secure the deployment.
+- [Connect agents and backends](https://wanaku.ai/docs/latest/connect/): proxy A2A traffic, inference requests, and semantic routers.
+- [Govern agent actions](https://wanaku.ai/docs/latest/govern/): control agent actions with posture, action policies, evaluators, credentials, and audit.
+- [Extend Wanaku](https://wanaku.ai/docs/latest/extend/): write evaluator actions, feature crates, and Admin UI plugins.
+- [Reference](https://wanaku.ai/docs/latest/reference/): environment variables, configuration files, ports, and the management API.
+
+The [`docs/`](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/index.md) folder of this repository holds the pages for the version in development. The website publishes them at [/docs/next/](https://wanaku.ai/docs/next/).
+
+To learn Wanaku step by step, follow the [guided tutorial](https://wanaku.ai/docs/demos/). To contribute, read [CONTRIBUTING.md](https://github.com/wanaku-ai/wanaku/blob/HEAD/CONTRIBUTING.md). To report a vulnerability, read [SECURITY.md](https://github.com/wanaku-ai/wanaku/blob/HEAD/SECURITY.md).
 
 ## Community
 
 - [GitHub Issues](https://github.com/wanaku-ai/wanaku/issues) - Bug reports and feature requests
 - [Discussions](https://github.com/wanaku-ai/wanaku/discussions) - Ask questions and share ideas
-- [Examples](https://github.com/wanaku-ai/wanaku-examples) - Example capabilities and integrations
 
-Contributors working on the project may want to refer to the [development version of the documentation](/docs) including
+## Related Projects
 
-- [Pre-release Usage Guide](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/usage.md) - Pre-release usage guide
-- [Architecture](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/architecture.md) - System architecture and components
-- [Building](https://github.com/wanaku-ai/wanaku/blob/HEAD/docs/building.md) - Build and package the project
-- [Contributing](https://github.com/wanaku-ai/wanaku/blob/HEAD/CONTRIBUTING.md) - Contribution guidelines
-- [Security](https://github.com/wanaku-ai/wanaku/blob/HEAD/SECURITY.md) - Security policy and best practices
+- [Wanaku Barn](https://github.com/wanaku-ai/wanaku-barn/) — Utilities for the Wanaku project: OpenShift/Kubernetes operator, CLI client, etc
+- [Camel Integration Capability](https://github.com/wanaku-ai/camel-integration-capability/) — Build Apache Camel routes and publish them as tools that agents can call through Wanaku
 
 ## License
 

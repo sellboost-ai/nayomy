@@ -4,7 +4,7 @@ description: "This is a Python-based MCP server that provides OpenAI web_search 
 description_tr: "Python tabanlı bir MCP server'ı olup OpenAI web_search build-in tool'unu sağlar."
 category: "Search & Data Extraction"
 repo: "ConechoAI/openai-websearch-mcp"
-stars: 89
+stars: 93
 url: "https://github.com/ConechoAI/openai-websearch-mcp"
 body_length: 7356
 license: "MIT"

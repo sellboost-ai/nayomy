@@ -1,0 +1,149 @@
+---
+name: "embody"
+description: "TestMu Embody: lease a real iPhone or Android phone, Android emulator, iOS Simulator, macOS VM or Linux desktop for an AI agent to see, tap, type and run commands on. Hosted over Streamable HTTP with OAuth."
+category: "OS Automation"
+repo: "LambdaTest/embody"
+stars: 128
+url: "https://github.com/LambdaTest/embody"
+body_length: 10180
+license: "Apache-2.0"
+language: "TypeScript"
+homepage: "https://www.testmuai.com/embody/"
+---
+
+# TestMu Embody
+
+![TestMu Embody: real machines for AI agents. Lease an iPhone, Android, Mac, Linux machine or browser through one MCP server. Wiped after every lease.](https://raw.githubusercontent.com/LambdaTest/embody/HEAD/docs/images/embody-banner.png)
+
+[![LambdaTest/embody MCP server](https://glama.ai/mcp/servers/LambdaTest/embody/badges/score.svg)](https://glama.ai/mcp/servers/LambdaTest/embody)
+
+**Give your AI agent its own machine or browser: a real iPhone, a real Android phone, an Android emulator, the iOS Simulator on a macOS VM, a Linux desktop, or a cloud Chrome browser. The agent sees the screen, taps, types, clicks, runs commands, installs builds and reads device logs, like a person would, then releases the machine or closes the browser, and it is wiped for the next user.**
+
+![TestMu Embody dashboard, Live view: every session your agents run on one screen, with its machine, status, time and credits, and the live screen of each one.](https://raw.githubusercontent.com/LambdaTest/embody/HEAD/docs/images/embody-live.gif)
+
+**Every agent, live.** Each session your agents run, on one screen, in the [TestMu Embody dashboard](https://embody.lambdatest.com).
+
+For machines, TestMu Embody provides a hosted [Model Context Protocol](https://modelcontextprotocol.io) server. It works with Claude Code, Cursor, VS Code / GitHub Copilot, Codex, Claude Desktop and any MCP client that speaks Streamable HTTP.
+
+For web-only work, the [browser skill](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody-browser/SKILL.md) connects Playwright or Puppeteer directly to cloud Chrome over CDP. It works independently of the MCP server. Browser sessions and machine leases share credits and a concurrency limit.
+
+| Get it | |
+|---|---|
+| npm | [`@testmuai/embody`](https://www.npmjs.com/package/@testmuai/embody): `npx @testmuai/embody` adds the MCP server to your AI clients and installs the skills |
+| SDK | [`@testmuai/embody-sdk`](https://www.npmjs.com/package/@testmuai/embody-sdk): lease and drive machines from your own code or CI (TypeScript, [`sdk/`](https://github.com/LambdaTest/embody/blob/HEAD/sdk/README.md)) |
+| Skills | `embody` (machines) and `embody-browser` (cloud Chrome): `npx @testmuai/embody --no-mcp`, or `npx skills add LambdaTest/embody` ([more ways](#install-the-skills)) |
+| Marketplace | [TestMu Embody on the TestMu AI marketplace](https://www.testmuai.com/marketplace/embody/) |
+| MCP Registry | `com.testmuai/embody`, hosted at `https://embody-mcp.lambdatest.com/mcp` |
+
+## Start with one prompt
+
+Give your agent this prompt and replace the example task with your own.
+
+```text
+Read https://raw.githubusercontent.com/LambdaTest/embody/main/SKILL.md
+Use TestMu Embody to check my web app in Chrome and on a real iPhone.
+Choose the right tool for each check, tell me what you verified, and close
+the browser and release the phone when done, even if a check fails.
+```
+
+The [global skill](https://github.com/LambdaTest/embody/blob/HEAD/SKILL.md) works from one URL. For repeat use, [install both specialized skills](#install-the-skills). Installation alone uses no credits.
+
+Not sure what to ask? See the [use cases](https://github.com/LambdaTest/embody/blob/HEAD/docs/use-cases/README.md): machines and cloud Chrome, each with a prompt to try.
+
+---
+
+## Connect to machines through MCP
+
+One command adds the server to Claude Code, Cursor, VS Code, Codex CLI and Gemini CLI, whichever you have, and installs the skills ([npm](https://www.npmjs.com/package/@testmuai/embody), [details](https://github.com/LambdaTest/embody/blob/HEAD/cli/README.md)):
+
+```bash
+npx @testmuai/embody
+```
+
+Or add it by hand:
+
+| Client | Add the server |
+|---|---|
+| Claude Code | `claude mcp add --transport http embody https://embody-mcp.lambdatest.com/mcp`, then `/mcp` → embody → Authenticate |
+| Cursor | `.cursor/mcp.json`: `{"mcpServers": {"embody": {"url": "https://embody-mcp.lambdatest.com/mcp"}}}` |
+| VS Code / Copilot | `.vscode/mcp.json`: `{"servers": {"embody": {"type": "http", "url": "https://embody-mcp.lambdatest.com/mcp"}}}` |
+| Codex CLI | `codex mcp add embody --url https://embody-mcp.lambdatest.com/mcp`, then `codex mcp login embody` |
+| Claude Desktop / Claude.ai | Settings → Connectors → Add custom connector, URL `https://embody-mcp.lambdatest.com/mcp` |
+| Gemini CLI | `~/.gemini/settings.json`: `{"mcpServers": {"embody": {"httpUrl": "https://embody-mcp.lambdatest.com/mcp"}}}` |
+| Any other client | `{"mcpServers": {"embody": {"command": "npx", "args": ["-y", "mcp-remote@latest", "https://embody-mcp.lambdatest.com/mcp"]}}}` |
+| A client with no browser sign-in, or no account | `{"mcpServers": {"embody": {"command": "npx", "args": ["-y", "@testmuai/embody", "mcp"]}}}`: signs in with `LT_USERNAME` / `LT_ACCESS_KEY`, or starts the [free trial](https://github.com/LambdaTest/embody/blob/HEAD/docs/free-trial.md) |
+
+Sign-in is OAuth with your TestMu AI account, in the browser. For CI, send `Authorization: Basic base64(username:access_key)` from secrets; see [AGENTS.md](https://github.com/LambdaTest/embody/tree/HEAD/AGENTS.md#connect).
+
+Or paste this into your agent:
+
+```text
+Set me up for TestMu Embody.
+1. Add the TestMu Embody MCP server, named embody: https://embody-mcp.lambdatest.com/mcp
+2. Install the TestMu Embody skill from https://github.com/LambdaTest/embody/tree/main/.claude/skills/embody
+3. Sign me in: tell me the step to authenticate in this client, then wait until I say it is done.
+4. List what my account can lease, start a session on an Android emulator, take a screenshot, and release it.
+```
+
+## Try it free, no account
+
+Ask your agent: *"Lease a free Android emulator on TestMu Embody and take a screenshot."* With no TestMu AI account, it can start a free trial by itself after asking you: 60 minutes and 100 credits on free-tier real iPhones and Android phones, the Android emulator, Linux and macOS with the iOS Simulator, no sign-up and no browser. It gives you a link to keep the work in a real account. How it works, for agents: [docs/free-trial.md](https://github.com/LambdaTest/embody/blob/HEAD/docs/free-trial.md).
+
+Or sign up (the free plan includes TestMu Embody credits): https://www.testmuai.com/register/?redirectTo=https://embody.lambdatest.com
+
+## Machines
+
+| Template | What it is | Good for |
+|---|---|---|
+| `real-ios` | a real iPhone | hardware, real performance, what the Simulator cannot show |
+| `real-android` | a real Android phone | hardware, OEM behaviour, real performance |
+| `android-emulator` | Android emulator, with shell and files | Android apps, fast iteration |
+| `ios-simulator` | macOS VM with the iOS Simulator already booted | running an iOS app quickly |
+| `macos-…` | macOS VM with Xcode; the Simulator runs inside it | building iOS and macOS apps, Mac tools |
+| `ubuntu` | Linux desktop VM | scripts, CLI tools, browsers on Linux |
+
+Run [Playwright](https://playwright.dev) and [Vitest](https://vitest.dev) jobs on any TestMu Embody machine: your agent starts the machine, runs the suite, reads the results and releases the machine.
+
+Real phones come from a shared pool and can queue until one is free. `lease_get` lists what your account may lease. More in [Choosing a machine](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/choosing-a-machine.md).
+
+## The loop
+
+```text
+lease_create {template, name}     → a machine of your own (waits up to 45 s; poll lease_get if it is still provisioning)
+look {lease_id}                   → screenshot + numbered UI tree (@e1, @e2…)
+act {lease_id, screenshot_id, steps: [{action: "tap", ref: "@e3"}, …]}
+wait_for {lease_id, text}         → verify; never assume an action worked
+lease_release {lease_id}          → the machine is wiped
+```
+
+Plus `exec` and `file_transfer` on desktops and the emulator, `simulator` on macOS, `app_upload` / `app_control` for builds, `device_logs` for logcat and the iOS syslog, `record` for screen recordings, `lease_metrics`, `report_issue` for a pre-filled bug report or feature request here, and `guide {topic}` for how-to from the server itself. Leases use TestMu AI credits per minute; see [Credits](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/credits.md).
+
+## Documentation
+
+| | |
+|---|---|
+| [AGENTS.md](https://github.com/LambdaTest/embody/blob/HEAD/AGENTS.md) | Full instructions for agents: every client's setup, CI, tools, limits, errors |
+| [Agent skill](https://github.com/LambdaTest/embody/blob/HEAD/.claude/skills/embody/SKILL.md) | The TestMu Embody skill for Claude Code (mirrored in [`.agents/skills`](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody/SKILL.md) for other agents) |
+| [Browser skill](https://github.com/LambdaTest/embody/blob/HEAD/.claude/skills/embody-browser/SKILL.md) | A cloud Chrome over the Chrome DevTools Protocol for web-only work, used alongside the TestMu Embody skill (mirrored in [`.agents/skills`](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody-browser/SKILL.md)) |
+| [docs/guide](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/README.md) | The server's guide topics: getting started, choosing a machine, look and act, apps, desktop, simulator, real phones, errors, limits, security, credits, plans |
+| [Use cases](https://github.com/LambdaTest/embody/blob/HEAD/docs/use-cases/README.md) | What agents do with machines and with cloud Chrome, with a prompt to try for each |
+
+### Install the skills
+
+[`npx @testmuai/embody --no-mcp`](https://www.npmjs.com/package/@testmuai/embody) installs or updates both skills for Claude Code (`~/.claude/skills`) and for Codex CLI and Gemini CLI (`~/.agents/skills`); `npx @testmuai/embody uninstall --no-mcp` removes them. `npx skills add LambdaTest/embody` also works.
+
+Or, without Node, run this from your project to install both skills for agents that read `.agents/skills`. For Claude Code, change the destination to `.claude/skills` or `~/.claude/skills`. The command replaces matching files.
+
+```bash
+mkdir -p .agents/skills && curl -fsSL https://codeload.github.com/LambdaTest/embody/tar.gz/main | tar -xz -C .agents/skills --strip-components=3 embody-main/.agents/skills/embody embody-main/.agents/skills/embody-browser
+```
+
+To install only one skill, omit the other archive path at the end. Keep the archive paths unchanged when changing the destination. Follow the [machine setup](#connect-to-machines-through-mcp) or [browser setup](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody-browser/SKILL.md) for the task. The installer copies instructions and helpers only.
+
+## Report a bug or ask for a feature
+
+[Open an issue](https://github.com/LambdaTest/embody/issues/new/choose), or ask your agent to call `report_issue`, which pre-fills one for you to review and submit. Include the lease ID, the template and OS version, your MCP client and the error code with its `Next:` line. **Never paste access keys, tokens or screenshots with private data.** Security issues: see [SECURITY.md](https://github.com/LambdaTest/embody/blob/HEAD/SECURITY.md).
+
+## License
+
+Documentation and skill files: [Apache-2.0](https://github.com/LambdaTest/embody/tree/HEAD/LICENSE). The TestMu Embody service is provided under the TestMu AI terms of service.

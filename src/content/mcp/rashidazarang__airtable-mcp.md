@@ -1,12 +1,12 @@
 ---
-name: "rashidazarang/airtable-mcp"
+name: "airtable-mcp"
 description: "Connect AI tools directly to Airtable. Query, create, update, and delete records using natural language. Features include base management, table operations, schema manipulation, record filtering, and data migration through a standardized MCP interface."
 description_tr: "Airtable'ı doğrudan AI araçlarına bağlayın. Doğal dil kullanarak kayıtları sorgulayın, oluşturun, güncelleyin ve silin. Base yönetimi, tablo işlemleri, schema manipülasyonu, kayıt filtreleme ve standartlaştırılmış MCP interface aracılığıyla veri taşıma özellikleri sunur."
 category: "Databases"
 repo: "rashidazarang/airtable-mcp"
-stars: 85
+stars: 91
 url: "https://github.com/rashidazarang/airtable-mcp"
-body_length: 13052
+body_length: 17868
 license: "MIT"
 language: "TypeScript"
 homepage: "https://www.airtablemcp.com/"
@@ -425,15 +425,17 @@ body_tr: |-
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/rashidazarang/airtable-mcp)](https://archestra.ai/mcp-catalog/rashidazarang__airtable-mcp)
 [![smithery badge](https://smithery.ai/badge/@rashidazarang/airtable-mcp)](https://smithery.ai/server/@rashidazarang/airtable-mcp)
 ![Airtable](https://img.shields.io/badge/Airtable-18BFFF?style=for-the-badge&logo=Airtable&logoColor=white)
-[![MCP](https://img.shields.io/badge/MCP-4.0.0-blue)](https://github.com/rashidazarang/airtable-mcp)
+[![MCP](https://img.shields.io/badge/MCP-5.1.0-blue)](https://github.com/rashidazarang/airtable-mcp)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
 [![AI Agent](https://img.shields.io/badge/AI_Agent-Enhanced-purple)](https://github.com/rashidazarang/airtable-mcp)
 [![Security](https://img.shields.io/badge/Security-Enterprise-green)](https://github.com/rashidazarang/airtable-mcp)
-[![Protocol](https://img.shields.io/badge/Protocol-2024--11--05-success)](https://modelcontextprotocol.io/)
+[![Protocol](https://img.shields.io/badge/Protocol-2026--07--28-success)](https://modelcontextprotocol.io/)
 
 A Model Context Protocol (MCP) server for Airtable with full CRUD operations, schema management, record comments, webhooks, batch operations, governance controls, and AI-powered analytics.
 
-**Version 4.0.0** | MCP Protocol 2024-11-05 | [![npm](https://img.shields.io/npm/v/@rashidazarang/airtable-mcp)](https://www.npmjs.com/package/@rashidazarang/airtable-mcp)
+**Documentation:** [airtablemcp.com](https://www.airtablemcp.com): installation, setup for each AI client, every tool and workflow guides.
+
+**Version 5.1.0** | MCP Protocol 2026-07-28 (stateless core, legacy 2025-era clients still served) | Works with Claude, Codex, Cursor, Windsurf, VS Code, and any MCP client | [![npm](https://img.shields.io/npm/v/@rashidazarang/airtable-mcp)](https://www.npmjs.com/package/@rashidazarang/airtable-mcp)
 
 ---
 
@@ -502,6 +504,83 @@ Add to `~/.claude.json` under `mcpServers`:
 
 ---
 
+## Quick Start (Codex, Cursor, Windsurf, VS Code)
+
+The server works with any MCP client. It serves both the modern 2026-07-28 protocol and 2025-era clients automatically — no configuration needed for either.
+
+### OpenAI Codex (CLI, IDE extension, ChatGPT desktop)
+
+One command:
+
+```bash
+codex mcp add airtable -- npx -y @rashidazarang/airtable-mcp
+```
+
+Or edit `~/.codex/config.toml` (or `.codex/config.toml` for a trusted project) directly:
+
+```toml
+[mcp_servers.airtable]
+command = "npx"
+args = ["-y", "@rashidazarang/airtable-mcp"]
+
+[mcp_servers.airtable.env]
+AIRTABLE_TOKEN = "YOUR_AIRTABLE_TOKEN"
+```
+
+The Codex CLI, IDE extension, and ChatGPT desktop app share this configuration.
+
+### Cursor
+
+Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
+
+```json
+{
+  "mcpServers": {
+    "airtable": {
+      "command": "npx",
+      "args": ["-y", "@rashidazarang/airtable-mcp"],
+      "env": {
+        "AIRTABLE_TOKEN": "YOUR_AIRTABLE_TOKEN",
+        "AIRTABLE_TOOLSET": "core"
+      }
+    }
+  }
+}
+```
+
+> **Why `AIRTABLE_TOOLSET=core`?** Cursor caps agents at **40 enabled tools across all servers**, and this server exposes 42. The `core` profile registers the 18 record-centric tools (reads, writes, batches, governance), leaving room for other servers. Omit it (or set `full`) if Airtable is your only MCP server and you manage the cap by disabling individual tools in Cursor's *Tools & MCP* settings. Also note: Cursor offers MCP tools in **Agent** and **Plan** modes only (not Ask/Edit), and consumes tools and resources but not MCP prompts.
+
+### Windsurf
+
+Add the same JSON block to `~/.codeium/windsurf/mcp_config.json` (Cascade → MCP settings). Windsurf supports per-tool toggling if you prefer the full toolset.
+
+### VS Code (GitHub Copilot agent mode)
+
+Add to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "airtable": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@rashidazarang/airtable-mcp"],
+      "env": { "AIRTABLE_TOKEN": "YOUR_AIRTABLE_TOKEN" }
+    }
+  }
+}
+```
+
+### Compatibility notes (any client)
+
+- **Both protocol eras served** — modern 2026-07-28 clients and legacy 2025-era clients (Codex, Cursor, Windsurf, Cline, Zed, and most others today) negotiate automatically.
+- **Tool names are client-safe** — bare snake_case, well under length limits, and free of `:` and `*` (reserved by Cursor's allowlist grammar `server:tool`).
+- **Logs never touch stdout** — all logging goes to stderr, so stdio framing is never corrupted.
+- **Remote/HTTP clients** — start the server with `PORT` or `MCP_HTTP_PORT` set and point the client at `http://host:port/mcp` (streamable HTTP, stateless; `/health` for orchestrators).
+- **Tool caps** — use `AIRTABLE_TOOLSET=core` or an explicit allowlist (e.g. `AIRTABLE_TOOLSET=describe,query,list_records`) for clients that limit enabled tools or to slim the agent's context.
+
+---
+
 ## Overview
 
 This server provides comprehensive Airtable integration through the Model Context Protocol, enabling natural language interactions with your Airtable data. It includes **42 tools** covering every Airtable PAT scope and **10 AI prompt templates** for intelligent analytics.
@@ -521,9 +600,20 @@ This server provides comprehensive Airtable integration through the Model Contex
 
 ---
 
+## Protocol Support
+
+Built on the **MCP 2026-07-28 specification** with the v2 TypeScript SDK (`@modelcontextprotocol/server`):
+
+- **Stateless core** — every request is served by a fresh server instance from a shared factory; no sessions, no sticky routing. In HTTP mode any request can land on any replica, so the server deploys cleanly to serverless and horizontally scaled environments.
+- **Both eras served** — modern 2026-07-28 clients (per-request envelope) and legacy 2025-era clients (`initialize` handshake) are handled by the same factory: per-connection era pinning over stdio, per-request stateless fallback over HTTP.
+- **Transports** — stdio (`serveStdio`) for local clients like Claude Desktop/Code, and streamable HTTP (`createMcpHandler` + Node adapter) when `PORT`/`MCP_HTTP_PORT` is set, with a `/health` endpoint for orchestrators.
+- **Tasks extension** — deliberately not implemented: the 2026-07-28 spec moved Tasks out of core into the `io.modelcontextprotocol/tasks` extension, and every operation this server exposes is a sub-second Airtable API call (batches are capped at 10 records), so background-task semantics add nothing. This will be revisited if long-running tools are added.
+
+---
+
 ## Prerequisites
 
-- Node.js 18 or later
+- Node.js 20 or later (required by the MCP v2 SDK)
 - An Airtable account with a Personal Access Token
 - Your Airtable Base ID (optional — can be discovered via the `list_bases` tool)
 
@@ -742,6 +832,7 @@ Ten AI prompt templates for advanced analytics:
 |----------|----------|-------------|
 | `AIRTABLE_TOKEN` | Yes | Personal Access Token |
 | `AIRTABLE_BASE_ID` | No | Default base ID (discoverable via `list_bases`) |
+| `AIRTABLE_TOOLSET` | No | Which tools to register: `full` (default, all 42), `core` (18 record-centric tools — fits Cursor's 40-tool cap), or a comma-separated allowlist of tool names |
 | `LOG_LEVEL` | No | Logging level (default: `info`) |
 | `MCP_HTTP_PORT` | No | Enable HTTP transport for hosted deployments |
 
@@ -816,6 +907,10 @@ airtable-mcp/
 Contributions are welcome. Please open an issue first to discuss major changes.
 
 ---
+
+## Author
+
+Built by [Rashid Azarang](https://rashidazarang.com), Senior AI Engineer in Mexico. Available for contract work on AI agents, LLM evaluation and MCP servers: [rashidazarang.com/contact](https://rashidazarang.com/contact).
 
 ## License
 

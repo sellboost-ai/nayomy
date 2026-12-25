@@ -1,12 +1,12 @@
 ---
-name: "planetscale/cli"
-description: "The CLI for PlanetScale Database."
+name: "cli"
+description: "Built into the PlanetScale CLI: direct access to your PlanetScale databases."
 description_tr: "PlanetScale Database için CLI aracı."
 category: "Databases"
 repo: "planetscale/cli"
-stars: 655
+stars: 678
 url: "https://github.com/planetscale/cli"
-body_length: 4040
+body_length: 4403
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://planetscale.com/cli"
@@ -229,7 +229,7 @@ If you need a more advanced example that works with service tokens and different
 
 ## MCP Server Integration
 
-> **Deprecated:** The CLI-based MCP server (`pscale mcp`) is deprecated and will be removed in a future version. Use the PlanetScale MCP server instead: https://planetscale.com/docs/connect/mcp
+Use the hosted PlanetScale MCP server: https://planetscale.com/docs/connect/mcp
 
 ## GitHub Actions Usage
 Use the [setup-pscale-action](https://github.com/planetscale/setup-pscale-action) to install and use `pscale` in GitHub Actions.
@@ -262,6 +262,15 @@ And then use the `pscale` binary built in `cmd/pscale/` for testing:
 ./cmd/pscale/pscale <command>
 ```
 
+The API client is vendored at `internal/planetscale/`; this repo **no longer depends on
+`planetscale-go`**. Read [`doc/api-client.md`](https://github.com/planetscale/cli/blob/HEAD/doc/api-client.md) before touching
+API-facing code.
+
 ## Documentation
 
 Please checkout our Documentation page: [planetscale.com/docs](https://planetscale.com/docs/reference/planetscale-cli)
+
+For AI agents and automation, run `pscale agent-guide` (or `pscale --skill` for an
+installable skill file) — see [AGENTS.md](https://github.com/planetscale/cli/blob/HEAD/AGENTS.md).
+For operational workflows (inventory, safety review, schema recommendations), install
+[planetscale/skills](https://github.com/planetscale/skills).

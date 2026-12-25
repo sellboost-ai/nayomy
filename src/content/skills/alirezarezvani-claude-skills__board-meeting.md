@@ -1,16 +1,16 @@
 ---
 name: "board-meeting"
-description_en: "Multi-agent board meeting protocol for strategic decisions. Runs a structured 6-phase deliberation: context loading, independent C-suite contributions (isolated, no cross-pollination), critic analysis, synthesis, founder review, and decision extraction. Use when the user invokes /cs:boardroom, calls a board meeting, or wants structured multi-perspective executive deliberation on a strategic questi"
+description_en: "Use for /c-level-agents:boardroom or a strategic question that needs a structured multi-executive deliberation. Runs six phases: context, isolated C-suite views, critic, synthesis, founder review and decision."
 description_tr: "Stratejik kararlar için çok ajanı yönetim kurulu toplantı protokolü. Yapılandırılmış 6 aşamalı danışmayı yürütür: bağlam yükleme, bağımsız C-suite katkıları (izole, çapraz kontaminasyon yok), eleştirmen analizi, sentez, kurucu incelemesi ve karar çıkarımı. Kullanıcı /cs:boardroom çağırdığında, bir yönetim kurulu toplantısı istediğinde veya stratejik sorular hakkında yapılandırılmış çok perspektifli yönetici danışması istediğinde kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/board-meeting/SKILL.md"
-path: ".gemini/skills/board-meeting/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/board-meeting/SKILL.md"
+path: "c-level-advisor/skills/board-meeting/SKILL.md"
 is_collection: false
-body_length: 5806
+body_length: 5854
 has_scripts: false
-has_references: false
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -154,10 +154,10 @@ body_tr: |-
 Structured multi-agent deliberation that prevents groupthink, captures minority views, and produces clean, actionable decisions.
 
 ## Keywords
-board meeting, executive deliberation, strategic decision, C-suite, multi-agent, /cs:boardroom, founder review, decision extraction, independent perspectives
+board meeting, executive deliberation, strategic decision, C-suite, multi-agent, /c-level-agents:boardroom, founder review, decision extraction, independent perspectives
 
 ## Invoke
-`/cs:boardroom [topic]` — e.g. `/cs:boardroom Should we expand to Spain in Q3?`
+`/c-level-agents:boardroom [topic]` — e.g. `/c-level-agents:boardroom Should we expand to Spain in Q3?`
 
 ---
 
@@ -247,7 +247,7 @@ Options: ✅ Approve | ✏️ Modify | ❌ Reject | ❓ Ask follow-up
 **Rules:**
 - User corrections OVERRIDE agent proposals. No pushback. No "but the CFO said..."
 - 30-min inactivity → auto-close as "pending review"
-- Reopen any time with `/cs:boardroom resume`
+- Reopen any time with `/c-level-agents:boardroom resume`
 
 ---
 

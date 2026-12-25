@@ -1,14 +1,14 @@
 ---
 name: "board-prep"
-description_en: "Board meeting preparation for the adversarial scenario, not the friendly one. Forces numbers-cold mastery, anticipates hard questions, builds a narrative that acknowledges weakness without losing the room. Use when preparing for a board meeting, an investor update, fundraising presentation, or any high-stakes adversarial review where every number must live in your head not just on a slide."
+description_en: "Use before a board meeting, investor update or fundraising pitch where the numbers will be challenged. Drills numbers cold, anticipates the hard questions and builds a narrative that admits weakness without losing the room."
 description_tr: "Muhasebe sunumlarında rakamlarınızı soğukkanlılıkla kontrol etmenizi sağlayan, zor soruları önceden tahmin eden ve eksiklikleri kabul ederken dinleyiciyi kaybetmeden ikna edici bir anlatı oluşturan board toplantısı hazırlık aracı. Yatırımcı sunumları, fundraising presentasyonları veya her rakamın slayttaki yerine kafanızda oturması gereken yüksek riskli görüşmeler için kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/board-prep/SKILL.md"
-path: ".gemini/skills/board-prep/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/board-prep/SKILL.md"
+path: "c-level-advisor/executive-mentor/skills/board-prep/SKILL.md"
 is_collection: false
-body_length: 6197
+body_length: 6225
 has_scripts: false
 has_references: false
 has_examples: false
@@ -167,9 +167,9 @@ body_tr: |-
   Sonraki yönetim kurulu hazırlığı şimdi başlıyor.
 ---
 
-# /em:board-prep — Board Meeting Preparation
+# /executive-mentor:board-prep — Board Meeting Preparation
 
-**Command:** `/em:board-prep <agenda>`
+**Command:** `/executive-mentor:board-prep <agenda>`
 
 Prepare for the adversarial version of your board, not the friendly one. Every hard question they'll ask. Every number you need cold. The narrative that acknowledges weakness without losing the room.
 

@@ -1,10 +1,10 @@
 ---
-name: "aashari/mcp-server-atlassian-bitbucket"
+name: "mcp-server-atlassian-bitbucket"
 description: "Atlassian Bitbucket Cloud integration. Enables AI systems to interact with repositories, pull requests, workspaces, and code in real time."
 description_tr: "Atlassian Bitbucket Cloud entegrasyonu. AI sistemlerinin depolar, pull request'ler, çalışma alanları ve kod ile gerçek zamanlı olarak etkileşim kurmasını sağlar."
 category: "Developer Tools"
 repo: "aashari/mcp-server-atlassian-bitbucket"
-stars: 156
+stars: 163
 url: "https://github.com/aashari/mcp-server-atlassian-bitbucket"
 body_length: 25314
 language: "TypeScript"

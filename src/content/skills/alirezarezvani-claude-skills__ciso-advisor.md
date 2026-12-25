@@ -1,16 +1,16 @@
 ---
 name: "ciso-advisor"
-description_en: "Security leadership for growth-stage companies. Risk quantification in dollars, compliance roadmap (SOC 2/ISO 27001/HIPAA/GDPR), security architecture strategy, incident response leadership, and board-level security reporting. Use when building security programs, justifying security budget, selecting compliance frameworks, managing incidents, assessing vendor risk, or when user mentions CISO, secu"
+description_en: "Use for security leadership decisions: a security program, budget justification in dollars, SOC 2 vs ISO 27001 vs HIPAA roadmap, or board security reporting. Quantifies risk with risk_quantifier.py and tracks compliance with compliance_tracker.py."
 description_tr: "Büyüme aşamasındaki şirketler için güvenlik liderliği. Risk nicelikleştirme, uyumluluk yol haritası (SOC 2/ISO 27001/HIPAA/GDPR), güvenlik mimarisi stratejisi, olay yanıt yönetimi ve yönetim kuruluna sunulacak güvenlik raporlaması sağlar. Güvenlik programları oluştururken, güvenlik bütçesini haklı çıkarırken, uyumluluk çerçevelerini seçerken, olayları yönetirken, vendor riskini değerlendirirken veya CISO ve güvenlik konuları söz konusu olduğunda kullanın."
-category: "Design"
+category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/ciso-advisor/SKILL.md"
-path: ".gemini/skills/ciso-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/ciso-advisor/SKILL.md"
+path: "c-level-advisor/skills/ciso-advisor/SKILL.md"
 is_collection: false
 body_length: 6436
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

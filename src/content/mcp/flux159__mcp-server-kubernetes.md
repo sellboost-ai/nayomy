@@ -1,12 +1,12 @@
 ---
-name: "Flux159/mcp-server-kubernetes"
+name: "mcp-server-kubernetes"
 description: "Typescript implementation of Kubernetes cluster operations for pods, deployments, services."
 description_tr: "Kubernetes kümesi işlemleri için pod, deployment ve service yönetimini sağlayan TypeScript uygulaması."
 category: "Cloud Platforms"
 repo: "Flux159/mcp-server-kubernetes"
-stars: 1441
+stars: 1622
 url: "https://github.com/Flux159/mcp-server-kubernetes"
-body_length: 16418
+body_length: 19827
 license: "MIT"
 language: "TypeScript"
 homepage: "https://www.npmjs.com/package/mcp-server-kubernetes"
@@ -463,15 +463,12 @@ body_tr: |-
 
 [![CI](https://github.com/Flux159/mcp-server-kubernetes/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/mcp-server-kubernetes/actions/workflows/ci.yml)
 [![Language](https://img.shields.io/github/languages/top/Flux159/mcp-server-kubernetes)](https://github.com/yourusername/mcp-server-kubernetes)
-[![Bun](https://img.shields.io/badge/runtime-bun-orange)](https://bun.sh)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=flat&logo=kubernetes&logoColor=white)](https://kubernetes.io/)
 [![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Stars](https://img.shields.io/github/stars/Flux159/mcp-server-kubernetes)](https://github.com/Flux159/mcp-server-kubernetes/stargazers)
 [![Issues](https://img.shields.io/github/issues/Flux159/mcp-server-kubernetes)](https://github.com/Flux159/mcp-server-kubernetes/issues)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Flux159/mcp-server-kubernetes/pulls)
 [![Last Commit](https://img.shields.io/github/last-commit/Flux159/mcp-server-kubernetes)](https://github.com/Flux159/mcp-server-kubernetes/commits/main)
-[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/Flux159/mcp-server-kubernetes)](https://archestra.ai/mcp-catalog/flux159__mcp-server-kubernetes)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Flux159/mcp-server-kubernetes)
 
 <p align="center">
   
@@ -480,8 +477,6 @@ body_tr: |-
 MCP Server that can connect to a Kubernetes cluster and manage it. Supports loading kubeconfig from multiple sources in priority order.
 
 https://github.com/user-attachments/assets/f25f8f4e-4d04-479b-9ae0-5dac452dd2ed
-
-<a href="https://glama.ai/mcp/servers/w71ieamqrt"></a>
 
 ## Installation & Usage
 
@@ -508,6 +503,16 @@ claude mcp add kubernetes -- npx mcp-server-kubernetes
 
 This will automatically configure the server in your Claude Code MCP settings.
 
+### Codex
+
+Add the MCP server to [Codex CLI](https://developers.openai.com/codex/cli/) using the built-in command:
+
+```bash
+codex mcp add kubernetes -- npx mcp-server-kubernetes
+```
+
+This registers the server globally in `~/.codex/config.toml` and makes its tools available in all Codex sessions.
+
 ### Claude Desktop
 
 Add the following configuration to your Claude Desktop config file:
@@ -533,18 +538,15 @@ To manually install, you can also get the .mcpb by going to the latest [Release]
 
 [![Install Kubernetes MCP in VS Code](https://img.shields.io/badge/Install%20Kubernetes%20MCP%20in%20VS%20Code-blue?logo=visualstudiocode)](https://github.com/Flux159/mcp-server-kubernetes/tree/HEAD/vscode:mcp/install?%7B%22name%22%3A%20%22kubernetes%22%2C%20%22type%22%3A%20%22stdio%22%2C%20%22command%22%3A%20%22npx%22%2C%20%22args%22%3A%20%5B%22mcp-server-kubernetes%22%5D%7D)
 
-For VS Code integration, you can use the MCP server with extensions that support the Model Context Protocol:
-
-1. Install a compatible MCP extension (such as Claude Dev or similar MCP clients)
-2. Configure the extension to use this server:
+VS Code has built-in MCP support. Use the one-click install button above, or add the server to `.vscode/mcp.json` in your workspace (or to your user `mcp.json` via **MCP: Open User Configuration**):
 
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "kubernetes": {
+      "type": "stdio",
       "command": "npx",
-      "args": ["mcp-server-kubernetes"],
-      "description": "Kubernetes cluster management and operations"
+      "args": ["mcp-server-kubernetes"]
     }
   }
 }
@@ -552,7 +554,7 @@ For VS Code integration, you can use the MCP server with extensions that support
 
 ### Cursor
 
-Cursor supports MCP servers through its AI integration. Add the server to your Cursor MCP configuration:
+Cursor supports MCP servers through its AI integration. Add the server to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 
 ```json
 {
@@ -566,6 +568,48 @@ Cursor supports MCP servers through its AI integration. Add the server to your C
 ```
 
 The server will automatically connect to your current kubectl context. You can verify the connection by asking the AI assistant to list your pods or create a test deployment.
+
+### Muse Code
+
+[Muse Code](https://dev.meta.ai/docs/muse-code/extending#mcp) reads MCP servers from the `mcp_servers` block of `~/.config/muse/settings.json`. The file must include `"schema_version": 1`:
+
+```json
+{
+  "schema_version": 1,
+  "mcp_servers": {
+    "kubernetes": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["mcp-server-kubernetes"]
+    }
+  }
+}
+```
+
+To connect over Streamable HTTP instead, first start the server in HTTP mode (it serves `/mcp` on port `3000` by default; see [Streamable HTTP Transport](https://github.com/Flux159/mcp-server-kubernetes/tree/HEAD/ADVANCED_README.md#streamable-http-transport)):
+
+```bash
+ENABLE_UNSAFE_STREAMABLE_HTTP_TRANSPORT=1 npx mcp-server-kubernetes
+```
+
+Then point Muse Code at that endpoint with the `streamable_http` transport (`headers` is optional):
+
+```json
+{
+  "schema_version": 1,
+  "mcp_servers": {
+    "kubernetes": {
+      "transport": "streamable_http",
+      "url": "http://localhost:3000/mcp",
+      "mode": "optional"
+    }
+  }
+}
+```
+
+`"mode": "optional"` lets Muse Code start with a warning if the HTTP server isn't running, instead of aborting.
+
+Start a new Muse Code session after editing the file, then run `/mcp` to confirm the `kubernetes` server and its tools are connected.
 
 ## Usage with mcp-chat
 
@@ -587,14 +631,6 @@ Windows:
 
 ```shell
 npx mcp-chat --config "%APPDATA%\Claude\claude_desktop_config.json"
-```
-
-## Gemini CLI
-
-[Gemini CLI](https://geminicli.com/) allows you to install mcp servers as extensions. From a shell, install the extension by pointing to this repo:
-
-```shell
-gemini extensions install https://github.com/Flux159/mcp-server-kubernetes
 ```
 
 ## Features
@@ -709,6 +745,48 @@ The MCP Kubernetes server includes specialized prompts to assist with common dia
 This prompt provides a systematic troubleshooting flow for Kubernetes pods. It accepts a `keyword` to identify relevant pods and an optional `namespace` to narrow the search.
 The prompt's output will guide you through an autonomous troubleshooting flow, providing instructions for identifying issues, collecting evidence, and suggesting remediation steps.
 
+## Troubleshooting
+
+### `spawnSync kubectl ENOENT` on macOS (Claude Desktop / GUI apps)
+
+If `kubectl` works in your terminal but the server fails with an error like:
+
+```
+Failed to execute kubectl get command: ... spawnSync kubectl ENOENT
+```
+
+the server process cannot find `kubectl` in its `PATH`. This is common on macOS: GUI
+applications (such as Claude Desktop) do not inherit the `PATH` from your shell profile
+(`~/.zshrc`, `~/.bashrc`), so a `kubectl` installed in `/usr/local/bin` or
+`/opt/homebrew/bin` is invisible to the bundled extension — even though `which kubectl`
+works in a terminal.
+
+Either of the following resolves it:
+
+- **Run it as a local MCP server via the developer config** instead of the bundled
+  extension. The developer config lets you set `env` for the server (see
+  [Advanced](#advanced)), which inherits a fuller environment.
+- **Set an explicit `PATH`** for the server in your client config so it includes the
+  directory that contains `kubectl` (for example `/usr/local/bin` or
+  `/opt/homebrew/bin`):
+
+  ```json
+  {
+    "mcpServers": {
+      "kubernetes": {
+        "command": "npx",
+        "args": ["mcp-server-kubernetes"],
+        "env": {
+          "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        }
+      }
+    }
+  }
+  ```
+
+The same applies to `helm` if you use Helm operations: make sure its directory is on the
+`PATH` you pass to the server.
+
 ## Local Development
 
 Make sure that you have [bun installed](https://bun.sh/docs/installation). Clone the repo & install dependencies:
@@ -784,7 +862,7 @@ For Claude Desktop configuration with non-destructive mode:
 ```json
 {
   "mcpServers": {
-    "kubernetes-readonly": {
+    "kubernetes-non-destructive": {
       "command": "npx",
       "args": ["mcp-server-kubernetes"],
       "env": {
@@ -815,8 +893,49 @@ The following destructive operations are disabled:
 - `cleanup_pods`: Cleaning up problematic pods
 - `node_management`: Node management operations (can drain nodes)
 - `kubectl_generic`: General kubectl command access (may include destructive operations)
+- `exec_in_pod`: Arbitrary command execution inside a pod (can read service-account tokens and change state)
 
 For additional advanced features, see the [ADVANCED_README.md](https://github.com/Flux159/mcp-server-kubernetes/blob/HEAD/ADVANCED_README.md) and also the [docs](https://github.com/Flux159/mcp-server-kubernetes/tree/main/docs) folder for specific information on `helm_install`, `helm_template_apply`, node management & pod cleanup.
+
+### Read-Only Mode
+
+For strictly read-only access (no create, update, or delete), run the server with
+`ALLOW_ONLY_READONLY_TOOLS=true`. Unlike non-destructive mode — which still allows
+create/update operations such as `kubectl_apply`, `kubectl_scale`, and Helm install/upgrade —
+read-only mode exposes only the 8 read-only tools and blocks every write operation:
+
+```shell
+ALLOW_ONLY_READONLY_TOOLS=true npx mcp-server-kubernetes
+```
+
+For Claude Desktop configuration with read-only mode:
+
+```json
+{
+  "mcpServers": {
+    "kubernetes-readonly": {
+      "command": "npx",
+      "args": ["mcp-server-kubernetes"],
+      "env": {
+        "ALLOW_ONLY_READONLY_TOOLS": "true"
+      }
+    }
+  }
+}
+```
+
+### Commands Available in Read-Only Mode
+
+Only the following read-only operations are available:
+
+- `kubectl_get`
+- `kubectl_describe`
+- `kubectl_logs`
+- `kubectl_context`
+- `kubectl_reconnect`
+- `explain_resource`
+- `list_api_resources`
+- `ping`
 
 ## Architecture
 
@@ -889,7 +1008,12 @@ Adding clusters to kubectx.
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Flux159/mcp-server-kubernetes&type=Date)](https://www.star-history.com/#Flux159/mcp-server-kubernetes&Date)
+<a href="https://github.com/Flux159/rust-star-history">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Flux159/mcp-server-kubernetes/star-history/star-history-dark.svg">
+    
+  </picture>
+</a>
 
 ## 🖊️ Cite
 

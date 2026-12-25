@@ -1,12 +1,12 @@
 ---
-name: "designcomputer/mysql_mcp_server"
+name: "mysql_mcp_server"
 description: "MySQL database integration with configurable access controls, schema inspection, and comprehensive security guidelines"
 description_tr: "MySQL veritabanı entegrasyonu, yapılandırılabilir erişim kontrolleri, schema incelemesi ve kapsamlı güvenlik yönergeleri ile gelir."
 category: "Databases"
 repo: "designcomputer/mysql_mcp_server"
-stars: 1306
+stars: 1432
 url: "https://github.com/designcomputer/mysql_mcp_server"
-body_length: 12093
+body_length: 13563
 license: "MIT"
 language: "Python"
 homepage: "https://designcomputer.com"
@@ -171,7 +171,7 @@ A Model Context Protocol (MCP) implementation that enables secure interaction wi
 
 ## Deployment options
 - **Hosted** — [Fronteir AI](https://fronteir.ai/mcp/designcomputer-mysql-mcp-server) runs the server for you; no local setup required.
-- **Local** — [Smithery](https://smithery.ai/server/designcomputer/mysql-mcp-server) installs and runs the server on your own machine.
+- **Local** — install from PyPI and run the server on your own machine (see [Installation](#installation)).
 
 ## Features
 - List available MySQL tables as resources
@@ -186,21 +186,30 @@ A Model Context Protocol (MCP) implementation that enables secure interaction wi
 - Comprehensive logging
 
 ## Installation
+### Recommended: create a read-only user
+```sql
+CREATE USER 'mcp_user'@'localhost' IDENTIFIED BY 'your_password';
+GRANT SELECT ON your_database.* TO 'mcp_user'@'localhost';
+```
+
+Use this account for `MYSQL_USER` and `MYSQL_PASSWORD`. Only grant `INSERT`, `UPDATE` or `DELETE` if you want the AI to modify data. See [SECURITY.md](https://github.com/designcomputer/mysql_mcp_server/blob/HEAD/SECURITY.md) for details.
+
 ### Manual Installation
 ```bash
 pip install mysql-mcp-server
-```
-
-### Installing via Smithery
-To install MySQL MCP Server for Claude Desktop automatically via [Smithery](https://smithery.ai/server/designcomputer/mysql-mcp-server):
-```bash
-npx -y @smithery/cli install designcomputer/mysql-mcp-server --client claude
 ```
 
 ### Installing via Claude Code CLI
 ```bash
 claude mcp add --transport stdio designcomputer-mysql_mcp_server uvx mysql_mcp_server
 ```
+
+### Installing via Autohand Code CLI
+```bash
+autohand mcp add mysql env MYSQL_HOST=localhost MYSQL_PORT=3306 MYSQL_USER=your_username MYSQL_PASSWORD=your_password MYSQL_DATABASE=your_database uvx mysql_mcp_server
+```
+
+Add `--scope project` after `mcp add` to keep the registration in the current workspace. See [Autohand Code](https://github.com/autohandai/code-cli/) for current CLI details.
 
 ## Configuration
 Set the following environment variables:
@@ -210,6 +219,9 @@ MYSQL_PORT=3306         # Optional: Database port (defaults to 3306 if not speci
 MYSQL_USER=your_username
 MYSQL_PASSWORD=your_password
 MYSQL_DATABASE=your_database # Optional: Omit for multi-database mode
+
+# Optional: namespace tool names when running multiple instances in one MCP client
+TOOL_NAME_PREFIX=prod_
 
 # Advanced Configuration
 MYSQL_SSL_MODE=DISABLED  # DISABLED, REQUIRED, VERIFY_CA, VERIFY_IDENTITY
@@ -254,6 +266,10 @@ The file is read from the **process working directory** (and parent directories)
 
 > ⚠️ **Claude Code / Claude Desktop:** these hosts launch the server from their own working directory, so the project's `.env` will **not** be found and you'll see `Missing required database configuration`. Put your `MYSQL_*` values in the `env` block of the MCP config (shown in the Usage section below) rather than relying on `.env`.
 
+### Multiple server instances
+
+When more than one MySQL MCP Server instance is registered in the same client, set a different `TOOL_NAME_PREFIX` for each instance (for example, `prod_` and `staging_`). The prefix is added to all three tool names and to the tool references in the built-in workflow prompts. It may contain letters, numbers, `_`, and `-`, and must be at most 48 characters so every tool name stays within the 64-character `^[a-zA-Z0-9_-]{1,64}$` limit some clients (such as Claude) enforce. Leaving it empty preserves the default names shown below. The prefix is read and validated once at startup, so an invalid value stops the server immediately with a clear error. Prompt names (`explore_database`, `analyze_table`) are not prefixed.
+
 ### Multi-Database Mode
 When `MYSQL_DATABASE` is not set, the server operates in multi-database mode:
 - `list_resources` returns all user databases (system databases are filtered out)
@@ -261,6 +277,8 @@ When `MYSQL_DATABASE` is not set, the server operates in multi-database mode:
 - **Note:** Only single SQL statements are supported. Multi-statement queries (e.g., `USE db; SELECT ...`) are not supported.
 
 ## Available Tools
+
+The names below are the defaults. If `TOOL_NAME_PREFIX` is set, prepend that value when calling the tools (for example, `prod_execute_sql`).
 
 ### `execute_sql`
 Executes any standard SQL query.

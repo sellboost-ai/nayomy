@@ -1,12 +1,12 @@
 ---
-name: "githejie/mcp-server-calculator"
+name: "mcp-server-calculator"
 description: "This server enables LLMs to use calculator for precise numerical calculations"
 description_tr: "Bu sunucu, LLM'lerin kesin sayısal hesaplamalar için hesaplayıcı kullanmasını sağlar."
 category: "Other Tools and Integrations"
 repo: "githejie/mcp-server-calculator"
-stars: 149
+stars: 161
 url: "https://github.com/githejie/mcp-server-calculator"
-body_length: 1472
+body_length: 2086
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -85,6 +85,25 @@ A Model Context Protocol server for calculating. This server enables LLMs to use
 
 - `calculate` - Calculates/evaluates the given expression.
   - `expression` (string, required): Expression to be calculated
+
+### Expression syntax
+
+Expressions support arithmetic operators `+`, `-`, `*`, `/`, `//` (floor division),
+`%` (modulus), `**` (power), unary `-`, and parentheses. `^`, `×`, and `÷` are also
+accepted as aliases for `**`, `*`, and `/`, respectively.
+
+Python `math` functions and constants are available by their bare names. For example:
+
+```text
+sin(pi/2)
+sqrt(16) + pow(2, 5)
+cos(0)
+log(e)
+```
+
+Names outside the Python `math` module are not supported. For example, `min(...)`,
+`Rational(...)`, and other Python built-ins or SymPy names are not available. Use
+arithmetic expressions instead, such as `7/3 - 1/3`.
 
 ## Installation
 

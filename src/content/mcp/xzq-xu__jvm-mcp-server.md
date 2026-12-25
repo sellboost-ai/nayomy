@@ -1,10 +1,10 @@
 ---
-name: "xzq-xu/jvm-mcp-server"
+name: "jvm-mcp-server"
 description: "An implementation project of a JVM-based MCP (Model Context Protocol) server."
 description_tr: "JVM tabanlı bir MCP (Model Context Protocol) sunucusunun uygulama projesi."
 category: "Developer Tools"
 repo: "xzq-xu/jvm-mcp-server"
-stars: 85
+stars: 91
 url: "https://github.com/xzq-xu/jvm-mcp-server"
 body_length: 7549
 license: "MIT"

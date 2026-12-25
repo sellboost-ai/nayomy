@@ -1,12 +1,12 @@
 ---
-name: "longbridge/openapi"
+name: "openapi"
 description: "LongPort OpenAPI provides real-time stock market data, provides AI access analysis and trading capabilities through MCP."
 description_tr: "LongPort OpenAPI, gerçek zamanlı borsa verisi sağlar ve MCP üzerinden yapay zeka analiz erişimi ile ticaret yetenekleri sunur."
 category: "Finance & Fintech"
 repo: "longbridge/openapi"
-stars: 438
+stars: 485
 url: "https://github.com/longbridge/openapi"
-body_length: 6378
+body_length: 6759
 license: "Apache-2.0"
 language: "Rust"
 homepage: "https://open.longbridge.com"
@@ -197,6 +197,8 @@ https://longbridge.github.io/openapi
 - Debugging
   - Enable logs via `LONGBRIDGE_LOG_PATH`.
   - If quotes connect but look empty, keep `LONGBRIDGE_PRINT_QUOTE_PACKAGES=true` to confirm opened quote packages.
+- Paper trading
+  - If your account is a paper trading (simulation) account and you want to place orders, set `LONGBRIDGE_PAPERTRADING=true`. When enabled, all API calls target the paper trading environment and the server validates the token — if the token belongs to a real-money account the server returns an error. When `false` (the default) the server imposes no restrictions.
 
 ## Minimal Verification
 

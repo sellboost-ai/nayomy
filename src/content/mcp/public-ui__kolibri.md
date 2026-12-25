@@ -1,12 +1,12 @@
 ---
-name: "public-ui/kolibri"
+name: "kolibri"
 description: "Streaming KoliBri MCP server (NPM: @public-ui/mcp) delivering 200+ guaranteed accessible web component samples, specs, docs, and scenarios via hosted HTTP endpoint or local kolibri-mcp CLI."
 description_tr: "Streaming KoliBri MCP server (NPM: @public-ui/mcp), barındırılan HTTP endpoint veya yerel kolibri-mcp CLI aracılığıyla 200+ garantili erişilebilir web component örneği, spesifikasyonu, dokümantasyonu ve senaryoyu sunuyor."
 category: "Developer Tools"
 repo: "public-ui/kolibri"
-stars: 269
+stars: 293
 url: "https://github.com/public-ui/kolibri"
-body_length: 6464
+body_length: 7104
 license: "EUPL-1.2"
 language: "TypeScript"
 homepage: "https://public-ui.github.io"
@@ -143,13 +143,20 @@ body_tr: |-
 
 # Welcome to KoliBri
 
-[![npm](https://img.shields.io/npm/v/@public-ui/components)](https://www.npmjs.com/package/@public-ui/components)
-[![license](https://img.shields.io/npm/l/@public-ui/components)](https://github.com/public-ui/kolibri/blob/main/LICENSE)
-[![downloads](https://img.shields.io/npm/dt/@public-ui/components)](https://www.npmjs.com/package/@public-ui/components)
-[![issues](https://img.shields.io/github/issues/public-ui/kolibri)](https://github.com/public-ui/kolibri/issues)
-[![pull requests](https://img.shields.io/github/issues-pr/public-ui/kolibri)](https://github.com/public-ui/kolibri/pulls)
-[![size](https://img.shields.io/bundlephobia/min/@public-ui/components)](https://bundlephobia.com/result?p=@public-ui/components)
-![contributors](https://img.shields.io/github/contributors/public-ui/kolibri)
+[![a11y](https://img.shields.io/badge/a11y-WCAG_2.2_%2B_BITV_2.0-1B7F4D)](#mission)
+[![last commit](https://img.shields.io/github/last-commit/public-ui/kolibri/develop)](https://github.com/public-ui/kolibri/commits/develop)
+
+[![MCP server](https://img.shields.io/npm/v/@public-ui/mcp?label=MCP%20server)](https://public-ui-kolibri-mcp.vercel.app/)
+[![Agent skills](https://img.shields.io/badge/Agent_Skills-repo-58427C)](https://github.com/public-ui/agent-skills)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/public-ui/kolibri/blob/HEAD/CONTRIBUTING.md)
+
+[![weekly downloads](https://img.shields.io/npm/dw/@public-ui/components)](https://www.npmjs.com/package/@public-ui/components)
+[![dependents](https://img.shields.io/librariesio/dependents/npm/@public-ui/components)](https://libraries.io/npm/@public-ui/components)
+[![stars](https://img.shields.io/github/stars/public-ui/kolibri)](https://github.com/public-ui/kolibri/stargazers)
+[![contributors](https://img.shields.io/github/contributors/public-ui/kolibri)](https://github.com/public-ui/kolibri/graphs/contributors)
+
+[![license](https://img.shields.io/npm/l/@public-ui/components)](https://github.com/public-ui/kolibri/blob/develop/LICENSE)
+[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](#slsaprovenance)
 
 > "The accessible HTML standard"
 
@@ -212,6 +219,8 @@ Run the build once to generate the components:
 pnpm -r build
 ```
 
+For working on the monorepo itself, see the [daily workflow](https://github.com/public-ui/kolibri/tree/HEAD/CONTRIBUTING.md#daily-workflow).
+
 ### Quick start
 
 Install the default theme and register the components:
@@ -269,4 +278,5 @@ pnpm audit signatures --package=@public-ui/components@<version>
 - [Contributing](https://github.com/public-ui/kolibri/blob/HEAD/CONTRIBUTING.md)
 - [Code of Conduct](https://github.com/public-ui/kolibri/blob/HEAD/CODE_OF_CONDUCT.md)
 - [Known Issues](http://public-ui.github.io/en/docs/known-issues)
+- [Component tests with Vitest](https://github.com/public-ui/kolibri/blob/HEAD/docs/HOWTO_COMPONENT_TESTS_VITEST.md)
 - [Security](https://github.com/public-ui/kolibri/blob/HEAD/docs/SECURITY.md)

@@ -1,16 +1,16 @@
 ---
 name: "a11y-audit"
-description_en: "Accessibility audit skill for scanning, fixing, and verifying WCAG 2.2 Level A and AA compliance across React, Next.js, Vue, Angular, Svelte, and plain HTML codebases. Use when auditing accessibility, fixing a11y violations, checking color contrast, generating compliance reports, or integrating accessibility checks into CI/CD pipelines."
+description_en: "Use for any accessibility audit or a11y fix (WCAG 2.2 A/AA, color contrast, compliance report, CI check) in React, Next.js, Vue, Angular, Svelte or HTML. Scans with a11y_scanner.py and checks contrast with contrast_checker.py, then fixes and re-verifies."
 description_tr: "React, Next.js, Vue, Angular, Svelte ve plain HTML projelerinde WCAG 2.2 Level A ve AA uyumluluğunu tarama, düzeltme ve doğrulama yapan accessibility audit skill'i. Erişilebilirlik denetimi, a11y ihlallerini giderme, renk kontrastını kontrol etme, uyumluluk raporları oluşturma veya CI/CD pipeline'larına accessibility kontrolleri entegre etme işlemlerinde kullanılır."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/a11y-audit/SKILL.md"
-path: ".gemini/skills/a11y-audit/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/a11y-audit/skills/a11y-audit/SKILL.md"
+path: "engineering-team/a11y-audit/skills/a11y-audit/SKILL.md"
 is_collection: false
 body_length: 9397
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

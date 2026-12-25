@@ -4,7 +4,7 @@ description: "Link multiple data sources (SQL, CSV, Parquet, etc.) and ask AI to
 description_tr: "Birden fazla veri kaynağını (SQL, CSV, Parquet, vb.) bağlayın ve AI'dan verilerinizi analiz etmesini isteyerek insights ve visualizasyonlar elde edin."
 category: "Data Science Tools"
 repo: "kdqed/zaturn"
-stars: 74
+stars: 75
 url: "https://github.com/kdqed/zaturn"
 body_length: 2447
 license: "MIT"

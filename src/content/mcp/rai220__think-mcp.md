@@ -1,10 +1,10 @@
 ---
-name: "Rai220/think-mcp"
+name: "think-mcp"
 description: "Enhances any agent's reasoning capabilities by integrating the think-tools, as described in Anthropic's article."
 description_tr: "Agent'lerin muhakeme yeteneklerini Anthropic'in makalesinde açıklanan think-tools entegrasyonu ile güçlendirir."
 category: "Other Tools and Integrations"
 repo: "Rai220/think-mcp"
-stars: 102
+stars: 108
 url: "https://github.com/Rai220/think-mcp"
 body_length: 2490
 license: "MIT"

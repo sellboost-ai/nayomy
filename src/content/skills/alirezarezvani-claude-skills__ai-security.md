@@ -1,16 +1,16 @@
 ---
 name: "ai-security"
-description_en: "Use when assessing AI/ML systems for prompt injection, jailbreak vulnerabilities, model inversion risk, data poisoning exposure, or agent tool abuse. Covers MITRE ATLAS technique mapping, injection signature detection, and adversarial robustness scoring."
+description_en: "Use when assessing an AI/ML system or LLM agent for prompt injection, jailbreaks, model inversion, data poisoning or tool abuse. Maps findings to MITRE ATLAS and scores robustness with ai_threat_scanner.py."
 description_tr: "AI/ML sistemlerini prompt injection, jailbreak açıklıkları, model inversion riski, data poisoning maruziyeti ve agent tool istismarı açısından değerlendirmek için kullanılır. MITRE ATLAS teknik eşleştirmesi, injection imza tespiti ve adversarial robustness skorlamasını kapsar."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/ai-security/SKILL.md"
-path: ".gemini/skills/ai-security/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/ai-security/SKILL.md"
+path: "engineering-team/skills/ai-security/SKILL.md"
 is_collection: false
 body_length: 17577
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

@@ -1,0 +1,622 @@
+---
+name: "ZizkaDB"
+description: "Auditable memory for AI agents: a tamper-evident, hash-chained event log where every event links to its cause. Log events, ask why an action happened, search memory, time-travel to past state and verify the chain."
+category: "Knowledge & Memory"
+repo: "ZIZKA-AI-SL/ZizkaDB"
+stars: 196
+url: "https://github.com/ZIZKA-AI-SL/ZizkaDB"
+body_length: 44688
+license: "AGPL-3.0"
+language: "Python"
+homepage: "https://db.zizka.ai"
+---
+
+<div align="center">
+
+<a href="https://db.zizka.ai"></a>
+
+# ZizkaDB
+
+### Prove what your AI agents did.
+
+A **tamper-evident record of every AI agent decision, linked to its cause**, for banks, insurers, healthcare<br/>
+and the public sector in Europe. Your auditor can check that no record was changed.
+
+Open source on Postgres · EU AI Act, DORA and GDPR record-keeping · Python & TypeScript SDKs · MCP server<br/>
+Runs on your own servers with one Docker command
+
+**New: ZizkaDB 1.1.** Vectors are stored and searched in Postgres (pgvector), so an erasure removes an event and its vector in one transaction, and the stack runs one container fewer. SDKs 1.1.0 on PyPI and npm · [Release notes](https://github.com/ZIZKA-AI-SL/ZizkaDB/releases/tag/v1.1.0) · [Versioning](#versioning-and-stability)
+
+**[Quickstart](#quickstart-60-seconds)** · **[Connect](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md)** · **[Controls](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/controls.md)** · **[Regulations](#regulations-eu-ai-act-dora-and-gdpr)** · **[Docs](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/DEVELOPMENT.md)** · **[Discussions](https://github.com/ZIZKA-AI-SL/ZizkaDB/discussions)** · **[Contributing](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONTRIBUTING.md)**
+
+<a href="https://db.zizka.ai/compliance-guide"></a>
+
+[![CI](https://github.com/ZIZKA-AI-SL/ZizkaDB/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZIZKA-AI-SL/ZizkaDB/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/LICENSE)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/16048/baseline)](https://www.bestpractices.dev/projects/16048)
+[![Audited by AddonAudit](https://addonaudit.com/badges/audited.svg)](https://addonaudit.com/addon/io-github-zizka-ai-sl-zizkadb-mcp/)
+[![ZIZKA-AI-SL/ZizkaDB MCP server](https://glama.ai/mcp/servers/ZIZKA-AI-SL/ZizkaDB/badges/score.svg)](https://glama.ai/mcp/servers/ZIZKA-AI-SL/ZizkaDB)
+[![Release](https://img.shields.io/github/v/release/ZIZKA-AI-SL/ZizkaDB?color=f97316&label=release)](https://github.com/ZIZKA-AI-SL/ZizkaDB/releases)
+[![Python SDK](https://img.shields.io/pypi/v/zizkadb-sdk?label=Python%20SDK&logo=python&logoColor=white&cacheSeconds=3600)](https://pypi.org/project/zizkadb-sdk/)
+[![TypeScript SDK](https://img.shields.io/npm/v/zizkadb-sdk?label=TypeScript%20SDK)](https://www.npmjs.com/package/zizkadb-sdk)
+[![GitHub stars](https://img.shields.io/github/stars/ZIZKA-AI-SL/ZizkaDB?style=flat)](https://github.com/ZIZKA-AI-SL/ZizkaDB/stargazers)
+
+<a href="#downloads"></a>
+
+<a href="https://www.producthunt.com/products/zizka-ai?embed=true&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-zizkadb-2" target="_blank" rel="noopener noreferrer"></a>
+
+</div>
+
+When an AI agent approves a loan, flags a claim or answers a patient, someone will later ask about that decision. Usually it is an auditor, a regulator or the customer:
+
+| What auditors ask | Why ordinary logs fall short | With ZizkaDB |
+| --- | --- | --- |
+| Which AI decision affected this customer? | Logs show what happened, not why | Every decision linked to its cause |
+| What did the agent know when it decided? | Anyone with database access can edit them unnoticed | SHA-256 checksum and per-agent hash chain on every event |
+| Can you prove the record was not changed? | Traces are sampled, rotated or expire | Replay any session as the agent saw it |
+| How long do you keep it, and where? | The data often sits outside the EU | Retention per agent; export with checksums for your auditor; on your own servers |
+
+ZizkaDB is a **compliance database for AI agents**: an audit trail with controls around it. It is built for auditability, not observability: tracing tools show span trees of what happened, while ZizkaDB records **why** each decision happened and lets anyone **prove** the record is intact.
+
+- **Every decision linked to its cause.** Each event carries a `parent_id`. `db.why(event_id)` walks back to the user message, tool result or context that led to it.
+- **Provable history.** Every event has a SHA-256 checksum and is hash-chained to the one before it, so `db.verify_chain(agent)` proves nothing was edited, removed or reordered. GDPR erasure leaves a content-free tombstone, so the chain still verifies.
+- **Replay and time travel.** `db.at(agent, timestamp)` rebuilds what the agent knew at any past moment, and any session can be replayed step by step.
+- **Who and which version.** The server records which credential wrote each event and, when set, the prompt or config version that ran, both sealed into the checksum.
+- **Behavior change, measured.** `db.behavior_change(agent, "7d")` compares the last 24 hours, 7, 30 or 90 days with the period before and lists what changed (error rate, event types, steps, tools, session length), each with the counts on both sides. Counts, not a score.
+- **Controls.** Record who reviewed each decision, stop a suspended agent with `db.guard()`, keep a change register, hold checks to thresholds set in advance, mask personal data before it is sent, and export or erase one person's records ([guide](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/controls.md)).
+- **Memory for the next run.** `db.context_for(agent, task)` returns the relevant past as a prompt block. Keyword search works with no OpenAI key; hybrid search with embeddings, or embed locally.
+- **Your servers.** One Docker command on your own Postgres; the data never leaves your infrastructure.
+
+**In plain words:** ZizkaDB is a flight recorder for AI agents. It records every step an agent takes and which step led to it, and it can show that nobody changed the recording afterwards.
+
+### Start here
+
+| You are… | Go to |
+| --- | --- |
+| A developer trying it on your laptop | [Quickstart](#quickstart-60-seconds): one command, about a minute |
+| Adding it to an agent you already have | [Connect your agent](#connect-your-agent) |
+| Running it for your team on a server | [Self-host on a server](#self-host-on-a-server) or [Deploy on Redu Cloud](#deploy-on-redu-cloud) |
+| Adding human review, a suspend switch or thresholds | [Controls guide](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/controls.md) |
+| Mapping it to the EU AI Act, DORA or GDPR | [Regulations](#regulations-eu-ai-act-dora-and-gdpr) |
+
+<p align="center">
+  <a href="#quickstart-60-seconds"></a>
+</p>
+
+## Contents
+
+- [Quickstart (60 seconds)](#quickstart-60-seconds)
+  - [Self-host on a server](#self-host-on-a-server) · [Deploy on Redu Cloud](#deploy-on-redu-cloud)
+- [Integrations: LangChain, LangGraph, CrewAI, LiveKit, OpenClaw, MCP](#integrations-langchain-langgraph-crewai-livekit-openclaw-mcp)
+- [Connect your agent](#connect-your-agent)
+- [What it does](#what-it-does)
+- [Regulations: EU AI Act, DORA and GDPR](#regulations-eu-ai-act-dora-and-gdpr)
+- [One agent, and more](#one-agent-and-more)
+- [How it works](#how-it-works)
+- [Use with your AI assistant (MCP)](#use-with-your-ai-assistant-mcp)
+- [ZizkaDB vs Langfuse, LangSmith and Mem0](#zizkadb-vs-langfuse-langsmith-and-mem0-causality-not-just-traces-or-recall)
+- [FAQ and docs](#more)
+- [Versioning and stability](#versioning-and-stability)
+- [Downloads](#downloads)
+- [Cite](#cite)
+- [Recognition](#recognition)
+- [Contributors](#contributors)
+
+---
+
+## Quickstart (60 seconds)
+
+One command, one container. No repo clone, no Python, no config files.
+
+<p align="center">
+  <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/scripts/quickstart-remote.sh"></a>
+</p>
+
+**1. Run it.** With [Docker](https://docs.docker.com/get-docker/) running:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ZIZKA-AI-SL/ZizkaDB/main/scripts/quickstart-remote.sh | bash
+```
+
+This pulls a single image (Postgres, the API and the dashboard together), starts it, and logs a demo agent run. After the download, startup takes a few seconds.
+
+**2. See why.** It prints the causal chain behind the demo agent's tool call:
+
+```text
+tool_call · lookup_order · ORD-8842
+  └── llm_response · gpt-4o
+        └── user_message · Why was my order delayed?
+```
+
+**3. Explore.** The dashboard opens on that agent, already signed in: [localhost:3001/dashboard/activity?agent=support-bot](http://localhost:3001/dashboard/activity?agent=support-bot). Click any event → **Why? (causal)** tab.
+
+Now log your own agent: `pip install zizkadb-sdk`, then see [CONNECT.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md). The local API is `http://localhost:8000` with key `zizkadb_dev_local`.
+
+<details>
+<summary>Prefer plain <code>docker run</code>? Day-two commands</summary>
+
+The script is a wrapper around this:
+
+```bash
+docker run -d --name zizkadb -e ENV=development \
+  -p 127.0.0.1:8000:8000 -p 127.0.0.1:3001:3001 \
+  -v zizkadb_data:/data ghcr.io/zizka-ai-sl/zizkadb
+```
+
+| Do this | Command |
+|---------|---------|
+| Stop / start | `docker stop zizkadb` / `docker start zizkadb` |
+| Logs | `docker logs -f zizkadb` |
+| Upgrade (keeps data) | re-run the quickstart command |
+| Erase everything | `docker rm -f zizkadb && docker volume rm zizkadb_data` |
+| Dashboard port busy | `ZIZKADB_DASHBOARD_PORT=3005` before the quickstart command |
+
+</details>
+
+The single container has two modes:
+
+- **On your own machine** (`-e ENV=development`, what the quickstart uses): one-click sign-in and a well-known API key, with the ports bound to `127.0.0.1` only.
+- **On a server** (the default, production mode): the container generates its own secrets on first start, and the dashboard and API share port 3001. Sign in with the admin token:
+
+  ```bash
+  docker run -d --name zizkadb -p 3001:3001 -v zizkadb_data:/data ghcr.io/zizka-ai-sl/zizkadb
+  docker exec zizkadb sed -n 's/^GEN_SELFHOST_ADMIN_TOKEN=//p' /data/secrets.env   # your admin token
+  ```
+
+  Put it behind HTTPS, and set `ZIZKADB_PUBLIC_URL=https://your-domain` so the links it generates are correct. If a reverse proxy on the same host forwards to it, add `-e TRUSTED_PROXIES=127.0.0.1,::1,172.16.0.0/12` so sign-in rate limits see each visitor.
+
+In the single container, search and `context_for()` use keyword search by default (no setup, no OpenAI key). For vector search, set `-e EMBEDDINGS_ENABLED=true`: the vectors are kept in its Postgres.
+
+The self-hosted dashboard is just your dashboard: no signup, no email, no account.
+
+Self-hosted is single-agent: the first agent name you log with becomes your agent, and a second name is rejected with a message naming it. The `support-bot` demo agent does not count. See [One agent, and more](#one-agent-and-more).
+
+### Self-host from a clone
+
+The full stack (Postgres, Redis, API, dashboard as separate containers) — use this for development or production. It generates random database and Redis passwords on first setup:
+
+```bash
+git clone https://github.com/ZIZKA-AI-SL/ZizkaDB.git && cd ZizkaDB
+bash scripts/setup-local.sh
+```
+
+| Service | URL |
+|---------|-----|
+| API | http://localhost:8000 |
+| Dashboard | http://localhost:3001 |
+| Swagger | http://localhost:8000/swagger |
+
+### Self-host on a server
+
+On a machine other people can reach:
+
+```bash
+cp .env.example infra/.env
+bash scripts/init-secrets.sh        # random Postgres, Redis and JWT secrets
+```
+
+Then set these in `infra/.env` before starting the stack:
+
+```bash
+ENV=production                      # turns off the one-click button and dev API keys
+DEV_API_KEY=<random>                # must not be the default, or the API refuses to start
+DEPLOYMENT_MODE=self_hosted
+SELFHOST_ADMIN_TOKEN=<long-random>  # python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Optional: `EVENT_RETENTION_DAYS` (delete old events), `METRICS_TOKEN` (Prometheus `/metrics`), `REDACT_PATTERNS` (redact emails, phones, cards before storage). Data ports stay on `127.0.0.1`.
+
+The dashboard then asks for the admin token instead of showing the one-click button. Without `SELFHOST_ADMIN_TOKEN`, dashboard login stays disabled. Everyone who has the token signs in to the same single owner workspace. Check your config with `bash scripts/validate-selfhost-config.sh --production`. Full steps: [wiki/Self-Hosting](https://github.com/ZIZKA-AI-SL/ZizkaDB/wiki/Self-Hosting).
+
+### Deploy on Redu Cloud
+
+[![Deploy on Redu Cloud](https://img.shields.io/badge/Deploy%20on-Redu%20Cloud-2563eb)](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/redu.md)
+
+[Redu Cloud](https://redu.cloud) is ZizkaDB's recommended cloud for the open-source edition. With the redu MCP added to your coding agent, ask it to "Deploy https://github.com/ZIZKA-AI-SL/ZizkaDB to redu". The agent follows [redu.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/redu.md): the single container on one VM, the dashboard and API on one HTTPS URL, and your data kept in a volume. Then sign in with the admin token, create your API key in Settings, and set `ZIZKADB_HOST` and `ZIZKADB_API_KEY` in your agent.
+
+Full guide: **[DEVELOPMENT.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/DEVELOPMENT.md)** · Troubleshooting: [wiki/Troubleshooting.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/wiki/Troubleshooting.md) · What ZizkaDB sends: [docs/telemetry.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/telemetry.md)
+
+---
+
+## Integrations: LangChain, LangGraph, CrewAI, LiveKit, OpenClaw, MCP
+
+Works with the agent framework you already use — add one package and every step is logged with its cause.
+
+**In CI (GitHub Marketplace):** [ZizkaDB Why](https://github.com/marketplace/actions/zizkadb-why-explain-ai-agent-failures) explains agent test failures in your PR, and [ZizkaDB Audit](https://github.com/marketplace/actions/zizkadb-audit-verify-ai-agent-history) proves the recorded history is intact. One step, no account: `uses: ZIZKA-AI-SL/zizkadb-why-action@v1`. [How it works](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/github-actions.md).
+
+<p align="center">
+  <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#langchain"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#crewai"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#livekit-agents-voice"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/integrations/openclaw/README.md"></a> &nbsp;&nbsp; <a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/mcp/README.md"></a> &nbsp;&nbsp; <a href="https://db.zizka.ai/swagger"></a>
+</p>
+
+<table>
+  <tr><th>Integration</th><th>Install</th><th>What you get</th></tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md"><strong>Python</strong></a></td>
+    <td><code>pip install zizkadb-sdk</code></td>
+    <td>Any Python agent</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md"><strong>TypeScript</strong></a></td>
+    <td><code>npm install zizkadb-sdk</code></td>
+    <td>Any JavaScript / TypeScript agent</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#langchain"><strong>LangChain</strong></a></td>
+    <td><code>pip install zizkadb-langchain</code></td>
+    <td>Drop-in callback handler</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/integrations/langgraph/README.md"><strong>LangGraph</strong></a></td>
+    <td><code>pip install zizkadb-langgraph</code></td>
+    <td>Every graph node logged with its parent</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#crewai"><strong>CrewAI</strong></a></td>
+    <td><code>pip install zizkadb-crewai</code></td>
+    <td>Crew logger for your agents</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/CONNECT.md#livekit-agents-voice"><strong>LiveKit</strong></a></td>
+    <td><code>pip install zizkadb-livekit</code></td>
+    <td>Voice agents — one call, one session</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/integrations/openclaw/README.md"><strong>OpenClaw</strong></a></td>
+    <td><code>openclaw plugins install clawhub:@zizka-ai/zizkadb</code></td>
+    <td>Plugin: every message, tool call and model output, with its cause</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/mcp/README.md"><strong>MCP</strong></a></td>
+    <td><code>uvx zizkadb-mcp</code></td>
+    <td>Ask Cursor or Claude why</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp;<a href="https://db.zizka.ai/swagger"><strong>REST API</strong></a></td>
+    <td><a href="https://db.zizka.ai/swagger">Swagger docs</a></td>
+    <td>Any language</td>
+  </tr>
+</table>
+
+Click a name for its setup guide. New project? Scaffold one with `zizkadb init my-agent --template basic`.
+
+---
+
+## Connect your agent
+
+```python
+import asyncio
+from zizkadb import ZizkaDB
+
+async def main():
+    async with ZizkaDB(host="http://localhost:8000") as db:
+        user = await db.log(agent="my-bot", event="user_message", data={"text": "Why is my order late?"})
+        tool = await db.log(agent="my-bot", event="tool_call", data={"tool": "lookup_order"}, parent_id=user.event_id)
+        (await db.why(tool.event_id)).print()
+
+asyncio.run(main())
+```
+
+<details>
+<summary><strong>TypeScript</strong></summary>
+
+```ts
+import { ZizkaDB } from 'zizkadb-sdk'
+
+const db = new ZizkaDB({ host: 'http://localhost:8000' })
+
+const user = await db.log({ agent: 'my-bot', event: 'user_message', data: { text: 'Why is my order late?' } })
+const tool = await db.log({ agent: 'my-bot', event: 'tool_call', data: { tool: 'lookup_order' }, parentId: user.eventId })
+;(await db.why(tool.eventId)).print()
+```
+
+Or record every LLM call: `instrument(db, { agent: 'my-bot', clients: [openai, anthropic] })`, or wrap any Vercel AI SDK model with `zizkadbMiddleware(db, { agent: 'my-bot' })`.
+
+</details>
+
+**Or record every LLM call with one line** (Python): OpenAI and every OpenAI-compatible API (DeepSeek, GLM, Kimi, Qwen, Groq, Ollama, vLLM, ...), Anthropic, Google Gemini, Mistral, Cohere, AWS Bedrock, the native `ollama` package, LiteLLM, and models run in-process with `llama-cpp-python` or Hugging Face `transformers`:
+
+```python
+import zizkadb
+from zizkadb import ZizkaDB
+
+zizkadb.instrument(ZizkaDB(host="http://localhost:8000"), agent="my-bot")
+# Use OpenAI, Anthropic or LiteLLM as usual: every call, tool call and tool
+# result is recorded with its cause, plus token usage. No db.log() needed.
+```
+
+From the terminal: `zizkadb why <event_id>`, or turn a bad session into a pytest regression test with `zizkadb test from-session <session_id> --agent my-bot`. Full guide: **[CONNECT.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONNECT.md)**
+
+---
+
+## What it does
+
+Use ZizkaDB to keep an **audit trail of AI agents** in production, explain any decision from cause to effect, put controls around them, and give agents memory across runs.
+
+| | Function | What you get |
+| --- | --- | --- |
+| **Explain** | `db.why(event_id)` | The causal chain behind any event |
+| | `db.at(agent, timestamp)` | What the agent knew at a past moment |
+| | `db.behavior_change(agent, window)` | What changed against the previous period, as measured checks with the counts on both sides |
+| | Event timeline (dashboard) | Each agent's events over time as spikes by event type, errors in red; click any spike to open its events and why chain |
+| **Memory** | `db.context_for(agent, task)` | Relevant past events as a prompt block (relevance × importance × recency) |
+| | `db.search(query, mode=)` | Keyword search out of the box; hybrid keyword + vector with embeddings |
+| | `db.log(..., supersedes=, importance=)` | Replace an outdated fact; weight what matters |
+| **Audit** | `db.verify_chain(agent)` | Proof that no event was edited, removed or reordered |
+| | `metadata.written_by` | Which credential wrote each event (API key, dashboard user or dev key), set by the server and sealed into the checksum |
+| | `ZizkaDB(agent_version=...)` | The prompt or config version that ran, recorded on every event |
+| | `db.forget(key, value)` | GDPR erasure, including the search index, leaving a tombstone (no content; its chain link and checksum let someone with database access confirm an exact guessed event) |
+| | `db.export_events(agent)` / `db.import_events(...)` | Portable NDJSON copy; move between instances |
+| **Control** | `db.log_review(agent, decision_id, "overridden", reviewer)` / `db.oversight(agent)` | A person's review of each decision, and the share reviewed and overridden |
+| | `db.guard(agent)` / `db.suspend(agent, reason)` / `db.resume(...)` | A stop button: the agent checks it before acting, and every suspension is in its chain |
+| | `db.log_change(agent, version, summary, approved_by=)` | Change register: what changed in each version, how it was tested, who approved it |
+| | `db.set_threshold(agent, check, min_pass_pct)` / `db.accuracy(agent)` | The pass rate a check must reach, declared in advance; report health follows it |
+| | `ZizkaDB(redact=["email", "iban"])` | Personal data masked in your process, before an event is sent |
+| | `db.export_subject(id)` / `db.erase_subject(id)` | Everything recorded about one person, and its erasure |
+| **Operate** | `db.log(..., idempotency_key=)` / `db.log_batch(events)` | Safe retries; up to 500 events per request |
+| | `db.iter_events(agent)` | Every event, cursor-paged |
+| | Server settings | Retention, redaction, read-only and expiring keys, `/metrics`, backup and restore |
+
+The controls are explained in [docs/integrate/controls.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/controls.md). `db.report(agent)` brings them together with health, failed checks and behavior change.
+
+How the integrity checks work: every event is stored with a SHA-256 checksum over its content and audit fields (agent, session, parent, timestamp, sequence), and `GET /v1/events/verify` reports any row whose fields no longer match. Events are also hash-chained per agent, so `GET /v1/events/chain` proves no event was removed, inserted or reordered.
+
+<p align="center">
+  <a href="https://db.zizka.ai"></a>
+</p>
+
+---
+
+## Regulations: EU AI Act, DORA and GDPR
+
+ZizkaDB produces the records these regulations ask for. It **supports** your obligations; no tool makes a system compliant on its own, and your processes, risk management and human oversight stay yours.
+
+| Regulation | What it asks | How ZizkaDB supports it |
+| --- | --- | --- |
+| **EU AI Act** (Regulation (EU) 2024/1689) | Art. 12: automatic logging of events over the system's lifetime | Every agent event recorded with its cause, checksummed and hash-chained |
+| | Art. 19 and 26(6): keep logs for at least six months | Retention per agent, set by you |
+| | Art. 9(8) and 15: accuracy measured against thresholds set in advance | `db.set_threshold()` declares the target in the agent's chain; `db.accuracy()` measures checks against it |
+| | Art. 14 and 26(5): human oversight, and the ability to stop the system | `db.log_review()` records who reviewed each decision; `db.guard()` stops a suspended agent |
+| | Art. 72: post-market monitoring | Measured behavior change between periods; `db.report()` with review coverage and thresholds |
+| | Annex IV: changes over the system's lifecycle | `db.log_change()` change register, with the version on every event |
+| **DORA** (Regulation (EU) 2022/2554) | Art. 17: detect, record and classify ICT-related incidents | Reconstruct an incident from the agent's own record, in order |
+| | Art. 9(4)(e): ICT changes recorded, tested and approved | `db.log_change()` with what was tested and who approved it |
+| | Keep ICT risk inside your control | Self-host inside your own ICT environment |
+| **GDPR** (Regulation (EU) 2016/679) | Art. 15 and 22: explain an automated decision | The causal chain behind the decision, from `db.why()` |
+| | Art. 15 and 20: access and portability | `db.export_subject()`: every event about one person, with its checksum |
+| | Art. 17: right to erasure | `db.forget()` and `db.erase_subject()` erase personal data and leave a content-free tombstone, so the chain still verifies |
+| | Data minimisation and location | Personal data masked in the SDK before sending, secrets redacted before storage; your own servers |
+
+A section-by-section implementation guide for legal and compliance teams: [db.zizka.ai/eu-ai-act](https://db.zizka.ai/eu-ai-act).
+
+How erasure and tamper evidence fit together, with a provision-by-provision mapping and 2,400 attack trials: the paper [Tamper-Evident Causal Records for LLM Agents: Reconciling Audit Logging with the Right to Erasure](https://doi.org/10.5281/zenodo.25532384) (Zenodo, 2026). See [Cite](#cite).
+
+---
+
+## One agent, and more
+
+This repository is the open-source edition: free under AGPL-3.0 (the MCP server is MIT), on your own servers, with **one agent and one API key**. Everything in this README is included: recording, explaining, verifying, trusted timestamps, the controls and the dashboard.
+
+For several agents, or controls run across an organisation, there is [ZizkaDB Cloud and Enterprise](https://db.zizka.ai). Data moves between them with `db.export_events()` and `db.import_events()`.
+
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your agent<br/>SDK · LangChain · CrewAI · LiveKit · OpenClaw] -->|events + parent_id| B[ZizkaDB API]
+    D[Dashboard] --> B
+    M[MCP server<br/>Cursor · Claude] --> B
+    B --> P[(PostgreSQL + pgvector<br/>events · hash chain · keyword and vector search)]
+    B --> R[(Redis<br/>cache · rate limits)]
+```
+
+- **Postgres is the source of truth.** Every event stores its parent (`why()` is one recursive query), its checksum and its link in the agent's hash chain. Keyword search is Postgres full-text search, so search works with nothing else installed.
+- **Vectors live next to the events.** With embeddings on (OpenAI or a local model), each event's embedding is stored in its row and indexed with pgvector, and search becomes hybrid. Erasing an event removes its vector in the same transaction. Design decisions: [docs/adr/](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/docs/adr/).
+
+---
+
+## Use with your AI assistant (MCP)
+
+Ask Cursor or Claude *"why did support-bot call lookup_order?"* and get the chain back, or *"how many of loan-agent's decisions were reviewed this month?"* and get the oversight figures. Tools include `why`, `verify_chain`, `get_report`, `log_check`, `log_review`, `get_oversight`, `agent_status`, `get_accuracy`, `get_changes` and `export_subject`. Add this to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "zizkadb": {
+      "command": "uvx",
+      "args": ["zizkadb-mcp"],
+      "env": { "ZIZKADB_HOST": "http://localhost:8000" }
+    }
+  }
+}
+```
+
+On a server install, add your `ZIZKADB_API_KEY` from **Settings**. On ZizkaDB Cloud you can skip the install and connect by URL: `https://db.zizka.ai/mcp`. Setup for each client: [mcp/README.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/mcp/README.md). The MCP server is MIT-licensed; everything else is AGPL-3.0 ([NOTICE](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/NOTICE)).
+
+---
+
+## ZizkaDB vs Langfuse, LangSmith and Mem0: causality, not just traces or recall
+
+LLMOps and AI observability platforms such as Langfuse and LangSmith **observe** span trees. Memory layers such as Mem0 **recall** facts. ZizkaDB **records why** each decision happened, keeps it as **auditable memory**, and lets you **prove** the record is intact. Use it alongside a tracer if you already have one.
+
+| | ZizkaDB | LLM tracing tools | Agent memory layers |
+| --- | :---: | :---: | :---: |
+| Explicit cause → effect links | ✅ | Span nesting | — |
+| One-call root cause (`db.why()`) | ✅ | Manual trace reading | — |
+| Time-travel to past agent state | ✅ | — | — |
+| Memory for future runs (`db.context_for()`) | ✅ | — | ✅ |
+| Tamper-evident hash chain, verifiable in one call | ✅ | — | — |
+| GDPR erasure that leaves proof (tombstones) | ✅ | — | — |
+| Self-hosted search with no LLM key | ✅ | — | — |
+
+— means not a core feature of that category; check each tool for specifics.
+
+---
+
+<a id="more"></a>
+
+<details open>
+<summary><strong>FAQ</strong></summary>
+
+**What is ZizkaDB?**  
+A compliance database for AI agents, for regulated industries in Europe. It records every agent action as an event linked to the event that caused it, so you can see why a decision was made (`why()`), what the agent knew at any past moment (`at()`), and prove the history wasn't changed (`verify_chain()`). Around that record it adds controls: human review records, a suspend switch, a change register and accuracy thresholds.
+
+**Is ZizkaDB free?**  
+Yes. It is open source (AGPL-3.0; the MCP server is MIT): one agent with one API key, data on your own servers. For more, see [One agent, and more](#one-agent-and-more).
+
+**Does ZizkaDB make us EU AI Act compliant?**  
+No tool does that on its own. ZizkaDB produces the automatic, tamper-evident records that Article 12 asks for, keeps them as long as you set (Articles 19 and 26 require at least six months), and gives you tools for human oversight. Your processes, risk management and decisions are still yours.
+
+**Do I need to clone this repo?**  
+No. The curl quickstart downloads config and Docker images only.
+
+**Do I need an API key locally?**  
+No. `http://localhost:8000` uses a built-in dev key.
+
+**Do I need an OpenAI key?**  
+No. Logging, `why()`, time travel, keyword search and `context_for()` work without one. Add an OpenAI key, or run a local embedding model (`EMBEDDINGS_PROVIDER=local` with Ollama, LM Studio or vLLM), for hybrid vector search.
+
+**How is ZizkaDB different from an agent memory layer like Mem0?**  
+A memory layer stores facts to recall. ZizkaDB stores what the agent did and *why*, linked step by step, and serves the relevant part back as memory (`context_for()`). The same record is a tamper-evident audit log, so memory, debugging and compliance come from one source.
+
+**Is ZizkaDB an agentic database?**  
+Yes. ZizkaDB is an agentic database: an operational database for AI agents rather than a general-purpose store. Its records are built for agent auditability: causal links, SHA-256 checksums and a hash chain, which together act as cryptographic telemetry for AI agents.
+
+**Is ZizkaDB an observability tool?**  
+No. Observability and LLMOps tools such as Langfuse or LangSmith show you span trees of what happened. ZizkaDB is an auditability platform: every event points to the event that caused it, `db.why()` returns the chain, and `db.verify_chain()` proves the record was never changed. It works next to an observability tool if you already have one.
+
+**Can I use ZizkaDB as an audit log for the EU AI Act (Article 12)?**  
+Yes, as the record-keeping part: every event is checksummed and hash-chained per agent, `verify_chain()` proves nothing was edited, removed or reordered, and GDPR erasure leaves a tombstone. It supports your obligations and is part of EU AI Act compliance work; it doesn't make a system compliant on its own.
+
+**How do I prove the logs weren't changed?**  
+`db.verify_chain(agent)` (or `GET /v1/events/chain`) rechecks every checksum and link and returns the chain head. Store the head somewhere else; checking again later from that head proves nothing before it was rewritten. To keep that copy out of reach of whoever controls the database, set `TSA_URL`: every hour ZizkaDB has an RFC 3161 Time-Stamping Authority sign each agent's newest link, and `scripts/verify_anchor.py` checks the stamps ([docs/integrate/trusted-timestamps.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/trusted-timestamps.md)). To stamp by hand instead, see [docs/integrate/anchor-chain-head.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/integrate/anchor-chain-head.md).
+
+**My server's login page asks for an admin token. Where is it?**  
+A server install generates one on first start. Single container: `docker exec zizkadb sed -n 's/^GEN_SELFHOST_ADMIN_TOKEN=//p' /data/secrets.env`. Full stack: the `SELFHOST_ADMIN_TOKEN` you set in `infra/.env`. After signing in, create your API key in **Settings**.
+
+**Where does my data go?**  
+When you self-host, everything stays on your machine. The server and dashboard make no outside requests; the SDKs send one anonymous install ping, which `ZIZKADB_TELEMETRY=false` turns off. Details: [docs/telemetry.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/telemetry.md).
+
+**`zizkadb demo` says connection refused?**  
+The stack isn't running. Start it with the curl command above or `bash scripts/setup-local.sh`.
+
+</details>
+
+<details>
+<summary><strong>Docs & community</strong></summary>
+
+| | |
+| --- | --- |
+| Worked example | [worked/01-support-order-delay](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/worked/01-support-order-delay/) |
+| Examples | [examples/](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/examples/) |
+| Self-hosting | [DEVELOPMENT.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/DEVELOPMENT.md) · [wiki/Self-Hosting](https://github.com/ZIZKA-AI-SL/ZizkaDB/wiki/Self-Hosting) |
+| Integrate any agent | [docs/integrate/](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/docs/integrate/) |
+| Issues · Discussions | [Issues](https://github.com/ZIZKA-AI-SL/ZizkaDB/issues) · [Discussions](https://github.com/ZIZKA-AI-SL/ZizkaDB/discussions) |
+| Security | [SECURITY.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/SECURITY.md) |
+| AI-assisted development | [AGENTS.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/AGENTS.md) |
+
+</details>
+
+## Versioning and stability
+
+ZizkaDB follows [semantic versioning](https://semver.org/) from 1.0.0. Within 1.x, these stay compatible:
+
+- the REST API under `/v1`
+- the public methods of the Python and TypeScript SDKs
+- the MCP tools and their arguments
+- the record format and the hash chain, so records written by any 1.x release verify with every later 1.x release
+
+Minor releases add features, patch releases fix bugs. Anything that breaks one of the above waits for 2.0 and comes with a migration guide in the [changelog](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CHANGELOG.md). Fields and methods to be removed are marked deprecated in a 1.x release first.
+
+## Downloads
+
+All-time downloads of every ZizkaDB package, refreshed daily. The total badge at the top is the sum of these.
+
+| Package | Registry | Downloads | Source |
+| --- | --- | --- | --- |
+| `zizkadb-sdk` (Python SDK) | PyPI | [![zizkadb-sdk](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-pypi-zizkadb-sdk.json)](https://pepy.tech/projects/zizkadb-sdk) | [pepy.tech](https://pepy.tech/projects/zizkadb-sdk) · [pypi.org](https://pypi.org/project/zizkadb-sdk/) |
+| `zizkadb-mcp` (MCP server) | PyPI | [![zizkadb-mcp](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-pypi-zizkadb-mcp.json)](https://pepy.tech/projects/zizkadb-mcp) | [pepy.tech](https://pepy.tech/projects/zizkadb-mcp) · [pypi.org](https://pypi.org/project/zizkadb-mcp/) |
+| `zizkadb-langchain` | PyPI | [![zizkadb-langchain](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-pypi-zizkadb-langchain.json)](https://pepy.tech/projects/zizkadb-langchain) | [pepy.tech](https://pepy.tech/projects/zizkadb-langchain) · [pypi.org](https://pypi.org/project/zizkadb-langchain/) |
+| `zizkadb-crewai` | PyPI | [![zizkadb-crewai](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-pypi-zizkadb-crewai.json)](https://pepy.tech/projects/zizkadb-crewai) | [pepy.tech](https://pepy.tech/projects/zizkadb-crewai) · [pypi.org](https://pypi.org/project/zizkadb-crewai/) |
+| `zizkadb-sdk` (TypeScript SDK) | npm | [![zizkadb-sdk npm](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-npm-zizkadb-sdk.json)](https://npm-stat.com/charts.html?package=zizkadb-sdk) | [npm-stat.com](https://npm-stat.com/charts.html?package=zizkadb-sdk) · [npmjs.com](https://www.npmjs.com/package/zizkadb-sdk) |
+| `@zizka-ai/zizkadb` (OpenClaw plugin) | ClawHub | [![zizkadb ClawHub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-clawhub-zizka-ai-zizkadb.json)](https://clawhub.ai/plugins/@zizka-ai/zizkadb) | [clawhub.ai](https://clawhub.ai/plugins/@zizka-ai/zizkadb) |
+| `zizkadb-openclaw` (OpenClaw plugin) | npm | [![zizkadb-openclaw npm](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZIZKA-AI-SL%2FZizkaDB%2Fbadges%2Fdownloads-npm-zizkadb-openclaw.json)](https://npm-stat.com/charts.html?package=zizkadb-openclaw) | [npm-stat.com](https://npm-stat.com/charts.html?package=zizkadb-openclaw) · [npmjs.com](https://www.npmjs.com/package/zizkadb-openclaw) |
+
+---
+
+## Cite
+
+If you use ZizkaDB or its record model in research, please cite the paper:
+
+> Talpur, M. A. A. (2026). *Tamper-Evident Causal Records for LLM Agents: Reconciling Audit Logging with the Right to Erasure* (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25532384](https://doi.org/10.5281/zenodo.25532384)
+
+```bibtex
+@misc{talpur2026tamper,
+  author    = {Talpur, Mir Arshad Ali},
+  title     = {Tamper-Evident Causal Records for {LLM} Agents: Reconciling Audit Logging with the Right to Erasure},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.25532384},
+  url       = {https://doi.org/10.5281/zenodo.25532384}
+}
+```
+
+GitHub's **Cite this repository** button (from [CITATION.cff](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CITATION.cff)) gives the same reference. The experiment scripts and raw results are in [scripts/paper](https://github.com/ZIZKA-AI-SL/ZizkaDB/tree/HEAD/scripts/paper) and on the Zenodo record.
+
+## Recognition
+
+<a href="https://postyourstartup.co/startup/zizkadb-1?ref=award" target="_blank"></a>
+
+## Contributors
+
+Thanks to everyone who has helped build ZizkaDB. Want to join? Read [CONTRIBUTING.md](https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/CONTRIBUTING.md) or pick up an [open issue](https://github.com/ZIZKA-AI-SL/ZizkaDB/issues).
+
+<!-- CONTRIBUTORS:START -->
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/saadamjad"><br/><sub>saadamjad</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/Zizka-ai"><br/><sub>Zizka-ai</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/arshadgit23"><br/><sub>arshadgit23</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/rajandevkota98"><br/><sub>rajandevkota98</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/Subhajitdas99"><br/><sub>Subhajitdas99</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/saadwashmen"><br/><sub>saadwashmen</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/VarunGore36"><br/><sub>VarunGore36</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/mikeaig4real"><br/><sub>mikeaig4real</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/aqilaziz"><br/><sub>aqilaziz</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/pingkui"><br/><sub>pingkui</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/AIandI0x1"><br/><sub>AIandI0x1</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lamenting-hawthorn"><br/><sub>lamenting-hawthorn</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/nabeeltahirdeveloper"><br/><sub>nabeeltahirdeveloper</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/s0sta"><br/><sub>s0sta</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/abdurrehman616"><br/><sub>abdurrehman616</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/danielhagever"><br/><sub>danielhagever</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/eaz1337"><br/><sub>eaz1337</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/HafizHamzaShahid"><br/><sub>HafizHamzaShahid</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/mbilalzeeshan"><br/><sub>mbilalzeeshan</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/nabeeltahirpsy"><br/><sub>nabeeltahirpsy</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/AbdelazizBs"><br/><sub>AbdelazizBs</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/Mephistopheles9631"><br/><sub>Mephistopheles9631</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/Qalbeabbas-12"><br/><sub>Qalbeabbas-12</sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/towfiq-ul"><br/><sub>towfiq-ul</sub></a></td>
+  </tr>
+</table>
+<!-- CONTRIBUTORS:END -->
+
+---
+
+<p align="center">
+  <sub>AGPL-3.0 · MCP server MIT · Disable telemetry: <code>export ZIZKADB_TELEMETRY=false</code><br/>
+  This repo is the open-source edition (<a href="https://github.com/ZIZKA-AI-SL/ZizkaDB/blob/HEAD/docs/REPO_SPLIT.md">how the repositories are split</a>).</sub>
+</p>

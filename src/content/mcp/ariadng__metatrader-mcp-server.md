@@ -1,10 +1,10 @@
 ---
-name: "ariadng/metatrader-mcp-server"
+name: "metatrader-mcp-server"
 description: "Enable AI LLMs to execute trades using MetaTrader 5 platform"
 description_tr: "AI LLM'lerin MetaTrader 5 platformu üzerinden işlem gerçekleştirmesini sağlayın"
 category: "Finance & Fintech"
 repo: "ariadng/metatrader-mcp-server"
-stars: 547
+stars: 894
 url: "https://github.com/ariadng/metatrader-mcp-server"
 body_length: 22903
 license: "MIT"

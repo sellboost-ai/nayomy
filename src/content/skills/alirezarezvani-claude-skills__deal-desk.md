@@ -1,16 +1,16 @@
 ---
 name: "deal-desk"
-description_en: "Use when reviewing a specific inbound deal before close — when sales has asked for a discount that exceeds AE authority, when the customer has redlined the MSA, when per-deal economics (margin after discount, multi-year payment shape, indemnity exposure) need to be quantified, or when discount approval needs to be routed to a named human approver (Sales Director, VP Sales, CFO, CRO, General Counse"
+description_en: "Use before closing a deal that needs a discount beyond AE authority, has a redlined MSA or unclear per-deal economics. Scores it with deal_scorer.py, names approvers with discount_approval_router.py and flags risky terms with terms_redliner.py. Never auto-approves."
 description_tr: "Gelen bir anlaşmayı kapanıştan önce incelemek için kullanın — satış ekibi AE yetkisini aşan bir indirim istediğinde, müşteri MSA'yı değiştirdiğinde, anlaşma başına ekonomik göstergeleri (indirimden sonra kar marjı, çok yıllı ödeme planı, tazminat riski) hesaplamanız gerektiğinde veya indirim onayının belirli bir onaylayıcıya (Sales Director, VP Sales, CFO, CRO, General Counsel) yönlendirilmesi gerektiğinde."
-category: "Business"
+category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/deal-desk/SKILL.md"
-path: ".gemini/skills/deal-desk/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/deal-desk/SKILL.md"
+path: "commercial/skills/deal-desk/SKILL.md"
 is_collection: false
 body_length: 10242
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-
@@ -241,7 +241,7 @@ The sample (a 28%-discount enterprise SaaS deal with uncapped indemnity + MFN) c
 
 ## Forcing-question library (Matt Pocock grill discipline)
 
-Walked one at a time by `/cs:grill-commercial` or the Commercial orchestrator. Recommended answer + canon citation per question. Never bundled.
+Walked one at a time by `/cs-grill-commercial` or the Commercial orchestrator. Recommended answer + canon citation per question. Never bundled.
 
 1. **"What's the gross margin at full discount, AND what does next quarter's pipeline look like at the same terms?"**
    Recommended: model both. Refuse to approve until the AE can articulate the precedent risk.

@@ -1,12 +1,12 @@
 ---
-name: "mahdin75/gis-mcp"
+name: "gis-mcp"
 description: "A Model Context Protocol (MCP) server implementation that connects Large Language Models (LLMs) to GIS operations using GIS libraries, enabling AI assistants to perform accurate geospatial operations and transformations."
 description_tr: "Model Context Protocol (MCP) sunucusu uygulaması, GIS kütüphaneleri kullanarak Büyük Dil Modellerini (LLM) coğrafi bilgi sistemi (GIS) işlemleriyle bağlayan ve AI asistanlarının doğru mekânsal operasyonlar ve dönüşümler gerçekleştirmesini sağlayan bir çözüm."
 category: "Location Services"
 repo: "mahdin75/gis-mcp"
-stars: 161
+stars: 213
 url: "https://github.com/mahdin75/gis-mcp"
-body_length: 33304
+body_length: 37605
 license: "MIT"
 language: "Python"
 homepage: "https://gis-mcp.com/"
@@ -556,14 +556,34 @@ body_tr: |-
 
 # GIS MCP Server
 
+GIS-MCP is an open-source Model Context Protocol (MCP) server that connects AI assistants and Large Language Models (LLMs) with GIS and geospatial operations.
+
+It enables AI agents to perform geospatial analysis, spatial data processing, vector and raster operations, coordinate transformations, spatial statistics, mapping, and other GIS workflows through MCP-compatible clients.
+
+🌐 **Official Documentation:** https://gis-mcp.com
+
+
+📦 **PyPI:** https://pypi.org/project/gis-mcp/ 
+
+💻 **Source Code:** https://github.com/mahdin75/gis-mcp
+
+
+> **92+ GIS tools** across Shapely, GeoPandas, PyProj, Rasterio, PySAL, visualization, satellite imagery, climate, ecology, movement, and land-cover data.
+
+
+<br/>
+
+[![MCP Toplist](https://mcptoplist.com/badge/mcp.so%2Fgis-mcp-server%2Fmahdin75.svg)](https://mcptoplist.com/server/mcp.so%2Fgis-mcp-server%2Fmahdin75)
+
 <div align="center">
 
 | Category                     | Badges                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Package**                  | [![PyPI version](https://img.shields.io/pypi/v/gis-mcp.svg)](https://pypi.org/project/gis-mcp/) [![PyPI downloads](https://static.pepy.tech/personalized-badge/gis-mcp?period=total&units=international_system&left_color=grey&right_color=blue&left_text=PyPI%20downloads)](https://pepy.tech/project/gis-mcp) [![Tests](https://github.com/mahdin75/gis-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/mahdin75/gis-mcp/actions/workflows/test.yml)                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Installation & Transport** | [![Docker Installation](https://img.shields.io/badge/Docker-Installation-2496ED?logo=docker&logoColor=white)](https://gis-mcp.com/install/docker/) [![Transport](https://img.shields.io/badge/Transport-HTTP%20%7C%20stdio-blue)](https://github.com/mahdin75/gis-mcp) [![Storage](https://img.shields.io/badge/Storage-Supported-4CAF50?logo=files&logoColor=white)](https://gis-mcp.com/storage-configuration/)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Installation & Transport** | [![Docker Installation](https://img.shields.io/badge/Docker-Installation-2496ED?logo=docker&logoColor=white)](https://gis-mcp.com/install/docker/) [![Transport](https://img.shields.io/badge/Transport-HTTP%20%7C%20stdio-blue)](https://github.com/mahdin75/gis-mcp)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Storage**                  | [![Local Filesystem](https://img.shields.io/badge/Local-Filesystem-4CAF50?logo=files&logoColor=white)](https://gis-mcp.com/storage-configuration/) [![GCP Cloud Storage](https://img.shields.io/badge/GCP-Cloud%20Storage-4285F4?logo=googlecloud&logoColor=white)](https://gis-mcp.com/storage-configuration/)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **Data Sources**             | [![Climate](https://img.shields.io/badge/Climate-Data-B91C1C?logo=weather&logoColor=white)](https://gis-mcp.com/data-gathering/climate/) [![Biodiversity](https://img.shields.io/badge/Biodiversity-Data-4CAF50?logo=leaf&logoColor=white)](https://gis-mcp.com/data-gathering/ecology/) [![LandCover](https://img.shields.io/badge/LandCover-Data-5D4037?logo=map&logoColor=white)](https://gis-mcp.com/data-gathering/land_cover/) [![Movement](https://img.shields.io/badge/Movement-Data-FF6B35?logo=person-walking&logoColor=white)](https://gis-mcp.com/data-gathering/movement/) [![Satellite](https://img.shields.io/badge/Satellite-Imagery-6C5CE7?logo=satellite&logoColor=white)](https://gis-mcp.com/data-gathering/satellite_imagery/) [![Administrative](https://img.shields.io/badge/Administrative-Boundaries-7289DA?logo=map&logoColor=white)](https://gis-mcp.com/data-gathering/administrative_boundaries/) |
-| **Agentic AI**               | [![LangChain Agent Example](https://raw.githubusercontent.com/mahdin75/gis-mcp/HEAD/<https://img.shields.io/badge/LangChain-Agent%20Example%20(Python)-3776AB?logo=langchain&logoColor=white>)](https://gis-mcp.com/gis-ai-agent/langchain) [![OpenAI Agent Example](https://raw.githubusercontent.com/mahdin75/gis-mcp/HEAD/<https://img.shields.io/badge/OpenAI-Agent%20Example%20(Node.js)-111827?logo=openai&logoColor=white>)](https://gis-mcp.com/gis-ai-agent/openai-nodejs)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Agentic AI**               | [![LangChain Agent Example](https://raw.githubusercontent.com/mahdin75/gis-mcp/HEAD/<https://img.shields.io/badge/LangChain-Agent%20Example%20(Python)-3776AB?logo=langchain&logoColor=white>)](https://gis-mcp.com/gis-ai-agent/langchain/basic-geospatial-agent/) [![OpenAI Agent Example](https://raw.githubusercontent.com/mahdin75/gis-mcp/HEAD/<https://img.shields.io/badge/OpenAI-Agent%20Example%20(Node.js)-111827?logo=openai&logoColor=white>)](https://gis-mcp.com/gis-ai-agent/openai-nodejs/basic-geospatial-agent/)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **Community**                | [![Discord](https://img.shields.io/badge/Discord-Community-7289DA?logo=discord&logoColor=white)](https://discord.gg/SeVmVhVbk) [![YouTube](https://img.shields.io/badge/YouTube-Tutorials-B91C1C?logo=youtube&logoColor=white)](https://www.youtube.com/@gis-mcp) [![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/mahdin75/gis-mcp)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 </div>
@@ -577,11 +597,7 @@ body_tr: |-
   <br/>
 </div>
 
-A Model Context Protocol (MCP) server implementation that connects Large Language Models (LLMs) to GIS operations using GIS libraries, enabling AI assistants to perform geospatial operations and transformations.
-
-🌐 **Website:** [gis-mcp.com](https://gis-mcp.com)
-
-> Current version is 0.14.0 (Beta):
+> Current version is 0.16.0 (Beta):
 >
 > We welcome contributions and developers to join us in building this project.
 
@@ -594,6 +610,7 @@ A Model Context Protocol (MCP) server implementation that connects Large Languag
 ## 📋 Table of Contents
 
 - [Features](#-features)
+- [Storage](#-storage)
 - [Prerequisites](#-prerequisites)
 - [Vibe Coding](#vibe-coding)
 - [Installation](#-installation)
@@ -636,9 +653,59 @@ GIS MCP Server empowers AI assistants with advanced geospatial intelligence. Key
 - 🔹 **Spatial Statistics & Modeling** – Leverage PySAL for spatial autocorrelation, clustering, and neighborhood analysis.
 - 🔹 **Easy Integration** – Connect seamlessly with MCP-compatible clients like Claude Desktop or Cursor IDE.
 - 🔹 **HTTP/SSE Transport** – Run as HTTP service with RESTful storage endpoints for file upload/download operations.
+- 🔹 **Flexible Storage** – Local filesystem by default, or Google Cloud Storage when you want files in a GCS bucket.
 - 🔹 **Flexible & Extensible** – Supports Python-based GIS libraries and is ready for custom tools or workflow extensions.
 
 > 🌟 **Tip:** With GIS MCP Server, your AI can now “think spatially,” unlocking new capabilities for environmental analysis, mapping, and location intelligence.
+
+## MCP token use
+
+The server keeps the same tools and does the GIS work in Python. The catalog and tool results are trimmed so clients such as Claude Desktop, Cursor, and ChatGPT spend fewer tokens loading and calling the server.
+
+- Existing clients keep the same default results: full geometry previews, full CRS lists, full histograms, and `structuredContent`.
+- Tool descriptions are one sentence. Parameter types stay in the JSON schema.
+- Empty output schemas and FastMCP tag metadata are not sent.
+- Pass `include_geometry=false`, `compact=true`, `max_features`, `max_records`, or `limit` when a smaller payload is enough. Set `GIS_MCP_STRUCTURED_CONTENT=0` to skip the duplicate structured copy.
+- Start a smaller catalog with `--modules geometry,vector` or `GIS_MCP_MODULES`. The default is still every installed tool.
+
+Details: [audit](https://github.com/mahdin75/gis-mcp/blob/HEAD/docs/TOKEN_OPTIMIZATION_AUDIT.md), [architecture](https://github.com/mahdin75/gis-mcp/blob/HEAD/docs/TOKEN_OPTIMIZATION_ARCHITECTURE.md), [benchmark](https://github.com/mahdin75/gis-mcp/blob/HEAD/docs/TOKEN_OPTIMIZATION_BENCHMARK.md).
+
+```bash
+gis-mcp --modules geometry,crs,vector
+```
+
+```json
+{
+  "mcpServers": {
+    "gis-mcp": {
+      "command": "gis-mcp",
+      "env": {
+        "GIS_MCP_MODULES": "geometry,vector,raster",
+        "GIS_MCP_EXCLUDE": "statistics"
+      }
+    }
+  }
+}
+```
+
+---
+
+## 💾 Storage
+
+GIS MCP Server supports two storage backends for file upload, download, and tool outputs:
+
+| Backend | When to use | Configure with |
+| ------- | ----------- | -------------- |
+| **Local filesystem** | Default; files on disk (including Docker volumes) | `--storage-path` or `GIS_MCP_STORAGE_PATH` |
+| **Google Cloud Storage (GCP)** | When you want files in a GCS bucket | `--storage-config` / `GIS_MCP_STORAGE_CONFIG` or `GIS_MCP_STORAGE_PROVIDER=gcp` |
+
+Install GCP support with:
+
+```bash
+pip install gis-mcp[gcp]
+```
+
+Full setup (paths, IAM, Docker, credentials): [Storage Configuration](https://gis-mcp.com/storage-configuration/).
 
 ---
 
@@ -650,10 +717,12 @@ GIS MCP Server empowers AI assistants with advanced geospatial intelligence. Key
 
 ## Vibe Coding
 
-If you’re building agents via vibe coding, use these context files in your editor so the LLM understands the GIS MCP server:
+If you’re building agents via vibe coding, give the model these generated maps of GIS MCP:
 
-- `llms.txt`: summarized context for smaller windows.
-- `llms-full.txt`: full context when your model has a larger window.
+- [`llms.txt`](https://gis-mcp.com/llms.txt): curated summary for smaller windows.
+- [`llms-full.txt`](https://gis-mcp.com/llms-full.txt): full documentation map for larger windows.
+
+Copies also live in the repository root (`llms.txt`, `llms-full.txt`). They are regenerated from the docs during the MkDocs build.
 
 ## 🛠 Installation
 
@@ -943,33 +1012,41 @@ After configuration:
 
 ## 🤖 Build Your First GIS AI Agent
 
-Ready to create your own AI agent that can perform geospatial operations? Our comprehensive tutorial will guide you from zero to hero!
+Create agents that call **real GIS MCP tools** (not invented spatial math).
 
-### What You'll Learn
+### LangChain (Python) — park buffer proximity
 
-- ✅ How to set up the GIS MCP server in HTTP mode
-- ✅ How to build a LangChain agent from scratch
-- ✅ How to connect your agent to GIS tools
-- ✅ How to use OpenRouter to access multiple AI models (DeepSeek, Gemini, GPT-4, Claude, etc.)
-- ✅ How to customize and extend your agent
+Tutorial: **[Park buffer proximity agent](https://gis-mcp.com/gis-ai-agent/langchain/basic-geospatial-agent/)**
 
-### Get Started
+Sample: [`agents/Langchain/`](https://github.com/mahdin75/gis-mcp/tree/HEAD/agents/Langchain/)
 
-👉 **[Follow the complete tutorial →](https://gis-mcp.com/gis-ai-agent/)**
+### LangGraph (Python) — stateful site coverage
 
-📝 **[Read the Medium article →](https://medium.com/@mahdinazari75/build-your-first-gis-ai-agent-by-gis-mcp-server-langchain-c0c1bfa36f6d)**
+Tutorial: **[Stateful site-coverage workflow](https://gis-mcp.com/gis-ai-agent/langgraph/stateful-geospatial-agent/)**
 
-🎥 **[Watch tutorials on YouTube →](https://www.youtube.com/@gis-mcp)**
+Sample: [`agents/LangGraph/`](https://github.com/mahdin75/gis-mcp/tree/HEAD/agents/LangGraph/)
 
-The tutorial is beginner-friendly and requires no prior AI or GIS experience. You'll build a working agent that can:
+- Explicit graph: interpret → plan → execute GIS MCP tools → validate → respond
+- Verify without an LLM: `python agents/LangGraph/verify_graph.py`
 
-- Calculate distances between points
-- Transform coordinates between different systems
-- Create buffers around locations
-- Perform spatial analysis
-- And much more!
+### LangGraph (Python) — multi-agent setback
 
-**Perfect for**: Developers, data scientists, GIS professionals, and anyone interested in building AI-powered geospatial applications.
+Tutorial: **[Multi-agent setback workflow](https://gis-mcp.com/gis-ai-agent/langgraph/multi-agent-geospatial-workflow/)**
+
+- Planner / Analysis / Validation agents; only Analysis calls GIS MCP
+- Verify: `python agents/LangGraph/verify_multi_agent.py`
+
+### More agent docs
+
+👉 **[Agent tutorials overview →](https://gis-mcp.com/gis-ai-agent/)**
+
+Minimal starters: [`templates/`](https://github.com/mahdin75/gis-mcp/tree/HEAD/templates/) (`langchain-gis-agent`, `langgraph-gis-workflow`, `langgraph-multi-agent-gis`)
+
+Also available: [OpenAI Agents SDK (Node.js)](https://gis-mcp.com/gis-ai-agent/openai-nodejs/basic-geospatial-agent/)
+
+📝 **[Medium article (LangChain intro) →](https://medium.com/@mahdinazari75/build-your-first-gis-ai-agent-by-gis-mcp-server-langchain-c0c1bfa36f6d)**
+
+🎥 **[YouTube →](https://www.youtube.com/@gis-mcp)**
 
 ## 📚 Available Functions
 
@@ -1355,6 +1432,9 @@ Made with [contrib.rocks](https://contrib.rocks).
 [![PyPI downloads](https://img.shields.io/pypi/dm/gis-mcp.svg)](https://pypi.org/project/gis-mcp/)
 <br/></br>
 
+[![MCP Toplist](https://mcptoplist.com/badge/mcp.so%2Fgis-mcp-server%2Fmahdin75.svg)](https://mcptoplist.com/server/mcp.so%2Fgis-mcp-server%2Fmahdin75)
+<br/></br>
+
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/mahdin75/gis-mcp)](https://archestra.ai/mcp-catalog/mahdin75__gis-mcp)
 <br/></br>
 
@@ -1366,4 +1446,6 @@ Made with [contrib.rocks](https://contrib.rocks).
   <a href="https://mcp.so/server/gis-mcp-server/mahdin75">
     
   </a>
+
+
 </div>

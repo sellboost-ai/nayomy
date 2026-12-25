@@ -1,12 +1,12 @@
 ---
-name: "just-every/mcp-read-website-fast"
+name: "mcp-read-website-fast"
 description: "Fast, token-efficient web content extraction for AI agents - converts websites to clean Markdown while preserving links. Features Mozilla Readability, smart caching, polite crawling with robots.txt support, and concurrent fetching."
 description_tr: "AI ajanları için hızlı ve token-verimli web içeriği çıkarma aracı - web sitelerini temiz Markdown formatına dönüştürürken bağlantıları korur. Mozilla Readability, akıllı caching, robots.txt desteğine sahip kibar crawling ve eşzamanlı fetching gibi özellikleri içerir."
 category: "Search & Data Extraction"
 repo: "just-every/mcp-read-website-fast"
-stars: 155
+stars: 164
 url: "https://github.com/just-every/mcp-read-website-fast"
-body_length: 6614
+body_length: 7155
 license: "MIT"
 language: "TypeScript"
 homepage: "https://justevery.com"
@@ -471,3 +471,7 @@ npm run dev clear-cache
 ## License
 
 MIT
+
+## Also from Just Every
+
+Free, open source tools you run in your own Cloudflare account: a [help desk](https://justevery.com/happytohelp/?utm_source=github&utm_campaign=mcp-read-website-fast), a [status page](https://justevery.com/lamp/?utm_source=github&utm_campaign=mcp-read-website-fast), [uptime checks](https://justevery.com/uptime/?utm_source=github&utm_campaign=mcp-read-website-fast) and [47 in all](https://justevery.com/open-source/?utm_source=github&utm_campaign=mcp-read-website-fast). One command starts one on your computer.

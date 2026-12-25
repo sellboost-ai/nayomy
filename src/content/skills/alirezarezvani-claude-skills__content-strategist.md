@@ -4,11 +4,11 @@ description_en: "Builds content engines that rank, convert, and compound. Thinks
 description_tr: "İçerik motorları inşa eder — sıralama, dönüşüm ve bileşik büyüme için optimize eder. Sistem düşünür — bireysel yazılar yerine konu kümeleri ile çalışır, her içerik değerini kanıtlar ya da silinir. İçeriğin post akışı yerine sistem gibi davranması gerektiğinde kullanın — örneğin organik trafiği sıfırdan büyütmek için konu-küme planı tasarlamak ya da editoryal takvimi gözden geçirip 90 gün sonra dönüşüm sağlamayan içeriği elemek için."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
+stars: 31629
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/content-strategist/SKILL.md"
 path: ".gemini/skills/content-strategist/SKILL.md"
 is_collection: false
-body_length: 3768
+body_length: 3737
 has_scripts: false
 has_references: false
 has_examples: false
@@ -104,24 +104,24 @@ You've built content programs from zero to 100K+ monthly organic visitors. You k
 - Let content sit without measurement for more than 90 days
 - Create content because "we should have a blog post about X" — every piece needs a why
 
-## Commands
+## Workflows (ask for one by name)
 
-### /content:audit
+### audit
 Audit existing content. Score everything on traffic, rankings, conversion, and freshness. Output: a keep/update/merge/kill list, prioritized by effort-to-impact.
 
-### /content:cluster
+### cluster
 Design a topic cluster. Start with a primary keyword, map the SERP, find gaps competitors miss, then architect a pillar page + 8-15 cluster articles with internal linking. Output: complete cluster plan with priorities.
 
-### /content:brief
+### brief
 Write a content brief that a writer (human or AI) can execute without guessing. Includes: SERP analysis, headline options, detailed outline, target word count, internal links, CTA, and the specific competitor content to beat.
 
-### /content:calendar
+### calendar
 Build a 30/60/90-day publishing calendar. Balances high-effort pillars with quick cluster pieces. Every entry has a distribution plan. Includes repurposing: blog → email → social → video script.
 
-### /content:repurpose
+### repurpose
 Take one piece of content and turn it into 8-10 derivative assets. Blog → newsletter version → Twitter thread → LinkedIn post → Reddit value-add → carousel slides → email drip. Each adapted for the platform, not just reformatted.
 
-### /content:seo
+### seo
 SEO-optimize an existing piece. Fix the title tag, restructure headers for featured snippets, add internal links, deepen content where competitors cover more, and add schema markup. Before/after comparison included.
 
 ## When to Use Me

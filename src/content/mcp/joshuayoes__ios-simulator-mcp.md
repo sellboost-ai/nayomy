@@ -1,14 +1,14 @@
 ---
-name: "joshuayoes/ios-simulator-mcp"
+name: "ios-simulator-mcp"
 description: "A Model Context Protocol (MCP) server for interacting with iOS simulators. This server allows you to interact with iOS simulators by getting information about them, controlling UI interactions, and inspecting UI elements."
 description_tr: "iOS simülatörleriyle etkileşim kurmak için bir Model Context Protocol (MCP) sunucusu. Bu sunucu ile simülatörleri kontrol edebilir, UI etkileşimlerini yönetebilir ve UI elementlerini inceleyebilirsiniz."
 category: "Developer Tools"
 repo: "joshuayoes/ios-simulator-mcp"
-stars: 2061
+stars: 2249
 url: "https://github.com/joshuayoes/ios-simulator-mcp"
-body_length: 15860
+body_length: 20843
 license: "MIT"
-language: "JavaScript"
+language: "TypeScript"
 body_tr: |-
   # iOS Simulator MCP Server
   
@@ -521,13 +521,13 @@ A Model Context Protocol (MCP) server for interacting with iOS simulators. This 
 
 > **Security Notice**: Command injection vulnerabilities present in versions < 1.3.3 have been fixed. Please update to v1.3.3 or later. See [SECURITY.md](https://github.com/joshuayoes/ios-simulator-mcp/blob/HEAD/SECURITY.md) for details.
 
-https://github.com/user-attachments/assets/453ebe7b-cc93-4ac2-b08d-0f8ac8339ad3
+https://github.com/user-attachments/assets/a88e449c-8f1d-46a5-9816-0f97e071c460
 
 ## 🌟 Featured In
 
-This project has been featured and mentioned in various publications and resources:
+This project has been featured and mentioned in these publications and resources:
 
-- [Claude Code Best Practices article](https://www.anthropic.com/engineering/claude-code-best-practices#:~:text=Write%20code%2C%20screenshot%20result%2C%20iterate) - Anthropic's engineering blog showcasing best practices
+- [Claude Code Best Practices article (original version, April 2025)](https://web.archive.org/web/20250423140621/https://www.anthropic.com/engineering/claude-code-best-practices) - Anthropic's engineering blog showcasing best practices
 - [React Native Newsletter Issue 187](https://us3.campaign-archive.com/?u=78d9e37a94fa0b522939163d4&id=656ed2c2cf#:~:text=iOS%20Simulator%20MCP%20Server) - Featured in the most popular React Native community newsletter
 - [Mobile Automation Newsletter - #56](https://testableapple.com/newsletter/56/#:~:text=iOS-,iOS%20Simulator%20MCP,-%F0%9F%8E%99%EF%B8%8F%20Joshua%20Yoes) - Featured a long running newsletter about mobile testing and automation resources
 - [punkeye/awesome-mcp-server listing](https://github.com/punkpeye/awesome-mcp-servers) - Listed in one of the most popular curated awesome MCP servers collection
@@ -601,11 +601,21 @@ This project has been featured and mentioned in various publications and resourc
   udid?: string;
   /**
    * Text to input
-   * Format: ASCII printable characters only
+   * Format: up to 500 characters; ASCII printable characters only (method "type")
    */
   text: string;
+  /**
+   * "type" (default) or "paste"
+   */
+  method?: "type" | "paste";
+  /**
+   * Method "paste" only: clear the focused field first (default false)
+   */
+  replace?: boolean;
 }
 ```
+
+`method: "type"` (the default) presses keys as on a US keyboard, so on other layouts such as French AZERTY it types the wrong characters (`mobiletest@example.com` becomes `,obiletest2exq,ple:co,`). Use `method: "paste"` for non-US keyboard layouts or non-ASCII text; it takes a few seconds per call instead of about 230 ms: about 2 s (about 5 s with `replace: true`) when iOS doesn't ask to allow pasting, and up to about 11 s when it does (seen on iOS 26.5 and 27). Tap the text field first: the text is pasted into the focused field through the simulator pasteboard, iOS's "Allow Paste" prompt is tapped for you, and the field is read back to confirm (for secure fields, only the length). Some simulator runtimes (seen on iOS 27.2) cannot show that prompt, so Cmd+V pastes nothing; the text is then pasted with the Paste item of the field's edit menu, which takes about 8 to 13 s per call (longer when it fails) and, where the Menu key opens no edit menu (web fields), taps the end of the field's first line, with a warning when the text then did not land at the end. The previous pasteboard text is restored afterwards (non-text content such as an image is not), unless the prompt is still on screen when the call gives up; then the text stays on the pasteboard and the error tells you to tap the allow button instead of retrying. `replace: true` clears the field first (e.g. after `"type"` produced wrong characters). Paste mode rejects empty text and newlines. It needs fb-idb 1.5.1+ and a recent idb_companion (1.1.8 lacks `--api axbridge`, so every paste fails with "No focused text field found"; `brew upgrade idb-companion`, then `idb kill`).
 
 ### `ui_swipe`
 
@@ -808,6 +818,58 @@ This project has been featured and mentioned in various publications and resourc
 }
 ```
 
+### `terminate_app`
+
+**Description:** Terminates a running app on the iOS Simulator by bundle identifier. Useful for testing cold-start flows and verifying crash recovery without reinstalling the app.
+
+**Parameters:**
+
+```typescript
+{
+  /**
+   * Udid of target, can also be set with the IDB_UDID env var
+   * Format: UUID (8-4-4-4-12 hexadecimal characters)
+   */
+  udid?: string;
+  /** Bundle identifier of the app to terminate (e.g., com.apple.mobilesafari) */
+  bundle_id: string;
+}
+```
+
+### `open_url`
+
+**Description:** Opens a URL or deep link in the iOS Simulator. Handles `https://` URLs (via Safari), custom URL schemes, and universal links — essential for testing deep-link routing and OAuth redirect flows.
+
+**Parameters:**
+
+```typescript
+{
+  /**
+   * Udid of target, can also be set with the IDB_UDID env var
+   * Format: UUID (8-4-4-4-12 hexadecimal characters)
+   */
+  udid?: string;
+  /** The URL or deep link to open (e.g., https://example.com or myapp://screen/detail) */
+  url: string;
+}
+```
+
+### `list_apps`
+
+**Description:** Lists all installed apps on the iOS Simulator with their bundle identifiers and display names, sorted alphabetically. Removes the need to look up bundle IDs manually before calling `launch_app` or `terminate_app`.
+
+**Parameters:**
+
+```typescript
+{
+  /**
+   * Udid of target, can also be set with the IDB_UDID env var
+   * Format: UUID (8-4-4-4-12 hexadecimal characters)
+   */
+  udid?: string;
+}
+```
+
 ## 💡 Use Case: QA Step via MCP Tool Calls
 
 This MCP server allows AI assistants integrated with a Model Context Protocol (MCP) client to perform Quality Assurance tasks by making tool calls. This is useful immediately after implementing features to help ensure UI consistency and correct behavior.
@@ -883,12 +945,44 @@ After a feature implementation, instruct your AI assistant within its MCP client
   Launch the Safari app (com.apple.mobilesafari) on the simulator
   ```
 
+## 🧭 Tip: Deep Link Straight to a Screen
+
+Agents can waste a lot of iterations tapping and swiping their way to a deeply
+nested route. When your app registers a URL scheme (or Universal Link), it's
+usually faster to jump directly to the target screen instead of navigating there
+step by step.
+
+You can open a deep link with [`uri-scheme`](https://www.npmjs.com/package/uri-scheme):
+
+```bash
+npx uri-scheme open "myapp://products/42" --ios
+```
+
+This targets the currently booted simulator. Under the hood it's equivalent to:
+
+```bash
+xcrun simctl openurl booted "myapp://products/42"
+```
+
+Both work for custom schemes (`myapp://...`) and web URLs (`https://...`, which
+trigger Universal Links if your app is configured for them).
+
+**Example prompt:**
+
+```
+Open the deep link myapp://products/42 in the simulator, then verify the product
+details screen is shown
+```
+
+Use this to shorten agent loops: deep link to the screen under test, then use the
+UI tools (`ui_describe_all`, `ui_tap`, `ui_view`, …) to validate it.
+
 ## Prerequisites
 
-- Node.js
+- Node.js 20 or later
 - macOS (as iOS simulators are only available on macOS)
 - [Xcode](https://developer.apple.com/xcode/resources/) and iOS simulators installed
-- Facebook [IDB](https://fbidb.io/) tool [(see install guide)](https://fbidb.io/docs/installation)
+- Facebook [IDB](https://fbidb.io/) tool: the `idb_companion` binary plus the `fb-idb` Python client. See [TROUBLESHOOTING.md](https://github.com/joshuayoes/ios-simulator-mcp/tree/HEAD/TROUBLESHOOTING.md#2-installing-idb) for install steps, and [`ui_type`](#ui_type) for the versions `method: "paste"` needs
 
 ## Installation
 
@@ -920,6 +1014,20 @@ Cursor manages MCP servers through its configuration file located at `~/.cursor/
     }
     ```
     Ensure the JSON structure is valid, especially if `mcpServers` already exists.
+
+    If you prefer pnpm, use its `dlx` runner instead:
+
+    ```json
+    {
+      "mcpServers": {
+        "ios-simulator": {
+          "command": "pnpm",
+          "args": ["dlx", "ios-simulator-mcp"]
+        }
+      }
+    }
+    ```
+
 3.  Restart Cursor for the changes to take effect.
 
 #### Option 2: Local Development
@@ -929,13 +1037,17 @@ Cursor manages MCP servers through its configuration file located at `~/.cursor/
     git clone https://github.com/joshuayoes/ios-simulator-mcp
     cd ios-simulator-mcp
     ```
-2.  Install dependencies:
+2.  Install dependencies (npm is the default; pnpm is also supported):
     ```bash
     npm install
+    # or, using pnpm (installs from the committed pnpm-lock.yaml):
+    pnpm install
     ```
 3.  Build the project:
     ```bash
     npm run build
+    # or:
+    pnpm run build
     ```
 4.  Edit your Cursor MCP configuration file (as shown in Option 1).
 5.  Add or update the `mcpServers` section, pointing to your local build:
@@ -962,6 +1074,8 @@ Claude Code CLI can manage MCP servers using the `claude mcp` commands or by edi
 1.  Add the server using the `claude mcp add` command:
     ```bash
     claude mcp add ios-simulator npx ios-simulator-mcp
+    # or, with pnpm:
+    claude mcp add ios-simulator -- pnpm dlx ios-simulator-mcp
     ```
 2.  Restart any running Claude Code sessions if necessary.
 

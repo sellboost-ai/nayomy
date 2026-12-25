@@ -1,12 +1,12 @@
 ---
-name: "just-every/mcp-screenshot-website-fast"
+name: "mcp-screenshot-website-fast"
 description: "Fast screenshot capture tool optimized for Claude Vision API. Automatically tiles full pages into 1072x1072 chunks for optimal AI processing with configurable viewports and wait strategies for dynamic content."
 description_tr: "Claude Vision API için optimize edilmiş hızlı ekran görüntüsü alma aracı. Tam sayfaları 1072x1072 parçalara otomatik olarak bölerek yapay zeka işlenmesi için en iyi sonuçları sağlar; dinamik içerik için yapılandırılabilir viewport ve bekleme stratejileri sunar."
 category: "Search & Data Extraction"
 repo: "just-every/mcp-screenshot-website-fast"
-stars: 106
+stars: 112
 url: "https://github.com/just-every/mcp-screenshot-website-fast"
-body_length: 10133
+body_length: 10697
 license: "MIT"
 language: "TypeScript"
 homepage: "https://justevery.com"
@@ -611,3 +611,7 @@ Contributions are welcome! Please:
 ## License
 
 MIT
+
+## Also from Just Every
+
+Free, open source tools you run in your own Cloudflare account: a [help desk](https://justevery.com/happytohelp/?utm_source=github&utm_campaign=mcp-screenshot-website-fast), a [status page](https://justevery.com/lamp/?utm_source=github&utm_campaign=mcp-screenshot-website-fast), [uptime checks](https://justevery.com/uptime/?utm_source=github&utm_campaign=mcp-screenshot-website-fast) and [47 in all](https://justevery.com/open-source/?utm_source=github&utm_campaign=mcp-screenshot-website-fast). One command starts one on your computer.

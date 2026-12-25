@@ -1,18 +1,18 @@
 ---
 name: "generate"
-description_en: ">- Generate Playwright tests. Use when user says \"write tests\", \"generate tests\", \"add tests for\", \"test this component\", \"e2e test\", \"create test for\", \"test this page\", or \"test this feature\"."
+description_en: "Use when asked to write Playwright or e2e tests for a page, component or feature ('write tests', 'add tests for', 'e2e test')."
 description_tr: "Playwright testleri oluşturun. Kullanıcı \"test yaz\", \"test oluştur\", \"için test ekle\", \"bu component'i test et\", \"e2e test\", \"test oluştur\", \"bu sayfayı test et\" veya \"bu özelliği test et\" dediğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/generate/SKILL.md"
-path: ".gemini/skills/generate/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/generate/SKILL.md"
+path: "engineering-team/playwright-pro/skills/generate/SKILL.md"
 is_collection: false
 body_length: 4280
 has_scripts: false
 has_references: false
 has_examples: false
-related_files: []
+related_files: ["patterns.md"]
 body_tr: |-
   # Playwright Testleri Oluştur
   

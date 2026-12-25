@@ -1,12 +1,12 @@
 ---
-name: "zinja-coder/jadx-ai-mcp"
+name: "jadx-ai-mcp"
 description: "JADX-AI-MCP is a plugin and MCP Server for the JADX decompiler that integrates directly with Model Context Protocol (MCP) to provide live reverse engineering support with LLMs like Claude."
 description_tr: "JADX-AI-MCP, JADX decompiler için bir plugin ve MCP Server olup Model Context Protocol (MCP) ile entegre edilerek Claude gibi LLM'lerle canlı reverse engineering desteği sağlar."
 category: "Security"
 repo: "zinja-coder/jadx-ai-mcp"
-stars: 2350
+stars: 3122
 url: "https://github.com/zinja-coder/jadx-ai-mcp"
-body_length: 26781
+body_length: 30824
 license: "Apache-2.0"
 language: "Java"
 body_tr: |-
@@ -680,6 +680,104 @@ Thanks to these wonderful people for their contributions ⭐
       </a>
     </td>
   </tr>
+  <tr align="center">
+    <td>
+      <a href="https://github.com/LYC-Android">
+        
+        <br /><sub><b>LYC-Android</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/zbhello">
+        
+        <br /><sub><b>zbhello</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/1yearning1">
+        
+        <br /><sub><b>1yearning1</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/mhsjzsq">
+        
+        <br /><sub><b>mhsjzsq</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/darkblack1234">
+        
+        <br /><sub><b>darkblack1234</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/Merrg1n">
+        
+        <br /><sub><b>Merrg1n</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/loaniloroze">
+        
+        <br /><sub><b>loaniloroze</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/Imzl-zl">
+        
+        <br /><sub><b>Imzl-zl</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/vishalhabib99">
+        
+        <br /><sub><b>vishalhabib99</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/taekop">
+        
+        <br /><sub><b>taekop</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/fanrong1992">
+        
+        <br /><sub><b>fanrong1992</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/pll177">
+        
+        <br /><sub><b>pll177</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/pateldarsh20">
+        
+        <br /><sub><b>pateldarsh20</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/anotherAwesomeKitten">
+        
+        <br /><sub><b>anotherAwesomeKitten</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/b4shful">
+        
+        <br /><sub><b>b4shful</b></sub>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/izxyz">
+        
+        <br /><sub><b>izxyz</b></sub>
+      </a>
+    </td>
+  </tr>
 </table>
 
 
@@ -790,6 +888,8 @@ The following MCP tools are available:
 - `rename_field()` : Renames the field
 - `rename_package()` : Renames whole package
 - `rename_variable()` : Renames the variable within a method
+- `add_comment()` : Adds a comment to a class, method, field, or a single code line (`line=`, the 1-based line number of the decompiled source), shown in JADX-GUI and saved with the project (re-commenting the same target updates it, an empty comment removes it)
+- `list_comments()` : Lists the comments stored in the project, optionally filtered to one class
 - `debug_get_stack_frames()` : Get the stack frames from jadx debugger
 - `debug_get_threads()` : Get the insights of threads from jadx debugger
 - `debug_get_variables()` : Get the variables from jadx debugger
@@ -880,13 +980,17 @@ The following MCP tools are available:
 https://github.com/zinja-coder/jadx-ai-mcp/releases
 
 # 1. 
-unzip jadx-ai-mcp-<version>.zip
+unzip jadx-mcp-server-<version>.zip
 
 ├jadx-mcp-server/
-  ├── jadx_mcp.py
+  ├── jadx_mcp_server.py
   ├── requirements.txt
   ├── README.md
   ├── LICENSE
+  ├── src/
+  ├── static/
+  ├── examples/
+  └── test.sh
 
 ├jadx-ai-mcp-<version>.jar
 
@@ -1091,10 +1195,11 @@ uv run jadx_mcp_server.py --http --host 0.0.0.0 --port 9999 --jadx-host 192.168.
 
 
 
-1. Configure Port: Configure the port on which the JADX AI MCP Plugin will listen on.
-2. Default Port: Revert back the changes and listen on default port.
-3. Restart Server: Force restart the JADX AI MCP Plugin server.
-4. Server Status: Check the status of JADX AI MCP Plugin server.
+1. Allow Remote Access (Unauthenticated): Disabled by default. Enabling it requires confirmation and exposes the plugin over plain HTTP on all interfaces.
+2. Configure Port: Configure the port on which the JADX AI MCP Plugin will listen on.
+3. Default Port: Revert back the changes and listen on default port.
+4. Restart Server: Force restart the JADX AI MCP Plugin server.
+5. Server Status: Check the status of JADX AI MCP Plugin server.
 
 To connect with JADX AI MCP Plugin running on custom port, the `--jadx-port` option will be used as shown in following:
 ```

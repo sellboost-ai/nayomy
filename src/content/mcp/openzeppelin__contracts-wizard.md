@@ -1,10 +1,10 @@
 ---
-name: "OpenZeppelin/contracts-wizard"
+name: "contracts-wizard"
 description: "Interactive smart contract generator based on OpenZeppelin Contracts."
 description_tr: "OpenZeppelin Contracts tabanlı etkileşimli akıllı kontrat oluşturucu."
 category: "Developer Tools"
 repo: "OpenZeppelin/contracts-wizard"
-stars: 292
+stars: 296
 url: "https://github.com/OpenZeppelin/contracts-wizard"
 body_length: 4018
 license: "AGPL-3.0"

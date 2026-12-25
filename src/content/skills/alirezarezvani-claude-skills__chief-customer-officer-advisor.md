@@ -1,16 +1,16 @@
 ---
 name: "chief-customer-officer-advisor"
-description_en: "Chief Customer Officer advisory for startups: retention decomposition (gross retention vs NRR honesty, churn root-cause taxonomy), customer segmentation strategy (differential investment across tiers + ICP fit scoring), CS team coverage model (pooled vs named CSM thresholds + ratio math), and CS team org evolution (CS vs Support vs AM distinctions). Use when designing retention strategy, segmentin"
+description_en: "Use for retention strategy, customer segmentation or CS team sizing decisions (GRR vs NRR, churn causes, pooled vs named CSMs). Runs retention_decomposition_analyzer.py, customer_segmentation_designer.py and cs_coverage_calculator.py."
 description_tr: "Startuplar için müşteri saklama stratejisi danışmanlığı: gross retention ve NRR analizi, müşteri segmentasyonu (katmanlara göre farklılaştırılmış yatırım ve ICP skoru), CS takım modelleri (pooled vs named CSM eşikleri), ve CS örgütsel yapı evrimini (CS, Support, AM ayrımları) kapsayan toolkit. Saklama stratejinizi tasarlarken ve müşteri segmentasyonunda kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/chief-customer-officer-advisor/SKILL.md"
-path: ".gemini/skills/chief-customer-officer-advisor/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/chief-customer-officer-advisor/skills/chief-customer-officer-advisor/SKILL.md"
+path: "c-level-advisor/chief-customer-officer-advisor/skills/chief-customer-officer-advisor/SKILL.md"
 is_collection: false
 body_length: 10931
-has_scripts: false
-has_references: false
+has_scripts: true
+has_references: true
 has_examples: false
 related_files: []
 body_tr: |-

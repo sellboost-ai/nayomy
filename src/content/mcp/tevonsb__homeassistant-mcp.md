@@ -1,10 +1,10 @@
 ---
-name: "tevonsb/homeassistant-mcp"
+name: "homeassistant-mcp"
 description: "Access Home Assistant data and control devices (lights, switches, thermostats, etc)."
 description_tr: "Home Assistant verilerine erişin ve cihazları (ışıklar, anahtarlar, termostatlar vb.) kontrol edin."
 category: "Other Tools and Integrations"
 repo: "tevonsb/homeassistant-mcp"
-stars: 574
+stars: 572
 url: "https://github.com/tevonsb/homeassistant-mcp"
 body_length: 17210
 license: "Apache-2.0"

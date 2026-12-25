@@ -1,10 +1,10 @@
 ---
-name: "chaindead/telegram-mcp"
+name: "telegram-mcp"
 description: "Telegram API integration for accessing user data, managing dialogs (chats, channels, groups), retrieving messages, and handling read status"
 description_tr: "Telegram API entegrasyonu ile kullanıcı verilerine erişim, diyalogları (sohbetler, kanallar, gruplar) yönetim, mesajları alma ve okunma durumunu işleme olanağı sağlar."
 category: "Communication"
 repo: "chaindead/telegram-mcp"
-stars: 334
+stars: 356
 url: "https://github.com/chaindead/telegram-mcp"
 body_length: 9059
 license: "MIT"

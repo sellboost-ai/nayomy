@@ -4,7 +4,7 @@ description: "Interact with Postman API"
 description_tr: "Postman API ile etkileşim kurun"
 category: "Developer Tools"
 repo: "delano/postman-mcp-server"
-stars: 155
+stars: 158
 url: "https://github.com/delano/postman-mcp-server"
 body_length: 10518
 license: "MIT"

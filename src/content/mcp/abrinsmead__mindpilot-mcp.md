@@ -1,12 +1,12 @@
 ---
-name: "abrinsmead/mindpilot-mcp"
+name: "mindpilot-mcp"
 description: "Visualizes code, architecture and other concepts as mermaid diagrams in a locally hosted web app. Just ask your agent to \"show me this in a diagram\"."
 description_tr: "Kodu, mimariyeyi ve diğer kavramları yerel olarak barındırılan bir web uygulamasında mermaid diyagramları olarak görselleştirir. Ajanınızdan \"bunu bir diyagramda göster\" demeniz yeterlidir."
 category: "Developer Tools"
 repo: "abrinsmead/mindpilot-mcp"
-stars: 89
+stars: 91
 url: "https://github.com/abrinsmead/mindpilot-mcp"
-body_length: 5858
+body_length: 6244
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -190,6 +190,11 @@ body_tr: |-
 [![GitHub License](https://img.shields.io/github/license/abrinsmead/mindpilot-mcp)](https://github.com/abrinsmead/mindpilot-mcp/blob/main/LICENSE)
 
 See through your agent's eyes. Visualize legacy code, inspect complex flows, understand everything.
+
+> [!TIP]
+> Mindpilot is now available as a lightweight [agent skill](https://github.com/abrinsmead/skills/tree/main/mermaid-viewer)—no local MCP server needed. Ask your agent to diagram something and it builds a self-contained, interactive Mermaid viewer you can open in your browser or publish as a Claude artifact.
+>
+> Install with: `npx skills add abrinsmead/skills/mermaid-viewer`
 
 ![Screenshot](https://raw.githubusercontent.com/abrinsmead/mindpilot-mcp/main/mindpilot-mcp-latest.png)
 

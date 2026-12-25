@@ -4,7 +4,7 @@ description: "A system monitoring tool that exposes system metrics via the Model
 description_tr: "Sistem metriklerini Model Context Protocol (MCP) üzerinden sunan bir sistem izleme aracı. Bu tool, LLM'lerin MCP-uyumlu bir interface aracılığıyla gerçek zamanlı sistem bilgilerine erişmesini sağlar (CPU, Memory, Disk, Network, Host, Process desteği)."
 category: "Monitoring"
 repo: "seekrays/mcp-monitor"
-stars: 84
+stars: 91
 url: "https://github.com/seekrays/mcp-monitor"
 body_length: 2675
 license: "Apache-2.0"

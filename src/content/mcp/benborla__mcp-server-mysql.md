@@ -1,12 +1,12 @@
 ---
-name: "benborla/mcp-server-mysql"
+name: "mcp-server-mysql"
 description: "MySQL database integration in NodeJS with configurable access controls and schema inspection"
 description_tr: "NodeJS'de MySQL veritabanı entegrasyonu, yapılandırılabilir erişim kontrolleri ve schema incelemesi özellikleri ile sağlanır."
 category: "Databases"
 repo: "benborla/mcp-server-mysql"
-stars: 1855
+stars: 2250
 url: "https://github.com/benborla/mcp-server-mysql"
-body_length: 2976
+body_length: 3607
 license: "MIT"
 language: "JavaScript"
 body_tr: |-
@@ -582,7 +582,17 @@ body_tr: |-
 
 # MCP Server for MySQL
 
+[![MCP Toplist](https://mcptoplist.com/badge/glama%2Fbenborla%2Fmcp-server-mysql.svg)](https://mcptoplist.com/server/glama%2Fbenborla%2Fmcp-server-mysql)
+
 [![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/benborla/mcp-server-mysql)](https://archestra.ai/mcp-catalog/benborla__mcp-server-mysql)
+
+## Sponsor — Bloome
+
+[![Bloome](https://raw.githubusercontent.com/benborla/mcp-server-mysql/HEAD/assets/bloome.png)](https://bloome.im/login?ref=2x7GfeSw)
+
+Using mcp-server-mysql to let your AI query MySQL? [**Bloome**](https://bloome.im/login?ref=2x7GfeSw) brings that to your whole team — an AI-agent IM platform where AI agents are members of the chat. Connect your MCP tools and have agents inspect schemas, run queries, and answer data questions for everyone in one thread. Zero local setup, runs in the cloud, on web and mobile.
+
+---
 
 MCP server that gives Claude and other LLMs access to MySQL — inspect schemas, run queries, and optionally write data, all through the Model Context Protocol.
 

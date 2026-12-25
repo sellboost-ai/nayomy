@@ -1,12 +1,12 @@
 ---
-name: "Skyvern-AI/skyvern"
+name: "skyvern"
 description: "Automates browser-based workflows using LLMs and computer vision — navigate pages, fill forms, extract data, handle authentication, and automate any website via natural language"
 description_tr: "LLM'ler ve bilgisayarlı görü kullanarak tarayıcı tabanlı iş akışlarını otomatikleştirin — sayfaları gezin, formları doldurun, veri çıkarın, kimlik doğrulaması yönetin ve herhangi bir web sitesini doğal dil ile otomatize edin."
 category: "Browser Automation"
 repo: "Skyvern-AI/skyvern"
-stars: 21972
+stars: 23755
 url: "https://github.com/Skyvern-AI/skyvern"
-body_length: 24860
+body_length: 25820
 license: "AGPL-3.0"
 language: "Python"
 homepage: "https://www.skyvern.com"
@@ -485,7 +485,7 @@ body_tr: |-
 <h1 align="center">
  <a href="https://www.skyvern.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="fern/images/skyvern_logo.png"/>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/skyvern_logo.png"/>
     
   </picture>
  </a>
@@ -521,7 +521,7 @@ Skyvern was inspired by the Task-Driven autonomous agent design popularized by [
 Skyvern uses a swarm of agents to comprehend a website, and plan and execute its actions:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="fern/images/skyvern_2_0_system_diagram.png" />
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/skyvern_2_0_system_diagram.png" />
   
 </picture>
 
@@ -547,7 +547,7 @@ If you'd like to try it out, navigate to [app.skyvern.com](https://app.skyvern.c
 
 Choose your preferred setup method:
 
-> **Database default**: `skyvern quickstart` and `skyvern run server` default to a SQLite database at `~/.skyvern/data.db` so the pip path works without Postgres or Docker. To use Postgres instead, pass `--postgres` for a local container or `--database-string` for an existing database. Docker Compose always uses the bundled Postgres service.
+> **Database default**: `skyvern quickstart` and `skyvern run server` default to a SQLite database at `~/.skyvern/data.db` so the pip path works without Postgres or Docker. To use Postgres instead, pass `--database-string` for an existing database (or omit `--no-postgres` so `quickstart` starts its own Postgres container). Docker Compose always uses the bundled Postgres service.
 
 ### Option A: pip install (Recommended for Python-managed local setup)
 
@@ -561,8 +561,10 @@ Additionally, for Windows:
 #### 1. Install Skyvern
 
 ```bash
-pip install "skyvern[all]"
+pip install "skyvern[server]"
 ```
+
+The `server` extra installs the local API server. `pip install skyvern` without it installs only the client SDK. The pip package does not include the web UI; for the UI, use [Docker Compose](#option-b-docker-compose) or a source checkout.
 
 #### 2. Run Skyvern
 
@@ -570,7 +572,7 @@ pip install "skyvern[all]"
 skyvern quickstart
 ```
 
-The pip quickstart uses SQLite by default. For a local Postgres container, run `skyvern quickstart --postgres`.
+The pip quickstart uses SQLite by default. To use a local Postgres container instead, run `skyvern quickstart` (Postgres container is started unless you pass `--no-postgres`), or connect to an existing database with `--database-string=postgresql+psycopg://user:pass@host:5432/dbname`.
 
 ### Option B: Docker Compose
 
@@ -616,10 +618,10 @@ uv pip install skyvern
 
 **Installation:**
 - Python SDK / cloud API: `pip install skyvern`
-- Local server + packaged UI: `pip install "skyvern[all]"` then run `skyvern quickstart`
-- Local server + packaged UI with Postgres: `pip install "skyvern[all]"` then run `skyvern quickstart --postgres`
-- Packaged UI for an existing API: `pip install "skyvern[ui]"` then run
-  `skyvern run ui --api-url <api-url> --api-key <api-key>`
+- Python SDK with browser and page commands, including `Skyvern.local()`: `pip install "skyvern[local]"`
+- Local API server: `pip install "skyvern[server]"` then run `skyvern quickstart`
+- Local API server with your own Postgres: `pip install "skyvern[server]"` then run `skyvern quickstart --database-string=postgresql+psycopg://user:pass@host:5432/dbname`
+- Web UI: not included in the pip package. Use [Docker Compose](#option-b-docker-compose), or run `skyvern run ui` from a source checkout.
 - TypeScript: `npm install @skyvern/client`
 
 ### AI-Powered Page Commands
@@ -691,12 +693,16 @@ summary = await page.prompt("Summarize what's on this page")
 ```bash
 skyvern run all
 ```
-Navigate to http://localhost:8080 to run tasks through the web interface. If the packaged UI is missing, `skyvern run ui` will offer to install the matching UI package. For non-interactive setup, use `skyvern run ui --install-ui` or `skyvern run all --install-ui`.
+From a source checkout, navigate to http://localhost:8080 to run tasks through the web interface. A pip install does not include the web UI, so there `skyvern run all` starts only the API server at http://localhost:8000.
 
-To run only the packaged UI against an existing Skyvern API, install `skyvern[ui]` and pass
-`--api-url`; the CLI infers `--wss-url` from the API URL unless you override it. You can also set
-`VITE_API_BASE_URL`, `VITE_WSS_BASE_URL`, `VITE_ARTIFACT_API_BASE_URL`, `VITE_SKYVERN_API_KEY`,
-and `VITE_BROWSER_STREAMING_MODE` before running `skyvern run ui`.
+To run only the UI against an existing Skyvern API, clone this repository, install Node.js, and set the
+environment variables below before running `skyvern run ui` from the repository root:
+
+- `VITE_API_BASE_URL` (e.g. `http://localhost:8000/api/v1`) — points the UI at your Skyvern API
+- `VITE_SKYVERN_API_KEY` — the API key if your API requires one
+- `VITE_WSS_BASE_URL` — WebSocket endpoint (inferred from `VITE_API_BASE_URL` if unset)
+- `VITE_ARTIFACT_API_BASE_URL` — base URL for artifact downloads
+- `VITE_BROWSER_STREAMING_MODE` — browser viewport streaming mode
 
 **Python SDK:**
 ```python

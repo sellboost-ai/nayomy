@@ -1,10 +1,10 @@
 ---
-name: "pab1it0/adx-mcp-server"
+name: "adx-mcp-server"
 description: "Query and analyze Azure Data Explorer databases"
 description_tr: "Azure Data Explorer veritabanlarını sorgulayın ve analiz edin"
 category: "Databases"
 repo: "pab1it0/adx-mcp-server"
-stars: 55
+stars: 59
 url: "https://github.com/pab1it0/adx-mcp-server"
 body_length: 10876
 license: "MIT"

@@ -1,12 +1,12 @@
 ---
 name: "business-operations-skills"
-description_en: "Use when running, diagnosing, or designing internal business operations — process documentation, vendor SLAs, capacity planning, internal comms, SOP/runbook authoring, procurement spend. Triggers on \"BizOps review\", \"where's the bottleneck\", \"vendor health\", \"internal SOP\", \"all-hands deck\", \"spend categorization\", \"capacity for Q3\", \"process mapping\". Forks context to route to one of six BizOps s"
+description_en: "Route internal operations requests to the right BizOps skill: process, vendors, capacity, internal comms, SOPs, procurement. Use whenever the user asks where the bottleneck is or about vendor health."
 description_tr: "İç işletme operasyonları çalıştırırken, tanı koyarken veya tasarlarken kullanın — süreç dokümantasyonu, vendor SLA'ları, kapasite planlaması, dahili iletişim, SOP/runbook yazımı, tedarik harcamaları. \"BizOps review\", \"병목nerede\", \"vendor health\", \"internal SOP\", \"all-hands deck\", \"spend categorization\", \"Q3 kapasitesi\", \"process mapping\" gibi tetikleyicilerde devreye girer. Konteksti altı BizOps rotasından birine yönlendirir."
-category: "Document"
+category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/business-operations-skills/SKILL.md"
-path: ".gemini/skills/business-operations-skills/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/business-operations-skills/SKILL.md"
+path: "business-operations/skills/business-operations-skills/SKILL.md"
 is_collection: false
 body_length: 8084
 has_scripts: false

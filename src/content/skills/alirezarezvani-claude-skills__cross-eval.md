@@ -1,14 +1,14 @@
 ---
 name: "cross-eval"
-description_en: "/cs:cross-eval <memo> — Multi-model consensus on a board memo or strategy brief. Claude + Codex + Gemini cross-review with graceful degradation. Use when a high-stakes memo needs an independent sanity check before the boardroom — e.g. a bet-the-company pivot or fundraise terms."
+description_en: "Use for /c-level-agents:cross-eval, or when a high-stakes memo needs independent review by several models before the boardroom."
 description_tr: "/cs:cross-eval <memo> — Bir board memo veya strateji belgesine dair multi-model konsensus. Claude + Codex + Gemini cross-review ve graceful degradation desteği. Şirketi değiştirecek pivot ya da fundraising şartları gibi kritik kararlar önce bağımsız bir sanity check yapmanız gerektiğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 18759
-url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cross-eval/SKILL.md"
-path: ".gemini/skills/cross-eval/SKILL.md"
+stars: 31629
+url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cross-eval/SKILL.md"
+path: "c-level-agents/skills/cross-eval/SKILL.md"
 is_collection: false
-body_length: 3948
+body_length: 4098
 has_scripts: false
 has_references: false
 has_examples: false
@@ -126,9 +126,9 @@ body_tr: |-
   **Sürüm:** 1.0.0
 ---
 
-# /cs:cross-eval — Multi-Model Consensus
+# /c-level-agents:cross-eval — Multi-Model Consensus
 
-**Command:** `/cs:cross-eval <memo-or-brief>`
+**Command:** `/c-level-agents:cross-eval <memo-or-brief>`
 
 Runs the same memo through multiple model providers and reconciles divergences. Use for **high-stakes, irreversible decisions** where single-model bias is too costly: M&A, major fundraises, layoffs, strategic pivots, regulatory commitments.
 
@@ -224,13 +224,13 @@ This is weaker than true multi-model. Treat the result as suggestive, not conclu
 
 ## Routing
 
-- `/cs:decide` — if consensus is GO
-- `/cs:freeze` — if consensus is PAUSE
-- `/cs:boardroom` (re-run) — if consensus is STOP
+- `/c-level-agents:decide` — if consensus is GO
+- `/c-level-agents:freeze` — if consensus is PAUSE
+- `/c-level-agents:boardroom` (re-run) — if consensus is STOP
 
 ## Related
 
-- Skills: [`board-meeting`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/skills/board-meeting/SKILL.md), [`executive-mentor`](https://github.com/alirezarezvani/claude-skills/tree/HEAD/executive-mentor/)
+- Skills: [`board-meeting`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/board-meeting/SKILL.md), [`executive-mentor`](https://github.com/alirezarezvani/claude-skills/blob/HEAD/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/executive-mentor/executive-mentor/SKILL.md)
 - Inspiration: gstack's `/codex` cross-review pattern (adapted to business memos)
 
 ---

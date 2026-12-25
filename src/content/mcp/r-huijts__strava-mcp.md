@@ -1,12 +1,12 @@
 ---
-name: "r-huijts/strava-mcp"
+name: "strava-mcp"
 description: "A Model Context Protocol (MCP) server that connects to Strava API, providing tools to access Strava data through LLMs"
 description_tr: "Strava API'ye bağlanan ve LLM'ler aracılığıyla Strava verilerine erişim sağlayan bir Model Context Protocol (MCP) sunucusu."
 category: "Sports"
 repo: "r-huijts/strava-mcp"
-stars: 445
+stars: 516
 url: "https://github.com/r-huijts/strava-mcp"
-body_length: 11921
+body_length: 16502
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -420,6 +420,10 @@ body_tr: |-
 
 Connect Claude to your Strava account and ask questions in plain English: "How far did I run this month?", "Analyze my last ride", or "Show me my fastest segments."
 
+[![npm version](https://img.shields.io/npm/v/@r-huijts/strava-mcp-server)](https://www.npmjs.com/package/@r-huijts/strava-mcp-server)
+[![npm downloads](https://img.shields.io/npm/dm/@r-huijts/strava-mcp-server)](https://www.npmjs.com/package/@r-huijts/strava-mcp-server)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/r-huijts/strava-mcp/tree/HEAD/LICENSE)
+
 [![MseeP.ai Security Assessment Badge](https://mseep.net/pr/r-huijts-strava-mcp-badge.png)](https://mseep.ai/app/r-huijts-strava-mcp)
 
 <a href="https://glama.ai/mcp/servers/@r-huijts/strava-mcp">
@@ -447,7 +451,7 @@ Once connected, just talk to Claude like you're talking to a friend who has acce
 > "What was my average pace for each lap in my interval training?"
 
 ### 🗺️ Explore Routes & Segments
-> "What are the most popular cycling segments near Central Park?"
+> "How have my times on my starred climbs changed this year?"
 > 
 > "Show me my starred segments"
 > 
@@ -462,7 +466,21 @@ Once connected, just talk to Claude like you're talking to a friend who has acce
 
 ---
 
+## How Is This Different From Strava's Official Connector?
+
+Since June 2026, Strava offers its own [MCP connector](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector) for subscribers. It is hosted by Strava and gives read-only access from Claude and Gemini. If that covers what you need, it is the simplest option.
+
+Use this server if you want to:
+- run an open-source server yourself, on your own machine, with your own Strava API application;
+- use it with any MCP client, not only Claude or Gemini;
+- make changes, such as starring segments or updating your weight;
+- export routes as GPX or TCX files.
+
+---
+
 ## Quick Start (3 Steps)
+
+**Requirement:** [Node.js](https://nodejs.org/) 18 or later. Claude Desktop starts the server with `npx`, which comes with Node.js. Check your version with `node --version`. If the command is not found, install the LTS version from [nodejs.org](https://nodejs.org/) and restart Claude Desktop.
 
 ### Step 1: Add to Claude Desktop
 
@@ -485,13 +503,13 @@ Add this to the file:
 
 ### Step 1 (alternative): Add to Claude Code
 
-You can add this MCP server to claude code with the following command:
+Add the server to Claude Code with this command:
 
-```
-claude mcp add --transport stdio strava -- npx @r-huijts/strava-mcp-server
+```bash
+claude mcp add --transport stdio strava -- npx -y @r-huijts/strava-mcp-server
 ```
 
-You can confirm successful instalation as follows:
+Check that it is connected:
 
 ```
 % claude mcp list
@@ -502,7 +520,7 @@ strava: npx @r-huijts/strava-mcp-server - ✓ Connected
 
 ### Step 2: Restart Claude Desktop
 
-Close and reopen Claude Desktop to load the new configuration.
+Close and reopen Claude Desktop to load the new configuration. (Claude Code users can skip this step.)
 
 ### Step 3: Connect Your Strava
 
@@ -533,7 +551,9 @@ Your credentials are saved locally at `~/.config/strava-mcp/config.json` and per
 
 ### Getting Your Strava API Credentials
 
-You need to create a free Strava API application (one-time setup):
+You need to create a Strava API application (one-time setup).
+
+> **Note:** Strava requires a Strava subscription for API access (Standard tier): for new developers since June 1, 2026, and for existing developers since June 30, 2026. Without a subscription, Strava won't let you create an API application or keep using one, so this server can't connect. Running the server with your own API application for your own data counts as a "direct integration", which is not affected by Strava's restrictions on intermediary platforms, but it still needs the subscription. See [Strava's announcement](https://communityhub.strava.com/insider-journal-9/an-update-to-our-developer-program-13428).
 
 1. Go to [strava.com/settings/api](https://www.strava.com/settings/api)
 2. Click "Create an App" (or view your existing app)
@@ -644,21 +664,23 @@ Then point Claude to your local build:
 > 
 > Your power-to-heart-rate ratio suggests good aerobic efficiency...
 
-### Finding New Routes
+### Segment Progress
 
-> **You**: Find me some challenging cycling climbs near Boulder, Colorado
+> **You**: How have my times on my starred climbs changed this year?
 >
-> **Claude**: Here are popular climbing segments near Boulder:
+> **Claude**: Here are your efforts on your three starred climbs this year:
 > 
-> 1. **Flagstaff Road** - 5.2km, 6.8% avg grade
-> 2. **Sunshine Canyon** - 3.8km, 7.2% avg grade  
-> 3. **Left Hand Canyon** - 8.1km, 4.5% avg grade
+> 1. **Hill Road Climb** - best 14:32 in June, down from 15:48 in March
+> 2. **Reservoir Wall** - best 6:05 in August, 21 seconds faster than in April
+> 3. **Forest Ascent** - 4 efforts, all between 9:40 and 9:55
 > 
-> Want me to star any of these so you can find them easily later?
+> Your biggest gain is on Hill Road. Want a breakdown of your power and heart rate on your fastest effort?
 
 ---
 
 ## Available Tools
+
+Each tool tells your MCP client whether it only reads data. A few tools change something: "Update my weight", "Star this segment", connecting and disconnecting your account, and route export, which writes files. Clients that support tool annotations can ask you before running them.
 
 ### Account & Profile
 
@@ -668,7 +690,10 @@ Then point Claude to your local build:
 | "Check my Strava connection" | Shows connection status |
 | "Disconnect my Strava account" | Unlinks Strava and clears stored tokens |
 | "Get my Strava profile" | Shows your profile info |
+| "What's my FTP?" | Shows your Functional Threshold Power (FTP) in your athlete profile |
+| "Update my weight to 72.5 kg" | Updates your athlete weight in Strava |
 | "What shoes do I have?" | Lists your shoes and usage distance |
+| "How many km are on the bike I rode in activity 12345?" | Shows one bike or pair of shoes by gear ID: brand, model, distance |
 | "What are my training zones?" | Shows HR and power zones |
 
 ### Activities
@@ -681,6 +706,8 @@ Then point Claude to your local build:
 | "Show the laps from my last run" | Lap-by-lap breakdown |
 | "Get heart rate data from my ride" | Time-series workout data (optimized compact format) |
 | "Show photos from my hike" | Activity photos |
+| "Who gave kudos to activity 12345?" | Lists athletes who kudoed an activity |
+| "Show the comments on activity 12345" | Lists comments with author, time, and text (paginated) |
 
 ### Stats & Progress
 
@@ -700,6 +727,8 @@ Then point Claude to your local build:
 | "Star this segment" | Save to favorites |
 | "Show my efforts on [segment]" | Your attempts on a segment |
 
+> **Note:** Since September 1, 2026, Strava only serves segment exploration ("Find segments near [location]", the `explore-segments` tool) to apps with [Extended Access](https://developers.strava.com/). For other apps the tool returns a message saying so instead of a raw API error.
+
 ### Routes
 
 | What you can ask | What it does |
@@ -709,17 +738,25 @@ Then point Claude to your local build:
 | "Export [route] as GPX" | Download for GPS devices |
 | "Export [route] as TCX" | Download for GPS devices |
 
+> **Note:** Route export saves files to the folder in `ROUTE_EXPORT_PATH`. The folder must exist. With the `npx` setup, set it in your Claude config:
+>
+> ```json
+> {
+>   "mcpServers": {
+>     "strava": {
+>       "command": "npx",
+>       "args": ["-y", "@r-huijts/strava-mcp-server"],
+>       "env": { "ROUTE_EXPORT_PATH": "/Users/you/strava-exports" }
+>     }
+>   }
+> }
+> ```
+
 ### Clubs
 
 | What you can ask | What it does |
 |------------------|--------------|
 | "What clubs am I in?" | Lists your Strava clubs |
-
-### Workouts
-
-| What you can ask | What it does |
-|------------------|--------------|
-| "Turn this workout into a Zwift file" | Formats a workout plan into a structured file (currently Zwift `.zwo`) |
 
 ### Server
 
@@ -753,14 +790,21 @@ Then point Claude to your local build:
 - Restart Claude Desktop after making config changes
 - Check Claude's developer console for error messages
 
-### JSONRPC.ProtocolTransportError after package name change
+### "Subscription required" error
 
-If you're getting a JSONRPC error after updating to `@r-huijts/strava-mcp-server`:
+- Strava requires a Strava subscription for API access (see the note under [Getting Your Strava API Credentials](#getting-your-strava-api-credentials)).
 
-1. **Clear npx cache**: Run `rm -rf ~/.npm/_npx` in terminal
-2. **Verify config** uses `@r-huijts/strava-mcp-server` (not the old `strava-mcp-server`)
-3. **Restart Claude Desktop** completely (quit and reopen)
-4. **Test manually**: Run `npx -y @r-huijts/strava-mcp-server` - you should see "Starting Strava MCP Server v1.2.1..."
+### "Find segments near…" says Extended Access is needed
+
+- Strava only serves segment exploration to apps with Extended Access since September 1, 2026. Other tools are not affected.
+
+### Sharing logs in an issue
+
+- Logs can contain personal data, such as activity names and locations. Before you paste a log into a GitHub issue, check it and remove anything you do not want to share. Never share your client secret, access token or refresh token.
+
+### Errors after the package name change
+
+- See [TROUBLESHOOTING.md](https://github.com/r-huijts/strava-mcp/blob/HEAD/TROUBLESHOOTING.md) if you get a `JSONRPC.ProtocolTransportError` after switching from `strava-mcp-server` to `@r-huijts/strava-mcp-server`.
 
 ---
 
@@ -779,7 +823,7 @@ Instead of using the browser-based auth, you can set environment variables:
 | `STRAVA_CLIENT_SECRET` | Your Strava Application Client Secret |
 | `STRAVA_ACCESS_TOKEN` | OAuth access token |
 | `STRAVA_REFRESH_TOKEN` | OAuth refresh token |
-| `ROUTE_EXPORT_PATH` | Directory for GPX/TCX exports |
+| `ROUTE_EXPORT_PATH` | Directory for GPX/TCX exports (must exist) |
 
 ### Token Refresh
 
@@ -787,15 +831,16 @@ The server automatically refreshes expired tokens. New tokens are saved to both 
 
 ### Config Priority
 
-1. Environment variables (highest)
-2. `~/.config/strava-mcp/config.json`
-3. Local `.env` file
+1. Environment variables, for example from the `env` block in your Claude config (highest)
+2. A `.env` file in the project folder (only for a build from source; it does not override variables that are already set)
+3. `~/.config/strava-mcp/config.json`
 
 ### Building & Testing
 
 ```bash
 npm install
 npm run build
+npm run lint
 npm test
 ```
 
@@ -812,13 +857,21 @@ The compact format includes comprehensive metadata (units, descriptions, statist
 
 ### API Reference
 
-The server implements the Model Context Protocol (MCP) and exposes 25 tools for Strava API v3. See the source code in `src/tools/` for implementation details.
-
-### Contributing
-
-Contributions welcome! Please submit a Pull Request.
+The server implements the Model Context Protocol (MCP) and exposes 30 tools for Strava API v3. See the source code in `src/tools/` for implementation details.
 
 </details>
+
+---
+
+## Contributing
+
+Contributions are welcome! New here? Issues labelled [`good first issue`](https://github.com/r-huijts/strava-mcp/labels/good%20first%20issue) are a good place to start.
+
+1. Comment on the issue first to say you're working on it, so two people don't do the same work. You don't need to wait for a reply or to be assigned: you can start right away. If someone else has already said they're working on it, check with them first.
+2. Keep the pull request focused on one change, and add tests for it.
+3. Run `npm run build`, `npm run lint` and `npm test` before you open the pull request.
+4. Never put tokens, client secrets or other credentials in code, tests or logs.
+5. AI tools are welcome. You are responsible for what you submit: review and test the changes yourself, make sure you understand them, and mention in the pull request that you used AI.
 
 ---
 

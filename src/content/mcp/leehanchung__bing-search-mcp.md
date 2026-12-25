@@ -4,7 +4,7 @@ description: "Web search capabilities using Microsoft Bing Search API"
 description_tr: "Microsoft Bing Search API ile web arama yetenekleri"
 category: "Search & Data Extraction"
 repo: "leehanchung/bing-search-mcp"
-stars: 78
+stars: 82
 url: "https://github.com/leehanchung/bing-search-mcp"
 body_length: 2551
 license: "MIT"

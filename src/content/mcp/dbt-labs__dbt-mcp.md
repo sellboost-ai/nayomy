@@ -1,12 +1,12 @@
 ---
-name: "dbt-labs/dbt-mcp"
+name: "dbt-mcp"
 description: "Official MCP server for dbt (data build tool) providing integration with dbt Core/Cloud CLI, project metadata discovery, model information, and semantic layer querying capabilities."
 description_tr: "dbt (data build tool) için resmi MCP sunucusu; dbt Core/Cloud CLI ile entegrasyon, proje metadata keşfi, model bilgileri ve semantic layer sorgulama yetenekleri sunmaktadır."
 category: "Data Platforms"
 repo: "dbt-labs/dbt-mcp"
-stars: 582
+stars: 628
 url: "https://github.com/dbt-labs/dbt-mcp"
-body_length: 7904
+body_length: 8547
 license: "Apache-2.0"
 language: "Python"
 body_tr: |-
@@ -190,23 +190,25 @@ To learn more about the dbt Discovery API, click [here](https://docs.getdbt.com/
 - `get_all_macros`: Retrieves macros; option to filter by package or return package names only.
 - `get_all_models`: Retrieves name and description of all models.
 - `get_all_sources`: Gets all sources with freshness status; option to filter by source name.
-- `get_exposure_details`: Gets exposure details including owner, parents, and freshness status.
+- `get_exposure_details`: *(deprecated — use `get_node_details` instead)*
 - `get_exposures`: Gets all exposures (downstream dashboards, apps, or analyses).
-- `get_lineage`: Gets full lineage graph (ancestors and descendants) with type and depth filtering.
-- `get_macro_details`: Gets details for a specific macro.
+- `get_lineage`: Gets a bounded lineage graph with type, depth, and direction filtering.
+- `get_macro_details`: *(deprecated — use `get_node_details` instead)*
 - `get_mart_models`: Retrieves all mart models.
-- `get_model_children`: Gets downstream dependents of a model.
-- `get_model_details`: Gets model details including compiled SQL, columns, and schema.
+- `get_model_children`: *(deprecated — use `get_lineage` instead)*
+- `get_model_details`: *(deprecated — use `get_node_details` instead)*
 - `get_model_health`: Gets health signals: run status, test results, and upstream source freshness.
-- `get_model_parents`: Gets upstream dependencies of a model.
+- `get_model_parents`: *(deprecated — use `get_lineage` instead)*
 - `get_model_performance`: Gets execution history for a model; option to include test results.
+- `get_node_details`: Gets full details for any dbt resource type (model, source, exposure, test, seed, snapshot, macro, semantic_model).
 - `get_related_models`: Finds similar models using semantic search.
-- `get_seed_details`: Gets details for a specific seed.
-- `get_semantic_model_details`: Gets details for a specific semantic model.
-- `get_snapshot_details`: Gets details for a specific snapshot.
-- `get_source_details`: Gets source details including columns and freshness.
-- `get_test_details`: Gets details for a specific test.
+- `get_seed_details`: *(deprecated — use `get_node_details` instead)*
+- `get_semantic_model_details`: *(deprecated — use `get_node_details` instead)*
+- `get_snapshot_details`: *(deprecated — use `get_node_details` instead)*
+- `get_source_details`: *(deprecated — use `get_node_details` instead)*
+- `get_test_details`: *(deprecated — use `get_node_details` instead)*
 - `search`: [Alpha] Searches for resources across the dbt project (not generally available).
+- `search_public_mesh_models`: Finds public dbt Mesh models across projects and confirms producer identity so you can build a verified cross-project ref (multi-project configurations only).
 
 ### dbt CLI
 
@@ -228,6 +230,7 @@ Allowing your client to utilize dbt commands through the MCP tooling could modif
 To learn more about the dbt Administrative API, click [here](https://docs.getdbt.com/docs/dbt-cloud-apis/admin-cloud-api).
 - `cancel_job_run`: Cancels a running job.
 - `get_job_details`: Gets job configuration including triggers, schedule, and dbt commands.
+- `get_job_run_artifacts`: Downloads a specific artifact from a job run; large artifacts return a guidance message to retry with a jq_filter; supports jq filtering for targeted extraction.
 - `get_job_run_details`: Gets run details including status, timing, steps, and artifacts.
 - `get_job_run_error`: Gets error and/or warning details for a job run; option to include or show warnings only.
 - `list_job_run_artifacts`: Lists available artifacts from a job run.
@@ -275,3 +278,5 @@ Dependencies are pinned to specific versions and are not updated automatically. 
 ## Contributing
 
 Read `CONTRIBUTING.md` for instructions on how to get involved!
+
+See [tool inputs and resolved context](https://github.com/dbt-labs/dbt-mcp/blob/HEAD/docs/tool-inputs.md) for selector declarations and context mapper contracts.

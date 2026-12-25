@@ -1,10 +1,10 @@
 ---
-name: "jparkerweb/mcp-sqlite"
+name: "mcp-sqlite"
 description: "Model Context Protocol (MCP) server that provides comprehensive SQLite database interaction capabilities."
 description_tr: "SQLite veritabanı işlemleri için kapsamlı yetenekler sunan Model Context Protocol (MCP) sunucusu."
 category: "Databases"
 repo: "jparkerweb/mcp-sqlite"
-stars: 111
+stars: 130
 url: "https://github.com/jparkerweb/mcp-sqlite"
 body_length: 4963
 license: "MIT"
