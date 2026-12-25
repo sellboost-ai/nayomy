@@ -8,22 +8,64 @@ interface Props {
 }
 const { lang, updatedAt } = Astro.props;
 const t = useTranslations(lang);
+const p = lang === 'tr' ? '/tr' : '';
+const home = p || '/';
 
-const dateStr = updatedAt
-  ? new Date(updatedAt).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', {
-      year: 'numeric', month: 'long', day: 'numeric',
-    })
-  : '2026';
+const dateStr = updatedAt && new Date(updatedAt).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
 ---
 
 <footer>
-  <div class="container footer-inner">
-    <div>© 2026 nayomy.com · {t('footer.updated')}: {dateStr}</div>
-    <div class="footer-links">
-      <a href="#">{t('footer.about')}</a>
-      <a href="#">{t('footer.docs')}</a>
-      <a href="https://github.com/sellboost-ai/nayomy" target="_blank" rel="noopener">{t('footer.github')}</a>
-      <a href="#">RSS</a>
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <a class="logo" href={home}><span class="logo-mark">n</span> nayomy</a>
+        <p>{t('footer.tagline')}</p>
+      </div>
+      <div class="col">
+        <h2>{t('footer.explore')}</h2>
+        <a href={lang === 'tr' ? '/haberler' : '/news'}>{t('nav.news')}</a>
+        <a href={`${p}/tools`}>{t('nav.tools')}</a>
+        <a href={`${p}/skills`}>{t('nav.skills')}</a>
+        <a href={`${p}/mcp`}>{t('nav.mcp')}</a>
+        <a href={`${p}/cursor-rules`}>{t('nav.cursor')}</a>
+        <a href={`${home}#kategoriler`}>{t('home.topics')}</a>
+      </div>
+      <div class="col">
+        <h2>Nayomy</h2>
+        <a href={`${p}/about`}>{t('footer.about')}</a>
+        <a href={`${p}/learn`}>{t('nav.guides')}</a>
+        <a href={`${p}/videos`}>{t('nav.videos')}</a>
+        <a href="https://github.com/sellboost-ai/nayomy/issues" target="_blank" rel="noopener">{t('footer.contact')}</a>
+        <a href="https://github.com/sellboost-ai/nayomy" target="_blank" rel="noopener">{t('footer.github')}</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 nayomy — {t('brand.tag')}</span>
+      {dateStr && <span>{t('footer.updated')}: {dateStr}</span>}
+      <span>{t('footer.made')}</span>
     </div>
   </div>
 </footer>
+
+<style>
+  footer {
+    margin-top: 56px; border-top: 1px solid var(--line); padding: 42px 0 46px;
+    font-family: Inter, system-ui, sans-serif;
+  }
+  .top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; }
+  .brand p { color: var(--ink-3); font-size: 13.5px; line-height: 1.55; margin-top: 12px; max-width: 280px; }
+  .col h2 { font-size: 13px; font-weight: 700; margin: 2px 0 13px; color: var(--ink); }
+  .col a { display: block; width: fit-content; font-size: 13.5px; color: var(--ink-3); margin-bottom: 10px; text-decoration: none; }
+  .col a:hover { color: var(--ink); }
+  .bottom {
+    margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    color: var(--ink-3); font-size: 13px;
+  }
+  @media (max-width: 860px) {
+    .top { grid-template-columns: 1fr 1fr; }
+    .brand { grid-column: 1 / -1; }
+  }
+</style>

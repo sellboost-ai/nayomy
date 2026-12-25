@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchPage from '../components/SearchPage.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Search — nayomy" description="Search every AI tool, extension and news story on nayomy." lang="en" noindex>
+  <SearchPage lang="en" />
+</BaseLayout>

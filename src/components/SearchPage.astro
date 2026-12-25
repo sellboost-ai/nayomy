@@ -1,0 +1,128 @@
+---
+import Icon from './home/Icon.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/utils';
+import { TOPICS } from '../lib/catalog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const strings = {
+  empty: t('search.empty'), results: t('search.results'), error: t('search.error'),
+  tool: t('kind.tool'), skill: t('kind.skill'), mcp: t('kind.mcp'), cursor: t('kind.cursor'), news: t('kind.news'),
+};
+---
+<main class="container wrap" data-search data-index={`/search-index/${lang}.json`} data-strings={JSON.stringify(strings)}>
+  <h1>{t('search.title')}</h1>
+  <form class="search" role="search">
+    <Icon name="search" size={20} />
+    <input name="q" type="search" placeholder={t('home.search_ph')} aria-label={t('home.search_ph')} />
+    <button>{t('home.search_btn')}</button>
+  </form>
+  <div class="filter-pills">
+    <button class="filter-pill" type="button" data-topic="" aria-pressed="false">{t('filter.all')}</button>
+    {TOPICS.map((topic) => <button class="filter-pill" type="button" data-topic={topic.key} aria-pressed="false">{topic[lang]}</button>)}
+  </div>
+  <p class="status" role="status"></p>
+  <div class="grid"></div>
+  <button class="more" type="button" hidden>{t('search.more')}</button>
+  <template>
+    <a class="card">
+      <div class="card-head"><h2 class="card-name"></h2><span class="card-cat"></span></div>
+      <p class="card-desc"></p>
+      <div class="card-foot"><span class="card-repo"></span><span class="card-arrow">→</span></div>
+    </a>
+  </template>
+</main>
+
+<script>
+  interface Entry { n: string; d: string; c: string; k: string; u: string; t?: string; r?: string }
+  const PAGE = 48;
+  const root = document.querySelector<HTMLElement>('[data-search]')!;
+  const strings: Record<string, string> = JSON.parse(root.dataset.strings!);
+  const form = root.querySelector('form')!;
+  const input = root.querySelector('input')!;
+  const grid = root.querySelector<HTMLElement>('.grid')!;
+  const status = root.querySelector<HTMLElement>('.status')!;
+  const more = root.querySelector<HTMLButtonElement>('.more')!;
+  const template = root.querySelector('template')!;
+  const pills = [...root.querySelectorAll<HTMLElement>('[data-topic]')];
+
+  // Fold case and accents so "muzik" finds "Müzik" and "isik" finds "Işık".
+  const fold = (s: string) =>
+    s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+
+  const params = new URLSearchParams(location.search);
+  let topic = params.get('topic') ?? '';
+  let limit = PAGE;
+  let entries: (Entry & { name: string; text: string })[] = [];
+  input.value = params.get('q') ?? '';
+
+  function render() {
+    const words = fold(input.value).split(/\s+/).filter(Boolean);
+    const score = (e: (typeof entries)[number]) => words.filter((w) => e.name.includes(w)).length;
+    const hits = entries
+      .filter((e) => (!topic || e.t === topic) && words.every((w) => e.text.includes(w)))
+      .sort((a, b) => score(b) - score(a));
+
+    grid.replaceChildren(...hits.slice(0, limit).map((e) => {
+      const card = (template.content.cloneNode(true) as DocumentFragment).querySelector('a')!;
+      const set = (sel: string, text: string) => { card.querySelector(sel)!.textContent = text; };
+      card.href = e.u;
+      if (!e.u.startsWith('/')) { card.target = '_blank'; card.rel = 'noopener'; }
+      set('.card-name', e.n);
+      set('.card-cat', strings[e.k]);
+      set('.card-desc', e.d);
+      set('.card-repo', e.r ?? e.c);
+      return card;
+    }));
+    status.textContent = hits.length ? `${hits.length} ${strings.results}` : strings.empty;
+    more.hidden = hits.length <= limit;
+    pills.forEach((p) => {
+      const on = p.dataset.topic === topic;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
+
+    const next = new URLSearchParams();
+    if (input.value) next.set('q', input.value);
+    if (topic) next.set('topic', topic);
+    const query = next.size ? `?${next}` : '';
+    history.replaceState(null, '', location.pathname + query);
+    // Keep the query when switching language.
+    document.querySelectorAll<HTMLAnchorElement>('.lang-pill a').forEach((a) => { a.search = query; });
+  }
+  const restart = () => { limit = PAGE; render(); };
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); restart(); });
+  more.addEventListener('click', () => { limit += PAGE; render(); });
+
+  fetch(root.dataset.index!)
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then((data: Entry[]) => {
+      entries = data.map((e) => ({ ...e, name: fold(e.n), text: fold([e.n, e.d, e.c, e.r].join(' ')) }));
+      input.addEventListener('input', restart);
+      pills.forEach((p) => p.addEventListener('click', () => { topic = p.dataset.topic!; restart(); }));
+      render();
+    })
+    .catch(() => { status.textContent = strings.error; });
+</script>
+
+<style>
+  .wrap { padding-top: 40px; min-height: 60vh; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .search {
+    display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line-strong);
+    border-radius: 14px; padding: 6px 6px 6px 16px; background: var(--card); color: var(--ink-4);
+  }
+  .search:focus-within { border-color: var(--ink); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; padding: 10px 0; color: var(--ink); }
+  .search button { border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer; background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; }
+  .status { color: var(--ink-3); font-size: 13.5px; padding: 8px 0 16px; min-height: 45px; }
+  .grid { padding-bottom: 24px; }
+  .more {
+    display: block; margin: 0 auto; padding: 10px 20px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+    color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px;
+  }
+  .more[hidden] { display: none; }
+</style>

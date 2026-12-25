@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchPage from '../../components/SearchPage.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Ara — nayomy" description="Nayomy'deki tüm AI araçlarında, eklentilerde ve haberlerde ara." lang="tr" noindex>
+  <SearchPage lang="tr" />
+</BaseLayout>

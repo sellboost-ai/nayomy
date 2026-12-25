@@ -24,6 +24,8 @@ interface Props {
   altEnUrl?: string;
   /** Override TR lang-pill URL (site-relative). Use when EN/TR slugs differ. */
   altTrUrl?: string;
+  /** Keep the page out of search engines (e.g. on-site search results). */
+  noindex?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   hreflangTr: hreflangTrOverride,
   altEnUrl,
   altTrUrl,
+  noindex = false,
 } = Astro.props;
 
 const SITE = 'https://nayomy.com';
@@ -58,6 +61,7 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   <meta name="google-site-verification" content="4oudNaeGBhnIK9AFyLKqYVw0WZ3QTrAV6W405AGhsb0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <meta property="og:title"          content={title} />
   <meta property="og:description"    content={description} />
   <meta property="og:type"           content={ogType} />
@@ -81,7 +85,7 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0a' rx='16'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='62' font-weight='900' fill='%23fff' text-anchor='middle'%3En%3C/text%3E%3C/svg%3E" />
   <!-- Apply saved theme before first paint to avoid flash -->
   <script is:inline>
@@ -105,36 +109,45 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   /* ── TOKENS ─────────────────────────────────── */
   :root {
     --bg: #ffffff;
-    --bg-elevated: #fafafa;
-    --bg-subtle: #f5f5f5;
-    --ink: #0a0a0a;
-    --ink-2: #404040;
-    --ink-3: #737373;
-    --ink-4: #a3a3a3;
-    --line: #e5e5e5;
-    --line-strong: #d4d4d4;
-    --accent: #0a0a0a;
-    --accent-soft: #f0f0f0;
-    --success: #16a34a;
+    --bg-elevated: #fafafb;
+    --bg-subtle: #f2f3f5;
+    --card: #ffffff;
+    --ink: #15181d;
+    --ink-2: #444a54;
+    --ink-3: #6b7280;
+    --ink-4: #8b909a;
+    --line: #e6e6ea;
+    --line-strong: #d4d7dd;
+    --accent: #15181d;
+    --accent-soft: #f0f1f3;
+    --success: #15803d;
+    --success-soft: #e8f6ec;
     --brand: #EA580C;
     --brand-soft: #FFF7ED;
+    --panel: #15181d;
+    --panel-line: #15181d;
     --radius: 8px;
     --radius-sm: 6px;
   }
   [data-theme="dark"] {
-    --bg: #0a0a0a;
-    --bg-elevated: #141414;
-    --bg-subtle: #1a1a1a;
-    --ink: #fafafa;
-    --ink-2: #d4d4d4;
-    --ink-3: #a3a3a3;
-    --ink-4: #737373;
-    --line: #262626;
-    --line-strong: #404040;
-    --accent: #fafafa;
-    --accent-soft: #1f1f1f;
+    --bg: #0e1116;
+    --bg-elevated: #161b22;
+    --bg-subtle: #1e252f;
+    --card: #161b22;
+    --ink: #e8ebf0;
+    --ink-2: #cbd2db;
+    --ink-3: #a6adba;
+    --ink-4: #7f8894;
+    --line: #232a35;
+    --line-strong: #2f3a49;
+    --accent: #e8ebf0;
+    --accent-soft: #1a212b;
+    --success: #4ade80;
+    --success-soft: #14301f;
     --brand: #FB923C;
     --brand-soft: #2A1A0A;
+    --panel: #1a212b;
+    --panel-line: #2a3240;
   }
 
   /* ── RESET ───────────────────────────────────── */
@@ -155,16 +168,16 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
 
   /* ── NAV ─────────────────────────────────────── */
   nav {
-    height: 56px;
+    height: 64px;
     border-bottom: 1px solid var(--line);
-    background: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     position: sticky;
     top: 0;
     z-index: 50;
   }
-  [data-theme="dark"] nav { background: rgba(10,10,10,0.8); }
+  [data-theme="dark"] nav { background: rgba(14,17,22,0.85); }
   .nav-inner {
     height: 100%;
     display: flex;
@@ -172,16 +185,17 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
     justify-content: space-between;
   }
   .logo {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 9px;
     text-decoration: none; color: var(--ink);
-    font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 19px; letter-spacing: -0.3px;
   }
   .logo-mark {
-    width: 22px; height: 22px;
+    width: 28px; height: 28px;
     background: var(--ink); color: var(--bg);
-    border-radius: 5px;
+    border-radius: 8px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700;
+    font-size: 17px; font-weight: 700;
   }
   .nav-links { display: flex; gap: 4px; align-items: center; }
   .nav-link {
@@ -275,7 +289,7 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   /* ── SEARCH + FILTERS ────────────────────────── */
   .search-section {
     padding: 16px 0 0; border-bottom: 1px solid var(--line);
-    position: sticky; top: 56px; background: var(--bg); z-index: 40;
+    position: sticky; top: 64px; background: var(--bg); z-index: 40;
   }
   .search-row { display: flex; gap: 12px; align-items: center; }
   .search-box { flex: 1; position: relative; }
@@ -361,16 +375,6 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   .card-arrow { color: var(--ink-4); transition: transform 0.15s; }
   .card:hover .card-arrow { color: var(--ink); transform: translateX(2px); }
 
-  /* ── FOOTER ──────────────────────────────────── */
-  footer {
-    border-top: 1px solid var(--line); padding: 32px 0;
-    color: var(--ink-3); font-size: 12px; background: var(--bg-elevated);
-  }
-  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  .footer-links { display: flex; gap: 20px; }
-  .footer-links a { color: var(--ink-3); text-decoration: none; }
-  .footer-links a:hover { color: var(--ink); }
-
   /* ── FOCUS ───────────────────────────────────── */
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 
@@ -415,11 +419,6 @@ const ogLocaleAlt = lang === 'tr' ? 'en_US' : 'tr_TR';
   .section-count {
     flex-shrink: 0;
     font-size: 11px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 </style>

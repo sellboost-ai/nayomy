@@ -1,0 +1,450 @@
+---
+import { getCollection } from 'astro:content';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { getCatalog, TOPICS } from '../../lib/catalog';
+import { getNews } from '../../lib/news';
+import { getTrending, getRecentlyAdded } from '../../lib/trending';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = lang === 'tr' ? '/tr' : '';
+const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
+const newsPath = lang === 'tr' ? '/haberler' : '/news';
+
+const catalog = await getCatalog(lang);
+// Drawn covers take turns so neighbouring stories never share a color.
+const COVERS = ['#1d4ed8', '#9a3412', '#0f766e', '#6d28d9', '#334155'];
+const news = getNews(lang).map((n, i) => ({ ...n, color: COVERS[i % COVERS.length] }));
+const slides = news.slice(0, 10);
+// No read counts are collected, so this list is editorial: full articles first.
+const featured = [...news].sort((a, b) => Number(a.external) - Number(b.external)).slice(0, 5);
+const topics = TOPICS.filter((topic) => catalog.some((i) => i.topic === topic.key));
+const trending = getTrending(catalog, lang);
+const recent = getRecentlyAdded(catalog, lang);
+
+// Counted on the English names, so both languages show the same number.
+const categoryCount = new Set((await getCatalog('en')).map((i) => i.category)).size;
+const stats = [
+  { n: catalog.length.toLocaleString(locale), l: t('home.stat_tools') },
+  { n: categoryCount, l: t('home.stat_cats') },
+  { n: t('home.stat_daily'), l: t('home.stat_daily_l') },
+  { n: t('home.stat_lang'), l: t('home.stat_lang_l') },
+];
+
+// The in-depth tool pages double as guides; general assistants come first.
+const GUIDE_ORDER = ['chatgpt', 'claude', 'midjourney', 'cursor'];
+const guides = (await getCollection('tools'))
+  .filter(({ id }) => GUIDE_ORDER.includes(id))
+  .sort((a, b) => GUIDE_ORDER.indexOf(a.id) - GUIDE_ORDER.indexOf(b.id))
+  .map(({ id, data }) => ({
+    url: `${p}/tools/${id}`,
+    name: data.name,
+    color: data.color,
+    title: t('home.guide_title').replace('{name}', data.name),
+    desc: (lang === 'tr' && data.tagline_tr) || data.tagline,
+    level: /Code|Developer/.test(data.category) ? t('home.level_2') : t('home.level_1'),
+  }));
+
+const ext = (external: boolean) => (external ? { target: '_blank', rel: 'noopener' } : {});
+const suggestUrl =
+  'https://github.com/sellboost-ai/nayomy/issues/new?title=' +
+  encodeURIComponent(lang === 'tr' ? 'Araç önerisi: ' : 'Tool suggestion: ');
+---
+
+<main class="home container">
+  <section class="intro">
+    <h1>
+      <span class="lockup"><span class="lockup-mark" aria-hidden="true">n</span><span class="lockup-word">nayomy</span></span>
+      <span class="tagline">{t('brand.tag')}</span>
+    </h1>
+    <p class="value">{t('home.value')}</p>
+    <form class="search" action={`${p}/search`} role="search">
+      <Icon name="search" size={20} />
+      <input name="q" type="search" placeholder={t('home.search_ph')} aria-label={t('home.search_ph')} required />
+      <button>{t('home.search_btn')}</button>
+    </form>
+  </section>
+
+  {slides.length > 0 && (
+    <section class="sec slider" data-slider aria-label={t('home.news')}>
+      <button class="arrow left" type="button" data-dir="-1" aria-label={t('home.prev')}><Icon name="left" size={20} /></button>
+      <div class="frame">
+        <div class="track" tabindex="0" role="group" aria-label={t('home.news')}>
+          {slides.map((n) => (
+            <a class="slide" href={n.url} {...ext(n.external)}>
+              <span class="photo"><Cover seed={n.title} src={n.image} mark={n.source} color={n.color} /></span>
+              <span class="scrim"></span>
+              <span class="overlay">
+                <h2>{n.title}</h2>
+                <span class="sum">{n.summary}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <button class="arrow right" type="button" data-dir="1" aria-label={t('home.next')}><Icon name="right" size={20} /></button>
+    </section>
+  )}
+
+  <section class="sec" id="kategoriler">
+    <div class="head"><h2>{t('home.topics')}</h2></div>
+    <div class="chips">
+      {topics.map((topic) => (
+        <a class="chip" href={`${p}/search?topic=${topic.key}`}><Icon name={topic.icon} color={topic.color} />{topic[lang]}</a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="stats">
+      {stats.map((s) => <div class="stat"><b>{s.n}</b><span>{s.l}</span></div>)}
+    </div>
+  </section>
+
+  {trending.items.length > 0 && (
+    <section class="sec">
+      <div class="head">
+        <div>
+          <h2>{trending.isThisWeek ? t('home.trend_week') : t('home.trend')}</h2>
+          <p>{t('home.trend_sub')} · {trending.period}</p>
+        </div>
+        <a class="all" href={`${p}/mcp`}>{t('home.viewall')} →</a>
+      </div>
+      <ol class="lead">
+        {trending.items.map((item, i) => (
+          <li>
+            <a href={item.url}>
+              <span class="rank">{i + 1}</span>
+              <span class="main"><span class="name">{item.name}</span><span class="meta">{item.category}</span></span>
+              <span class="growth">↑ {item.growthLabel}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {recent.items.length > 0 && (
+    <section class="sec">
+      <div class="head">
+        <div>
+          <h2>{recent.isToday ? t('home.new_today') : t('home.new')}</h2>
+          {!recent.isToday && <p>{t('home.new_sub')}: {recent.newest}</p>}
+        </div>
+        <a class="all" href={`${p}/skills`}>{t('home.viewall')} →</a>
+      </div>
+      <div class="strip">
+        {recent.items.map((item) => (
+          <a class="tile" href={item.url}>
+            <span class="tile-img">
+              <Cover seed={item.key} mark={item.name} src={item.repo && `https://opengraph.githubassets.com/nayomy/${item.repo}`} />
+            </span>
+            <span class="tile-body">
+              <span class="badge">{t('home.new_badge')}</span>
+              <span class="name">{item.name}</span>
+              <span class="meta">{item.category}</span>
+              <span class="desc">{item.desc}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="head">
+      <h2>{t('home.learn')}</h2>
+      <a class="all" href={`${p}/tools`}>{t('home.viewall')} →</a>
+    </div>
+    <div class="guides">
+      {guides.map((g) => (
+        <a class="guide" href={g.url}>
+          <span class="guide-img"><Cover seed={g.name} mark={g.name} color={g.color} /></span>
+          <span class="guide-body">
+            <span class="level">{g.level}</span>
+            <h3>{g.title}</h3>
+            <span class="desc">{g.desc}</span>
+            <span class="go">{t('home.start')} →</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec two-col">
+    <div>
+      <div class="head"><h2>{t('home.featured')}</h2><a class="all" href={newsPath}>{t('home.viewall')} →</a></div>
+      <ol class="popular">
+        {featured.map((n, i) => (
+          <li>
+            <a href={n.url} {...ext(n.external)}>
+              <span class="rank">{i + 1}</span>
+              <span class="thumb"><Cover seed={n.title} src={n.image} color={n.color} /></span>
+              <span class="main">
+                <span class="name">{n.title}</span>
+                <span class="meta">{n.category}{n.minutes && ` · ${n.minutes} ${t('home.min')}`}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <!-- Disabled until a mailing-list provider is connected: never drop addresses silently. -->
+    <div class="newsletter">
+      <h2>{t('home.nl_title')}</h2>
+      <p>{t('home.nl_sub')}</p>
+      <input type="email" placeholder={t('home.nl_ph')} aria-label={t('home.nl_ph')} disabled />
+      <button type="button" disabled>{t('home.nl_btn')}</button>
+      <p class="fine">{t('home.nl_fine')}</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="submit">
+      <div><h2>{t('home.submit')}</h2><p>{t('home.submit_sub')}</p></div>
+      <a href={suggestUrl} target="_blank" rel="noopener">{t('home.submit_btn')}</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-slider]');
+  const track = slider?.querySelector<HTMLElement>('.track');
+  if (slider && track) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const paused = new Set<string>();
+    let timer: number | undefined;
+
+    const move = (dir: number) => {
+      const step = track.querySelector('.slide')!.getBoundingClientRect().width;
+      const max = track.scrollWidth - track.clientWidth;
+      let left = track.scrollLeft + step * dir;
+      if (dir > 0 && track.scrollLeft >= max - 8) left = 0;
+      else if (dir < 0 && track.scrollLeft <= 8) left = max;
+      track.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+    };
+    const sync = () => {
+      clearInterval(timer);
+      if (!reduced.matches && paused.size === 0) timer = window.setInterval(() => move(1), 4200);
+    };
+    const pause = (why: string, on: boolean) => { on ? paused.add(why) : paused.delete(why); sync(); };
+
+    slider.addEventListener('pointerenter', () => pause('hover', true));
+    slider.addEventListener('pointerleave', () => pause('hover', false));
+    // Keyboard focus only: a mouse click on an arrow must not stop autoplay for good.
+    slider.addEventListener('focusin', (e) => pause('focus', (e.target as Element).matches(':focus-visible')));
+    slider.addEventListener('focusout', () => pause('focus', false));
+    document.addEventListener('visibilitychange', () => pause('hidden', document.hidden));
+    reduced.addEventListener('change', sync);
+
+    slider.querySelectorAll<HTMLElement>('[data-dir]').forEach((b) =>
+      b.addEventListener('click', () => { move(Number(b.dataset.dir)); sync(); }));
+    track.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      move(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    sync();
+  }
+</script>
+
+<style>
+  .home { font-family: Inter, system-ui, sans-serif; }
+  .home a { color: inherit; text-decoration: none; }
+  h1, h2, .rank, .stat b { font-family: 'Space Grotesk', sans-serif; }
+  ol { list-style: none; }
+
+  /* intro */
+  .intro { padding: 54px 0 16px; text-align: center; }
+  .lockup { display: inline-flex; align-items: center; gap: 15px; }
+  .lockup-mark {
+    width: 56px; height: 56px; border-radius: 15px; background: var(--ink); color: var(--bg);
+    display: flex; align-items: center; justify-content: center; font-size: 35px; line-height: 1;
+  }
+  .lockup-word { font-size: 50px; letter-spacing: -1.8px; line-height: 1; }
+  .tagline {
+    display: block; margin-top: 14px; font-family: Inter, sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 4.5px; line-height: 1.5; color: var(--ink-3);
+  }
+  .value { font-size: 16px; color: var(--ink-3); margin: 16px auto 0; max-width: 540px; }
+  .search {
+    display: flex; align-items: center; gap: 10px; max-width: 620px; margin: 22px auto 0;
+    border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 6px 6px 6px 16px;
+    background: var(--card); color: var(--ink-4); box-shadow: 0 2px 12px rgba(20, 24, 29, 0.05);
+  }
+  .search:focus-within { border-color: var(--ink); }
+  .search input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    font: inherit; font-size: 16px; padding: 10px 0; color: var(--ink);
+  }
+  .search input::placeholder { color: var(--ink-3); }
+  .search button, .submit a {
+    border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer;
+    background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap;
+  }
+  .search button:hover, .submit a:hover { opacity: 0.88; }
+
+  /* section heads */
+  .sec { padding: 40px 0 4px; scroll-margin-top: 64px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .head h2 { position: relative; padding-left: 15px; font-size: 24px; letter-spacing: -0.4px; line-height: 1.25; }
+  .head h2::before {
+    content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px;
+    border-radius: 2px; background: var(--brand);
+  }
+  .head p { margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
+  .home .all { font-size: 14px; font-weight: 600; color: var(--brand); white-space: nowrap; }
+  :global(:root:not([data-theme='dark'])) .home .all { color: #c2410c; }
+  .all:hover { text-decoration: underline; }
+
+  /* news slider */
+  .slider { position: relative; }
+  .frame { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .slide {
+    position: relative; flex: 0 0 25%; min-width: 0; height: 440px; overflow: hidden;
+    scroll-snap-align: start; border-left: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .slide:first-child { border-left: 0; }
+  .slide:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+  .photo { position: absolute; inset: 0; transition: transform 0.35s ease; }
+  .slide:hover .photo { transform: scale(1.05); }
+  .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,12,16,.92) 0%, rgba(10,12,16,.5) 36%, rgba(10,12,16,.08) 66%, transparent 100%);
+  }
+  .overlay {
+    position: absolute; inset: auto 0 0; padding: 16px 16px 18px; color: #fff;
+    display: flex; flex-direction: column; gap: 9px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+  .overlay h2 { font-family: inherit; font-size: 18.5px; line-height: 1.25; }
+  .overlay h2, .sum, .tile .desc { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .overlay h2 { -webkit-line-clamp: 4; }
+  .sum { -webkit-line-clamp: 2; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.9); }
+  .arrow {
+    position: absolute; top: calc(50% + 18px); transform: translateY(-50%); z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(20, 24, 29, 0.18);
+  }
+  .arrow:hover { background: var(--bg-subtle); }
+  .arrow.left { left: -16px; }
+  .arrow.right { right: -16px; }
+
+  /* topics */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .home .chip {
+    display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px 10px 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    font-size: 14px; font-weight: 600; color: var(--ink-2); transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .home .chip:hover { border-color: var(--ink); color: var(--ink); box-shadow: 0 3px 12px rgba(20, 24, 29, 0.07); }
+  :global([data-theme='dark']) .chip :global(svg) { filter: brightness(1.6); }
+
+  /* stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden;
+    background: var(--line); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .stat { background: var(--card); padding: 22px 16px; text-align: center; }
+  .stat b { display: block; font-size: 27px; letter-spacing: -0.5px; line-height: 1; }
+  .stat span { display: block; margin-top: 7px; font-size: 12.5px; color: var(--ink-3); }
+
+  /* shared list bits */
+  .rank { flex: 0 0 22px; text-align: center; font-size: 18px; font-weight: 700; color: var(--ink-3); }
+  .main { flex: 1; min-width: 0; }
+  .name, .meta { display: block; }
+  .name { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+  .meta { margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+
+  /* trending */
+  .lead { display: grid; grid-template: repeat(5, auto) / 1fr 1fr; gap: 0 44px; }
+  .lead a {
+    display: flex; align-items: center; gap: 14px; padding: 14px 4px;
+    border-bottom: 1px solid var(--line); transition: padding 0.12s;
+  }
+  .lead a:hover { padding-left: 10px; }
+  .growth {
+    flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: var(--success); background: var(--success-soft);
+  }
+
+  /* recently added */
+  .strip { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: thin; padding: 2px 2px 8px; }
+  .tile, .guide {
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .tile:hover, .guide:hover { border-color: var(--line-strong); box-shadow: 0 8px 22px rgba(20, 24, 29, 0.06); }
+  .tile { flex: 0 0 232px; }
+  .tile-img, .guide-img { position: relative; display: block; height: 118px; }
+  .tile-body { display: block; padding: 14px 15px 16px; }
+  .badge { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--brand); }
+  :global(:root:not([data-theme='dark'])) .badge { color: #c2410c; }
+  .tile .name { margin-top: 5px; }
+  .desc { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+  .tile .desc { -webkit-line-clamp: 2; margin-top: 9px; font-size: 12.5px; }
+
+  /* guides */
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
+  .guide { display: flex; flex-direction: column; }
+  .guide-img { height: 132px; }
+  .guide-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; }
+  .level { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-3); }
+  .guide h3 { font-size: 16.5px; line-height: 1.3; }
+  .guide .desc { flex: 1; }
+  .go { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+  .guide:hover .go { color: var(--brand); }
+
+  /* featured + newsletter */
+  .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  .two-col h2 { font-size: 20px; }
+  .popular { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .popular li + li { border-top: 1px solid var(--line); }
+  .popular a { display: flex; align-items: center; gap: 13px; padding: 12px 16px; }
+  .popular a:hover { background: var(--bg-elevated); }
+  .popular .name { font-size: 14.5px; }
+  .thumb { position: relative; flex: 0 0 52px; height: 52px; border-radius: 9px; overflow: hidden; }
+  .newsletter {
+    display: flex; flex-direction: column; gap: 9px; padding: 26px 24px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--panel-line); color: #fff;
+  }
+  .newsletter p { color: #b7bdc7; font-size: 14px; line-height: 1.5; margin-bottom: 7px; }
+  .newsletter input, .newsletter button { border: 0; border-radius: 11px; padding: 13px 15px; font: inherit; font-size: 14.5px; }
+  .newsletter input { background: #fff; color: #15181d; }
+  .newsletter button { background: #c2410c; color: #fff; font-weight: 700; }
+  .newsletter :disabled { cursor: not-allowed; opacity: 0.75; }
+  .newsletter .fine { font-size: 12px; margin: 3px 0 0; }
+
+  /* suggest */
+  .submit {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    padding: 26px; border: 1px dashed var(--line-strong); border-radius: 16px;
+  }
+  .submit h2 { font-size: 19px; margin-bottom: 4px; line-height: 1.3; }
+  .submit p { font-size: 14px; color: var(--ink-3); }
+  .home .submit a { color: var(--bg); }
+
+  @media (min-width: 861px) { .lead { grid-auto-flow: column; } }
+  @media (max-width: 1240px) { .arrow.left { left: 8px; } .arrow.right { right: 8px; } }
+  @media (max-width: 860px) {
+    .slide { flex-basis: 50%; }
+    .two-col { grid-template-columns: minmax(0, 1fr); }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .lead { grid-template: none / minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .slide { flex-basis: 84%; height: 400px; }
+    .lockup-word { font-size: 42px; }
+    .tagline { font-size: 12px; letter-spacing: 3px; }
+    .head h2 { font-size: 21px; }
+    .search button { padding: 12px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .home * { transition: none !important; } }
+</style>
