@@ -49,6 +49,306 @@
       "source": "/news/openai-gelismis-ai-icin-ortak-standartlar-insa-ediyor",
       "destination": "/news/openai-backs-appia-foundation-to-set-global-ai-safety-standards/",
       "permanent": true
+    },
+    {
+      "source": "/mcp/ahujasid__blender-mcp/",
+      "destination": "/mcp/ahujasid__mcp-for-blender/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/ahujasid__blender-mcp",
+      "destination": "/mcp/ahujasid__mcp-for-blender/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/ahujasid__blender-mcp/",
+      "destination": "/tr/mcp/ahujasid__mcp-for-blender/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/ahujasid__blender-mcp",
+      "destination": "/tr/mcp/ahujasid__mcp-for-blender/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/bgauryy__octocode-mcp/",
+      "destination": "/mcp/bgauryy__octocode/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/bgauryy__octocode-mcp",
+      "destination": "/mcp/bgauryy__octocode/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/bgauryy__octocode-mcp/",
+      "destination": "/tr/mcp/bgauryy__octocode/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/bgauryy__octocode-mcp",
+      "destination": "/tr/mcp/bgauryy__octocode/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-maigret/",
+      "destination": "/mcp/w0h1v__mcp-maigret/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-maigret",
+      "destination": "/mcp/w0h1v__mcp-maigret/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-maigret/",
+      "destination": "/tr/mcp/w0h1v__mcp-maigret/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-maigret",
+      "destination": "/tr/mcp/w0h1v__mcp-maigret/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-shodan/",
+      "destination": "/mcp/w0h1v__mcp-shodan/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-shodan",
+      "destination": "/mcp/w0h1v__mcp-shodan/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-shodan/",
+      "destination": "/tr/mcp/w0h1v__mcp-shodan/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-shodan",
+      "destination": "/tr/mcp/w0h1v__mcp-shodan/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-virustotal/",
+      "destination": "/mcp/w0h1v__mcp-virustotal/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/burtthecoder__mcp-virustotal",
+      "destination": "/mcp/w0h1v__mcp-virustotal/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-virustotal/",
+      "destination": "/tr/mcp/w0h1v__mcp-virustotal/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/burtthecoder__mcp-virustotal",
+      "destination": "/tr/mcp/w0h1v__mcp-virustotal/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/chopratejas__headroom/",
+      "destination": "/mcp/headroomlabs-ai__headroom/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/chopratejas__headroom",
+      "destination": "/mcp/headroomlabs-ai__headroom/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/chopratejas__headroom/",
+      "destination": "/tr/mcp/headroomlabs-ai__headroom/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/chopratejas__headroom",
+      "destination": "/tr/mcp/headroomlabs-ai__headroom/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/fatwang2__search1api-mcp/",
+      "destination": "/mcp/superagents-lab__search1api-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/fatwang2__search1api-mcp",
+      "destination": "/mcp/superagents-lab__search1api-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/fatwang2__search1api-mcp/",
+      "destination": "/tr/mcp/superagents-lab__search1api-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/fatwang2__search1api-mcp",
+      "destination": "/tr/mcp/superagents-lab__search1api-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/getsentry__sentry-mcp/",
+      "destination": "/mcp/getsentry__toolkit/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/getsentry__sentry-mcp",
+      "destination": "/mcp/getsentry__toolkit/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/getsentry__sentry-mcp/",
+      "destination": "/tr/mcp/getsentry__toolkit/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/getsentry__sentry-mcp",
+      "destination": "/tr/mcp/getsentry__toolkit/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/googleapis__genai-toolbox/",
+      "destination": "/mcp/googleapis__mcp-toolbox/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/googleapis__genai-toolbox",
+      "destination": "/mcp/googleapis__mcp-toolbox/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/googleapis__genai-toolbox/",
+      "destination": "/tr/mcp/googleapis__mcp-toolbox/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/googleapis__genai-toolbox",
+      "destination": "/tr/mcp/googleapis__mcp-toolbox/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/kontext-dev__browser-use-mcp-server/",
+      "destination": "/mcp/kontext-security__browser-use-mcp-server/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/kontext-dev__browser-use-mcp-server",
+      "destination": "/mcp/kontext-security__browser-use-mcp-server/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/kontext-dev__browser-use-mcp-server/",
+      "destination": "/tr/mcp/kontext-security__browser-use-mcp-server/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/kontext-dev__browser-use-mcp-server",
+      "destination": "/tr/mcp/kontext-security__browser-use-mcp-server/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/mavdol__capsule/",
+      "destination": "/mcp/capsulerun__runtime/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/mavdol__capsule",
+      "destination": "/mcp/capsulerun__runtime/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/mavdol__capsule/",
+      "destination": "/tr/mcp/capsulerun__runtime/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/mavdol__capsule",
+      "destination": "/tr/mcp/capsulerun__runtime/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/mindsdb__mindsdb/",
+      "destination": "/mcp/mindsdb__mindshub/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/mindsdb__mindsdb",
+      "destination": "/mcp/mindsdb__mindshub/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/mindsdb__mindsdb/",
+      "destination": "/tr/mcp/mindsdb__mindshub/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/mindsdb__mindsdb",
+      "destination": "/tr/mcp/mindsdb__mindshub/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/nkapila6__mcp-local-rag/",
+      "destination": "/mcp/nkapila6__mcpsurfr/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/nkapila6__mcp-local-rag",
+      "destination": "/mcp/nkapila6__mcpsurfr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/nkapila6__mcp-local-rag/",
+      "destination": "/tr/mcp/nkapila6__mcpsurfr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/nkapila6__mcp-local-rag",
+      "destination": "/tr/mcp/nkapila6__mcpsurfr/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/supabase-community__supabase-mcp/",
+      "destination": "/mcp/supabase__mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/supabase-community__supabase-mcp",
+      "destination": "/mcp/supabase__mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/supabase-community__supabase-mcp/",
+      "destination": "/tr/mcp/supabase__mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/supabase-community__supabase-mcp",
+      "destination": "/tr/mcp/supabase__mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/tencentedgeone__edgeone-pages-mcp/",
+      "destination": "/mcp/tencentedgeone__edgeone-makers-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/tencentedgeone__edgeone-pages-mcp",
+      "destination": "/mcp/tencentedgeone__edgeone-makers-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/tencentedgeone__edgeone-pages-mcp/",
+      "destination": "/tr/mcp/tencentedgeone__edgeone-makers-mcp/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/mcp/tencentedgeone__edgeone-pages-mcp",
+      "destination": "/tr/mcp/tencentedgeone__edgeone-makers-mcp/",
+      "permanent": true
     }
   ]
 }
