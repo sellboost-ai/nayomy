@@ -1,6 +1,7 @@
 // API endpoint — admin panelden gelen yayınla/reddet aksiyonlarını işler
 // GitHub Contents API kullanarak doğrudan repo'ya commit eder
 import type { APIRoute } from 'astro';
+import { denyUnlessAdmin } from '../../lib/admin-auth';
 
 export const prerender = false;
 
@@ -51,6 +52,10 @@ async function writeJsonToGitHub(path: string, json: any, sha: string, message: 
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  // Checked here as well as in the middleware: this endpoint commits to the repo.
+  const denied = denyUnlessAdmin(request);
+  if (denied) return denied;
+
   if (!GITHUB_TOKEN) {
     return new Response(JSON.stringify({ error: 'GITHUB_TOKEN tanımlı değil' }), {
       status: 500,
