@@ -29,24 +29,10 @@ export function getRouteFromUrl(url: URL): string {
 export function getAlternateUrl(url: URL, targetLang: Lang): string {
   const p = url.pathname;
 
-  // News list: /news ↔ /haberler (these don't follow the /tr/* convention)
-  if (p === '/news' || p === '/news/') {
-    return targetLang === 'tr' ? '/haberler' : '/news';
-  }
-  if (p === '/haberler' || p === '/haberler/') {
-    return targetLang === 'en' ? '/news' : '/haberler';
-  }
-
-  // News detail: /news/[slug] ↔ /haberler/[slug]
-  const newsDetail = p.match(/^\/news\/([^/]+)\/?$/);
-  if (newsDetail) {
-    const slug = newsDetail[1];
-    return targetLang === 'tr' ? `/haberler/${slug}/` : `/news/${slug}/`;
-  }
-  const haberlerDetail = p.match(/^\/haberler\/([^/]+)\/?$/);
-  if (haberlerDetail) {
-    const slug = haberlerDetail[1];
-    return targetLang === 'en' ? `/news/${slug}/` : `/haberler/${slug}/`;
+  // News: /news ↔ /tr/haberler. Article slugs differ per language, so article
+  // pages pass their own alternate URLs; the list is the fallback.
+  if (/^\/(news|tr\/haberler)(\/|$)/.test(p)) {
+    return targetLang === 'tr' ? '/tr/haberler' : '/news';
   }
 
   const route = getRouteFromUrl(url);

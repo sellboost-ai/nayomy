@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = lang === 'tr' ? '/tr' : '';
 const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
-const newsPath = lang === 'tr' ? '/haberler' : '/news';
+const newsPath = lang === 'tr' ? '/tr/haberler' : '/news';
 
 const catalog = await getCatalog(lang);
 // Drawn covers take turns so neighbouring stories never share a color.

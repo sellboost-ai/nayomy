@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatNewsDate, getNewsItems, newsUrl, type NewsItem } from '../../lib/news';
+import type { Lang } from '../../i18n/utils';
+
+const { lang } = Astro.props as { lang: Lang };
+const tr = lang === 'tr';
+const items = getNewsItems(lang);
+
+const T = tr
+  ? {
+      title: 'AI Haberleri — Nayomy',
+      description: 'Yapay zeka dünyasının güncel haberleri. Anthropic, OpenAI, Google, Mistral ve daha fazlasından Türkçe özetlerle.',
+      badge: 'Her gün güncel',
+      h1: 'AI Haberleri',
+      subtitle: 'Yapay zeka dünyasının en güncel haberleri — Türkçe özet, kaynak linkli.',
+      empty: 'Henüz yayında haber yok. Yakında ilk haberler burada olacak.',
+      hot: '🟢 SICAK',
+      more: 'Devamını oku →',
+    }
+  : {
+      title: 'AI News — Nayomy',
+      description: 'Daily AI news from Anthropic, OpenAI, Google, Mistral and more — summarized and source-linked.',
+      badge: 'Daily updates',
+      h1: 'AI News',
+      subtitle: 'Daily AI news, summarized — sources linked.',
+      empty: 'No news yet. Daily updates coming soon.',
+      hot: '🟢 HOT',
+      more: 'Read more →',
+    };
+
+const dateOf = (n: NewsItem) => n.publishedAt || n.pubDate;
+const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
+---
+
+<BaseLayout
+  title={T.title}
+  description={T.description}
+  lang={lang}
+  hreflangEn="https://nayomy.com/news/"
+  hreflangTr="https://nayomy.com/tr/haberler/"
+>
+  <main class="news-container">
+    <header class="news-header">
+      <div class="badge">
+        <span class="dot"></span>
+        {T.badge}
+      </div>
+      <h1>{T.h1}</h1>
+      <p class="subtitle">{T.subtitle}</p>
+    </header>
+
+    {items.length === 0 ? (
+      <div class="empty">
+        <p>{T.empty}</p>
+      </div>
+    ) : (
+      <div class="news-list">
+        {items.map((item) => {
+          const url = newsUrl(item, lang);
+          const title = tr ? item.title : item.title_en;
+          return (
+            <article class="news-card">
+              <div class="news-meta">
+                {isToday(dateOf(item)) && <span class="hot">{T.hot}</span>}
+                <span class="date">{formatNewsDate(dateOf(item), lang)}</span>
+                <span class="source">{item.source}</span>
+              </div>
+              {url ? (
+                <a href={url} class="news-title-link">
+                  <h2 class="news-title">{title}</h2>
+                </a>
+              ) : (
+                <h2 class="news-title">{title}</h2>
+              )}
+              <p class="news-summary">{tr ? item.summary : item.summary_en}</p>
+              <div class="card-actions">
+                {url && <a href={url} class="detail-link">{T.more}</a>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .news-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .news-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-elevated);
+    border: 0.5px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 1.5rem;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .news-header h1 {
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--ink-3);
+    background: var(--bg-elevated);
+    border-radius: 12px;
+  }
+
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .news-card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.15s;
+    /* hundreds of cards: only lay out the ones near the viewport */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
+  }
+
+  .news-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .hot {
+    background: var(--success-soft);
+    color: var(--success);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .date {
+    color: var(--ink-3);
+  }
+
+  .source {
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .news-title {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .news-summary {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+
+  .news-title-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .news-title-link:hover .news-title {
+    color: var(--brand);
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .detail-link {
+    font-size: 13px;
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .detail-link:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    .news-header h1 { font-size: 32px; }
+    .news-card { padding: 1.25rem; }
+    .news-title { font-size: 19px; }
+  }
+</style>

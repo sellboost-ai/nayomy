@@ -20,7 +20,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (path: string) => pathname === path || pathname.startsWith(path + '/');
 
 const mainLinks = [
-  { href: lang === 'tr' ? '/haberler' : '/news', label: t('nav.news') },
+  { href: lang === 'tr' ? '/tr/haberler' : '/news', label: t('nav.news') },
   { href: `${p}/tools`, label: t('nav.tools_short') },
   { href: `${p}/learn`, label: t('nav.guides') },
   { href: `${homePath}#kategoriler`, label: t('nav.categories') },

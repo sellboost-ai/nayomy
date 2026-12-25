@@ -3,7 +3,9 @@
  * fetch-news.js
  * Günlük cron ile çalışır. 10 RSS kaynağından son 7 günün haberlerini çeker,
  * günde en fazla 3-5 en ilgili haberi Claude Sonnet ile zenginleştirir
- * (300-500 kelime gövde + kategori + iç link), news-pending.json'a taslak yazar.
+ * (300-500 kelime gövde + kategori + iç link). Kalite filtresinden geçenler doğrudan
+ * news.json'a yayınlanır; geçemeyenler news-pending.json'da kayıtlı kalır ki aynı
+ * haber tekrar işlenmesin.
  *
  * Kullanım:
  *   ANTHROPIC_API_KEY=sk-ant-xxx node scripts/fetch-news.js
@@ -32,6 +34,9 @@ const parser = new Parser({
 });
 
 const MAX_DRAFTS_PER_RUN = 5;
+const MIN_BODY_LENGTH = 400;
+
+const isPublishable = (d) => Boolean(d.slug && d.title && (d.body ?? '').trim().length >= MIN_BODY_LENGTH);
 
 // 10 onaylı kaynak (tier belirtildi — seçimde öncelik için)
 const SOURCES = [
@@ -96,7 +101,10 @@ function loadExistingSlugs() {
     if (existsSync(path)) {
       try {
         const data = JSON.parse(readFileSync(path, 'utf8'));
-        (data.items || []).forEach(item => { if (item.slug) slugs.add(item.slug); });
+        (data.items || []).forEach(item => {
+          if (item.slug) slugs.add(item.slug);
+          if (item.slug_en) slugs.add(item.slug_en);
+        });
       } catch (_) {}
     }
   }
@@ -431,29 +439,29 @@ async function main() {
     await new Promise(r => setTimeout(r, 300));
   }
 
-  // 5. Mevcut pending ile birleştir
-  let existing = { items: [] };
-  if (existsSync(PENDING_PATH)) {
-    try {
-      existing = JSON.parse(readFileSync(PENDING_PATH, 'utf8'));
-    } catch (_) {
-      console.warn('⚠  Mevcut pending dosyası bozuk, sıfırdan yazılıyor');
-    }
-  }
+  // Hiçbiri üretilemediyse (geçersiz API anahtarı, biten kredi) iş kırmızı bitsin.
+  if (drafts.length === 0) throw new Error('Seçilen haberlerin hiçbiri üretilemedi');
 
-  const merged = {
-    updatedAt: new Date().toISOString(),
-    items: [...drafts, ...(existing.items || [])],
-  };
-  writeFileSync(PENDING_PATH, JSON.stringify(merged, null, 2), 'utf8');
+  // 5. Kalite filtresinden geçenleri yayınla, geçemeyenleri pending'e kaydet
+  const published = drafts.filter(isPublishable).map(d => ({ ...d, status: 'published' }));
+  const skipped = drafts.filter(d => !isPublishable(d)).map(d => ({ ...d, status: 'skipped' }));
+  prependItems(PUBLISHED_PATH, published);
+  prependItems(PENDING_PATH, skipped);
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`\n✅ Tamamlandı: ${elapsed}s`);
-  console.log(`   ${drafts.length} yeni taslak oluşturuldu`);
-  console.log(`   ${merged.items.length} toplam taslak (onay bekliyor)`);
+  console.log(`   ${published.length} haber yayınlandı, ${skipped.length} haber filtreye takıldı`);
 }
 
-main().catch(e => {
+function prependItems(path, items) {
+  if (items.length === 0) return;
+  // Bozuk dosyada hata versin: üstüne yazmak yayındaki haberleri silerdi.
+  const existing = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { items: [] };
+  writeFileSync(path, JSON.stringify({ ...existing, updatedAt: new Date().toISOString(), items: [...items, ...existing.items] }, null, 2), 'utf8');
+}
+
+// Açık kalan bağlantılar süreci saatlerce ayakta tutabiliyor, bu yüzden açıkça çık.
+main().then(() => process.exit(0)).catch(e => {
   console.error('💥 Hata:', e);
   process.exit(1);
 });

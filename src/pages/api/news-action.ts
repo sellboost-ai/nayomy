@@ -1,5 +1,6 @@
-// API endpoint — admin panelden gelen yayınla/reddet aksiyonlarını işler
-// GitHub Contents API kullanarak doğrudan repo'ya commit eder
+// Admin panelinin tek aksiyonu: yayındaki bir haberi kaldırmak.
+// Haber news.json'dan news-pending.json'a "unpublished" olarak taşınır; kaynağı
+// orada kayıtlı kaldığı için günlük tarayıcı aynı haberi yeniden yayınlamaz.
 import type { APIRoute } from 'astro';
 import { denyUnlessAdmin } from '../../lib/admin-auth';
 
@@ -10,45 +11,30 @@ const REPO_OWNER = import.meta.env.GITHUB_OWNER || process.env.GITHUB_OWNER || '
 const REPO_NAME = import.meta.env.GITHUB_REPO || process.env.GITHUB_REPO || 'nayomy';
 const BRANCH = 'master';
 
-// GitHub API helper
-async function githubFetch(path: string, options: RequestInit = {}) {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/${path}`;
-  const res = await fetch(url, {
+const reply = (status: number, data: unknown) =>
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+
+async function github(path: string, options: RequestInit = {}) {
+  const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/${path}`, {
     ...options,
     headers: {
       Authorization: `Bearer ${GITHUB_TOKEN}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
       'Content-Type': 'application/json',
-      ...(options.headers || {}),
     },
   });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`GitHub API ${res.status}: ${text}`);
-  }
+  if (!res.ok) throw new Error(`GitHub API ${res.status}: ${await res.text()}`);
   return res.json();
 }
 
-// Dosyayı oku (base64 decode dahil)
-async function readJsonFromGitHub(path: string) {
-  const data = await githubFetch(`contents/${path}?ref=${BRANCH}`);
-  const content = Buffer.from(data.content, 'base64').toString('utf-8');
-  return { json: JSON.parse(content), sha: data.sha };
-}
+const post = (path: string, body: unknown, method = 'POST') =>
+  github(path, { method, body: JSON.stringify(body) });
 
-// Dosyayı yaz (base64 encode dahil)
-async function writeJsonToGitHub(path: string, json: any, sha: string, message: string) {
-  const content = Buffer.from(JSON.stringify(json, null, 2), 'utf-8').toString('base64');
-  return githubFetch(`contents/${path}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      message,
-      content,
-      sha,
-      branch: BRANCH,
-    }),
-  });
+// The contents API returns no content for files over 1 MB, so read the raw blob.
+async function readJson(tree: { path: string; sha: string }[], path: string) {
+  const blob = await github(`git/blobs/${tree.find((f) => f.path === path)!.sha}`);
+  return JSON.parse(Buffer.from(blob.content, 'base64').toString('utf-8'));
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -56,131 +42,44 @@ export const POST: APIRoute = async ({ request }) => {
   const denied = denyUnlessAdmin(request);
   if (denied) return denied;
 
-  if (!GITHUB_TOKEN) {
-    return new Response(JSON.stringify({ error: 'GITHUB_TOKEN tanımlı değil' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
+  if (!GITHUB_TOKEN) return reply(500, { error: 'GITHUB_TOKEN tanımlı değil' });
 
   try {
-    const body = await request.json();
-    const { action, id, title, summary, body: bodyText, title_en, summary_en, body_en, category, relatedLink } = body;
+    const { action, id } = await request.json();
+    if (!action || !id) return reply(400, { error: 'action ve id gerekli' });
+    if (action !== 'unpublish') return reply(400, { error: 'Geçersiz action' });
 
-    if (!action || !id) {
-      return new Response(JSON.stringify({ error: 'action ve id gerekli' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
+    const head = (await github(`git/ref/heads/${BRANCH}`)).object.sha;
+    const { tree, sha: baseTree } = await github(`git/trees/${head}`);
+    const [news, pending] = await Promise.all([readJson(tree, 'news.json'), readJson(tree, 'news-pending.json')]);
 
-    // 1. Pending dosyasını oku
-    const pending = await readJsonFromGitHub('news-pending.json');
-    const item = pending.json.items.find((i: any) => i.id === id);
+    const item = news.items.find((i: any) => i.id === id);
+    if (!item) return reply(404, { error: 'Haber bulunamadı' });
 
-    if (!item) {
-      return new Response(JSON.stringify({ error: 'Taslak bulunamadı' }), {
-        status: 404,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
+    const now = new Date().toISOString();
+    news.items = news.items.filter((i: any) => i.id !== id);
+    pending.items.unshift({ ...item, status: 'unpublished', unpublishedAt: now });
+    news.updatedAt = pending.updatedAt = now;
 
-    if (action === 'publish') {
-      // 2a. Yayınla: news.json'a ekle, pending'den sil
-      const published = await readJsonFromGitHub('news.json');
-      const newItem = {
-        ...item,
-        title: title || item.title,
-        summary: summary || item.summary,
-        body: bodyText !== undefined ? bodyText : item.body,
-        title_en: title_en !== undefined ? title_en : item.title_en,
-        summary_en: summary_en !== undefined ? summary_en : item.summary_en,
-        body_en: body_en !== undefined ? body_en : item.body_en,
-        category: category || item.category,
-        relatedLink: relatedLink !== undefined ? relatedLink : item.relatedLink,
-        // slug and slug_en are never overwritten — taken from item as-is via ...item spread
-        publishedAt: new Date().toISOString(),
-        status: 'published',
-      };
-      published.json.items.unshift(newItem);
-      published.json.updatedAt = new Date().toISOString();
-
-      // Pending'den kaldır
-      pending.json.items = pending.json.items.filter((i: any) => i.id !== id);
-      pending.json.updatedAt = new Date().toISOString();
-
-      // İki dosyayı da güncelle
-      await writeJsonToGitHub('news.json', published.json, published.sha,
-        `news: yayınla — ${newItem.title.slice(0, 60)}`);
-      // 2. dosya için sha'yı yeniden alma gerek (çünkü ilk commit sha'yı değiştirdi)
-      const pendingRefresh = await readJsonFromGitHub('news-pending.json');
-      pendingRefresh.json.items = pendingRefresh.json.items.filter((i: any) => i.id !== id);
-      pendingRefresh.json.updatedAt = new Date().toISOString();
-      await writeJsonToGitHub('news-pending.json', pendingRefresh.json, pendingRefresh.sha,
-        `news: pending'den kaldır — ${id}`);
-
-      return new Response(JSON.stringify({ ok: true, published: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    if (action === 'reject') {
-      // 2b. Reddet: pending'den sil (başka bir yere de kaydetmiyoruz, tekrar gelmesin diye sourceUrl zaten kontrol ediliyor)
-      pending.json.items = pending.json.items.filter((i: any) => i.id !== id);
-      pending.json.updatedAt = new Date().toISOString();
-
-      await writeJsonToGitHub('news-pending.json', pending.json, pending.sha,
-        `news: reddet — ${item.title.slice(0, 60)}`);
-
-      return new Response(JSON.stringify({ ok: true, rejected: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    if (action === 'update') {
-      // 2c. Güncelle: pending'deki taslağı düzenlenmiş alanlarla yaz
-      const idx = pending.json.items.findIndex((i: any) => i.id === id);
-      if (idx === -1) {
-        return new Response(JSON.stringify({ error: 'Taslak bulunamadı' }), {
-          status: 404,
-          headers: { 'Content-Type': 'application/json' },
-        });
-      }
-      pending.json.items[idx] = {
-        ...pending.json.items[idx],
-        ...(title !== undefined && { title }),
-        ...(summary !== undefined && { summary }),
-        ...(bodyText !== undefined && { body: bodyText }),
-        ...(title_en !== undefined && { title_en }),
-        ...(summary_en !== undefined && { summary_en }),
-        ...(body_en !== undefined && { body_en }),
-        ...(category !== undefined && { category }),
-        ...(relatedLink !== undefined && { relatedLink }),
-        // slug and slug_en are intentionally excluded — never updated after creation
-      };
-      pending.json.updatedAt = new Date().toISOString();
-
-      await writeJsonToGitHub('news-pending.json', pending.json, pending.sha,
-        `news: düzenle — ${(title || item.title).slice(0, 60)}`);
-
-      return new Response(JSON.stringify({ ok: true, updated: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    return new Response(JSON.stringify({ error: 'Geçersiz action' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
+    // Both files go into one commit. The ref update is not forced, so it fails
+    // instead of overwriting if something else was pushed in the meantime.
+    const file = (path: string, json: unknown) => ({
+      path, mode: '100644', type: 'blob', content: JSON.stringify(json, null, 2),
     });
+    const newTree = await post('git/trees', {
+      base_tree: baseTree,
+      tree: [file('news.json', news), file('news-pending.json', pending)],
+    });
+    const commit = await post('git/commits', {
+      message: `news: yayından kaldır — ${item.title.slice(0, 60)}`,
+      tree: newTree.sha,
+      parents: [head],
+    });
+    await post(`git/refs/heads/${BRANCH}`, { sha: commit.sha }, 'PATCH');
 
+    return reply(200, { ok: true });
   } catch (e: any) {
     console.error('API hatası:', e);
-    return new Response(JSON.stringify({ error: e.message }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return reply(500, { error: e.message });
   }
 };

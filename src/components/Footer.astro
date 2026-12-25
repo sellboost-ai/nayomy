@@ -25,7 +25,7 @@ const dateStr = updatedAt && new Date(updatedAt).toLocaleDateString(lang === 'tr
       </div>
       <div class="col">
         <h2>{t('footer.explore')}</h2>
-        <a href={lang === 'tr' ? '/haberler' : '/news'}>{t('nav.news')}</a>
+        <a href={lang === 'tr' ? '/tr/haberler' : '/news'}>{t('nav.news')}</a>
         <a href={`${p}/tools`}>{t('nav.tools')}</a>
         <a href={`${p}/skills`}>{t('nav.skills')}</a>
         <a href={`${p}/mcp`}>{t('nav.mcp')}</a>

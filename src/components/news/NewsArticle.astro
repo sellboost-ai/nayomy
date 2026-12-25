@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_LABELS, formatNewsDate, hasEnglish, newsUrl, type NewsItem } from '../../lib/news';
+import type { Lang } from '../../i18n/utils';
+
+const { lang, item } = Astro.props as { lang: Lang; item: NewsItem };
+const tr = lang === 'tr';
+const SITE = 'https://nayomy.com';
+
+const title = (tr ? item.title : item.title_en)!;
+const summary = (tr ? item.summary : item.summary_en) ?? '';
+const body = (tr ? item.body || item.summary : item.body_en) ?? '';
+const enUrl = hasEnglish(item) ? newsUrl(item, 'en') : null;
+const trUrl = newsUrl(item, 'tr');
+
+// The catalog changes every night, so a stored link may point at a page that is gone.
+const [, section, slug] = (item.relatedLink ?? '').split('/');
+const collection = ({ mcp: 'mcp', skill: 'skills', 'cursor-rules': 'cursor-rules' } as const)[section as 'mcp'];
+const related = collection && (await getCollection(collection)).some((e) => e.id === slug)
+  ? `${tr ? '/tr' : ''}/${section}/${slug}/`
+  : null;
+---
+
+<BaseLayout
+  title={`${title} — Nayomy`}
+  description={summary}
+  lang={lang}
+  hreflangEn={enUrl && `${SITE}${enUrl}`}
+  hreflangTr={trUrl && `${SITE}${trUrl}`}
+  altEnUrl={enUrl ?? '/news'}
+  altTrUrl={trUrl ?? '/tr/haberler'}
+>
+  <main class="article-container">
+    <div class="breadcrumb">
+      <a href={tr ? '/tr/haberler/' : '/news/'}>← {tr ? 'AI Haberleri' : 'AI News'}</a>
+    </div>
+
+    <article>
+      <header class="article-header">
+        <div class="article-meta">
+          {item.category && (
+            <span class={`category-badge cat-${item.category}`}>
+              {CATEGORY_LABELS[lang][item.category] ?? item.category}
+            </span>
+          )}
+          <span class="date">{formatNewsDate(item.publishedAt || item.pubDate, lang)}</span>
+          <span class="source-chip">{item.source}</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="lead">{summary}</p>
+      </header>
+
+      <div class="article-body">
+        {body.split('\n').filter((p) => p.trim()).map((p) => <p>{p}</p>)}
+      </div>
+
+      {related && (
+        <aside class="related-card">
+          <span class="related-label">{tr ? "Nayomy'de İlgili Kaynak" : 'Related on Nayomy'}</span>
+          <a href={related} class="related-link">{`${section}/${slug}`} →</a>
+        </aside>
+      )}
+
+      <footer class="article-footer">
+        <a href={item.sourceUrl} target="_blank" rel="nofollow noopener" class="source-link">
+          {tr ? 'Orijinal haberi oku' : 'Read original'}: {item.source} →
+        </a>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .article-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  .breadcrumb {
+    margin-bottom: 2rem;
+  }
+
+  .breadcrumb a {
+    font-size: 13px;
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--ink);
+  }
+
+  .article-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .category-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cat-urun   { background: #dbeafe; color: #1d4ed8; }
+  .cat-sirket { background: #fce7f3; color: #9d174d; }
+  .cat-trend  { background: #f3f4f6; color: #374151; }
+
+  .date, .source-chip {
+    color: var(--ink-3);
+  }
+
+  .source-chip {
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 1rem;
+  }
+
+  .lead {
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin: 0;
+    border-left: 3px solid var(--brand);
+    padding-left: 1rem;
+  }
+
+  .article-body {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .related-card {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-elevated);
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .related-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+
+  .related-link {
+    font-size: 14px;
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .related-link:hover {
+    text-decoration: underline;
+  }
+
+  .article-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .source-link {
+    font-size: 13px;
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .source-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    .lead { font-size: 15px; }
+    .article-body p { font-size: 15px; }
+  }
+</style>
