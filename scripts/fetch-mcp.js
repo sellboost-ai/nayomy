@@ -158,6 +158,14 @@ async function main() {
   });
   console.log(`   ${candidates.length} candidates after pre-filter\n`);
 
+  // Servers we already publish but the source list has dropped: re-check them so
+  // their pages (and translations) stay up for as long as the project is alive.
+  const listed = new Set(candidates.map(p => String(p.github_id).trim().toLowerCase()));
+  const previous = JSON.parse(await fs.readFile(OUTPUT_PATH, 'utf8').catch(() => '{"servers":[]}')).servers;
+  const delisted = previous.filter(s => !listed.has(s.repo.toLowerCase()));
+  candidates.push(...delisted.map(s => ({ ...s, github_id: s.repo, description: s.description_en, published: true })));
+  console.log(`   ${delisted.length} published servers no longer in the list, re-checking\n`);
+
   // 4. Process each candidate
   const servers = [];
   let fetched = 0;
@@ -176,8 +184,13 @@ async function main() {
 
       if (!repoInfo) { process.stdout.write('404\n'); skipped++; continue; }
 
+      // Archived or renamed (a renamed project gets its own page under the new name).
+      if (p.published && (repoInfo.archived || repoInfo.full_name.toLowerCase() !== repo.toLowerCase())) {
+        process.stdout.write('delisted and archived/renamed\n'); skipped++; continue;
+      }
+
       const stars = repoInfo.stargazers_count ?? p.star_count ?? 0;
-      if (stars < MIN_STARS) { process.stdout.write(`skip (${stars}★)\n`); skipped++; continue; }
+      if (stars < MIN_STARS && !p.published) { process.stdout.write(`skip (${stars}★)\n`); skipped++; continue; }
 
       // Fetch README
       const readmeMd = await fetchReadme(repo);
@@ -195,7 +208,7 @@ async function main() {
 
       // Category: first category_label → map to title
       const firstCat = p.category ?? '';
-      const category = catMap[firstCat] ?? normalizeCategoryTitle(firstCat) ?? 'Other';
+      const category = (p.published && p.category) || catMap[firstCat] || normalizeCategoryTitle(firstCat);
 
       // License
       const license = p.license

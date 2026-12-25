@@ -61,6 +61,14 @@ function ys(value) {
   return `"${escaped}"`;
 }
 
+// Homepages are free text on GitHub: add a missing scheme, drop anything that isn't a web URL.
+function normalizeUrl(value) {
+  const str = String(value ?? '').trim();
+  if (!str) return '';
+  const url = /^[a-z][a-z0-9+.-]*:/i.test(str) && !/^[^/]*:\d/.test(str) ? str : `https://${str.replace(/^\/+/, '')}`;
+  return /^https?:/i.test(url) && URL.canParse(url) ? url : '';
+}
+
 function yn(value) {
   const n = Number(value ?? 0);
   return isNaN(n) ? 0 : n;
@@ -166,7 +174,8 @@ for (const s of servers) {
   if (s.npm_id)        lines.push(`npm_id: ${ys(s.npm_id)}`);
   if (s.pypi_id)       lines.push(`pypi_id: ${ys(s.pypi_id)}`);
   if (s.docker_image)  lines.push(`docker_image: ${ys(s.docker_image)}`);
-  if (s.homepage)      lines.push(`homepage: ${ys(s.homepage)}`);
+  const homepage = normalizeUrl(s.homepage);
+  if (homepage)        lines.push(`homepage: ${ys(homepage)}`);
 
   if (body_tr) {
     lines.push(`body_tr: ${yamlLiteralBlock(body_tr)}`);
