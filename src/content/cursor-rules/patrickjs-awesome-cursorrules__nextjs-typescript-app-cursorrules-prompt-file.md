@@ -9,6 +9,7 @@ path: "rules/nextjs-typescript-app-cursorrules-prompt-file.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/nextjs-typescript-app-cursorrules-prompt-file.mdc"
 body_length: 317
 file_extension: ".mdc"
+description_tr: Next.js geliştirmesi için Cursor kuralları ve TypeScript entegrasyonu.
 ---
 
 This project, named Astral, the Block Explorer of Autonomys network, is built using Next.js and TypeScript.

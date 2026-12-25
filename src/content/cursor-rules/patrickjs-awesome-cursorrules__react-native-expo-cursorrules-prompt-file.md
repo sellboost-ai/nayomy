@@ -9,6 +9,48 @@ path: "rules/react-native-expo-cursorrules-prompt-file.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/react-native-expo-cursorrules-prompt-file.mdc"
 body_length: 997
 file_extension: ".mdc"
+description_tr: React Native Expo geliştirme için Cursor kuralları.
+body_tr: |-
+  ```
+  // React Native Expo .cursorrules
+
+  // React Native Expo en iyi uygulamaları
+
+  const reactNativeExpoBestPractices = [
+    "Fonksiyonel komponentler ve hooks kullanın",
+    "Expo SDK özellikleri ve API'lerini kullanın",
+    "Expo Router kullanarak uygun navigasyon uygulayın",
+    "Görseller ve fontlar için Expo'nun asset sistemini kullanın",
+    "Uygun hata yönetimi ve crash raporlaması uygulayın",
+    "Expo'nun push notification sistemini kullanın",
+  ];
+
+  // Klasör yapısı
+
+  const folderStructure = `
+  assets/
+  src/
+    components/
+    screens/
+    navigation/
+    hooks/
+    utils/
+  App.js
+  app.json
+  `;
+
+  // Ek talimatlar
+
+  const additionalInstructions = `
+  1. Tip güvenliği için TypeScript kullanın
+  2. StyleSheet kullanarak uygun stil uygulayın
+  3. Expo'nun vektör ikonlarını kullanın
+  4. Hassas veriler için Expo'nun secure store'unu kullanın
+  5. Uygun çevrimdışı destek uygulayın
+  6. Performans için React Native en iyi uygulamalarını izleyin
+  7. Hızlı dağıtımlar için Expo'nun OTA güncellemelerini kullanın
+  `;
+  ```
 ---
 
 // React Native Expo .cursorrules

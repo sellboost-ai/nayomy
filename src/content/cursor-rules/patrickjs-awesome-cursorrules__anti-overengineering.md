@@ -9,6 +9,15 @@ path: "rules/anti-overengineering.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/anti-overengineering.mdc"
 body_length: 584
 file_extension: ".mdc"
+description_tr: AI'nin aşırı mühendislik yapmasını önlemek için değişiklikleri kapsamlı tutun, basit tutun ve doğrudan kullanıcının isteğine bağlı tutun.
+body_tr: |-
+  # Aşırı Mühendislik Karşıtlığı
+
+  Yalnızca istenen değişiklikleri yap. En basit çözümü önce deneyin. Emin değilseniz, sorun.
+
+  İstenmeyen kodu değiştirme, somut bir ihtiyaç olmaksızın soyutlamalar ekleme, gereksiz bağımlılıkları içe aktarma, küçük değişiklikler için tüm dosyaları yeniden yazma veya imkansız senaryolar için hata işleme ekleme yapma.
+
+  Teslimattan önce: yalnızca istenen kodu değiştirdiğinizi doğrulayın, daha basit yaklaşımları kontrol edin, istenmeyen dosyalara dokunulmadığını onaylayın.
 ---
 
 # Anti-Over-Engineering

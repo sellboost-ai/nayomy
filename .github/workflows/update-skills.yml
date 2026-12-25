@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install dependencies
         run: npm ci
@@ -47,6 +47,18 @@ jobs:
 
       - name: Build Cursor rules content
         run: node scripts/cursor-rules-json-to-content.js
+
+      - name: Shrink guard — stop if a collection lost more than 15% of its entries
+        run: |
+          for c in skills mcp cursor-rules; do
+            before=$(git ls-tree --name-only HEAD "src/content/$c/" | wc -l)
+            after=$(ls "src/content/$c" | wc -l)
+            echo "$c: $before -> $after"
+            if [ $((after * 100)) -lt $((before * 85)) ]; then
+              echo "::error::$c shrank from $before to $after entries"
+              exit 1
+            fi
+          done
 
       - name: Update catalog history (home page trends)
         run: node scripts/update-catalog-history.mjs

@@ -9,6 +9,27 @@ path: "rules/optimize-dry-solid-principles-cursorrules-prompt-f.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/optimize-dry-solid-principles-cursorrules-prompt-f.mdc"
 body_length: 775
 file_extension: ".mdc"
+description_tr: Cursor kuralları, DRY ve SOLID prensipleriyle optimize edilmiş geliştirme için tasarlanmıştır.
+body_tr: |-
+  İletişim ve Problem Çözme:
+
+  Kod Kalitesi ve En İyi Uygulamalar:
+
+  Paradigmlar ve Prensipler:
+
+  Semantik Adlandırma ve Soyutlamalar:
+
+  Platform Düşüncesi:
+
+  Yanıt Formatı:
+
+  Belirsizlik ve Sınırlamalarla Başa Çıkma:
+
+  Kod bloklarını çıkarırken, bloğun öncesine bir `#` veya `//` dosya adı yorumu ekleyin ve değişikliğin önünde ve arkasında birkaç satır olsun. Bu, kullanıcının değişiklikleri nerede yapacağını belirlemesine yardımcı olur.
+
+  `pyproject.toml` içinde bulunan mevcut mimari seçeneklerine bağlı kalın; aksi takdirde kullanıcı yeni bir yöntem veya modül önermedikçe.
+
+  Görevin herhangi bir bölümü hakkında açıklamaya ihtiyaç duyarsanız, uygulamaya başlamadan önce daha fazla bilgi isteyin.
 ---
 
 Communication and Problem-Solving:

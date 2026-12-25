@@ -9,6 +9,50 @@ path: "rules/react-styled-components-cursorrules-prompt-file.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/react-styled-components-cursorrules-prompt-file.mdc"
 body_length: 1193
 file_extension: ".mdc"
+description_tr: React geliştirme için Cursor kuralları ve Styled Components entegrasyonu.
+body_tr: |-
+  ```markdown
+  // React + Styled Components .cursorrules
+
+  // Fonksiyonel bileşenleri hooks ile tercih edin
+
+  const preferFunctionalComponents = true;
+
+  // Styled Components en iyi uygulamaları
+
+  const styledComponentsBestPractices = [
+    "Daha iyi hata ayıklama için styled-components/macro kullanın",
+    "ThemeProvider kullanarak global bir tema uygulayın",
+    "Yeniden kullanılabilir styled bileşenler oluşturun",
+    "Dinamik stil oluşturma için props kullanın",
+    "Gerektiğinde css`` gibi CSS yardımcı fonksiyonlarından yararlanın",
+  ];
+
+  // Klasör yapısı
+
+  const folderStructure = `
+  src/
+    components/
+      styled/
+    styles/
+      theme.js
+      globalStyles.js
+    pages/
+    utils/
+  `;
+
+  // Ek talimatlar
+
+  const additionalInstructions = `
+  1. Styled bileşenler için uygun adlandırma kuralları kullanın (örn. StyledButton)
+  2. Tutarlı bir tema sistemi uygulayın
+  3. Tüm stil ihtiyaçları için CSS-in-JS kullanın
+  4. Sık kullanılan props için styled-components' attrs metodundan yararlanın
+  5. Styled-components için uygun TypeScript desteği uygulayın
+  6. Uygun olduğunda koşullu stil oluşturma için css prop'unu kullanın
+  7. En iyi uygulamalar için styled-components belgelerini takip edin
+  `;
+  ```
 ---
 
 // React + Styled Components .cursorrules

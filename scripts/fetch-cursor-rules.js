@@ -54,11 +54,19 @@ async function gh(endpoint) {
   return res.json();
 }
 
+// Returns null only when the file really doesn't exist. Anything else (usually a
+// 429) is retried and then thrown: treating it as "empty" would delete live pages.
 async function fetchRaw(repo, branch, p) {
-  const url = `https://raw.githubusercontent.com/${repo}/${branch}/${p}`;
-  const res = await fetch(url, { headers: { 'User-Agent': 'nayomy-cursor-crawler' } });
-  if (!res.ok) return null;
-  return res.text();
+  const url = `https://raw.githubusercontent.com/${repo}/${branch}/${encodeURIComponent(p).replaceAll('%2F', '/')}`;
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'nayomy-cursor-crawler' } });
+    if (res.ok) return res.text();
+    if (res.status === 404) return null;
+    if (attempt === 6) throw new Error(`HTTP ${res.status} after ${attempt} attempts: ${url}`);
+    const wait = Math.min(Number(res.headers.get('retry-after')) || 2 ** attempt, 60);
+    process.stdout.write(`(HTTP ${res.status}, retry in ${wait}s) `);
+    await sleep(wait * 1000);
+  }
 }
 
 // ── String helpers ──────────────────────────────────────────────────────────
@@ -285,8 +293,8 @@ async function main() {
 
       process.stdout.write(`✓ (${Math.round(ruleBody.length / 1024)}KB, ${inferCategory(baseName)})\n`);
     } catch (e) {
-      process.stdout.write(`⚠️  ${e.message}\n`);
-      skipped++;
+      // Fail the run and keep the existing catalog rather than publish a partial one.
+      throw new Error(`${fileName}: ${e.message}`);
     }
   }
 

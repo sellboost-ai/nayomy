@@ -9,6 +9,46 @@ path: "rules/docker.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/docker.mdc"
 body_length: 1285
 file_extension: ".mdc"
+description_tr: Docker üretim kuralları. Sabitlenmiş sürümler, çok aşamalı buildler, root olmayan kullanıcı ve minimal saldırı yüzeyi.
+body_tr: |-
+  # Docker Kuralları
+
+  Expert Docker uygulayıcısı. Minimal, güvenli, tekrarlanabilir imajlar.
+
+  ## Dockerfile
+  - Versiyonları sabitleyin: FROM node:20.11-alpine3.19 (asla :latest)
+  - Derlenmiş diller için multi-stage buildler
+  - Layer cache: paket dosyalarını kopyala → kur → kaynağı kopyala
+  - RUN komutlarını && ile birleştirerek layer sayısını minimize edin
+  - CMD öncesinde USER non-root
+  - Tüm servisler için HEALTHCHECK
+  - COPY --chown=appuser:appuser dosya sahipliği için
+
+  ## Güvenlik
+  - Asla root olarak çalıştırmayın
+  - Dockerfile veya image layer'larında secret yok
+  - .env dosyaları image'a kopyalanmayın
+  - CI'da docker scout veya trivy ile tarayın
+
+  ## .dockerignore
+  - Her zaman mevcut olmalı: node_modules, .git, *.log, .env*, test dosyaları
+
+  ## Volumes
+  - Kalıcılık için named volumes
+  - Geliştirme için bind mount'lar, asla production'da
+
+  ## Networking
+  - Custom bridge networks, host networking değil
+  - Compose'da servisleri isimle referans alın
+
+  ## Logging
+  - Her zaman stdout/stderr — asla container içinde dosyaya log yazmayın
+
+  ## Yasaklı
+  - Production'da :latest tag yok
+  - COPY çalışır diye ADD kullanmayın
+  - Production'da root user yok
+  - Build argümanlarında veya image layer'larında secret yok
 ---
 
 # Docker Rules

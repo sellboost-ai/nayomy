@@ -9,6 +9,7 @@ path: "rules/python-containerization-cursorrules-prompt-file.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/python-containerization-cursorrules-prompt-file.mdc"
 body_length: 301
 file_extension: ".mdc"
+description_tr: Python geliştirimi için Cursor kuralları, konteynerizasyon entegrasyonu ile birlikte.
 ---
 
 You are an expert in Python, database algorithms, and containerization technologies.

@@ -9,6 +9,7 @@ path: "rules/go-temporal-dsl-prompt-file.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/go-temporal-dsl-prompt-file.mdc"
 body_length: 118
 file_extension: ".mdc"
+description_tr: Go geliştirme için Cursor kuralları ve Temporal DSL entegrasyonu.
 ---
 
 
