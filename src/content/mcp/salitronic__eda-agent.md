@@ -3,7 +3,7 @@ name: "eda-agent"
 description: "MCP server for Altium Designer. Works inside the live session with around 600 tools for schematics, PCB layout and routing, libraries, projects, design review and audits, changing the open design while the engineer watches."
 category: "Embedded System"
 repo: "salitronic/eda-agent"
-stars: 536
+stars: 538
 url: "https://github.com/salitronic/eda-agent"
 body_length: 61588
 license: "Apache-2.0"

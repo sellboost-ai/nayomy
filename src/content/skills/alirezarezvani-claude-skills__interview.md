@@ -3,7 +3,7 @@ name: "interview"
 description_en: "Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about the one job and writes a build sheet with build_sheet_builder.py, checked by primitives_validator.py; no API key needed."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/interview/SKILL.md"
 path: "agent-launcher/skills/interview/SKILL.md"
 is_collection: false

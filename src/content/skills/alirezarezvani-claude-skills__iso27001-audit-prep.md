@@ -3,7 +3,7 @@ name: "iso27001-audit-prep"
 description_en: "Use for /compliance-os:iso27001-audit-prep, or before an ISO 27001 internal, surveillance or stage 1 audit."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/iso27001-audit-prep/SKILL.md"
 path: "compliance-os/skills/iso27001-audit-prep/SKILL.md"
 is_collection: false

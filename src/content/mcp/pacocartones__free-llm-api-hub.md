@@ -3,7 +3,7 @@ name: "free-llm-api-hub"
 description: "Which LLM APIs have a free tier or trial credit: limits, card and phone requirements, and the provider's own docs page and verification date for each entry. A read-only stdio MCP server (npm free-llm-api-hub-mcp, no key) searches it, answers \"is it free?\" and returns an OpenAI-client config."
 category: "Developer Tools"
 repo: "pacocartones/free-llm-api-hub"
-stars: 223
+stars: 224
 url: "https://github.com/pacocartones/free-llm-api-hub"
 body_length: 33455
 license: "MIT"

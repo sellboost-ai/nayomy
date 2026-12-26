@@ -3,7 +3,7 @@ name: "to-spec"
 description_en: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-spec/SKILL.md"
 path: "skills/engineering/to-spec/SKILL.md"
 is_collection: false

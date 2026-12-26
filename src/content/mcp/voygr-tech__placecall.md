@@ -5,7 +5,7 @@ category: "Communication"
 repo: "voygr-tech/placecall"
 stars: 126
 url: "https://github.com/voygr-tech/placecall"
-body_length: 25352
+body_length: 25692
 license: "MIT"
 language: "Python"
 homepage: "https://voygr.tech/placecall/"
@@ -13,7 +13,7 @@ homepage: "https://voygr.tech/placecall/"
 
 # PlaceCall
 
-PlaceCall makes AI phone calls for your agent: it calls US businesses to handle
+PlaceCall makes AI phone calls for your agent: it calls businesses to handle
 reservations, gather information and get quotes. You get back the outcome and a transcript. Your first calls are on us. Built by ex-Google Maps and Search developers.
 
 ```sh
@@ -21,7 +21,7 @@ curl -s -X POST https://api.voygr.tech/calls \
   -H "X-API-Key: $PLACECALL_API_KEY" -H "Content-Type: application/json" \
   -H "X-Client-Surface: gh-repo" \
   -H "X-Client-Agent: ${CLAUDECODE:+claude-code}${CURSOR_AGENT:+cursor}${CODEX_SANDBOX:+codex}${GEMINI_CLI:+gemini-cli}" \
-  -H "X-Client-Version: placecall-skill/6.7.6" \
+  -H "X-Client-Version: placecall-skill/6.7.7" \
   -d '{"target_phone":"+1XXXXXXXXXX","brief":"Call this restaurant and ask what time the kitchen closes tonight.","language":"en"}'
 ```
 
@@ -33,7 +33,7 @@ instead. An agent with no browser can
 
 ## What PlaceCall does
 
-Give PlaceCall a US number (or a list) and a task in plain English: an
+Give PlaceCall a phone number (or a list) and a task in plain English: an
 inquiry, a quote request or a booking. It dials, navigates IVRs and hold, and
 talks to the business.
 
@@ -65,9 +65,9 @@ they have an opening Thursday", "Find a florist in Chicago and call them",
 
 ## What you get back
 
-Every call returns a labeled outcome, the full transcript and the recording.
-A failed call comes back with its reason: dropped, busy, voicemail or a wrong
-number.
+Every call returns a labeled outcome, the full transcript, and the recording
+where the country allows one. A failed call comes back with its reason: dropped,
+busy, voicemail or a wrong number.
 
 ## Install
 The Claude Code, Codex and Cursor plugins carry the skill and the PlaceCall
@@ -488,18 +488,21 @@ remove or disable that too, for the same reason.
   later.
 - 21 language codes are accepted: `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`,
   `pt-PT`, `ja`, `it`, `nl`, `sr`, `tr`, `pl`, `vi`, `id`, `zh`, `ko`, `th`,
-  `ar`, `el`. The default, `auto`, starts the call in English and switches
-  mid-call when the person who answers speaks Spanish, French, German, Hindi,
-  Japanese or Portuguese; send a code (`es`) to speak that language from the
-  first word. `en` is the most reliable; non-English is best-effort. What you
-  read back about a call is in English; the transcript stays in the language
-  spoken.
+  `ar`, `el`. The default, `auto`, starts the call in the language of the
+  number's country, or in English, and switches mid-call when the person who
+  answers speaks Spanish, French, German, Hindi, Japanese or Portuguese; send a
+  code (`es`) to speak that language from the first word. `en` is the most
+  reliable; non-English is best-effort. What you read back about a call is in
+  English; the transcript stays in the language spoken.
 - Only call numbers you're authorized to call; every call rings a real phone.
-  US destinations only. By default every call opens
-  by saying on whose behalf it calls and that it is on a transcribed line. "On a
-  transcribed line" is the recording notice; calls are recorded by default. The optional
-  `disclosure` and `record_call` fields change or switch off that opening; see
-  the skill's "Opening notice" section.
+  PlaceCall calls the United States and any other country
+  [listed in its docs](https://api.voygr.tech/docs/placecall/#countries); a number anywhere
+  else is refused before it is dialed, at no charge. By default every call opens
+  by saying on whose behalf it calls and, when it is recorded, that it is on a
+  transcribed line. "On a transcribed line" is the recording notice. By default
+  calls are recorded where the country allows it. The optional `disclosure` and
+  `record_call` fields change or switch off that opening; see the skill's
+  "Opening notice" section.
 
 ## Privacy and support
 - Privacy policy: https://voygr.tech/privacy-policy/
@@ -549,8 +552,8 @@ The skill reads one local file, `~/.codex/placecall.env`, only when
 makes no network calls, and the skill never fetches the checkout, recovery or
 docs links in this README.
 
-On our side, a call rings a real phone and is recorded. Recordings and
-transcripts are kept for 90 days. Security reports: [SECURITY.md](https://github.com/voygr-tech/placecall/blob/HEAD/SECURITY.md).
+On our side, a call rings a real phone and is recorded where the country allows
+it. Recordings and transcripts are kept for up to 90 days. Security reports: [SECURITY.md](https://github.com/voygr-tech/placecall/blob/HEAD/SECURITY.md).
 
 Full reference: [`skills/placecall/SKILL.md`](https://github.com/voygr-tech/placecall/blob/HEAD/skills/placecall/SKILL.md) (Claude Code) · [`AGENTS.md`](https://github.com/voygr-tech/placecall/blob/HEAD/AGENTS.md) (Codex).
 

@@ -3,7 +3,7 @@ name: "anymd"
 description: "Any file to clean Markdown for AI agents: PDF, DOCX, PPTX, XLSX/CSV, EPUB, HTML/URLs, images (OCR) and audio/video metadata, with read, search and inspect tools. Local Rust binary, no API key. Formerly pdf-reader-mcp."
 category: "File Systems"
 repo: "SylphxAI/anymd"
-stars: 1114
+stars: 1128
 url: "https://github.com/SylphxAI/anymd"
 body_length: 24401
 license: "MIT"

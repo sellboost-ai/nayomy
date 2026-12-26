@@ -4,7 +4,7 @@ description_en: "Use when a commercial request needs routing (pricing, deal revi
 description_tr: "Ticari anlaşmaları inceleme, onaylama ve tasarlamak için kullanın — fiyatlandırma modelleri, anlaşma değerlendirmesi, indirim onayı, ortaklık ekonomisi, kanal karması, ticari politika, RFP/RFI yanıtları ve rezervasyon tahmini. \"Bu anlaşmayı incele\", \"indirim verelim mi\", \"fiyatlandırma modeli\", \"ortak ekonomisi\", \"RFP yanıtı\", \"rezervasyon tahmini\", \"kanal karması\" gibi tetikleyicilerle aktivleşir ve bağlamı yedi Ticari alt alanından birine yönlendirir."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/commercial-skills/SKILL.md"
 path: "commercial/skills/commercial-skills/SKILL.md"
 is_collection: false

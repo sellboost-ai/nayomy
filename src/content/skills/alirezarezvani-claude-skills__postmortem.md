@@ -3,7 +3,7 @@ name: "postmortem"
 description_en: "Use after a failed launch, missed quarter or bad hire. Runs a blameless 5-Whys with a change register."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/postmortem/SKILL.md"
 path: "c-level-advisor/executive-mentor/skills/postmortem/SKILL.md"
 is_collection: false

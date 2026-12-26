@@ -4,7 +4,7 @@ description_en: "Use when C-suite advisor agents need to call each other or run 
 description_tr: "C-suite agent ekipleri için inter-agent iletişim protokolü. Çağırma söz dizimi, döngü önleme, izolasyon kuralları ve response formatlarını tanımlar. C-suite agentlarının birbirini sorgulaması, fonksiyonlar arası analiz koordinasyonu veya birden fazla agent rolüyle board toplantıları yürütmesi gerektiğinde kullanılır."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/agent-protocol/SKILL.md"
 path: "c-level-advisor/skills/agent-protocol/SKILL.md"
 is_collection: false

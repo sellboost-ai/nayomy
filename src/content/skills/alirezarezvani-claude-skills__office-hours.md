@@ -3,7 +3,7 @@ name: "office-hours"
 description_en: "Founder advice after six YC-style questions. Use whenever a founder is stuck or unsure what to ask, or /c-level-agents:office-hours."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/office-hours/SKILL.md"
 path: "c-level-agents/skills/office-hours/SKILL.md"
 is_collection: false

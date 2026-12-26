@@ -3,7 +3,7 @@ name: "migrate"
 description_en: "Use when moving tests from Cypress or Selenium to Playwright ('migrate tests', 'convert tests', 'replace selenium')."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/migrate/SKILL.md"
 path: "engineering-team/playwright-pro/skills/migrate/SKILL.md"
 is_collection: false

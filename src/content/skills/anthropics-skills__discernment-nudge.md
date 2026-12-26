@@ -3,7 +3,7 @@ name: "discernment-nudge"
 description_en: "> After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates or projections, analysis or interpretation of data, factual claims they may rely on, or a multi-step argument — invoke this skill BEFORE finalizing your reply and then, if it applies, append 2-3 short follow-up questio"
 category: "Design"
 repo: "anthropics/skills"
-stars: 212203
+stars: 212347
 url: "https://github.com/anthropics/skills/blob/HEAD/skills/discernment-nudge/SKILL.md"
 path: "skills/discernment-nudge/SKILL.md"
 is_collection: false

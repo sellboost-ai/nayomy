@@ -4,7 +4,7 @@ description_en: "Use when a founder is the bottleneck, can't delegate, is burnin
 description_tr: "Kurucu ve ilk kez CEO olan liderler için kişisel gelişim programı. Kurucu arketipi tanımlama, delegasyon çerçeveleri, enerji yönetimi, CEO takvim denetimleri, liderlik stilinin gelişimi, kör noktaların belirlenmesi, sendrom sendromu, kurucu ruh sağlığı ve ardıl planlama konularını kapsar. Kurucu kendisinin darboğaz olduğunu hissettiğinde, delegasyon konusunda güçlük çektiğinde, tükenmişlik yaşadığında veya bireysel katkı sağlayıcıdan geçiş yaptığında kullanılır."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/founder-coach/SKILL.md"
 path: "c-level-advisor/skills/founder-coach/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "Skill_Seekers"
 description: "Turn docs, GitHub repos, PDFs, videos, Confluence, Notion and Slack/Discord into AI skills and RAG knowledge, exportable to vector databases like Qdrant."
 category: "Knowledge & Memory"
 repo: "yusufkaraaslan/Skill_Seekers"
-stars: 15552
+stars: 15555
 url: "https://github.com/yusufkaraaslan/Skill_Seekers"
 body_length: 15189
 license: "MIT"

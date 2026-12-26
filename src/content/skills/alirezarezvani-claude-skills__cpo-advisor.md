@@ -4,7 +4,7 @@ description_en: "Product leadership: PMF measurement, product vision, portfolio 
 description_tr: "Ölçeklenme aşamasındaki şirketler için ürün liderliği. Ürün vizyonu, portföy stratejisi, product-market fit ve ürün organizasyonu tasarımı konularında yardım sağlar. Ürün vizyonu belirlerken, ürün portföyü yönetirken, PMF ölçerken, ürün takımları tasarlarken veya board'a ürün raporu sunacağınız durumlarda kullanılabilir."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cpo-advisor/SKILL.md"
 path: "c-level-advisor/skills/cpo-advisor/SKILL.md"
 is_collection: false

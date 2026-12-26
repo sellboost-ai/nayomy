@@ -3,7 +3,7 @@ name: "WeftCut"
 description: "Drive the WeftCut desktop video editor: trim and split clips, keyframes, effects, captions, audio mixing, markers and export, with live edits and dry runs."
 category: "Multimedia Process"
 repo: "WeftCut/WeftCut"
-stars: 842
+stars: 846
 url: "https://github.com/WeftCut/WeftCut"
 body_length: 14386
 license: "MIT"

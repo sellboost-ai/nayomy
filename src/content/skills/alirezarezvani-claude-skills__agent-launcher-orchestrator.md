@@ -3,7 +3,7 @@ name: "agent-launcher-orchestrator"
 description_en: "Use when someone wants to build, launch, grade or schedule a Claude Managed Agent in their own Anthropic account ('build me an agent', 'run this nightly'). Reads the session goal, routes with goal_router.py and compiles the loop with loop_compiler.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/agent-launcher-orchestrator/SKILL.md"
 path: "agent-launcher/skills/agent-launcher-orchestrator/SKILL.md"
 is_collection: false

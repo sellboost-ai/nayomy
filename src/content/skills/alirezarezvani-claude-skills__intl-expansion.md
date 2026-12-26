@@ -3,7 +3,7 @@ name: "intl-expansion"
 description_en: "Use when expanding to a new country: market selection, entry mode, localization, regulation and regional go-to-market."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/intl-expansion/SKILL.md"
 path: "c-level-advisor/skills/intl-expansion/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "memory-review"
 description_en: "Review what the agent has learned in auto-memory: what to promote to permanent rules, stale entries to prune, duplicates to merge. Use whenever the user runs /si:memory-review or asks what you learned or what to keep."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/self-improving-agent/skills/memory-review/SKILL.md"
 path: "engineering-team/self-improving-agent/skills/memory-review/SKILL.md"
 is_collection: false

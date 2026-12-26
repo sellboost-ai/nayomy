@@ -3,7 +3,7 @@ name: "honcho"
 description: "Memory server for agents that reasons over conversations to build a representation of each user and agent, with a hosted MCP server at mcp.honcho.dev and plugins for Claude Code, Codex, Cursor and OpenCode."
 category: "Knowledge & Memory"
 repo: "plastic-labs/honcho"
-stars: 8606
+stars: 8609
 url: "https://github.com/plastic-labs/honcho"
 body_length: 38815
 license: "AGPL-3.0"

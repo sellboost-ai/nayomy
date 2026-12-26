@@ -3,7 +3,7 @@ name: "teamlead"
 description: "MCP server that turns one goal into dependency-aware parallel task lines across Claude Code, Codex and OpenCode, verifies the artifacts each line declares, resumes only unfinished lines and merges one report."
 category: "Coding Agents"
 repo: "LittleChenLiya/teamlead"
-stars: 73
+stars: 72
 url: "https://github.com/LittleChenLiya/teamlead"
 body_length: 24910
 license: "MIT"

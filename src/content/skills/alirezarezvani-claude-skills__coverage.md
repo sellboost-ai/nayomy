@@ -4,7 +4,7 @@ description_en: "Find what is not tested: map untested pages and flows and cover
 description_tr: "Test kapsamı boşluklarını analiz edin. \"test coverage\", \"hangisi test edilmemiş\", \"coverage boşlukları\", \"eksik testler\", \"coverage raporu\" veya \"neyin test edilmesi gerekiyor\" gibi ifadeler kullanıldığında kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/coverage/SKILL.md"
 path: "engineering-team/playwright-pro/skills/coverage/SKILL.md"
 is_collection: false

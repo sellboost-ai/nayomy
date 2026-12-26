@@ -3,7 +3,7 @@ name: "okr"
 description_en: "Generate OKR cascades from company strategy to team objectives. Usage: /okr generate <strategy>"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/okr/SKILL.md"
 path: ".gemini/skills/okr/SKILL.md"
 is_collection: false

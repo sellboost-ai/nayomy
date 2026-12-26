@@ -3,7 +3,7 @@ name: "retro"
 description_en: "Conduct a retrospective on a coding session."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/retro/SKILL.md"
 path: "skills/engineering/retro/SKILL.md"
 is_collection: false

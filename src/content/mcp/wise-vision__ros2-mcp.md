@@ -4,7 +4,7 @@ description: "MCP server for ROS2 enabling AI-driven robotics applications and s
 description_tr: "ROS2 için MCP sunucusu, AI destekli robotik uygulamaları ve hizmetlerini etkinleştirir."
 category: "Developer Tools"
 repo: "wise-vision/ros2_mcp"
-stars: 102
+stars: 103
 url: "https://github.com/wise-vision/ros2_mcp"
 body_length: 19363
 license: "MPL-2.0"

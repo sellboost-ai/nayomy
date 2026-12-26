@@ -3,7 +3,7 @@ name: "funes"
 description: "Read-only recall over your past Claude Code, Codex, pi and Hermes sessions: semantic search for past decisions, rationale and findings, plus tools to list sessions, get the gist of one, find exact strings in it and read its turns. Works on your local memory or on any memory published as a Hugging Face dataset."
 category: "Knowledge & Memory"
 repo: "huggingface/funes"
-stars: 989
+stars: 1201
 url: "https://github.com/huggingface/funes"
 body_length: 11143
 license: "Apache-2.0"

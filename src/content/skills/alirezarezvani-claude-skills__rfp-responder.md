@@ -3,7 +3,7 @@ name: "rfp-responder"
 description_en: "Use when an RFP, RFI, RFQ or security or vendor questionnaire arrives. Parses mandatory vs weighted requirements with rfp_parser.py, drafts proof-point answers with response_drafter.py and estimates win chance with winrate_predictor.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/rfp-responder/SKILL.md"
 path: "commercial/skills/rfp-responder/SKILL.md"
 is_collection: false

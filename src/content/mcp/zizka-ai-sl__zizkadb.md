@@ -3,7 +3,7 @@ name: "ZizkaDB"
 description: "Auditable memory for AI agents: a tamper-evident, hash-chained event log where every event links to its cause. Log events, ask why an action happened, search memory, time-travel to past state and verify the chain."
 category: "Knowledge & Memory"
 repo: "ZIZKA-AI-SL/ZizkaDB"
-stars: 196
+stars: 197
 url: "https://github.com/ZIZKA-AI-SL/ZizkaDB"
 body_length: 44688
 license: "AGPL-3.0"

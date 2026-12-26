@@ -3,7 +3,7 @@ name: "promote"
 description_en: "Graduate a proven pattern from auto-memory (MEMORY.md) to CLAUDE.md or .claude/rules/ for permanent enforcement. Use when the user runs /si:promote or asks to make a learned behavior permanent."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/self-improving-agent/skills/promote/SKILL.md"
 path: "engineering-team/self-improving-agent/skills/promote/SKILL.md"
 is_collection: false

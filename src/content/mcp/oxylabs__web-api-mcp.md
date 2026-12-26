@@ -3,7 +3,7 @@ name: "web-api-mcp"
 description: "Official Oxylabs Web API MCP server, remote or self-hosted. Gives agents live web search, any page as Markdown or JSON, and dedicated scrapers for e-commerce and search engines."
 category: "Search & Data Extraction"
 repo: "oxylabs/web-api-mcp"
-stars: 131
+stars: 132
 url: "https://github.com/oxylabs/web-api-mcp"
 body_length: 34609
 license: "MIT"

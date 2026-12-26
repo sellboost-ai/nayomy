@@ -3,7 +3,7 @@ name: "pw-review"
 description_en: "Use when reviewing Playwright tests for quality ('review tests', 'audit tests', 'playwright best practices check')."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/pw-review/SKILL.md"
 path: "engineering-team/playwright-pro/skills/pw-review/SKILL.md"
 is_collection: false

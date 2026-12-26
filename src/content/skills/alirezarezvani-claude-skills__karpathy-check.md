@@ -3,7 +3,7 @@ name: "karpathy-check"
 description_en: "Run Karpathy's 4-principle review on staged changes or the last commit. Checks complexity, diff noise, hidden assumptions, and goal verification. Usage /karpathy-check [--last-commit]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/karpathy-check/SKILL.md"
 path: ".gemini/skills/karpathy-check/SKILL.md"
 is_collection: false

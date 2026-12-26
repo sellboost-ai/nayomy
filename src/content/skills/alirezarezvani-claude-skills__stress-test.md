@@ -3,7 +3,7 @@ name: "stress-test"
 description_en: "Stress-test a plan built on untested assumptions. Use whenever the user bets on a hockey-stick model or long pilot."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/stress-test/SKILL.md"
 path: "c-level-advisor/executive-mentor/skills/stress-test/SKILL.md"
 is_collection: false

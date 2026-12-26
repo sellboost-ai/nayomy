@@ -3,7 +3,7 @@ name: "crw"
 description: "Self-hostable web crawler and search API (fastCRW): scraping, crawling, site mapping and SearXNG-backed search."
 category: "Search & Data Extraction"
 repo: "fastcrw/crw"
-stars: 1418
+stars: 1416
 url: "https://github.com/fastcrw/crw"
 body_length: 10651
 license: "AGPL-3.0"

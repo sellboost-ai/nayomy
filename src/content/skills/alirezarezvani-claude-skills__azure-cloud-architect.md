@@ -4,7 +4,7 @@ description_en: "Use when designing or costing an Azure architecture (AKS, App S
 description_tr: "Azure mimarisi tasarlamak için startup ve kurumsal çözümleri sunun. Azure altyapısı tasarımı, Bicep/ARM template oluşturma, Azure maliyeti optimizasyonu, Azure DevOps pipeline kurulumu veya Azure'a geçiş gibi işlemlerde kullanın. AKS, App Service, Azure Functions, Cosmos DB ve maliyet optimizasyonunu kapsar."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/azure-cloud-architect/SKILL.md"
 path: "engineering-team/skills/azure-cloud-architect/SKILL.md"
 is_collection: false

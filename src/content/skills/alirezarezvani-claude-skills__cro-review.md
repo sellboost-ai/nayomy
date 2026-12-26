@@ -4,7 +4,7 @@ description_en: "Challenge a forecast, win-rate drop or sales hires. Use wheneve
 description_tr: "/cs:cro-review <plan> — Revenue, win rate, NRR ve ramp time'ın derinlemesine analizi yapan pipeline kontrol aracı. Pipeline coverage hedefini kaçırdığınızda, win rate düştüğünde veya satış ekibini ölçeklendirmeden önce kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cro-review/SKILL.md"
 path: "c-level-agents/skills/cro-review/SKILL.md"
 is_collection: false

@@ -4,7 +4,7 @@ description_en: "Use when rolling out a reorg, pivot, tool switch, leadership ch
 description_tr: "Organizasyonel değişiklikleri düzenli bir şekilde yönetmek için framework. ADKAR modelini startuplara uyarlamış hali, hazır iletişim şablonları, direniş desenleri ve değişim yorgunluğu yönetimini içerir. Süreç değişiklikleri, org yeniden yapılandırması, strateji pivotları ve kültür değişimlerini kapsar. Reorganizasyon, araç geçişi, strateji değişikliği, ürün kapatma, liderlik değişimi veya kullanıcı değişim konusunu açtığında kullan."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/change-management/SKILL.md"
 path: "c-level-advisor/skills/change-management/SKILL.md"
 is_collection: false

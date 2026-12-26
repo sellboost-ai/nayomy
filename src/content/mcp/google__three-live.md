@@ -3,7 +3,7 @@ name: "three-live"
 description: "Compile, lint, simulate (60 Hz), and render headless 4-up 3D contact sheets from Three.js to GLB, USDZ, Android (Filament / Jetpack XR), iOS/visionOS (RealityKit), and WebXR."
 category: "Gaming"
 repo: "google/three-live"
-stars: 654
+stars: 655
 url: "https://github.com/google/three-live"
 body_length: 81190
 license: "Apache-2.0"

@@ -4,7 +4,7 @@ description_en: "Challenge a plan touching customer data, compliance or prod acc
 description_tr: "/cs:ciso-review <plan> — Veri, uyum veya production erişimine dokunan herhangi bir planın risk açısından derinlemesine incelenmesi. Müşteri verisi işleyen özellikler başlatırken, SOC 2 / ISO denetiminden önce veya herhangi bir olay ya da yakın kaza sonrasında kullanılır."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/ciso-review/SKILL.md"
 path: "c-level-agents/skills/ciso-review/SKILL.md"
 is_collection: false

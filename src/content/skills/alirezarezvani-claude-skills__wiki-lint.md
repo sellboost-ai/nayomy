@@ -3,7 +3,7 @@ name: "wiki-lint"
 description_en: "Run a health check on the LLM Wiki vault — mechanical checks (orphans, broken links, stale pages, missing frontmatter, log gap, duplicates) plus semantic checks (contradictions, cross-reference gaps, concepts missing their own page). Outputs a markdown report with suggested actions. Usage /wiki-lint [--stale-days N] [--log-gap-days N]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/wiki-lint/SKILL.md"
 path: ".gemini/skills/wiki-lint/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "rice"
 description_en: "RICE feature prioritization with scoring and capacity planning. Usage: /rice prioritize <features.csv> [options]"
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/rice/SKILL.md"
 path: ".gemini/skills/rice/SKILL.md"
 is_collection: false

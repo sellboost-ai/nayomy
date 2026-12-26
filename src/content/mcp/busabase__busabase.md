@@ -5,7 +5,7 @@ category: "Databases"
 repo: "busabase/busabase"
 stars: 926
 url: "https://github.com/busabase/busabase"
-body_length: 15472
+body_length: 15995
 license: "MIT"
 language: "TypeScript"
 homepage: "https://busabase.com"
@@ -66,6 +66,10 @@ The open-source context database &amp; workspace where Claude Code, Codex, Curso
 <br/>
 
 > Busabase is an open-source context database and workspace for AI agents — agents and people share the same structured data, docs, skills, and apps, and writes that matter become reviewed, trusted records.
+
+**Busabase = database + knowledge base + apps library + skills hub**, in one place your team and every agent share.
+
+Track customers, leads and tasks in tables. Keep decisions and research in docs. Give every agent the same how-to skills. Have an agent build forms, dashboards and small internal tools on that data. Connect Claude, ChatGPT, Codex and others to the same workspace, and one picks up where another left off. It runs on your own machine, your own server or Busabase Cloud, and every change keeps its history.
 
 Every agent session starts from zero. Your `CLAUDE.md` lives in one repo, the best output dies in a chat, and switching tools means explaining the project all over again.
 

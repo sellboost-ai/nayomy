@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:brief, or to frame a strategic question
 description_tr: "/cs:brief <topic> — Ofis saatleri görüşmesinden tek sayfalık bir strateji özeti oluştur. Stratejik sprint pipeline'ının ilk adımı. Bir stratejik sorunun yönetim kurulu tartışmasından önce çerçevelenmesi gerektiğinde kullan — örneğin fiyatlandırma değişikliği veya pazar giriş kararı için seçenekleri, varsayımları ve başarı kriterlerini belirlemek için."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/brief/SKILL.md"
 path: "c-level-agents/skills/brief/SKILL.md"
 is_collection: false

@@ -4,7 +4,7 @@ description_en: "Use before a board meeting, investor update or fundraising pitc
 description_tr: "Muhasebe sunumlarında rakamlarınızı soğukkanlılıkla kontrol etmenizi sağlayan, zor soruları önceden tahmin eden ve eksiklikleri kabul ederken dinleyiciyi kaybetmeden ikna edici bir anlatı oluşturan board toplantısı hazırlık aracı. Yatırımcı sunumları, fundraising presentasyonları veya her rakamın slayttaki yerine kafanızda oturması gereken yüksek riskli görüşmeler için kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/board-prep/SKILL.md"
 path: "c-level-advisor/executive-mentor/skills/board-prep/SKILL.md"
 is_collection: false

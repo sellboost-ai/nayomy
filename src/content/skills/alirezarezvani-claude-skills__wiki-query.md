@@ -3,7 +3,7 @@ name: "wiki-query"
 description_en: "Query the LLM Wiki — reads index.md first, drills into 3-10 relevant pages, synthesizes an answer with inline [[wikilink]] citations, and offers to file the answer back as a new comparison or synthesis page. Usage /wiki-query \"<question>"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/wiki-query/SKILL.md"
 path: ".gemini/skills/wiki-query/SKILL.md"
 is_collection: false

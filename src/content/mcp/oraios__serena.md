@@ -4,7 +4,7 @@ description: "A fully-featured coding agent that relies on symbolic code operati
 description_tr: "Dil sunucularını kullanarak sembolik kod işlemleri gerçekleştiren, tam özellikli bir kodlama ajanı."
 category: "Coding Agents"
 repo: "oraios/serena"
-stars: 32524
+stars: 32538
 url: "https://github.com/oraios/serena"
 body_length: 15450
 license: "NOASSERTION"

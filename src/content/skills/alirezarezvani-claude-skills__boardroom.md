@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:boardroom, or a decision spanning sever
 description_tr: "/cs:boardroom <brief> — C-suite'de 6 aşamalı çok aktörlü görüş alışverişi sunar; Phase 2 izolasyonu, eleştirmen ön kontrolü ve sentez içerir. Çıktı olarak board memo üretir. Finansman, pozisyonlama ve ürün gibi birden fazla yönetici alanına yayılan kararlar için kullanın — örneğin fiyatlandırma değişikliği veya runway artırma/kesme çağrıları."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/boardroom/SKILL.md"
 path: "c-level-agents/skills/boardroom/SKILL.md"
 is_collection: false

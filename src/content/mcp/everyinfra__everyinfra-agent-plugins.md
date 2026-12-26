@@ -3,9 +3,9 @@ name: "everyinfra-agent-plugins"
 description: "Hosted remote MCP server and agent plugin for structured public web data across 121 platforms (871 endpoints), 17 web search tools, and 52 CAPTCHA types via EveryInfra hosted endpoint."
 category: "Search & Data Extraction"
 repo: "everyinfra/everyinfra-agent-plugins"
-stars: 2296
+stars: 2312
 url: "https://github.com/everyinfra/everyinfra-agent-plugins"
-body_length: 45368
+body_length: 45485
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=repo&utm_campaign=listing_2026q4&utm_content=everyinfra-agent-plugins"
@@ -49,9 +49,9 @@ homepage: "https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=rep
 
 <p align="center"><b>English</b> · <a href="https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/i18n/README.zh-CN.md">简体中文</a> · <a href="https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/i18n/README.es.md">Español</a></p>
 
-# EveryInfra MCP Server — Social Media Scraping, E-Commerce & Web Data (176 Platforms / 1,785 APIs)
+# EveryInfra MCP Server — Social Media Scraping, E-Commerce & Web Data (176 Platforms / 1,818 APIs)
 
-One API key and one hosted **Remote MCP Server** (`https://api.everyinfra.com/mcp`) for public web data scraping across **176 platforms and 1,785 structured APIs (11 categories)** — covering social media (X/Twitter, Reddit, TikTok & TikTok Shop, Instagram, YouTube, LinkedIn, Xiaohongshu), e-commerce (Amazon, Coupang KR+TW, Wildberries, Taobao, Shopee, 1688), local maps & travel (Google Maps Reviews, TripAdvisor, Yelp, G2, Zillow, Airbnb, Bing Maps, Keeta HK+GCC), 9 per-platform video transcripts (`$0.56/1K` native captions; `$2.50/1K min` long-video ASR), and 17 web search/read/map/crawl tools. **Transparent pay-as-you-go USD from `$0.56/1K`** (zero monthly fees, zero opaque tiered billing, per-key USD spend caps & RPM limits). **Low context cost:** router `SKILL.md` is `2.4 KB` (`~484–608` est. tokens) and Remote MCP exposes `10` unified tools (`~3.5K` est. tokens total) instead of dumping 1,785 endpoint schemas into your agent context.
+One API key and one hosted **Remote MCP Server** (`https://api.everyinfra.com/mcp`) for public web data scraping across **176 platforms and 1,818 structured APIs (11 categories)** — covering social media (X/Twitter, Reddit, TikTok & TikTok Shop, Instagram, YouTube, LinkedIn, Xiaohongshu), e-commerce (Amazon, Coupang KR+TW, Wildberries, Taobao, Shopee, 1688), local maps & travel (Google Maps Reviews, TripAdvisor, Yelp, G2, Zillow, Airbnb, Bing Maps, Keeta HK+GCC), 9 per-platform video transcripts (`$0.56/1K` native captions; `$2.50/1K min` long-video ASR), and 17 web search/read/map/crawl tools. **Transparent pay-as-you-go USD from `$0.56/1K`** (zero monthly fees, zero opaque tiered billing, per-key USD spend caps & RPM limits). **Low context cost:** router `SKILL.md` is `2.4 KB` (`~484–608` est. tokens) and Remote MCP exposes `10` unified tools (`~3.5K` est. tokens total) instead of dumping 1,818 endpoint schemas into your agent context.
 
 > **Instant No-Signup Bearer API Key (from `$10 USD`)**: Skip account sign-up and get a live `ei_` key right after payment at **[everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=d1-payfirst-plg-b1)** — or let your AI agent create an order via `POST https://api.everyinfra.com/api/v1/prepaid-keys` following **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**.
 >
@@ -60,7 +60,7 @@ One API key and one hosted **Remote MCP Server** (`https://api.everyinfra.com/mc
 > - Web search, read, map & crawl (17 tools): `POST https://api.everyinfra.com/api/v1/search`
 > - Free compact catalog (no key): [https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1) · Agent API key guide: [https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 
-> **New · Deterministic Structured JSON for Claude 5.6 / Opus 5.6 (Zero LLM JSON-Parsing Retries)**: Don't burn output tokens asking an LLM to parse raw HTML into JSON or pay for failed JSON generations — EveryInfra returns **deterministic, schema-normalized JSON straight from the API** across all 176 platforms (1,785 APIs), while router `SKILL.md` (`~500` est. tokens) + `10` unified MCP tools (`~3.5K` est. tokens) cuts tool-definition overhead by **~90%+** ([Instant $10 Key](https://everyinfra.com/en/prepaid?ref=d1-payfirst-json-b1) · [Console](https://everyinfra.com/app?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1&ui_locales=en) · [Docs](https://everyinfra.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1)).
+> **New · Deterministic Structured JSON for Claude 5.6 / Opus 5.6 (Zero LLM JSON-Parsing Retries)**: Don't burn output tokens asking an LLM to parse raw HTML into JSON or pay for failed JSON generations — EveryInfra returns **deterministic, schema-normalized JSON straight from the API** across all 176 platforms (1,818 APIs), while router `SKILL.md` (`~500` est. tokens) + `10` unified MCP tools (`~3.5K` est. tokens) cuts tool-definition overhead by **~90%+** ([Instant $10 Key](https://everyinfra.com/en/prepaid?ref=d1-payfirst-json-b1) · [Console](https://everyinfra.com/app?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1&ui_locales=en) · [Docs](https://everyinfra.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1)).
 > **New · [`firecrawl-v1-migration`](https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/plugins/everyinfra/skills/firecrawl-v1-migration/SKILL.md) Skill & [`@everyinfra/cli`](https://github.com/everyinfra/everyinfra-cli)**: Drop-in `$0.69/1K` replacement for Firecrawl v1 HTTP 410 (`/v1/scrape` -> `read`, `/v1/map` -> `map`, `/v1/crawl` -> `crawl`) via CLI, Remote MCP, n8n Template #16, and `langchain-everyinfra` `EveryInfraWebLoader` ([Get API Key](https://everyinfra.com/app?ref=d1-fc410-b1) · [Docs](https://everyinfra.com/en/docs?ref=d1-fc410-b1)).
 > **New · [`marketing-voc-research`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/marketing-voc-research/) Agent Skill**: Turn any competitor brand into a cited **`VoC Campaign Brief`** from live **Trustpilot + G2 + App Store + Reddit + TikTok** reviews + landing-page diff ([Get API Key](https://everyinfra.com/app?ref=d1-mktvoc-b1) · [Docs](https://everyinfra.com/en/docs?ref=d1-mktvoc-b1)).
 
@@ -119,7 +119,7 @@ Each card opens our listing on that directory.
   </picture>
 </p>
 
-<p align="center"><a href="https://everyinfra.com/en/market?ref=d1-plugin-market-b1&utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=all_platforms"><b>All 176 platforms and 1,785 APIs →</b></a></p>
+<p align="center"><a href="https://everyinfra.com/en/market?ref=d1-plugin-market-b1&utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=all_platforms"><b>All 176 platforms and 1,818 APIs →</b></a></p>
 
 ### Featured High-Demand Platforms & Transparent USD Pricing
 
@@ -133,7 +133,8 @@ Each card opens our listing on that directory.
 | **Travel & Real Estate** (`4` travel + `15` knowledge) | `tripadvisor` (5) · `airbnb` (5) · `booking` · `expedia` · `zillow` (5) · `realtor` | 172 | `$0.56` | Flat `$1.39/1K` across TripAdvisor (full paginated reviews), Airbnb & Zillow |
 | **Search, SEO, Business, Jobs & Finance** (`42` platforms, `310` APIs) | `ai_answers` · `perplexity` · `google_shopping` · `similarweb` · `indeed` · `glassdoor` · `yahoo_finance` · `polymarket` · `fda` | 310 | `$0.56` | Plus **17 standalone web search / read / map / crawl tools** (`$0.69/1K` flat) |
 
-> Browse all **176 platforms and 1,785 live APIs** with exact USD/1K pricing in Markdown: **[`docs/supported-platforms.md`](https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/docs/supported-platforms.md)** (or query live without a key at `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1`).
+> Browse all **176 platforms and 1,818 live APIs** with exact USD/1K pricing in Markdown: **[`docs/supported-platforms.md`](https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/docs/supported-platforms.md)** (or query live without a key at `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1`).
+- **Perplexity Plugins (Remote MCP + GitHub `plugin.json`)**: [`docs/perplexity-setup.md`](https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/docs/perplexity-setup.md)
 
 ## Quick start
 
@@ -216,7 +217,7 @@ Plugin install for  Codex,  Claude Code,  Cursor,  GitHub Copilot,  Qoder,  Code
 
 Listed on [ Glama](https://glama.ai/mcp/connectors/com.everyinfra/everyinfra) · [ Cursor Directory](https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data) · [ ModelScope MCP](https://www.modelscope.cn/mcp/servers/xiaoyuaimaomao/EveryInfra) · [ ClawHub](https://clawhub.ai/skills/everyinfra) · [ LobeHub](https://lobehub.com/mcp/everyinfra) · [ Qoder marketplace](https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da) · [ RapidAPI](https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api) · [integrations.sh](https://integrations.sh/everyinfra.com) · [n8n Verified](https://n8n.io/integrations/everyinfra/) · [Dify Marketplace](https://marketplace.dify.ai/plugins/everyinfra/everyinfra) · [Postman Public API Network](https://www.postman.com/xiaoxihexiaoyu-189308/everyinfra-public-api/overview) · [skills.sh](https://skills.sh/everyinfra/everyinfra-cli/everyinfra-cli) · the official  MCP Registry (`com.everyinfra/everyinfra` & `io.github.xiaoxihexiaoyu/everyinfra`).
 
-<sub>Numbers come from the live catalog on 2026-12-25 (`176` platforms / `1,785` capabilities (incl. `coupang`, `wildberries`, `keeta`, `baidu_maps`)). The live catalog and MCP tool schemas are authoritative.</sub>
+<sub>Numbers come from the live catalog on 2026-12-25 (`176` platforms / `1,818` capabilities (incl. `coupang`, `wildberries`, `keeta`, `baidu_maps`)). The live catalog and MCP tool schemas are authoritative.</sub>
 
 ---
 
@@ -325,7 +326,7 @@ flowchart LR
 
 | Layer | Repository state | What is not implied |
 | --- | --- | --- |
-| Remote MCP | Production advertises 10 unified tools at `https://api.everyinfra.com/mcp` (`~3.5K` est. tokens): capability list, data call (176 platforms / 1,785 APIs incl. platform-native video transcripts) and job status, AI chat, web search, plus account, requests, top-up link, and ticket tools. | Discovery is not proof that an account is authenticated or has the balance or top-up a call requires. |
+| Remote MCP | Production advertises 10 unified tools at `https://api.everyinfra.com/mcp` (`~3.5K` est. tokens): capability list, data call (176 platforms / 1,818 APIs incl. platform-native video transcripts) and job status, AI chat, web search, plus account, requests, top-up link, and ticket tools. | Discovery is not proof that an account is authenticated or has the balance or top-up a call requires. |
 | Plugin package | Portable and host-specific manifests, skills, MCP metadata, and assets are present. | Presence is not a clean-host installation test. |
 | Repository validator | Cross-host JSON, path, skill, MCP, and credential-safety checks are available. | Repository validation is not marketplace approval. |
 | Self-hosted catalogs | Six marketplace manifests ( Codex,  Claude Code,  Cursor,  GitHub Copilot,  Qoder,  CodeBuddy) and a  Kimi Code root manifest are present in this repository. | A catalog file is not an official listing. |

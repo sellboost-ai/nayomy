@@ -3,7 +3,7 @@ name: "sprint-health"
 description_en: "Sprint health scoring and velocity analysis for agile teams. Usage: /sprint-health <analyze|velocity> [options]"
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/sprint-health/SKILL.md"
 path: ".gemini/skills/sprint-health/SKILL.md"
 is_collection: false

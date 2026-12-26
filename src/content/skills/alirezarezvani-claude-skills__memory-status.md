@@ -3,7 +3,7 @@ name: "memory-status"
 description_en: "Health check of agent auto-memory: line counts, topic files, capacity, stale entries and what to prune. Use whenever the user asks how full or healthy memory is, or runs /si:memory-status."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/self-improving-agent/skills/memory-status/SKILL.md"
 path: "engineering-team/self-improving-agent/skills/memory-status/SKILL.md"
 is_collection: false

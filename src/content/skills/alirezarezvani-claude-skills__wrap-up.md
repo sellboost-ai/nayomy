@@ -3,7 +3,7 @@ name: "wrap-up"
 description_en: "Use when closing out a launched managed agent ('wrap up', 'what do I own now'). Inventories primitives with primitives_inventory.py, regenerates the overview with overview_page.py and suggests next upgrades with upgrade_suggester.py."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/wrap-up/SKILL.md"
 path: "agent-launcher/skills/wrap-up/SKILL.md"
 is_collection: false

@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:cmo-review, or to challenge positioning
 description_tr: "/cs:cmo-review <plan> — Konumlandırma, ICP, mesaj mimarisi ve kanal karışımını hikaye merkezli bir şekilde sorgulayan araç. Kampanya başlatırken, yeniden konumlandırırken veya CAC yükselip tek cümleli konumlandırma testi başarısız olduğunda kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cmo-review/SKILL.md"
 path: "c-level-agents/skills/cmo-review/SKILL.md"
 is_collection: false

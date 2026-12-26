@@ -3,7 +3,7 @@ name: "mcp-memory-service"
 description: "Memory service with semantic search, persistent storage and autonomous memory consolidation."
 category: "Knowledge & Memory"
 repo: "doobidoo/mcp-memory-service"
-stars: 2238
+stars: 2239
 url: "https://github.com/doobidoo/mcp-memory-service"
 body_length: 21008
 license: "Apache-2.0"

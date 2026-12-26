@@ -3,7 +3,7 @@ name: "aoci-code"
 description: "Local-first MCP server and CLI that keeps a persistent, Git-versioned index of the whole codebase and database schema, written by the coding agent and flagged when the code drifts, so Claude Code, Codex, Cursor and opencode start each task with the full system in view."
 category: "Developer Tools"
 repo: "aoci-spec/aoci-code"
-stars: 3418
+stars: 3420
 url: "https://github.com/aoci-spec/aoci-code"
 body_length: 83330
 license: "NOASSERTION"

@@ -3,7 +3,7 @@ name: "persona"
 description_en: "Generate data-driven user personas for UX research and product design. Usage: /persona generate [options]"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/persona/SKILL.md"
 path: ".gemini/skills/persona/SKILL.md"
 is_collection: false

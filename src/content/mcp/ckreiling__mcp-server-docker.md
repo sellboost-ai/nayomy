@@ -4,7 +4,7 @@ description: "Integrate with Docker to manage containers, images, volumes, and n
 description_tr: "Docker ile container, image, volume ve network yönetimini entegre edin."
 category: "Developer Tools"
 repo: "ckreiling/mcp-server-docker"
-stars: 764
+stars: 765
 url: "https://github.com/ckreiling/mcp-server-docker"
 body_length: 5969
 license: "GPL-3.0"

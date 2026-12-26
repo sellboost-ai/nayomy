@@ -3,7 +3,7 @@ name: "gitlab-mcp-server"
 description: "GitLab REST API v4 coverage with meta-tools, resources and prompts, plus read-only and safe modes."
 category: "Version Control"
 repo: "jmrplens/gitlab-mcp-server"
-stars: 57
+stars: 58
 url: "https://github.com/jmrplens/gitlab-mcp-server"
 body_length: 14077
 license: "MIT"
@@ -39,7 +39,7 @@ homepage: "https://docs.jmrp.io/gitlab-mcp-server/"
 
 <!-- START TOKEN CLAIM -->
 
-**11,425 tokens of startup context by default, the same on every GitLab tier (1,994 with `GITLAB_MCP_CAPABILITY_SURFACE=minimal`).** Two tools reach the whole catalog, where listing every tool as its own costs from 757,888 to 1,078,813 tokens. Measured with the cl100k_base tokenizer and checked in CI. [How it is measured](https://docs.jmrp.io/gitlab-mcp-server/tools/dynamic-tools/#how-much-startup-context-does-dynamic-mode-save)
+**11,425 tokens of startup context by default, the same on every GitLab tier (1,994 with `GITLAB_MCP_CAPABILITY_SURFACE=minimal`).** Two tools reach the whole catalog, where listing every tool as its own costs from 767,804 to 1,091,021 tokens. Measured with the cl100k_base tokenizer and checked in CI. [How it is measured](https://docs.jmrp.io/gitlab-mcp-server/tools/dynamic-tools/#how-much-startup-context-does-dynamic-mode-save)
 
 <!-- END TOKEN CLAIM -->
 

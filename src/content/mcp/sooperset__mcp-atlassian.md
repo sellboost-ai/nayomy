@@ -4,9 +4,9 @@ description: "MCP server for Atlassian products (Confluence and Jira). Supports 
 description_tr: "Atlassian ürünleri (Confluence ve Jira) için MCP sunucusu. Confluence Cloud, Jira Cloud ve Jira Server/Data Center'ı destekler. Atlassian çalışma alanlarında içerik araması, okuma, oluşturma ve yönetimi için kapsamlı araçlar sağlar."
 category: "Support & Service Management"
 repo: "sooperset/mcp-atlassian"
-stars: 6246
+stars: 6247
 url: "https://github.com/sooperset/mcp-atlassian"
-body_length: 5145
+body_length: 5215
 license: "MIT"
 language: "Python"
 homepage: "https://mcp-atlassian.soomiles.com"
@@ -247,7 +247,8 @@ Never share API tokens. Keep `.env` files secure. See [SECURITY.md](https://gith
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/sooperset/mcp-atlassian/blob/HEAD/CONTRIBUTING.md) for development setup.
+See [CONTRIBUTING.md](https://github.com/sooperset/mcp-atlassian/blob/HEAD/CONTRIBUTING.md) for development setup and
+[Releasing](https://github.com/sooperset/mcp-atlassian/blob/HEAD/RELEASING.md) for release checks and publishing steps.
 
 ## License
 

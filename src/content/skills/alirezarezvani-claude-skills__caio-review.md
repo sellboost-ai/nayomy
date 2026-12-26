@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:caio-review, or to challenge a plan inv
 description_tr: "/cs:caio-review <plan> — AI özelliği göndermeden önce eval seti olmadan, API/fine-tune/self-hosted arasında seçim yaparken veya EU AI Act kapsamında bir use case sınıflandırırken kullanılan, model seçimi, risk classification, maliyet analizi ve AI işe alım kararlarını kapsamlı şekilde değerlendiren Chief AI Officer sorgulaması."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/caio-review/SKILL.md"
 path: "c-level-agents/skills/caio-review/SKILL.md"
 is_collection: false

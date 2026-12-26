@@ -6,7 +6,7 @@ category: "Developer Tools"
 repo: "hechtcarmel/jetbrains-index-mcp-plugin"
 stars: 413
 url: "https://github.com/hechtcarmel/jetbrains-index-mcp-plugin"
-body_length: 39362
+body_length: 40611
 license: "MIT"
 language: "Kotlin"
 body_tr: |-
@@ -856,6 +856,26 @@ The lifecycle manager never closes below the configurable minimum of open manage
 Use `ide_project_status` to see the current state of all projects at a glance, and `ide_lifecycle_log` to see what happened and why — useful when a project closed unexpectedly. Each log event has a `trigger` field: `timer:inactivity`, `timer:close`, `focus_gained`, `mcp_call`, `auto_open`, `user`, etc., and a `detail` where it helps — e.g. how long a project had no MCP call when the inactivity timer fired, or how many editor tabs a dormant transition closed.
 
 Timing thresholds are configurable in Settings → Tools → Index MCP Server → Project Lifecycle Management.
+
+## Resilience Proxy (Opt-In)
+
+The MCP Resilience Proxy is an opt-in child process that sits between MCP clients and the IDE server, absorbing transient outages (GC pauses, EDT freezes) so clients never see disconnects.
+
+**How it works:**
+- When enabled, the IDE server shifts to an internal port (`port + 100`) and the proxy takes the well-known port
+- Read-only tools (find references, search, diagnostics) are retried automatically within a 40-second budget
+- Write tools (rename, move, edit) fail immediately — they are never retried
+- If the EDT stays frozen past the kill threshold (120s), the proxy kills the IDE and relaunches it
+- A circuit breaker stops after 3 consecutive restarts to prevent restart loops
+- The proxy exits automatically when the IDE closes (parent PID monitoring)
+
+**Enable:** Settings → Tools → Index MCP Server → Enable MCP Resilience Proxy
+
+**Ports:** With proxy enabled on default port 29170, the proxy listens on 29170 and the IDE server moves to 29270. MCP client configuration does not change.
+
+**Limitations:**
+- Streamable HTTP only — legacy SSE clients must connect to the internal port directly
+- The proxy runs in "buffering-only" mode (no restart capability) when the IDE launch command cannot be captured
 
 ## Tool Window
 

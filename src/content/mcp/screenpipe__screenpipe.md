@@ -4,7 +4,7 @@ description: "Searches captured screen text and audio history for agent recall t
 description_tr: "Ekran ve ses kaydını zaman damgasıyla indeksleyen, SQL/embedding storage kullanan, semantic search ve LLM tabanlı geçmiş analizi yapan local-first sistem. NextJS plugin ekosistemi aracılığıyla bağlam farkında AI ajanlar oluşturmayı ve event-triggered aksiyonları destekler."
 category: "Other Tools and Integrations"
 repo: "screenpipe/screenpipe"
-stars: 22860
+stars: 22864
 url: "https://github.com/screenpipe/screenpipe"
 body_length: 28251
 license: "NOASSERTION"

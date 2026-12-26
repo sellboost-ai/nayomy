@@ -3,9 +3,9 @@ name: "loom"
 description: "Self-hosted MCP server that gives AI agents shared long-term memory, document search with citations and a code index, stored in ClickHouse."
 category: "Knowledge & Memory"
 repo: "ClickHouse/loom"
-stars: 400
+stars: 402
 url: "https://github.com/ClickHouse/loom"
-body_length: 33031
+body_length: 33046
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://loom.clickhouse.com/docs"
@@ -285,8 +285,8 @@ Results are specific to the tested workloads.
 
 - **Solo, no Docker (Loom Lite):** single-process local server backed by embedded chDB and
   embedded Keeper (`npx @clickhouse/loom-lite` or `clickhouse-loom-lite`), bound to `127.0.0.1` with data in
-  `~/.loom/lite`. Move memories and documents to a team server later with
-  `loom instance export` and `loom instance import`
+  `~/.loom/lite`. Move it whole onto a ClickHouse server later with
+  `clickhouse-loom-lite --move` (`loom lite --move` with the `loom` CLI)
   ([moving to the full server](https://github.com/ClickHouse/loom/tree/HEAD/docs/use-cases/loom-lite.md#moving-to-the-full-server)).
 - **Personal use with Docker (default full server):** no login, localhost-only access and a
   `dev/local` namespace. One person can connect multiple agents, with compiler-tier code

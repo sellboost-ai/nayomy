@@ -3,7 +3,7 @@ name: "octocode"
 description: "AI-powered developer assistant that enables advanced research, analysis and discovery across GitHub and NPM realms in realtime."
 category: "Developer Tools"
 repo: "bgauryy/octocode"
-stars: 986
+stars: 987
 url: "https://github.com/bgauryy/octocode"
 body_length: 13694
 license: "MIT"

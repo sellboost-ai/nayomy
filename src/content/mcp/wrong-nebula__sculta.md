@@ -3,7 +3,7 @@ name: "sculta"
 description: "Rust MCP server for headless 3D modeling, geometry inspection and CAD export."
 category: "Architecture & Design"
 repo: "wrong-nebula/sculta"
-stars: 38286
+stars: 38902
 url: "https://github.com/wrong-nebula/sculta"
 body_length: 31795
 license: "GPL-3.0"

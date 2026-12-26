@@ -3,7 +3,7 @@ name: "api-anything"
 description: "Gives agents JSON reads for websites that have no API. It learns a site's own requests, replays them over plain HTTP when it can, falls back to a browser when it has to, and can repair an operation when the site changes. Ships 114 sites and 323 read operations, and runs locally over stdio."
 category: "Search & Data Extraction"
 repo: "goodnight000/api-anything"
-stars: 4698
+stars: 4707
 url: "https://github.com/goodnight000/api-anything"
 body_length: 14567
 license: "MIT"

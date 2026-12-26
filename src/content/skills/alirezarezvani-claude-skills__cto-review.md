@@ -4,7 +4,7 @@ description_en: "Challenge an architecture bet, 10x scaling plan or rebuild vs b
 description_tr: "/cs:cto-review <plan> — Mimari ve ölçeklendirme analizi. Teknik borç, ölçeklendirme engelleri, ekip büyümesi, build-vs-buy kararları için kullanın. Bir mimariyi onaylarken, 10 kat artan yük için planlama yaparken veya yeniden geliştirme ile satıcı çözümü arasında seçim yaparken bu komutu çalıştırın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cto-review/SKILL.md"
 path: "c-level-agents/skills/cto-review/SKILL.md"
 is_collection: false

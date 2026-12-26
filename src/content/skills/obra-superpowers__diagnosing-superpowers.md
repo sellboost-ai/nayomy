@@ -3,7 +3,7 @@ name: "diagnosing-superpowers"
 description_en: "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness."
 category: "Design"
 repo: "obra/superpowers"
-stars: 343670
+stars: 343857
 url: "https://github.com/obra/superpowers/blob/HEAD/skills/diagnosing-superpowers/SKILL.md"
 path: "skills/diagnosing-superpowers/SKILL.md"
 is_collection: false

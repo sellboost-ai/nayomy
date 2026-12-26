@@ -3,7 +3,7 @@ name: "onboard"
 description_en: "Use for /cs-onboard, or when the virtual C-suite lacks company context. Interviews the founder and writes ~/.claude/company-context.md."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/onboard/SKILL.md"
 path: "c-level-agents/skills/onboard/SKILL.md"
 is_collection: false

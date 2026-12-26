@@ -4,7 +4,7 @@ description_en: "Use when asked to write Playwright or e2e tests for a page, com
 description_tr: "Playwright testleri oluşturun. Kullanıcı \"test yaz\", \"test oluştur\", \"için test ekle\", \"bu component'i test et\", \"e2e test\", \"test oluştur\", \"bu sayfayı test et\" veya \"bu özelliği test et\" dediğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/generate/SKILL.md"
 path: "engineering-team/playwright-pro/skills/generate/SKILL.md"
 is_collection: false

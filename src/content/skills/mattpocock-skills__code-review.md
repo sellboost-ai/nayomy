@@ -3,7 +3,7 @@ name: "code-review"
 description_en: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "
 category: "Document"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/code-review/SKILL.md"
 path: "skills/engineering/code-review/SKILL.md"
 is_collection: false

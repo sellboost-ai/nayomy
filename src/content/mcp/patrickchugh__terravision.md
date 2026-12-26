@@ -3,7 +3,7 @@ name: "terravision"
 description: "Draw cloud architecture diagrams with the official AWS, Azure and GCP icons from a plain description, a JSON graph or Terraform code, with VPC, subnet and zone grouping. PNG, SVG and editable draw.io output."
 category: "Architecture & Design"
 repo: "patrickchugh/terravision"
-stars: 1718
+stars: 1719
 url: "https://github.com/patrickchugh/terravision"
 body_length: 26070
 license: "AGPL-3.0"

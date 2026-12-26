@@ -4,7 +4,7 @@ description: "MCP Server implementation that provides Elasticsearch interaction"
 description_tr: "Elasticsearch ile etkileşim sağlayan MCP Server uygulaması"
 category: "Databases"
 repo: "cr7258/elasticsearch-mcp-server"
-stars: 327
+stars: 328
 url: "https://github.com/cr7258/elasticsearch-mcp-server"
 body_length: 16805
 license: "Apache-2.0"

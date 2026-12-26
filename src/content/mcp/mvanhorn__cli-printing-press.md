@@ -3,7 +3,7 @@ name: "cli-printing-press"
 description: "Generates an MCP server, an agent-first Go CLI, and a Claude Code skill for any API, from its official docs, an OpenAPI spec, or a website's undocumented API. Generated CLIs sync to local SQLite for offline search."
 category: "Developer Tools"
 repo: "mvanhorn/cli-printing-press"
-stars: 5145
+stars: 5146
 url: "https://github.com/mvanhorn/cli-printing-press"
 body_length: 40468
 license: "MIT"

@@ -4,7 +4,7 @@ description_en: "Diagnose and fix a failing or flaky Playwright test. Use whenev
 description_tr: "Başarısız veya kararsız Playwright testlerini düzeltin. Kullanıcı \"testi düzelt\", \"kararsız test\", \"test başarısız\", \"testi debug et\", \"test kırık\", \"test bazen geçer\" veya \"aralıklı hata\" dediğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/fix/SKILL.md"
 path: "engineering-team/playwright-pro/skills/fix/SKILL.md"
 is_collection: false

@@ -4,7 +4,7 @@ description_en: "Route internal operations requests to the right BizOps skill: p
 description_tr: "İç işletme operasyonları çalıştırırken, tanı koyarken veya tasarlarken kullanın — süreç dokümantasyonu, vendor SLA'ları, kapasite planlaması, dahili iletişim, SOP/runbook yazımı, tedarik harcamaları. \"BizOps review\", \"병목nerede\", \"vendor health\", \"internal SOP\", \"all-hands deck\", \"spend categorization\", \"Q3 kapasitesi\", \"process mapping\" gibi tetikleyicilerde devreye girer. Konteksti altı BizOps rotasından birine yönlendirir."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/business-operations-skills/SKILL.md"
 path: "business-operations/skills/business-operations-skills/SKILL.md"
 is_collection: false

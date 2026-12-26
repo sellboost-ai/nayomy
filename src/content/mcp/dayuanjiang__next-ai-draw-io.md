@@ -3,7 +3,7 @@ name: "next-ai-draw-io"
 description: "Draw and edit draw.io diagrams from your project's files on a live browser canvas you can also edit by hand, with version history, undo, AWS, Azure and GCP shape libraries and PNG or SVG export."
 category: "Architecture & Design"
 repo: "DayuanJiang/next-ai-draw-io"
-stars: 37710
+stars: 37717
 url: "https://github.com/DayuanJiang/next-ai-draw-io"
 body_length: 13685
 license: "Apache-2.0"

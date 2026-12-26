@@ -3,7 +3,7 @@ name: "memanto"
 description: "Universal memory agent for AI: provides semantic search, namespace management, text/vector operations and RAG for local or remote environments."
 category: "Knowledge & Memory"
 repo: "moorcheh-ai/memanto"
-stars: 2539
+stars: 2541
 url: "https://github.com/moorcheh-ai/memanto"
 body_length: 26641
 license: "Apache-2.0"

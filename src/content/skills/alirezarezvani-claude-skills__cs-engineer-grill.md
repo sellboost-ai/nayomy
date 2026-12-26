@@ -3,7 +3,7 @@ name: "cs-engineer-grill"
 description_en: "Cross-role engineering grill — Matt Pocock 7 questions per role × 3 roles (fullstack / frontend / backend) = up to 21 forcing questions, one per turn, with canon citations and kill criteria. Default: ask which lane first; `--all` runs all 21."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-engineer-grill/SKILL.md"
 path: ".gemini/skills/cs-engineer-grill/SKILL.md"
 is_collection: false

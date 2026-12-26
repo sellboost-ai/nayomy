@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:gc-review, or to challenge a term sheet
 description_tr: "/cs:gc-review <plan> — Sözleşmeler, fikri mülkiyet, düzenleyici hükümler, şart sayfaları ve işçi hukuku konularında Genel Hukuk Müşaviri görüşü. Bir şart sayfasını imzalamadan önce gözden geçirmek, müşteri MSA'sında düzeltmeler yapmak veya yeni bir ürünün fikri mülkiyet ve düzenleyici risklerini kontrol etmek için kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/gc-review/SKILL.md"
 path: "c-level-agents/skills/gc-review/SKILL.md"
 is_collection: false

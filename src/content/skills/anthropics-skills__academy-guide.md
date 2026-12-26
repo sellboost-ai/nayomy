@@ -3,7 +3,7 @@ name: "academy-guide"
 description_en: "> Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub. Trigger on: \"how do I\", \"how can I\", \"getting started with\", \"what can Claude do\", \"teach me\", \"learn to use\"; questions about artifacts, projects, skills, plug"
 category: "Design"
 repo: "anthropics/skills"
-stars: 212203
+stars: 212347
 url: "https://github.com/anthropics/skills/blob/HEAD/skills/academy-guide/SKILL.md"
 path: "skills/academy-guide/SKILL.md"
 is_collection: false

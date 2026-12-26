@@ -3,7 +3,7 @@ name: "research"
 description_en: "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent."
 category: "Document"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/research/SKILL.md"
 path: "skills/engineering/research/SKILL.md"
 is_collection: false

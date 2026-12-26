@@ -3,7 +3,7 @@ name: "knowledge-ops"
 description_en: "Use when writing, checking or cleaning up SOPs and runbooks. Generates them with sop_generator.py, checks 5W2H completeness and links with runbook_validator.py and ingests an existing knowledge base with kb_ingester.py."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/knowledge-ops/SKILL.md"
 path: "business-operations/skills/knowledge-ops/SKILL.md"
 is_collection: false

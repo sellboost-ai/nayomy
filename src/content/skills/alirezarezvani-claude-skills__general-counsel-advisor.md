@@ -4,7 +4,7 @@ description_en: "Legal review of contracts and term sheets (MSA, SaaS, NDA, DPA,
 description_tr: "Startuplar için Genel Counsel danışmanlığı: sözleşme incelemesi (MSA, SaaS, NDA, DPA, istihdam), fikri mülkiyet stratejisi, term sheet analizi ve düzenleyici ortam haritalaması. Herhangi bir sözleşme veya term sheet incelenirken, dış hukuk müşaviri desteğine karar verirken, fikri mülkiyet stratejisi tanımlarken, düzenleyici riskleri (HIPAA, GDPR, FDA, fintech) değerlendirirken veya kullanıcı genel counsel, GC, yasal inceleme, sözleşme riski konularından bahsettiğinde kullanılır."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/general-counsel-advisor/skills/general-counsel-advisor/SKILL.md"
 path: "c-level-advisor/general-counsel-advisor/skills/general-counsel-advisor/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "writing-for-agents"
 description_en: "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md."
 category: "Document"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/writing-for-agents/SKILL.md"
 path: "skills/productivity/writing-for-agents/SKILL.md"
 is_collection: false

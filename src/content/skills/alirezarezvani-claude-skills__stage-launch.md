@@ -3,7 +3,7 @@ name: "stage-launch"
 description_en: "Use when a managed-agent build sheet is ready to launch ('launch it', 'deploy the agent'). Generates and validates API payloads with payload_generator.py and payload_validator.py and writes a resumable curl script with launch_script_writer.py that uses the user's own key."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/stage-launch/SKILL.md"
 path: "agent-launcher/skills/stage-launch/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "alphasift"
 description: "Read-only 14-tool stdio MCP server and CLI for multi-market quantitative stock screening across CN, HK, US, JP, KR, TW, and ETFs, with no-lookahead walk-forward / T+N pattern verification."
 category: "Finance & Fintech"
 repo: "ZhuLinsen/alphasift"
-stars: 831
+stars: 832
 url: "https://github.com/ZhuLinsen/alphasift"
 body_length: 16809
 license: "Apache-2.0"

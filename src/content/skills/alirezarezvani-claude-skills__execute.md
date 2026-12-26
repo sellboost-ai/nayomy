@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:execute, or to turn an approved decisio
 description_tr: "/cs:execute <decision> — Onaylanmış bir karardan 90 günlük bir uygulama planı oluşturur; haftalık milestone'lar, DRI'lar ve kontrol sıklığını belirler. Kaydedilmiş bir karar operasyonel bir plana dönüştürülmesi gerektiğinde kullanılır — örneğin, onaylanmış bir pazara giriş kararını haftalık milestone'lar ve DRI'lar ile yapılandırmak için."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/execute/SKILL.md"
 path: "c-level-agents/skills/execute/SKILL.md"
 is_collection: false

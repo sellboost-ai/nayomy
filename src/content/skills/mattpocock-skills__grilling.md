@@ -3,7 +3,7 @@ name: "grilling"
 description_en: "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grilling/SKILL.md"
 path: "skills/productivity/grilling/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "grade-iterate"
 description_en: "Use when a launched managed agent needs grading against a rubric and improving ('grade my agent', 'is it good enough'). Builds the outcome with outcome_builder.py, reads verdicts with verdict_reader.py and runs held-back evals from eval_scaffold.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/grade-iterate/SKILL.md"
 path: "agent-launcher/skills/grade-iterate/SKILL.md"
 is_collection: false

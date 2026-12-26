@@ -3,7 +3,7 @@ name: "procurement-optimizer"
 description_en: "Cut spend on software and suppliers: SaaS audit, category spend review, slow purchasing cycles, supplier consolidation. Use whenever the user asks which tools or vendors to cut, where money goes, or why buying takes so long."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/procurement-optimizer/SKILL.md"
 path: "business-operations/skills/procurement-optimizer/SKILL.md"
 is_collection: false

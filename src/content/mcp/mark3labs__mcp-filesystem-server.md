@@ -4,7 +4,7 @@ description: "Golang implementation for local file system access."
 description_tr: "Yerel dosya sistemi erişimi için Golang uygulaması."
 category: "File Systems"
 repo: "mark3labs/mcp-filesystem-server"
-stars: 698
+stars: 697
 url: "https://github.com/mark3labs/mcp-filesystem-server"
 body_length: 5802
 license: "MIT"

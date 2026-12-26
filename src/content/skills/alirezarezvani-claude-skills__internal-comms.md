@@ -3,7 +3,7 @@ name: "internal-comms"
 description_en: "Use when announcing a reorg, tool rollout, policy change, leadership change, layoff or acquisition internally. Builds the announcement with change_announcement_builder.py and sequences it with comms_calendar_builder.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/internal-comms/SKILL.md"
 path: "business-operations/skills/internal-comms/SKILL.md"
 is_collection: false

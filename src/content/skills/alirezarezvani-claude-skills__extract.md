@@ -4,7 +4,7 @@ description_en: "Turn a fix or pattern that keeps coming up into a reusable skil
 description_tr: "SKILL.md ile kanıtlanmış bir pattern veya debugging çözümünü bağımsız, yeniden kullanılabilir bir skill'e dönüştürün; reference docs ve examples ekleyin. Kullanıcı /si:extract komutunu çalıştırdığında veya hafızadaki tekrar eden bir çözümü skill olarak paketlemeyi istediğinde kullanın."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/self-improving-agent/skills/extract/SKILL.md"
 path: "engineering-team/self-improving-agent/skills/extract/SKILL.md"
 is_collection: false

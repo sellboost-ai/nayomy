@@ -3,7 +3,7 @@ name: "pw-init"
 description_en: "Use when setting up Playwright in a project ('set up playwright', 'add e2e tests', 'configure playwright', 'init playwright')."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/pw-init/SKILL.md"
 path: "engineering-team/playwright-pro/skills/pw-init/SKILL.md"
 is_collection: false

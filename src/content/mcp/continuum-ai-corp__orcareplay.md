@@ -3,7 +3,7 @@ name: "OrcaReplay"
 description: "Exposes recorded coding-agent runs so an agent can answer why an earlier run did something, replay it offline, or fork it from a checkpoint onto a different model."
 category: "Coding Agents"
 repo: "Continuum-AI-Corp/OrcaReplay"
-stars: 1249
+stars: 1250
 url: "https://github.com/Continuum-AI-Corp/OrcaReplay"
 body_length: 60616
 license: "Apache-2.0"

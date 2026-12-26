@@ -3,7 +3,7 @@ name: "post-mortem"
 description_en: "Use for /c-level-agents:post-mortem, or when a decision hits its 90-day review or kill criteria. Scores it against the original assumptions and dissent."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/post-mortem/SKILL.md"
 path: "c-level-agents/skills/post-mortem/SKILL.md"
 is_collection: false

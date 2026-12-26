@@ -3,7 +3,7 @@ name: "report"
 description_en: "Summarize Playwright results. Use whenever the user asks how tests went, for a test report or status."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/report/SKILL.md"
 path: "engineering-team/playwright-pro/skills/report/SKILL.md"
 is_collection: false

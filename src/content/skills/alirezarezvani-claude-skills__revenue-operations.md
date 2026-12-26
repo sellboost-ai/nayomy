@@ -3,7 +3,7 @@ name: "revenue-operations"
 description_en: "Check sales pipeline and forecasts: pipeline coverage, forecast accuracy, magic number, CAC payback. Use whenever the user asks if pipeline is enough or how good forecasts are."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-growth/skills/revenue-operations/SKILL.md"
 path: "business-growth/skills/revenue-operations/SKILL.md"
 is_collection: false

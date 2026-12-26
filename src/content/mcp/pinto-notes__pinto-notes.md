@@ -3,7 +3,7 @@ name: "pinto-notes"
 description: "Hosted MCP server for Pinto Notes, a free, open-source notes app for Mac. ChatGPT, Claude, Claude Code and Codex can search, read and edit your notes over OAuth, and every change keeps the previous version."
 category: "Knowledge & Memory"
 repo: "pinto-notes/pinto-notes"
-stars: 50
+stars: 51
 url: "https://github.com/pinto-notes/pinto-notes"
 body_length: 17393
 license: "MIT"

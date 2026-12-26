@@ -3,7 +3,7 @@ name: "ouroboros"
 description: "Local agent OS for spec-first AI coding: a replayable, ledger-recorded interview, seed, execute, evaluate and evolve loop that MCP clients can drive."
 category: "Coding Agents"
 repo: "Q00/ouroboros"
-stars: 6457
+stars: 6459
 url: "https://github.com/Q00/ouroboros"
 body_length: 9876
 license: "MIT"

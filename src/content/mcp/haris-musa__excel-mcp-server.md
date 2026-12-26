@@ -4,9 +4,9 @@ description: "An Excel manipulation server providing workbook creation, data ope
 description_tr: "Excel dosyalarını oluşturma, veri işleme, biçimlendirme ve gelişmiş özellikler (grafikler, pivot tablolar, formüller) sunan bir sunucu."
 category: "Developer Tools"
 repo: "haris-musa/excel-mcp-server"
-stars: 4440
+stars: 4441
 url: "https://github.com/haris-musa/excel-mcp-server"
-body_length: 24690
+body_length: 24918
 license: "MIT"
 language: "Python"
 homepage: "https://excelmcpserver.com"
@@ -335,6 +335,7 @@ docker run -p 8017:8017 -v "$PWD/workbooks:/data" -e EXCEL_MCP_AUTH_TOKEN=change
 | `--host HOST` | `EXCEL_MCP_HOST` | `127.0.0.1` | HTTP listen address |
 | `--port PORT` | `EXCEL_MCP_PORT` | `8017` | HTTP port |
 | | `EXCEL_MCP_AUTH_TOKEN` | none | Bearer token required on HTTP requests |
+| | `XDG_CACHE_HOME` | `~/.cache` | Linux and macOS: folder for the locks that stop two servers from writing one file at once. Set it when the server's user has no writable home folder, to a folder only that user can write to |
 | `--allow-unauthenticated` | | off | Allow a non-local `--host` without a token |
 
 ## Tools

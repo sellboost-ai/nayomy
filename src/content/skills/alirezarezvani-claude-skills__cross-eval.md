@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:cross-eval, or when a high-stakes memo 
 description_tr: "/cs:cross-eval <memo> — Bir board memo veya strateji belgesine dair multi-model konsensus. Claude + Codex + Gemini cross-review ve graceful degradation desteği. Şirketi değiştirecek pivot ya da fundraising şartları gibi kritik kararlar önce bağımsız bir sanity check yapmanız gerektiğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cross-eval/SKILL.md"
 path: "c-level-agents/skills/cross-eval/SKILL.md"
 is_collection: false

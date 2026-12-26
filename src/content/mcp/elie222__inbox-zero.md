@@ -4,7 +4,7 @@ description: "An MCP server for Inbox Zero. Adds functionality on top of Gmail l
 description_tr: "Inbox Zero için bir MCP sunucusu. Gmail üzerinde yanıtlamanız gereken veya takip etmeniz gereken e-postaları bulma gibi işlevler ekler."
 category: "Communication"
 repo: "elie222/inbox-zero"
-stars: 13447
+stars: 13451
 url: "https://github.com/elie222/inbox-zero"
 body_length: 7741
 license: "NOASSERTION"

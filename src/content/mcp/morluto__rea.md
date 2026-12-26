@@ -3,7 +3,7 @@ name: "rea"
 description: "Local CLI and MCP server for evidence-backed analysis of shipped native, managed, and JavaScript/Electron applications. Deep native analysis requires separately installed Hopper, Ghidra, or IDA."
 category: "Security"
 repo: "morluto/rea"
-stars: 510716
+stars: 511148
 url: "https://github.com/morluto/rea"
 body_length: 13425
 license: "MIT"

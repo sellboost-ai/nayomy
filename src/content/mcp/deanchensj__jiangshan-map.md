@@ -3,7 +3,7 @@ name: "jiangshan-map"
 description: "Interactive historical atlas of China that resolves ancient and modern places, classical poetry sites, dynastic boundaries, city administrative genealogies, and historical figure trajectories."
 category: "Art & Culture"
 repo: "DeanChensj/jiangshan-map"
-stars: 11211
+stars: 11230
 url: "https://github.com/DeanChensj/jiangshan-map"
 body_length: 28921
 license: "GPL-3.0"

@@ -4,7 +4,7 @@ description_en: "Use for B2B revenue leadership: forecasting, quotas, sales mode
 description_tr: "B2B SaaS şirketleri için gelir yönetimi çözümü. Gelir tahminlemesi, satış modeli tasarımı, fiyatlandırma stratejisi, net revenue retention ve satış ekibi ölçeklendirmesi konularında yardımcı olur. Revenue engine tasarımı, kota belirleme, NRR modelleme, fiyatlandırma değerlendirmesi, board forecast oluşturma veya CRO, revenue strategy, ARR büyümesi gibi konuları ele aldığında kullanılır."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cro-advisor/SKILL.md"
 path: "c-level-advisor/skills/cro-advisor/SKILL.md"
 is_collection: false

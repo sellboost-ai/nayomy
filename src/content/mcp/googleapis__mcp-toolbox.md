@@ -3,7 +3,7 @@ name: "mcp-toolbox"
 description: "Open source MCP server specializing in easy, fast, and secure tools for Databases."
 category: "Databases"
 repo: "googleapis/mcp-toolbox"
-stars: 17362
+stars: 17363
 url: "https://github.com/googleapis/mcp-toolbox"
 body_length: 33989
 license: "Apache-2.0"

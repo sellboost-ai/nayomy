@@ -3,7 +3,7 @@ name: "pricing-strategist"
 description_en: "Use when choosing or revisiting pricing: seat, usage, value-based, freemium or hybrid, Van Westendorp willingness-to-pay analysis, or Good/Better/Best tiers. Runs pricing_model_picker.py, wtp_analyzer.py and packaging_designer.py and returns a range, not one number."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/pricing-strategist/SKILL.md"
 path: "commercial/skills/pricing-strategist/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "opentakeoff"
 description: "Construction plan takeoff: load plan PDFs, read title blocks, set drawing scale, trace rooms and export quantities like square footage and linear feet."
 category: "Architecture & Design"
 repo: "Kentucky-ai/opentakeoff"
-stars: 1213
+stars: 1215
 url: "https://github.com/Kentucky-ai/opentakeoff"
 body_length: 18024
 license: "AGPL-3.0"

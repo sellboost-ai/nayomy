@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 97
+stars: 99
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 17742
+body_length: 18467
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -194,11 +194,13 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/jgm"></a>
 <a href="https://github.com/JohannesBuchner"></a>
 <a href="https://github.com/jsvine"></a>
+<a href="https://github.com/laggykiller"></a>
 <a href="https://github.com/librosa"></a>
 <a href="https://github.com/linebender"></a>
 <a href="https://github.com/Lymphatus"></a>
 <a href="https://github.com/MangoLion"></a>
 <a href="https://github.com/MatthiasValvekens"></a>
+<a href="https://github.com/MediaArea"></a>
 <a href="https://github.com/meodai"></a>
 <a href="https://github.com/microsoft"></a>
 <a href="https://github.com/mikedh"></a>
@@ -214,19 +216,21 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/RapidAI"></a>
 <a href="https://github.com/rtmigo"></a>
 <a href="https://github.com/RxLaboratory"></a>
+<a href="https://github.com/sbraz"></a>
 <a href="https://github.com/scikit-image"></a>
 <a href="https://github.com/scour-project"></a>
 <a href="https://github.com/Inochi2D"></a>
 <a href="https://github.com/ShiqiYu"></a>
 <a href="https://github.com/SYSTRAN"></a>
 <a href="https://github.com/Tau-J"></a>
+<a href="https://github.com/thorvg"></a>
 <a href="https://github.com/typst"></a>
 <a href="https://github.com/visioncortex"></a>
 <a href="https://github.com/WhyNotHugo"></a>
 <a href="https://github.com/xhtml2pdf"></a>
 </p>
 
-<sub>46 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>50 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

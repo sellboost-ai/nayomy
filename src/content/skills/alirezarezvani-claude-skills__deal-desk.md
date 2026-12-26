@@ -4,7 +4,7 @@ description_en: "Use before closing a deal that needs a discount beyond AE autho
 description_tr: "Gelen bir anlaşmayı kapanıştan önce incelemek için kullanın — satış ekibi AE yetkisini aşan bir indirim istediğinde, müşteri MSA'yı değiştirdiğinde, anlaşma başına ekonomik göstergeleri (indirimden sonra kar marjı, çok yıllı ödeme planı, tazminat riski) hesaplamanız gerektiğinde veya indirim onayının belirli bir onaylayıcıya (Sales Director, VP Sales, CFO, CRO, General Counsel) yönlendirilmesi gerektiğinde."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/deal-desk/SKILL.md"
 path: "commercial/skills/deal-desk/SKILL.md"
 is_collection: false

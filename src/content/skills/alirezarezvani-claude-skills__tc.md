@@ -3,7 +3,7 @@ name: "tc"
 description_en: "Track technical changes with structured records, a state machine, and session handoff. Usage: /tc <init|create|update|status|resume|close|export|dashboard> [args]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/tc/SKILL.md"
 path: ".gemini/skills/tc/SKILL.md"
 is_collection: false

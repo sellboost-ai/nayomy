@@ -3,7 +3,7 @@ name: "openscreen"
 description: "Free, open-source screen recorder and video editor that agents drive over stdio (the desktop app's own executable started with `mcp`): record the screen, trim, zoom, caption, annotate and export demo videos, and add custom WGSL shader effects that export exactly as previewed."
 category: "Multimedia Process"
 repo: "getopenscreen/openscreen"
-stars: 9994
+stars: 10013
 url: "https://github.com/getopenscreen/openscreen"
 body_length: 17471
 license: "MIT"

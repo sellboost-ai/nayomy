@@ -3,7 +3,7 @@ name: "mcpproxy-go"
 description: "Local MCP proxy that routes multiple servers through one endpoint, with BM25 tool filtering, quarantine security, activity logging and a web UI."
 category: "Aggregators"
 repo: "smart-mcp-proxy/mcpproxy-go"
-stars: 471
+stars: 472
 url: "https://github.com/smart-mcp-proxy/mcpproxy-go"
 body_length: 22038
 license: "MIT"

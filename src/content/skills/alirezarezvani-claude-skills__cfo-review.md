@@ -4,7 +4,7 @@ description_en: "Challenge a plan that spends real money: hiring wave, raise, ch
 description_tr: "/cs:cfo-review <plan> — Herhangi bir parasal karara karşı kapsamlı finansal inceleme. Unit economics, runway, dilution ve capital allocation gibi faktörleri değerlendirir. Önemli harcama içeren planlar için kullanın — örneğin işe alım dalgası, fundraise kararı veya yeni channel bütçesi."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cfo-review/SKILL.md"
 path: "c-level-agents/skills/cfo-review/SKILL.md"
 is_collection: false

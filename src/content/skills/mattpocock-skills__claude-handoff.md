@@ -3,7 +3,7 @@ name: "claude-handoff"
 description_en: "Hand the current conversation off to a fresh background agent that picks up the work immediately."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/claude-handoff/SKILL.md"
 path: "skills/in-progress/claude-handoff/SKILL.md"
 is_collection: false

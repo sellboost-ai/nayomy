@@ -3,7 +3,7 @@ name: "wiki-init"
 description_en: "Bootstrap a fresh LLM Wiki vault with the three-layer structure, schema files, and starter templates. Usage /wiki-init <path> --topic \"<topic>\" [--tool all|claude-code|codex|cursor|antigravity]"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/wiki-init/SKILL.md"
 path: ".gemini/skills/wiki-init/SKILL.md"
 is_collection: false

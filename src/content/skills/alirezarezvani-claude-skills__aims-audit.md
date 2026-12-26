@@ -4,7 +4,7 @@ description_en: "ISO 42001 AI readiness check. Use before a stage 1 or internal 
 description_tr: "/cs:aims-audit <scope> — ISO/IEC 42001 AIMS iç denetimi için 6 sorudan oluşan zorunlu sorgulama. Sertifikalandırma 1. aşamasından önce, yıllık iç denetim döngülerinden önce veya yeni bir AI sistemini mevcut AIMS'e eklemeden önce kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/aims-audit/SKILL.md"
 path: "compliance-os/skills/aims-audit/SKILL.md"
 is_collection: false

@@ -4,7 +4,7 @@ description_en: "Use for a decision where every option hurts (layoff vs down rou
 description_tr: "/em:hard-call — Hiçbir seçeneği iyi olmayan kararlar için framework. Her opsiyon ağrılı olduğunda ve yapılandırılmış bir 10/10/10 analizi ile pişmanlık minimizasyonu gerektiğinde kullanın — örneğin, işten çıkarma ile down round arasında seçim yapmak ya da sevilen bir ürün serisini sonlandırmak gibi."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/executive-mentor/skills/hard-call/SKILL.md"
 path: "c-level-advisor/executive-mentor/skills/hard-call/SKILL.md"
 is_collection: false

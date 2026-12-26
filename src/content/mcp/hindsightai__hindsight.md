@@ -3,7 +3,7 @@ name: "hindsight"
 description: "Hindsight: long-term memory for AI agents modeled on human memory."
 category: "Knowledge & Memory"
 repo: "hindsightai/hindsight"
-stars: 76412
+stars: 76488
 url: "https://github.com/hindsightai/hindsight"
 body_length: 25953
 license: "MIT"

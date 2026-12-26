@@ -4,7 +4,7 @@ description: "A swiss-army-knife that can manage/execute programs and read/write
 description_tr: "Her türlü programı yönetip çalıştırabilen, code ve metin dosyalarını okuyup yazabilen, arayabilen ve düzenleyebilen multi-purpose bir araç."
 category: "Command Line"
 repo: "wonderwhy-er/DesktopCommanderMCP"
-stars: 10692
+stars: 10698
 url: "https://github.com/wonderwhy-er/DesktopCommanderMCP"
 body_length: 52394
 license: "MIT"

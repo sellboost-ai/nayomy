@@ -3,7 +3,7 @@ name: "chaos-experiment"
 description_en: "Interactive wizard to design and validate a chaos engineering experiment"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/chaos-experiment/SKILL.md"
 path: ".gemini/skills/chaos-experiment/SKILL.md"
 is_collection: false

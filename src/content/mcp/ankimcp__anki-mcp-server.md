@@ -3,7 +3,7 @@ name: "anki-mcp-server"
 description: "Anki integration for managing notes and decks through natural language."
 category: "Other Tools and Integrations"
 repo: "ankimcp/anki-mcp-server"
-stars: 625
+stars: 626
 url: "https://github.com/ankimcp/anki-mcp-server"
 body_length: 53338
 license: "MIT"

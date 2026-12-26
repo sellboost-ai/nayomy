@@ -3,7 +3,7 @@ name: "vendor-management"
 description_en: "Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or a tier-1 vendor review. Runs vendor_scorer.py, sla_compliance_tracker.py and vendor_risk_classifier.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/vendor-management/SKILL.md"
 path: "business-operations/skills/vendor-management/SKILL.md"
 is_collection: false

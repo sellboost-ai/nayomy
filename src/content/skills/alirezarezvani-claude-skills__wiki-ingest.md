@@ -3,7 +3,7 @@ name: "wiki-ingest"
 description_en: "Ingest a source file from raw/ into the LLM Wiki — read, discuss, write summary page, update cross-references across 5-15 pages, regenerate index, append to log. Usage /wiki-ingest <path-to-source>"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/wiki-ingest/SKILL.md"
 path: ".gemini/skills/wiki-ingest/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "saas-health"
 description_en: "Calculate SaaS health metrics (ARR, MRR, churn, CAC, LTV, NRR) and benchmark against industry standards. Usage: /saas-health <metrics|quick-ratio|simulate> [options]"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/saas-health/SKILL.md"
 path: ".gemini/skills/saas-health/SKILL.md"
 is_collection: false

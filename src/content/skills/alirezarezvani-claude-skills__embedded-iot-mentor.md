@@ -3,7 +3,7 @@ name: "embedded-iot-mentor"
 description_en: "Use for any embedded or IoT hardware project (ESP32, STM32, Arduino, Pico, firmware, PCB, MQTT, Home Assistant, sensor dashboards), before buying parts. Picks the MCU, board and toolchain, decides where readings go and gives a phased build plan with time and cost."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/embedded-iot-mentor/SKILL.md"
 path: "engineering-team/skills/embedded-iot-mentor/SKILL.md"
 is_collection: false

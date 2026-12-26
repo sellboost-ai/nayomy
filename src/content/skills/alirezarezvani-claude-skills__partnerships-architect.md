@@ -3,7 +3,7 @@ name: "partnerships-architect"
 description_en: "Use when deciding whether to sign a partner, at which tier (referral, reseller, OEM, SI, alliance), with what joint GTM and revshare. Runs partner_tier_classifier.py, revshare_modeler.py and joint_gtm_planner.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/commercial/skills/partnerships-architect/SKILL.md"
 path: "commercial/skills/partnerships-architect/SKILL.md"
 is_collection: false

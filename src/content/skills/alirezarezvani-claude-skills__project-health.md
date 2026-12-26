@@ -3,7 +3,7 @@ name: "project-health"
 description_en: "Portfolio health dashboard and risk matrix analysis. Usage: /project-health <dashboard|risk> [options]"
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/project-health/SKILL.md"
 path: ".gemini/skills/project-health/SKILL.md"
 is_collection: false

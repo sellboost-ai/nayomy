@@ -6,7 +6,7 @@ category: "Version Control"
 repo: "Tiberriver256/mcp-server-azure-devops"
 stars: 409
 url: "https://github.com/Tiberriver256/mcp-server-azure-devops"
-body_length: 3198
+body_length: 3206
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -282,8 +282,8 @@ body_tr: |-
 # Azure DevOps MCP Server
 
 [![CI](https://github.com/Tiberriver256/mcp-server-azure-devops/actions/workflows/main.yml/badge.svg)](https://github.com/Tiberriver256/mcp-server-azure-devops/actions/workflows/main.yml)
-[![npm version](https://badgen.net/npm/v/@tiberriver256/mcp-server-azure-devops)](https://www.npmjs.com/package/@tiberriver256/mcp-server-azure-devops)
-[![Node.js >=24.0.0](https://img.shields.io/badge/node-%3E%3D24.0.0-brightgreen)](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/package.json)
+[![npm version](https://badgen.net/npm/v/@tiberriver256/mcp-server-azure-devops?color=c2410c)](https://www.npmjs.com/package/@tiberriver256/mcp-server-azure-devops)
+[![Node.js >=24.0.0](https://img.shields.io/badge/node-%3E%3D24.0.0-2e7d32)](https://github.com/Tiberriver256/mcp-server-azure-devops/blob/HEAD/package.json)
 
 <!-- doc-meta: mode=tutorial, audience=USER, OPS, CONTRIB, AGENT-REPO, AGENT-MCP -->
 

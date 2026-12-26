@@ -3,9 +3,9 @@ name: "thoughtdag"
 description: "Search local AI-agent conversation history by file or exact phrase and recall original source turns through four read-only tools."
 category: "Knowledge & Memory"
 repo: "chenxiachan/thoughtdag"
-stars: 867
+stars: 869
 url: "https://github.com/chenxiachan/thoughtdag"
-body_length: 9183
+body_length: 9666
 license: "MIT"
 language: "TypeScript"
 homepage: "https://chenxiachan.github.io/thoughtdag/"
@@ -100,6 +100,9 @@ Canvases, documents and the history index stay on your machine. Remote model cal
 <a href="https://github.com/Zhang-Ranxu" title="@Zhang-Ranxu"></a>
 <a href="https://github.com/ymt200120" title="@ymt200120"></a>
 <a href="https://github.com/mcardZH" title="@mcardZH"></a>
+<a href="https://github.com/GiracleXua" title="@GiracleXua"></a>
+<a href="https://github.com/wangfulin007" title="@wangfulin007"></a>
+<a href="https://github.com/biyyl234" title="@biyyl234"></a>
 
 Contributions are welcome. Start with [CONTRIBUTING.md](https://github.com/chenxiachan/thoughtdag/blob/HEAD/CONTRIBUTING.md).
 

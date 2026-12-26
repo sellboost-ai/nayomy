@@ -4,7 +4,7 @@ description_en: "Use when checking AWS, Azure or GCP for security misconfigurati
 description_tr: "Bulut altyapınızda güvenlik yanlış yapılandırmaları, IAM ayrıcalık yükseltme yolları, S3 herkese açık erişim, açık security group kuralları ve IaC güvenlik açıklarını değerlendirmek için kullanın. AWS, Azure ve GCP ortamlarını kapsamlı şekilde analiz eder ve sonuçları MITRE ATT&CK ile eşleştirir."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/skills/cloud-security/SKILL.md"
 path: "engineering-team/skills/cloud-security/SKILL.md"
 is_collection: false

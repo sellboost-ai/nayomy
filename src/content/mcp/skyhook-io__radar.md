@@ -3,7 +3,7 @@ name: "radar"
 description: "Query Kubernetes cluster topology, resources, events, logs and Helm/GitOps state across clusters via Radar, a Kubernetes visibility tool."
 category: "Developer Tools"
 repo: "skyhook-io/radar"
-stars: 4554
+stars: 4556
 url: "https://github.com/skyhook-io/radar"
 body_length: 49229
 license: "Apache-2.0"

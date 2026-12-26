@@ -3,7 +3,7 @@ name: "browser"
 description: "Headless browser for AI and web automation with a built-in MCP server."
 category: "Browser Automation"
 repo: "lightpanda-io/browser"
-stars: 43859
+stars: 43873
 url: "https://github.com/lightpanda-io/browser"
 body_length: 18989
 license: "AGPL-3.0"

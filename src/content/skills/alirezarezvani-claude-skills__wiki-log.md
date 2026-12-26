@@ -3,7 +3,7 @@ name: "wiki-log"
 description_en: "Show recent entries from the LLM Wiki log (wiki/log.md). Uses the standardized ## [YYYY-MM-DD] header format so grep + tail works. Usage /wiki-log [--last N] [--op ingest|query|lint|...]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/wiki-log/SKILL.md"
 path: ".gemini/skills/wiki-log/SKILL.md"
 is_collection: false

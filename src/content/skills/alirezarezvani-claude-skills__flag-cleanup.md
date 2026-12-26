@@ -3,7 +3,7 @@ name: "flag-cleanup"
 description_en: "Run the quarterly feature-flag cleanup workflow on the current repo"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/flag-cleanup/SKILL.md"
 path: ".gemini/skills/flag-cleanup/SKILL.md"
 is_collection: false

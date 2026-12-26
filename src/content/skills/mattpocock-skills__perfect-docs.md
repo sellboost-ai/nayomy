@@ -3,7 +3,7 @@ name: "perfect-docs"
 description_en: "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a chec"
 category: "Document"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/perfect-docs/SKILL.md"
 path: "skills/in-progress/perfect-docs/SKILL.md"
 is_collection: false

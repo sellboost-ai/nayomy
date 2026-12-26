@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "initMAX/zabbix-mcp-server"
 stars: 268
 url: "https://github.com/initMAX/zabbix-mcp-server"
-body_length: 179656
+body_length: 188625
 license: "AGPL-3.0"
 language: "Python"
 homepage: "https://www.initmax.com"
@@ -516,6 +516,8 @@ Every tool call is counted for the caller it came from and the tool it went to: 
 - **Where**: one small JSON file per day in `usage/` next to the server log (`/var/log/zabbix-mcp/usage/`; in Docker the `logs` volume), written every 30 seconds and when the server stops, so the numbers survive a restart. Files older than `usage_retention_days` (default 30) are deleted. If the directory cannot be written, the statistics are kept in memory and the page says so.
 - **Switches**: `[server].usage_stats` (default `true`) and `usage_retention_days`, both in Settings and both applied without a restart.
 - **For monitoring**: `GET /api/usage?period=24h` on the portal port returns the same numbers as JSON for a logged-in session (`period` = `1h`, `24h`, `7d`, `30d`, `90d`, or `from` / `to` as dates; `token` and `tool` filter). The token's own page shows its last 30 days and links to its breakdown.
+- **Last Used on the MCP Tokens page** (last use, last address and the number of authenticated requests of each token) is kept over a restart as well: `state/token-activity.json` in the [data directory](https://github.com/initMAX/zabbix-mcp-server/tree/HEAD/INSTALL.md#data-directory), mode 0600, written every 30 seconds and when the server stops. It is keyed by the token's config key and holds no token value. A token that gets a new secret starts from "Never", and the count on the token's page says since when it runs. A file that cannot be read is ignored with one warning in the log; the tokens then show "Never" until they are used again.
+- **The Restart button of the portal** stops the server in order before the process exits: no new requests are accepted, running calls get up to 5 seconds to finish, and the usage statistics and the token activity are written. It restarts within about 10 seconds whatever is still running.
 
 ### Metrics and OpenTelemetry
 
@@ -602,6 +604,14 @@ The installer generates an admin password automatically. To reset: `sudo ./deplo
 | Design | initMAX branded, dark/light/auto mode, Rubik font, instant CSS tooltips, responsive mobile layout |
 
 All changes are written back to `config.toml` (preserving comments and formatting via tomlkit) and applied to the running server when they are saved; see [Changing the configuration without a restart](#changing-the-configuration-without-a-restart).
+
+**A sign-in outlives a restart** (since v1.51.2, `[admin] sessions_over_restart`, on by default). Whoever was signed in before a restart, an upgrade or the portal's own Restart button carries on with the same cookie, and a form that was open before can still be sent. Up to v1.51.1 a restart signed everybody out.
+
+- The sessions are kept in `state/portal-sessions/sessions.json` in the [data directory](https://github.com/initMAX/zabbix-mcp-server/tree/HEAD/INSTALL.md#data-directory), mode 0600 in a directory of mode 0700. Of the session cookie only the SHA-256 digest is stored, and nothing for the CSRF check (its value is derived from the cookie): a copy of the file signs nobody in.
+- What ended a session before ends it after a restart too: the 8 hours since the sign-in (the time the server was down counts), a sign-out, and a user who was deleted, disabled or given another role or password, also when that happened in `config.toml` while the server was down. A session from the file is checked against its user when its cookie is first presented.
+- A file that is damaged or was not written by this server is not used: everybody signs in again and the log says why. When the file cannot be written, sign-ins keep working and are lost at the next restart; the log says so.
+- Set `sessions_over_restart = false` (or switch it off under Settings - Admin Portal) to sign everybody out at every restart; the file is deleted at the next start. A change needs a restart.
+- **Docker:** `docker restart` keeps the file; a recreated container keeps it only with the `state` volume of `docker-compose.yml`.
 
 #### Client MCP Wizard (beta)
 
@@ -959,7 +969,7 @@ Even with tasks, the finished PDF still has to travel back through the MCP chann
 // -> text summary + resource_link zabbix://reports/<id> (application/pdf, 37 kB)
 ```
 
-This also kicks in **automatically** when the inline payload would exceed `[server].response_max_chars` - those calls used to fail outright, so a link is strictly better. Links expire after an hour by default; the lifetime and how many reports are held at once are set in **Settings -> Report Delivery** (`[reporting].link_ttl` / `link_max_reports`).
+This also kicks in **automatically** when the inline payload would exceed `[server].response_max_chars` - those calls used to fail outright, so a link is strictly better. Links expire after an hour by default; the lifetime and how many reports are held at once are set in **Settings -> Report Delivery** (`[reporting].link_ttl` / `link_max_reports`). A link outlives a restart of the server (since v1.51.2, `[reporting].links_over_restart`, on by default).
 
 **A `zabbix://` link can only be opened by an MCP client**, so the person reading the chat cannot click it. When the server runs over HTTP the same report is therefore also published at an ordinary URL the AI can simply hand over:
 
@@ -1054,12 +1064,21 @@ async def render_report(headers, hostgroupid, period="30d"):
             return payload  # contains base64-encoded PDF data URI
 ```
 
-Server-side limits on the in-memory task store:
+Server-side limits on the task store:
 
 - **Default TTL** when the client omits `ttl`: 1 hour
 - **TTL ceiling** (max client-supplied): 24 hours
 - **Soft cap** of 100 live tasks per server instance, 50 of one caller - past this, `create_task` returns a clear retryable error (`tasks_total` and `tasks_per_caller` under [Limits](#limits))
 - **Periodic cleanup** sweeps expired tasks every 5 minutes (no background memory growth during quiet periods)
+- **Owner only**: `tasks/get`, `tasks/result` and `tasks/cancel` answer the caller that created the task (the same MCP token, or the same person signed in over OAuth). To anybody else the task id is unknown.
+
+**A task outlives a restart** (since v1.51.2, `[server] tasks_over_restart`, on by default). Each task is written to one file in `state/tasks/` of the [data directory](https://github.com/initMAX/zabbix-mcp-server/tree/HEAD/INSTALL.md#data-directory) when it is created and again when it ends. After a restart, an upgrade or a recreated container (with the `state` volume):
+
+- a task that had **finished** (completed, failed or cancelled) answers `tasks/get` and `tasks/result` as before, for the rest of its lifetime. The time the server was down counts.
+- a task that was **running** is answered as `failed`, with a message that says the server was restarted while it ran and that the request has to be submitted again. Its work is not resumed.
+- the limits above hold for the tasks that come back as well; when they were lowered in the meantime, the newest tasks are kept.
+
+The files are mode 0600 in a directory of mode 0700. A file is named by the SHA-256 digest of the task id and does not contain the id, so a listing of the directory names no task. It does hold the result of its task (for `report_generate` the PDF) until the task expires, as the memory of the server does: set `tasks_over_restart = false` when results must not touch the disk; the files of an earlier run are then deleted at the start. A file that cannot be read back is deleted with one warning in the log and its task is unknown; a directory that cannot be written costs only the life over a restart. Not used with the stdio transport, where the client starts a server of its own.
 
 Ordinary clients (LLM clients, Inspector, anything that does not pass `task` on the call) keep getting the synchronous response unchanged - no behaviour change for them.
 
@@ -1303,14 +1322,6 @@ The same mechanism works per-token via `[tokens.*].scopes` - see [MCP Authentica
 <tr><td><code>search</code></td><td>Substring match as JSON object — e.g. <code>{"name": "web"}</code>; string and text properties only</td></tr>
 <tr><td><code>limit</code></td><td>Maximum number of results to return — use to avoid large responses</td></tr>
 <tr><td><code>sortfield</code> / <code>sortorder</code></td><td>Sort by one of the method's sortable properties (a list for several) in <code>ASC</code> or <code>DESC</code> order</td></tr>
-<tr><td><code>countOutput</code></td><td>Return the count of matching objects instead of the actual data - useful for statistics. With <code>problem_get</code> <code>monitored</code> the count is taken after that filter. Where the method takes it, <code>groupCount</code> in <code>extra_params</code> splits the count by the ID filter of the request: <code>item_get</code> with <code>output: "count"</code>, <code>hostids</code> and <code>extra_params: {"groupCount": true}</code> answers one row per host with <code>rowscount</code></td></tr>
-<tr><td><code>extra_params</code></td><td>The method's other native parameters and its <code>selectXxx</code> sub-object selects, merged into the request as-is</td></tr>
-</table>
-
-Every `*_get` tool spells these out for **its own method** in `tools/list`: which properties `output`, `filter` and `search` take, which values `sortfield` accepts, which `selectXxx` and native parameters `extra_params` may carry, each with the Zabbix release that introduced, deprecated or removed it (`selectHostGroups (6.2+)`, `selectGroups (removed in 7.2)`, `selectItemDiscovery (deprecated in 7.4, use selectDiscoveryData)`). A parameter a method does not have is not offered at all (`trend_get` has no `filter`, `search` or `sortfield`; `hanode_get` filters on `name`, `address`, `status` only). The contract behind it, `src/zabbix_mcp/api/get_contracts.json`, comes from the Zabbix API reference pages of 5.0 through 8.0 (`scripts/build_get_contracts.py`) and is checked against live servers of 6.0 through 8.0 with `scripts/audit_get_contracts_live.py` (the undocumented properties a server returns, such as `settings.serverid` or a problem's `cep_ruleid` on 8.0, are added from those observations and dated).
-
-The same contract guards the request: a sort field the method cannot sort by, a `filter` on a text property, an unknown `selectXxx` or `output` property, or a parameter from a newer release than the server runs is refused **before** the call, with the allowed values in the message. Zabbix would reject some of these and silently ignore the rest, which is worse for a model, since it believes it filtered. When Zabbix itself rejects a call, its validation message (`Invalid parameter "/sortfield/1": value must be one of "name", "lastaccess", "status"`) is returned to the model, marked as untrusted text; transport and internal errors stay generic. `zabbix_raw_api_call` is not validated against the contract, so it remains the way to send a parameter the catalog does not know.
-
-**The contract is in the JSON Schema too** ([#106](https://github.com/initMAX/zabbix-mcp-server/issues/106)), not only in the descriptions, for clients that build the call from the schema: a structured-output decoder of a local model, or a JSON Schema validator in front of the tool call. In `tools/list`, `sortfield` is an enum of the sortable fields (`problem_get`: `eventid` and nothing else; a list for several), `sortorder` is `ASC` / `DESC` (or one per sort field), `output` is `extend` / `count` or a list whose items are the object's properties, `filter` and `search` are objects whose keys are limited to the properties the method filters or searches on (`propertyNames`), and `extra_params` takes only the method's native parameters and `selectXxx` (no key at all where the method has none beyond the typed ones). A typed parameter with a documented closed set of values is an enum (`history_get` `history`: 0 to 6), the period of an extension tool has a pattern. The names are the contract's: the ones the description lists, plus the few it no longer lists because they left in Zabbix 6.0 or earlier. `tests/test_schema_constraints.py` checks both directions for every tool: the schema offers nothing the server refuses, and refuses nothing the server takes. Since v1.43 a `selectXxx` whose list Zabbix checks itself is typed as well: `extend` / `count`, or a list of the fields it takes, measured on 5.0 to 8.0 (`scripts/audit_select_fields_live.py`, 160 selects of 37 methods); the server checks such a list against the release it calls and names the fields (`selectHosts` of `hostgroup_get`: `proxyid` on 7.0+, `proxy_hostid` before). A select that takes any name and ignores the unknown ones (5.x takes any; `selectOperations` of `action_get`) stays open. What the schema does not carry: the release (one catalog serves servers of several releases, so the call is still checked against the server it goes to). "One of these two arguments is required" stays in the description, because several model APIs refuse `anyOf` at the top level of a tool schema. The schema is stricter than the s
+<tr><td><code>countOutput</code></td><td>Return the count of matching objects instead of the actual data - useful for statistics. With <code>problem_get</code> <code>monitored</code> the count is taken after that filter. Where the method takes it, <code>groupCount</code> in <code>extra_params</code> splits the count by the ID filter of the request: <code>item_get</code> with <code
 
 [TRUNCATED — view full content on GitHub]

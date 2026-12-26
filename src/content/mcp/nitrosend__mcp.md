@@ -3,7 +3,7 @@ name: "mcp"
 description: "Official MCP server for Nitrosend, an email platform. Agents build and send campaigns, automated flows and transactional email, manage contacts and check analytics. Hosted with OAuth sign-in, or a local stdio bridge."
 category: "Marketing"
 repo: "nitrosend/mcp"
-stars: 169
+stars: 168
 url: "https://github.com/nitrosend/mcp"
 body_length: 11886
 license: "MIT"

@@ -3,7 +3,7 @@ name: "process-mapper"
 description_en: "Use when documenting an end-to-end business process (procurement, onboarding, handoffs) and finding where work waits. Maps it with process_documenter.py, measures stages with cycle_time_analyzer.py and finds bottlenecks with bottleneck_detector.py."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/process-mapper/SKILL.md"
 path: "business-operations/skills/process-mapper/SKILL.md"
 is_collection: false

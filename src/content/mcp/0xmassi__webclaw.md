@@ -3,7 +3,7 @@ name: "webclaw"
 description: "Web scraping, crawling, extraction, summarization, diffing and research, using TLS fingerprinting to bypass anti-bot checks without a browser."
 category: "Other Tools and Integrations"
 repo: "0xMassi/webclaw"
-stars: 2529
+stars: 2531
 url: "https://github.com/0xMassi/webclaw"
 body_length: 62314
 license: "AGPL-3.0"

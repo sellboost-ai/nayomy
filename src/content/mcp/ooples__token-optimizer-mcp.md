@@ -3,7 +3,7 @@ name: "token-optimizer-mcp"
 description: "Token optimization through caching and compression, with tools for API optimization, code analysis and real-time monitoring."
 category: "Developer Tools"
 repo: "ooples/token-optimizer-mcp"
-stars: 615
+stars: 617
 url: "https://github.com/ooples/token-optimizer-mcp"
 body_length: 22518
 license: "MIT"

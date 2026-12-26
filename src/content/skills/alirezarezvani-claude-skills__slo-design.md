@@ -3,7 +3,7 @@ name: "slo-design"
 description_en: "Interactive wizard to design an SLO with SLI, target, error budget, and burn-rate alerts"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/slo-design/SKILL.md"
 path: ".gemini/skills/slo-design/SKILL.md"
 is_collection: false

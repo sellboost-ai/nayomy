@@ -3,7 +3,7 @@ name: "graymatter"
 description: "Local persistent memory for AI agents with hybrid retrieval, checkpoints, a knowledge graph, and Obsidian export. MCP server and Go library."
 category: "Knowledge & Memory"
 repo: "angelnicolasc/graymatter"
-stars: 501
+stars: 503
 url: "https://github.com/angelnicolasc/graymatter"
 body_length: 35203
 license: "MIT"

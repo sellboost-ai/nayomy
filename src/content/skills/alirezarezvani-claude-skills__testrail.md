@@ -3,7 +3,7 @@ name: "testrail"
 description_en: "Use when syncing Playwright tests with TestRail ('testrail', 'sync test cases', 'push results to testrail', 'import from testrail')."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/testrail/SKILL.md"
 path: "engineering-team/playwright-pro/skills/testrail/SKILL.md"
 is_collection: false

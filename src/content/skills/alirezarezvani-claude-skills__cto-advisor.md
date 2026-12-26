@@ -4,7 +4,7 @@ description_en: "CTO decisions: tech debt, architecture direction, scaling the e
 description_tr: "Mühendislik takımları için teknik liderlik rehberliği, mimari kararlar ve teknoloji stratejisi. Teknik borcu değerlendirirken, mühendislik takımlarını ölçeklerken, teknolojileri değerlendirirken, mimari kararlar alırken, mühendislik metriklerini oluştururken veya kullanıcı CTO, teknik borç, takım ölçeklendirmesi, mimari kararlar, teknoloji değerlendirmesi, mühendislik metrikleri, DORA metrikleri gibi konulardan bahsettiğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/cto-advisor/SKILL.md"
 path: "c-level-advisor/skills/cto-advisor/SKILL.md"
 is_collection: false

@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "wenlan-app/wenlan"
 stars: 469
 url: "https://github.com/wenlan-app/wenlan"
-body_length: 13596
+body_length: 13632
 license: "Apache-2.0"
 language: "Rust"
 homepage: "https://wenlan.app"
@@ -24,7 +24,7 @@ homepage: "https://wenlan.app"
 </p>
 
 <p align="center">
-  English | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/README.zh-Hans.md">简体中文</a> | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/README.zh-Hant.md">繁體中文</a> | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/README.es-ES.md">Español</a>
+  English | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/docs/readme/README.zh-Hans.md">简体中文</a> | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/docs/readme/README.zh-Hant.md">繁體中文</a> | <a href="https://github.com/wenlan-app/wenlan/blob/HEAD/docs/readme/README.es-ES.md">Español</a>
 </p>
 
 <p align="center">

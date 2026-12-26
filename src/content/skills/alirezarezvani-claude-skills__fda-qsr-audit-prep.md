@@ -4,7 +4,7 @@ description_en: "Use for /compliance-os:fda-qsr-audit-prep, or before an FDA ins
 description_tr: "/cs:fda-qsr-audit-prep <scope> — FDA 21 CFR 820 (QSR / QMSR) denetimi için 6 sorudan oluşan zorunlu sorgulama. Şubat 2026 sonrası ISO 13485 ile büyük ölçüde uyumludur. Yıllık iç QSR denetimi öncesinde, FDA inspeksiyonuna hazırlık için veya Form 483 yanıtı oluştururken kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/fda-qsr-audit-prep/SKILL.md"
 path: "compliance-os/skills/fda-qsr-audit-prep/SKILL.md"
 is_collection: false

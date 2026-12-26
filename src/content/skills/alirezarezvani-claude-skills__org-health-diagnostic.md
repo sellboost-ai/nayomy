@@ -3,7 +3,7 @@ name: "org-health-diagnostic"
 description_en: "Use for a whole-company health check before a board review or when functions seem at risk. Scores 8 dimensions on a traffic light with health_scorer.py."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/org-health-diagnostic/SKILL.md"
 path: "c-level-advisor/skills/org-health-diagnostic/SKILL.md"
 is_collection: false

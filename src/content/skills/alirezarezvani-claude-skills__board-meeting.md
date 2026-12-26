@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:boardroom or a strategic question that 
 description_tr: "Stratejik kararlar için çok ajanı yönetim kurulu toplantı protokolü. Yapılandırılmış 6 aşamalı danışmayı yürütür: bağlam yükleme, bağımsız C-suite katkıları (izole, çapraz kontaminasyon yok), eleştirmen analizi, sentez, kurucu incelemesi ve karar çıkarımı. Kullanıcı /cs:boardroom çağırdığında, bir yönetim kurulu toplantısı istediğinde veya stratejik sorular hakkında yapılandırılmış çok perspektifli yönetici danışması istediğinde kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/board-meeting/SKILL.md"
 path: "c-level-advisor/skills/board-meeting/SKILL.md"
 is_collection: false

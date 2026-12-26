@@ -3,7 +3,7 @@ name: "implement"
 description_en: "Implement a piece of work based on a spec or set of tickets."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/implement/SKILL.md"
 path: "skills/engineering/implement/SKILL.md"
 is_collection: false

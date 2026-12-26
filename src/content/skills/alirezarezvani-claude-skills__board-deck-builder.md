@@ -4,7 +4,7 @@ description_en: "Use when building a board deck, investor update or QBR from all
 description_tr: "C-suite'in tüm perspektiflerini bir araya getirerek kapsamlı board ve investor presentation'ları oluşturur. Board toplantıları, investor güncellemeleri, quarterly business review'lar veya fundraising narrative'leri hazırlarken kullanın. Yapı, anlatı çerçevesi, kötü haberlerin sunumu ve yaygın hataları kapsar."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/board-deck-builder/SKILL.md"
 path: "c-level-advisor/skills/board-deck-builder/SKILL.md"
 is_collection: false

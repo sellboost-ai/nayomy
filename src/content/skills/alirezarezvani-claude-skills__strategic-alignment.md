@@ -3,7 +3,7 @@ name: "strategic-alignment"
 description_en: "Use when teams pull in different directions, OKRs don't connect or departments optimize locally. Maps the strategy cascade and finds orphan goals and silos with alignment_checker.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/strategic-alignment/SKILL.md"
 path: "c-level-advisor/skills/strategic-alignment/SKILL.md"
 is_collection: false

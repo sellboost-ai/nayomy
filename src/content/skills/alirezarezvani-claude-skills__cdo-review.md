@@ -4,7 +4,7 @@ description_en: "Use for /c-level-agents:cdo-review, or to challenge a plan touc
 description_tr: "/cs:cdo-review <plan> — Eğitim verisi, veri mimarisi, veri ürünleştirme veya veri ekibi işe alımı ile ilgili herhangi bir planın Chief Data Officer tarafından karar odaklı değerlendirilmesi. Model çalışmasından önce eğitim verisi haklarını doğrulamak, warehouse vs lakehouse vs mesh arasında seçim yapmak veya veri varlıklarını ürünleştirme ya da M&A için değerlemek istediğinizde kullanılır."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/cdo-review/SKILL.md"
 path: "c-level-agents/skills/cdo-review/SKILL.md"
 is_collection: false

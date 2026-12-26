@@ -3,7 +3,7 @@ name: "agentest"
 description: "MCP server that lets a coding agent check recorded AI agent traces offline with deterministic rules, with no LLM judge."
 category: "Developer Tools"
 repo: "srpadmanabhuni/agentest"
-stars: 125
+stars: 126
 url: "https://github.com/srpadmanabhuni/agentest"
 body_length: 43235
 license: "Apache-2.0"

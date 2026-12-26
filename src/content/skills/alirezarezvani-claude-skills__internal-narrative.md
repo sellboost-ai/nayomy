@@ -3,7 +3,7 @@ name: "internal-narrative"
 description_en: "Use when preparing an all-hands, investor update, recruiting pitch or crisis message, or when stories told to different audiences drift apart. Keeps one company story and flags contradictions."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/internal-narrative/SKILL.md"
 path: "c-level-advisor/skills/internal-narrative/SKILL.md"
 is_collection: false

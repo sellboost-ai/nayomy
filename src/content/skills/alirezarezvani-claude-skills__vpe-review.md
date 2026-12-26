@@ -3,7 +3,7 @@ name: "vpe-review"
 description_en: "Challenge a plan on delivery speed, eng hiring, team structure or on-call. Use when asked or /c-level-agents:vpe-review."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-agents/skills/vpe-review/SKILL.md"
 path: "c-level-agents/skills/vpe-review/SKILL.md"
 is_collection: false

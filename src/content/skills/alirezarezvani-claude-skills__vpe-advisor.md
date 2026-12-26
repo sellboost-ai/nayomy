@@ -3,7 +3,7 @@ name: "vpe-advisor"
 description_en: "Use when delivery is slowing, eng hiring is broken, team structure is unclear or you need to decide when to add an eng manager. Runs delivery_throughput_analyzer.py (DORA), eng_hiring_funnel_calculator.py and eng_team_structure_designer.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/vpe-advisor/SKILL.md"
 path: "c-level-advisor/skills/vpe-advisor/SKILL.md"
 is_collection: false

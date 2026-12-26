@@ -4,7 +4,7 @@ description_en: "Use when running Playwright tests on BrowserStack or across a b
 description_tr: "BrowserStack'te testleri çalıştırın. Kullanıcı \"browserstack\", \"cross-browser\", \"bulut testi\", \"browser matrix\", \"safari'de test et\", \"firefox'ta test et\" veya \"browser uyumluluğu\" gibi ifadeler kullandığında devreye girin."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/playwright-pro/skills/browserstack/SKILL.md"
 path: "engineering-team/playwright-pro/skills/browserstack/SKILL.md"
 is_collection: false

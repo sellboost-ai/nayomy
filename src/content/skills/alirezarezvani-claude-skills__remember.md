@@ -3,7 +3,7 @@ name: "remember"
 description_en: "Save something important to auto-memory with a timestamp and context. Use whenever the user says remember this, note it for next time or don't forget, wants you to stop repeating a mistake across sessions, or a discovery is too important for auto-capture."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering-team/self-improving-agent/skills/remember/SKILL.md"
 path: "engineering-team/self-improving-agent/skills/remember/SKILL.md"
 is_collection: false

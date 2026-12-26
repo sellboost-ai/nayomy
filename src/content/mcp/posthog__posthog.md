@@ -3,7 +3,7 @@ name: "posthog"
 description: "Interact with PostHog analytics, feature flags, error tracking and more."
 category: "Developer Tools"
 repo: "PostHog/posthog"
-stars: 41775
+stars: 41783
 url: "https://github.com/PostHog/posthog"
 body_length: 14478
 license: "NOASSERTION"

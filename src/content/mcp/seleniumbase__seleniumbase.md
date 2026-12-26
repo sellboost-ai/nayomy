@@ -3,7 +3,7 @@ name: "SeleniumBase"
 description: "Browser automation, testing and bot-detection bypass using SeleniumBase CDP Mode with Chromium, including click-based CAPTCHA solving."
 category: "Browser Automation"
 repo: "seleniumbase/SeleniumBase"
-stars: 13346
+stars: 13347
 url: "https://github.com/seleniumbase/SeleniumBase"
 body_length: 82569
 license: "MIT"

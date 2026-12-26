@@ -3,7 +3,7 @@ name: "arquiteto-de-empresa"
 description_en: "Use when a founder wants to document or design a whole company as version-controlled markdown (company as code, a company wiki agents can read, an OKF bundle). Runs a 12-phase interview, scaffolds with scaffold_bundle.py and checks it with okf_linter.py."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/arquiteto-de-empresa/skills/arquiteto-de-empresa/SKILL.md"
 path: "c-level-advisor/arquiteto-de-empresa/skills/arquiteto-de-empresa/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "worldmonitor"
 description: "Real-time global intelligence dashboard with a remote MCP server (Streamable HTTP, OAuth) for conflict, markets, energy, trade, shipping and cyber data."
 category: "Search & Data Extraction"
 repo: "koala73/worldmonitor"
-stars: 96190
+stars: 96219
 url: "https://github.com/koala73/worldmonitor"
 body_length: 22894
 license: "AGPL-3.0"

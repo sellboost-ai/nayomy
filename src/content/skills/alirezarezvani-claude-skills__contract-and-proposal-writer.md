@@ -4,7 +4,7 @@ description_en: "Use when drafting a freelance contract, proposal, SOW, NDA or M
 description_tr: "Profesyonel, yasal çerçeveye uygun işletme belgeleri oluşturun: freelance kontratları, proje teklifleri, SOW'lar, NDA'lar ve MSA'lar. Yapılandırılmış Markdown çıktısı ve docx dönüştürme talimatları sunulur. ABD (Delaware), AB (GDPR), İngiltere ve DACH (Alman hukuku) yetki alanlarını kapsar. Hukuki danışmanlık yerini tutmaz — güçlü başlangıç noktaları olarak kullanın."
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-growth/skills/contract-and-proposal-writer/SKILL.md"
 path: "business-growth/skills/contract-and-proposal-writer/SKILL.md"
 is_collection: false

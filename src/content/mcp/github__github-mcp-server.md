@@ -4,7 +4,7 @@ description: "Official GitHub server for integration with repository management,
 description_tr: "GitHub entegrasyonu için resmi sunucu; repository yönetimi, PR'lar, issue'lar ve daha fazlasıyla çalışabilirsiniz."
 category: "Version Control"
 repo: "github/github-mcp-server"
-stars: 35543
+stars: 35554
 url: "https://github.com/github/github-mcp-server"
 body_length: 134005
 license: "MIT"

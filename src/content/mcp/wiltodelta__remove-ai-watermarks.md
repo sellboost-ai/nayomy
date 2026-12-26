@@ -3,7 +3,7 @@ name: "remove-ai-watermarks"
 description: "Identify and remove AI watermarks and provenance metadata (Gemini and Veo marks, SynthID, C2PA, EXIF) in images and video you generated yourself, plus provenance metadata in audio. Runs as `uvx remove-ai-watermarks mcp`."
 category: "Multimedia Process"
 repo: "wiltodelta/remove-ai-watermarks"
-stars: 6856
+stars: 6863
 url: "https://github.com/wiltodelta/remove-ai-watermarks"
 body_length: 40719
 license: "Apache-2.0"

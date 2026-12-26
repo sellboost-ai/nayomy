@@ -3,7 +3,7 @@ name: "openaccountants"
 description: "Open-source accounting skills reviewed by licensed accountants, covering income tax, VAT and payroll by country, US state and Canadian province."
 category: "Finance & Fintech"
 repo: "openaccountants/openaccountants"
-stars: 575
+stars: 576
 url: "https://github.com/openaccountants/openaccountants"
 body_length: 11707
 license: "AGPL-3.0"

@@ -4,7 +4,7 @@ description_en: "Use for /compliance-os:gdpr-audit-prep, or before a GDPR review
 description_tr: "/cs:gdpr-audit-prep <scope> — GDPR denetimi için 6 sorudan oluşan, Madde referanslı zorunlu sorgulama aracı. Yıllık iç GDPR incelemesi, ihlal sonrası audit, DPA soruşturmasına hazırlık veya satın alma due diligence öncesinde kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/gdpr-audit-prep/SKILL.md"
 path: "compliance-os/skills/gdpr-audit-prep/SKILL.md"
 is_collection: false

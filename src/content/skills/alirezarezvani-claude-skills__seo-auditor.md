@@ -3,7 +3,7 @@ name: "seo-auditor"
 description_en: "| Scan and optimize documentation files for SEO. Audits README.md files and docs/ pages for meta tags, headings, keywords, readability, duplicate content, and broken links. Applies fixes, updates sitemap.xml, and generates a report. Usage: /seo-auditor [path]"
 category: "Document"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/seo-auditor/SKILL.md"
 path: ".gemini/skills/seo-auditor/SKILL.md"
 is_collection: false

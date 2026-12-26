@@ -3,7 +3,7 @@ name: "software-factory"
 description_en: "Shared language for designing a software factory: the tasks it runs and the services it plugs into."
 category: "Design"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/software-factory/SKILL.md"
 path: "skills/in-progress/software-factory/SKILL.md"
 is_collection: false

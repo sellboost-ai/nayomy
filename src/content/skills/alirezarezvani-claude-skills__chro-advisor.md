@@ -4,7 +4,7 @@ description_en: "People strategy: hiring plans, comp bands, org structure, perfo
 description_tr: "İnsan kaynakları ve organizasyon yönetimi çözümleri. İşe alım stratejisi, kompenzasyon tasarımı, org yapısı, şirket kültürü ve çalışan tutunumu konularında yardımcı olur. İşe alım planları oluştururken, kompenzasyon çerçeveleri tasarlarken, takımları yeniden yapılandırırken, performans yönetimi yaparken veya kültür geliştirirken kullanılır."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/chro-advisor/SKILL.md"
 path: "c-level-advisor/skills/chro-advisor/SKILL.md"
 is_collection: false

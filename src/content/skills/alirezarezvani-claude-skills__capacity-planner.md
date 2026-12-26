@@ -4,7 +4,7 @@ description_en: "Size an ops or support team and plan headcount: Erlang C queue 
 description_tr: "Ops liderinin (CX Direktörü, Destek Müdürü, Ops VP'si vb.) kapasite planlaması, headcount modelleme, utilization riski analizi ve CS coverage tasarımı için Erlang-C queueing matematiklerini, P90 demand sizing'i, shrinkage-adjusted FTE'yi ve quarterly hiring tetikleyicilerini kullanması gerektiğinde tercih edin."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/skills/capacity-planner/SKILL.md"
 path: "business-operations/skills/capacity-planner/SKILL.md"
 is_collection: false

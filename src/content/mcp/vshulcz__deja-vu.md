@@ -3,7 +3,7 @@ name: "deja-vu"
 description: "Local memory over session histories from Claude Code, Codex CLI and opencode: lexical search, session-start auto-recall, secret redaction and SSH sync."
 category: "Knowledge & Memory"
 repo: "vshulcz/deja-vu"
-stars: 1997
+stars: 2003
 url: "https://github.com/vshulcz/deja-vu"
 body_length: 33820
 license: "MIT"

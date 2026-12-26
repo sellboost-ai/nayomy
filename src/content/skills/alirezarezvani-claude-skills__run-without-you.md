@@ -3,7 +3,7 @@ name: "run-without-you"
 description_en: "Use when a graded managed agent should run on a schedule, on an event trigger or on demand ('run it every morning'). Validates cron with cron_validator.py and builds the deployment with deployment_builder.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/agent-launcher/skills/run-without-you/SKILL.md"
 path: "agent-launcher/skills/run-without-you/SKILL.md"
 is_collection: false

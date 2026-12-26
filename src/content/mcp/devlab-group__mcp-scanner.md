@@ -3,7 +3,7 @@ name: "mcp-scanner"
 description: "DevLab MCP Scanner: an Apache-2.0 security scanner for MCP servers. It reads source code in Go, Python, JavaScript, TypeScript, Java and Rust, npm and PyPI packages, and live remote or stdio servers, traces tool inputs to command, file and network sinks, flags servers that accept requests without authentication and poisoned tool descriptions, and reports what it could not check. JSON and SARIF out"
 category: "Security"
 repo: "devlab-group/mcp-scanner"
-stars: 109
+stars: 110
 url: "https://github.com/devlab-group/mcp-scanner"
 body_length: 10719
 license: "Apache-2.0"

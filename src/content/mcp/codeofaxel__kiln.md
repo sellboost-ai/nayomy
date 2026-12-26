@@ -3,7 +3,7 @@ name: "Kiln"
 description: "Run 3D printers end to end: design, slice, queue, monitor via camera and recover from failures over OctoPrint, Moonraker/Klipper, PrusaLink or USB."
 category: "Embedded System"
 repo: "codeofaxel/Kiln"
-stars: 319
+stars: 320
 url: "https://github.com/codeofaxel/Kiln"
 body_length: 14076
 license: "AGPL-3.0"

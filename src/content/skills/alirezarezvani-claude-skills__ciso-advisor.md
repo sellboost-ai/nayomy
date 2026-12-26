@@ -4,7 +4,7 @@ description_en: "Use for security leadership decisions: a security program, budg
 description_tr: "Büyüme aşamasındaki şirketler için güvenlik liderliği. Risk nicelikleştirme, uyumluluk yol haritası (SOC 2/ISO 27001/HIPAA/GDPR), güvenlik mimarisi stratejisi, olay yanıt yönetimi ve yönetim kuruluna sunulacak güvenlik raporlaması sağlar. Güvenlik programları oluştururken, güvenlik bütçesini haklı çıkarırken, uyumluluk çerçevelerini seçerken, olayları yönetirken, vendor riskini değerlendirirken veya CISO ve güvenlik konuları söz konusu olduğunda kullanın."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/ciso-advisor/SKILL.md"
 path: "c-level-advisor/skills/ciso-advisor/SKILL.md"
 is_collection: false

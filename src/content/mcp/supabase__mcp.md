@@ -3,7 +3,7 @@ name: "mcp"
 description: "Official Supabase MCP server to connect AI assistants directly with your Supabase project and allows them to perform tasks like managing tables, fetching config, and querying data."
 category: "Databases"
 repo: "supabase/mcp"
-stars: 3073
+stars: 3075
 url: "https://github.com/supabase/mcp"
 body_length: 9356
 license: "Apache-2.0"

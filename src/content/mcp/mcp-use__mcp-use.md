@@ -3,7 +3,7 @@ name: "mcp-use"
 description: "Framework for building MCP applications, servers, and clients."
 category: "Developer Tools"
 repo: "mcp-use/mcp-use"
-stars: 11103
+stars: 11107
 url: "https://github.com/mcp-use/mcp-use"
 body_length: 18114
 license: "MIT"

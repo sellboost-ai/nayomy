@@ -4,7 +4,7 @@ description_en: "EU AI Act readiness: risk tier, duties, deadlines. Load wheneve
 description_tr: "/cs:ai-act-readiness <system> — EU AI Kanunu için 6 soruluk zorunlu değerlendirme. AI sistem entegrasyonu sırasında, AB dağıtımından önce veya Article 113 yükümlülükleri devreye girdikçe yıllık uyum kontrollerinde kullanın (2025-02-02 / 2025-08-02 / 2026-08-02 / 2027-08-02)."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/ai-act-readiness/SKILL.md"
 path: "compliance-os/skills/ai-act-readiness/SKILL.md"
 is_collection: false

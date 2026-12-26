@@ -3,7 +3,7 @@ name: "scenario-war-room"
 description_en: "Use for compound what-if questions ('what if X and Y both happen?') with major downside across functions. Models cascading scenarios with scenario_modeler.py."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/scenario-war-room/SKILL.md"
 path: "c-level-advisor/skills/scenario-war-room/SKILL.md"
 is_collection: false

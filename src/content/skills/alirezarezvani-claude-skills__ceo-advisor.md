@@ -4,7 +4,7 @@ description_en: "Advice for a CEO or founder on running the company: board and i
 description_tr: "Stratejik karar alma, organizasyonel gelişim ve paydaş yönetimi için üst yönetim rehberliği. Strateji planlama, yönetim kurulu sunuşları hazırlama, yatırımcı yönetimi, organizasyon kültürü geliştirme, yönetici kararları alma, fon yaratma veya kullanıcı CEO, stratejik planlama, yönetim kurulu toplantıları, yatırımcı güncellemeleri, organizasyonel liderlik ya da yönetici stratejisinden bahsettiğinde kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/ceo-advisor/SKILL.md"
 path: "c-level-advisor/skills/ceo-advisor/SKILL.md"
 is_collection: false

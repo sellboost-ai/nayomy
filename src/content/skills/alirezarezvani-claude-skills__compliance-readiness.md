@@ -4,7 +4,7 @@ description_en: "Use for /compliance-os:compliance-readiness, or before adding a
 description_tr: "/cs:compliance-readiness <program> — Herhangi bir compliance programını 6 sorulu zorlayıcı sorgulama yöntemiyle değerlendiren multi-framework compliance aracı. Yeni bir framework başlamadan önce, yıllık audit takvimini planlarken veya sertifikasyon aşama 1'e hazırlanırken kullanın."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/compliance-readiness/SKILL.md"
 path: "compliance-os/skills/compliance-readiness/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "setup-ts-deep-modules"
 description_en: "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked."
 category: "Design"
 repo: "mattpocock/skills"
-stars: 357430
+stars: 357717
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/setup-ts-deep-modules/SKILL.md"
 path: "skills/in-progress/setup-ts-deep-modules/SKILL.md"
 is_collection: false

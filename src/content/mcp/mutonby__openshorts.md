@@ -3,7 +3,7 @@ name: "openshorts"
 description: "Turn long videos into vertical shorts: moment detection, face-tracked 9:16 reframing, captions, dubbing and publishing to TikTok, Instagram and YouTube."
 category: "Multimedia Process"
 repo: "mutonby/openshorts"
-stars: 10840
+stars: 10853
 url: "https://github.com/mutonby/openshorts"
 body_length: 28796
 license: "MIT"

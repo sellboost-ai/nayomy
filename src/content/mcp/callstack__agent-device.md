@@ -3,7 +3,7 @@ name: "agent-device"
 description: "Discovery router for the agent-device CLI: status, install guidance, version-matched help and prompts for iOS, Android, tvOS, macOS and Linux automation."
 category: "Developer Tools"
 repo: "callstack/agent-device"
-stars: 5894
+stars: 5899
 url: "https://github.com/callstack/agent-device"
 body_length: 16952
 license: "MIT"

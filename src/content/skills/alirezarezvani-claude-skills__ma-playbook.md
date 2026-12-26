@@ -3,7 +3,7 @@ name: "ma-playbook"
 description_en: "Buy a company or sell yours: diligence, valuation, terms, integration. Use whenever M&A or an exit comes up."
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/ma-playbook/SKILL.md"
 path: "c-level-advisor/skills/ma-playbook/SKILL.md"
 is_collection: false

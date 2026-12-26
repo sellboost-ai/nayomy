@@ -3,7 +3,7 @@ name: "QuoteMem"
 description: "Local long-term memory for AI agents where each memory keeps the exact quote it came from, with versioned updates, history and provenance lookup, and a two-step forget; stdio MCP server from the quotemem npm package."
 category: "Knowledge & Memory"
 repo: "QuoteMem/QuoteMem"
-stars: 58
+stars: 67
 url: "https://github.com/QuoteMem/QuoteMem"
 body_length: 13680
 license: "MIT"

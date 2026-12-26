@@ -4,7 +4,7 @@ description: "MCP server that exercises all the features of the MCP protocol."
 description_tr: "Tüm MCP protokol özelliklerini kullanan MCP sunucusu."
 category: "Other Tools and Integrations"
 repo: "modelcontextprotocol/servers"
-stars: 93178
+stars: 93188
 url: "https://github.com/modelcontextprotocol/servers"
 body_length: 10820
 license: "NOASSERTION"

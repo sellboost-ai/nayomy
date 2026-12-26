@@ -3,7 +3,7 @@ name: "last30days-skill"
 description: "Local MCP server and agent skill that researches a topic across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, and the web from the last 30 days and ranks results by real engagement."
 category: "Search & Data Extraction"
 repo: "mvanhorn/last30days-skill"
-stars: 87569
+stars: 87704
 url: "https://github.com/mvanhorn/last30days-skill"
 body_length: 40702
 license: "MIT"

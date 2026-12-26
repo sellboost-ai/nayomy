@@ -3,7 +3,7 @@ name: "storybook"
 description: "Helps agents write and test Storybook stories for UI components."
 category: "Developer Tools"
 repo: "storybookjs/storybook"
-stars: 92100
+stars: 92103
 url: "https://github.com/storybookjs/storybook"
 body_length: 28102
 license: "MIT"

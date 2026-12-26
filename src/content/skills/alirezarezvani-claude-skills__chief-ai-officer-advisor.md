@@ -4,7 +4,7 @@ description_en: "Use for AI strategy decisions: API vs fine-tune vs build, EU AI
 description_tr: "Startuplar için Chief AI Officer danışmanlığı: model build-vs-buy kararları (API vs fine-tune vs in-house), EU AI Act ve US eyalet düzenlemeleri kapsamında AI risk sınıflandırması, API'den self-hosted'a geçiş ekonomisi, ve AI ekip yapısı. API çağırmanız mı yoksa fine-tune mi yapmanız gerektiğine karar verirken, AI use case'lerinizi düzenleyici riske göre sınıflandırırken, self-hosting'in ne zaman karlı hale geldiğini hesaplarken ve AI pozisyon açmalarını planlırken kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md"
 path: "c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md"
 is_collection: false

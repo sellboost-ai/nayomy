@@ -4,7 +4,7 @@ description_en: "Use for operations leadership: process design, OKR execution, o
 description_tr: "Büyüyen şirketler için operasyonel liderlik. Süreç tasarımı, OKR yönetimi, operasyonel ritim ve ölçeklendirme stratejileri sunuyor. Operasyon tasarlarken, OKR kurulumu, süreç oluştururken, takımları ölçeklendirirken, darboğazları analiz ederken ve operasyonel verimlilik ile yürütme konularında kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/skills/coo-advisor/SKILL.md"
 path: "c-level-advisor/skills/coo-advisor/SKILL.md"
 is_collection: false

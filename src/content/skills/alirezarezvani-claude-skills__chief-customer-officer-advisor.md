@@ -4,7 +4,7 @@ description_en: "Use for retention strategy, customer segmentation or CS team si
 description_tr: "Startuplar için müşteri saklama stratejisi danışmanlığı: gross retention ve NRR analizi, müşteri segmentasyonu (katmanlara göre farklılaştırılmış yatırım ve ICP skoru), CS takım modelleri (pooled vs named CSM eşikleri), ve CS örgütsel yapı evrimini (CS, Support, AM ayrımları) kapsayan toolkit. Saklama stratejinizi tasarlarken ve müşteri segmentasyonunda kullanın."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/c-level-advisor/chief-customer-officer-advisor/skills/chief-customer-officer-advisor/SKILL.md"
 path: "c-level-advisor/chief-customer-officer-advisor/skills/chief-customer-officer-advisor/SKILL.md"
 is_collection: false

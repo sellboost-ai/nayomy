@@ -3,7 +3,7 @@ name: "cs-fullstack-review"
 description_en: "Fullstack engineering review — walks the 7 Matt Pocock forcing questions, picks the profile, forks into POWERFUL specialists (api-design-reviewer, database-designer, slo-architect). Invokes the cs-fullstack-engineer agent with context fork."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/cs-fullstack-review/SKILL.md"
 path: ".gemini/skills/cs-fullstack-review/SKILL.md"
 is_collection: false

@@ -3,7 +3,7 @@ name: "tech-debt"
 description_en: "Scan, prioritize, and report technical debt. Usage: /tech-debt <scan|prioritize|report> [options]"
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/tech-debt/SKILL.md"
 path: ".gemini/skills/tech-debt/SKILL.md"
 is_collection: false

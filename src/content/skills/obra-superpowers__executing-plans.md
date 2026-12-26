@@ -4,7 +4,7 @@ description_en: "Use when executing an implementation plan in the current sessio
 description_tr: "Ayrı bir oturumda inceleme kontrol noktaları ile yürütülecek yazılı bir uygulama planınız olduğunda kullanın."
 category: "Design"
 repo: "obra/superpowers"
-stars: 343670
+stars: 343857
 url: "https://github.com/obra/superpowers/blob/HEAD/skills/executing-plans/SKILL.md"
 path: "skills/executing-plans/SKILL.md"
 is_collection: false

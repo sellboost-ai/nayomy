@@ -3,7 +3,7 @@ name: "solidping"
 description: "Uptime and synthetic monitoring with a built-in MCP server to create, run and diagnose checks, read results and incidents, and manage status pages"
 category: "Monitoring"
 repo: "solidping/solidping"
-stars: 97
+stars: 98
 url: "https://github.com/solidping/solidping"
 body_length: 22218
 license: "AGPL-3.0"

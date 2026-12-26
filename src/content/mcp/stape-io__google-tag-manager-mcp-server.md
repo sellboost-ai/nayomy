@@ -4,7 +4,7 @@ description: "This server supports remote MCP connections, includes built-in Goo
 description_tr: "Bu sunucu uzak MCP bağlantılarını destekler, yerleşik Google OAuth içerir ve Google Tag Manager API'sine arayüz sağlar."
 category: "Marketing"
 repo: "stape-io/google-tag-manager-mcp-server"
-stars: 259
+stars: 260
 url: "https://github.com/stape-io/google-tag-manager-mcp-server"
 body_length: 21750
 license: "Apache-2.0"

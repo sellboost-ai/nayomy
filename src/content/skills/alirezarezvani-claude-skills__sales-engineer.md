@@ -3,7 +3,7 @@ name: "sales-engineer"
 description_en: "Use for pre-sales work: RFP coverage gaps, competitive feature matrices or planning and scoring a proof of concept. Runs rfp_response_analyzer.py, competitive_matrix_builder.py and poc_planner.py."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-growth/skills/sales-engineer/SKILL.md"
 path: "business-growth/skills/sales-engineer/SKILL.md"
 is_collection: false

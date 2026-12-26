@@ -3,7 +3,7 @@ name: "repowise"
 description: "Codebase intelligence: indexes a repo into a dependency graph, git history, defect-risk code health, generated docs and architectural decisions. Runs locally."
 category: "Developer Tools"
 repo: "repowise-dev/repowise"
-stars: 8692
+stars: 8693
 url: "https://github.com/repowise-dev/repowise"
 body_length: 15519
 license: "AGPL-3.0"

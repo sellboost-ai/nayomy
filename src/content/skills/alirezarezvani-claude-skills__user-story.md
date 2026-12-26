@@ -3,7 +3,7 @@ name: "user-story"
 description_en: "Generate user stories with acceptance criteria and sprint planning. Usage: /user-story <generate|sprint> [options]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/user-story/SKILL.md"
 path: ".gemini/skills/user-story/SKILL.md"
 is_collection: false

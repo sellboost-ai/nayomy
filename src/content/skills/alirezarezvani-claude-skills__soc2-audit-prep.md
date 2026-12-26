@@ -3,7 +3,7 @@ name: "soc2-audit-prep"
 description_en: "Use for /compliance-os:soc2-audit-prep, or before or during a SOC 2 Type II observation period."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31629
+stars: 31644
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/soc2-audit-prep/SKILL.md"
 path: "compliance-os/skills/soc2-audit-prep/SKILL.md"
 is_collection: false
