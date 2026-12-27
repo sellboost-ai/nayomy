@@ -4,7 +4,7 @@ description: "MCP server integration for DaVinci Resolve providing powerful tool
 description_tr: "DaVinci Resolve için MCP server entegrasyonu, video düzenleme, renk grading, medya yönetimi ve proje kontrolü için güçlü araçlar sunuyor."
 category: "Art & Culture"
 repo: "samuelgursky/davinci-resolve-mcp"
-stars: 4974
+stars: 4991
 url: "https://github.com/samuelgursky/davinci-resolve-mcp"
 body_length: 37526
 license: "MIT"
@@ -181,7 +181,7 @@ body_tr: |-
 
 English | [简体中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/README.zh-CN.md) | [繁體中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/README.zh-TW.md)
 
-[![Version](https://img.shields.io/badge/version-11.14.0-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
+[![Version](https://img.shields.io/badge/version-11.18.3-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
 [![npm](https://img.shields.io/npm/v/davinci-resolve-mcp.svg?label=npm&color=CB3837)](https://www.npmjs.com/package/davinci-resolve-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20Coverage-100%25-brightgreen.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/reference/api-coverage.md)
 [![Tools](https://img.shields.io/badge/MCP%20Tools-37%20(390%20full)-blue.svg)](#server-modes)

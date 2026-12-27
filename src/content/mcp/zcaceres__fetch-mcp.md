@@ -4,7 +4,7 @@ description: "An MCP server to flexibly fetch JSON, text, and HTML data"
 description_tr: "JSON, metin ve HTML verilerini esnek bir şekilde getirmek için MCP sunucusu"
 category: "Developer Tools"
 repo: "zcaceres/fetch-mcp"
-stars: 838
+stars: 839
 url: "https://github.com/zcaceres/fetch-mcp"
 body_length: 11676
 license: "MIT"

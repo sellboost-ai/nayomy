@@ -3,9 +3,9 @@ name: "jscpd"
 description: "Duplicate code detection with jscpd: check snippets and files for copy/paste duplication against a scanned project before committing."
 category: "Developer Tools"
 repo: "kucherenko/jscpd"
-stars: 6754
+stars: 6755
 url: "https://github.com/kucherenko/jscpd"
-body_length: 38961
+body_length: 38968
 license: "MIT"
 language: "Rust"
 homepage: "https://jscpd.dev"
@@ -84,7 +84,7 @@ Uploads SARIF results to GitHub Code Scanning by default. See [CI & Pre-Commit H
 | [Editors](https://github.com/kucherenko/jscpd/blob/HEAD/docs/editors.md) | `jscpd --lsp`, the language server: setup for Neovim, Helix, Sublime Text, Emacs and JetBrains IDEs |
 | [Programming API](https://github.com/kucherenko/jscpd/blob/HEAD/docs/api.md) | Rust API (`cpd-finder` crate) |
 | [CI & Pre-Commit Hooks](https://github.com/kucherenko/jscpd/blob/HEAD/docs/ci-and-hooks.md) | GitHub Action, Docker image, pre-commit hooks |
-| [Monorepos](https://github.com/kucherenko/jscpd/blob/HEAD/docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo task settings |
+| [Monorepos](https://github.com/kucherenko/jscpd/blob/HEAD/docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo and Nx task settings |
 | [Packages](https://github.com/kucherenko/jscpd/blob/HEAD/docs/packages.md) | npm packages and crates that make up a release |
 | [Supported formats](https://github.com/kucherenko/jscpd/blob/HEAD/FORMATS.md) | All 224 formats with their file extensions |
 | [Runnable demos](https://github.com/kucherenko/jscpd/tree/HEAD/fixtures) | One `fixtures/<feature>-demo/` directory per feature, each README lists the commands with their expected output |

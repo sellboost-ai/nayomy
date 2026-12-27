@@ -4,9 +4,9 @@ description: "MCP server exposing SSH control for Linux and Windows servers via 
 description_tr: "MCP sunucusu, Model Context Protocol üzerinden Linux ve Windows sunucuları için SSH kontrolü sağlar. Parola veya SSH anahtarı ile uzak shell komutlarını güvenli bir şekilde çalıştırabilirsiniz."
 category: "Command Line"
 repo: "tufantunc/ssh-mcp"
-stars: 984
+stars: 985
 url: "https://github.com/tufantunc/ssh-mcp"
-body_length: 86743
+body_length: 86788
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -520,7 +520,7 @@ commandTimeoutMs = 60000
 commandMaxChars = 5000              # 0 = unlimited, the config spelling of --maxChars=none
 commandMaxOutputBytes = 1048576     # 1MB
 commandOutputTruncation = "head"    # head | tail; see below
-connectionIdleReapMs = 900000       # 15min
+connectionIdleReapMs = 900000       # 15min with no open session and no call in progress
 commandQuotaPerDay = 0              # 0 = unlimited; circuit breaker for runaway agents
 approvalGrantTtlMs = 0              # 0 = always prompt; see "Approval Grants"
 approvalMode = "ask-destructive"    # auto | ask-destructive | ask-all | deny | client-tool

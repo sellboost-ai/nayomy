@@ -3,7 +3,7 @@ name: "embody"
 description: "TestMu Embody: lease a real iPhone or Android phone, Android emulator, iOS Simulator, macOS VM or Linux desktop for an AI agent to see, tap, type and run commands on. Hosted over Streamable HTTP with OAuth."
 category: "OS Automation"
 repo: "LambdaTest/embody"
-stars: 128
+stars: 129
 url: "https://github.com/LambdaTest/embody"
 body_length: 10180
 license: "Apache-2.0"

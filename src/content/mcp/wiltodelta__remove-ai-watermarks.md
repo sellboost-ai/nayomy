@@ -3,9 +3,9 @@ name: "remove-ai-watermarks"
 description: "Identify and remove AI watermarks and provenance metadata (Gemini and Veo marks, SynthID, C2PA, EXIF) in images and video you generated yourself, plus provenance metadata in audio. Runs as `uvx remove-ai-watermarks mcp`."
 category: "Multimedia Process"
 repo: "wiltodelta/remove-ai-watermarks"
-stars: 6863
+stars: 6869
 url: "https://github.com/wiltodelta/remove-ai-watermarks"
-body_length: 40719
+body_length: 40920
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://raiw.cc"
@@ -20,6 +20,7 @@ Check provenance and remove AI watermarks from images, video, audio, and text yo
 - [Check where an image came from](https://github.com/wiltodelta/remove-ai-watermarks/blob/main/docs/cli.md#inspect-an-image) with `identify`. It reads the file without changing it.
 - [Inspect or strip AI metadata](https://github.com/wiltodelta/remove-ai-watermarks/blob/main/docs/cli.md#strip-ai-metadata) with `metadata --check` or `metadata --remove -o copy.png`. Always specify an output path to keep the original.
 - [Remove a visible AI label](https://github.com/wiltodelta/remove-ai-watermarks/blob/main/docs/cli.md#remove-known-visible-marks) such as the Gemini sparkle, or [choose a command for your file](https://github.com/wiltodelta/remove-ai-watermarks#choose-what-you-want-to-do).
+- [Clean an image in n8n](https://github.com/wiltodelta/remove-ai-watermarks/tree/main/examples/n8n) with a local upload form. Download a copy with supported visible AI labels and AI metadata removed.
 
 ## Try a read-only check
 

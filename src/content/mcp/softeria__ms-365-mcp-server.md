@@ -4,9 +4,9 @@ description: "MCP server that connects to Microsoft Office and the whole Microso
 description_tr: "Microsoft Office ve Microsoft 365 ekosisteminin tamamına (Outlook, mail, dosyalar, Excel, takvim) Graph API üzerinden bağlanan MCP sunucusu."
 category: "Communication"
 repo: "Softeria/ms-365-mcp-server"
-stars: 1236
+stars: 1238
 url: "https://github.com/Softeria/ms-365-mcp-server"
-body_length: 98039
+body_length: 98087
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -1552,7 +1552,8 @@ The rule is: remove obvious junk, never cut or rewrite the message; anything
 ambiguous is kept. It removes runs of invisible padding characters, image
 placeholders (a bracketed address of an image file), and quoted reply history
 from its header down (a dated `On … wrote:`, also `>`-quoted, an Outlook
-`From:/Sent:` block, `-----Original Message-----`). Forwards keep the forwarded
+`From:/Sent:` block, a block with all of `From:/Date:/To:/Subject:`,
+`-----Original Message-----`). Forwards keep the forwarded
 content: a subject starting `FW:` / `Fwd:` or a localised prefix (`VS:`, `WG:`,
 `TR:`, `RV:`, `I:`, `ENC:`, …, also after tags such as `[EXTERNAL]`), or history
 directly under a `Forwarded message` / `Begin forwarded message:` marker. Links are kept:

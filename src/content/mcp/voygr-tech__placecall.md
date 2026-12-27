@@ -5,7 +5,7 @@ category: "Communication"
 repo: "voygr-tech/placecall"
 stars: 126
 url: "https://github.com/voygr-tech/placecall"
-body_length: 25692
+body_length: 27036
 license: "MIT"
 language: "Python"
 homepage: "https://voygr.tech/placecall/"
@@ -13,7 +13,9 @@ homepage: "https://voygr.tech/placecall/"
 
 # PlaceCall
 
-PlaceCall makes AI phone calls for your agent: it calls businesses to handle
+[![PlaceCall MCP connector](https://glama.ai/mcp/connectors/io.github.voygr-tech/placecall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.voygr-tech/placecall)
+
+PlaceCall makes AI phone calls for your agent: it calls businesses in the US, UK, Canada, Australia and 21 more countries to handle
 reservations, gather information and get quotes. You get back the outcome and a transcript. Your first calls are on us. Built by ex-Google Maps and Search developers.
 
 ```sh
@@ -21,7 +23,7 @@ curl -s -X POST https://api.voygr.tech/calls \
   -H "X-API-Key: $PLACECALL_API_KEY" -H "Content-Type: application/json" \
   -H "X-Client-Surface: gh-repo" \
   -H "X-Client-Agent: ${CLAUDECODE:+claude-code}${CURSOR_AGENT:+cursor}${CODEX_SANDBOX:+codex}${GEMINI_CLI:+gemini-cli}" \
-  -H "X-Client-Version: placecall-skill/6.7.7" \
+  -H "X-Client-Version: placecall-skill/6.7.14" \
   -d '{"target_phone":"+1XXXXXXXXXX","brief":"Call this restaurant and ask what time the kitchen closes tonight.","language":"en"}'
 ```
 
@@ -68,6 +70,17 @@ they have an opening Thursday", "Find a florist in Chicago and call them",
 Every call returns a labeled outcome, the full transcript, and the recording
 where the country allows one. A failed call comes back with its reason: dropped,
 busy, voicemail or a wrong number.
+
+## See a real call
+
+A 2-minute demo of one real call, start to finish: the request, the call
+recording with its transcript, and the structured result
+([YouTube](https://youtu.be/5lnUqQuPp00),
+[written walkthrough](https://dev.to/voygr/how-to-make-an-ai-agent-call-a-business-a-real-call-start-to-finish-4c63)).
+The business in the demo is a simulated test line, not a real shop.
+
+How PlaceCall compares with Bland, Vapi and Retell for calling businesses,
+with prices: <https://voygr.tech/blog/placecall-vs-bland-vapi-retell/>
 
 ## Install
 The Claude Code, Codex and Cursor plugins carry the skill and the PlaceCall
@@ -486,18 +499,26 @@ remove or disable that too, for the same reason.
   non-null. Any non-null `result` is final for that call. The transcript is
   complete once `transcript_status` reads `final`, usually a minute or two
   later.
-- 21 language codes are accepted: `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`,
+- 24 language codes are accepted: `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`,
   `pt-PT`, `ja`, `it`, `nl`, `sr`, `tr`, `pl`, `vi`, `id`, `zh`, `ko`, `th`,
-  `ar`, `el`. The default, `auto`, starts the call in the language of the
-  number's country, or in English, and switches mid-call when the person who
-  answers speaks Spanish, French, German, Hindi, Japanese or Portuguese; send a
-  code (`es`) to speak that language from the first word. `en` is the most
-  reliable; non-English is best-effort. What you read back about a call is in
-  English; the transcript stays in the language spoken.
+  `ar`, `el`, `no`, `sv`, `da`. The default, `auto`, starts the call in the
+  language of the number's country, or in English, and switches mid-call when
+  the person who answers speaks Spanish, French, German, Hindi, Japanese or
+  Portuguese. In the Netherlands, Sweden, Norway, Denmark and South Korea it
+  switches between that country's language and English. In Indonesia it also
+  switches to Indonesian. Send a code (`es`) to speak that language from the
+  first word. `en` is the most reliable; non-English is best-effort. What you
+  read back about a call is in English; the transcript stays in the language
+  spoken.
 - Only call numbers you're authorized to call; every call rings a real phone.
-  PlaceCall calls the United States and any other country
-  [listed in its docs](https://api.voygr.tech/docs/placecall/#countries); a number anywhere
-  else is refused before it is dialed, at no charge. By default every call opens
+  PlaceCall calls the United States, United Kingdom, Canada, Australia, New Zealand,
+  Brazil, Mexico, Colombia, Argentina (landlines), Germany, France, Spain,
+  Netherlands, Austria, Switzerland (landlines), Belgium, Sweden, Norway, Denmark,
+  South Korea, Japan (landlines), Indonesia, Singapore, Malaysia and Hong Kong
+  ([current list](https://api.voygr.tech/docs/placecall/#countries)); a number
+  anywhere else is refused before it is dialed, at no charge. Outside the US, each call
+  follows that country's rules: PlaceCall refuses sales calls, and in some countries it
+  never records the call. By default every call opens
   by saying on whose behalf it calls and, when it is recorded, that it is on a
   transcribed line. "On a transcribed line" is the recording notice. By default
   calls are recorded where the country allows it. The optional `disclosure` and

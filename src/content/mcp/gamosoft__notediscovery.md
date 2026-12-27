@@ -3,7 +3,7 @@ name: "NoteDiscovery"
 description: "Self-hosted Markdown knowledge base with a web UI: search, read, create, edit, tag and template notes."
 category: "Knowledge & Memory"
 repo: "gamosoft/NoteDiscovery"
-stars: 2918
+stars: 2919
 url: "https://github.com/gamosoft/NoteDiscovery"
 body_length: 15563
 license: "MIT"

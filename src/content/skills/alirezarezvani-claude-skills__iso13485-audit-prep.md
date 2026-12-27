@@ -3,7 +3,7 @@ name: "iso13485-audit-prep"
 description_en: "Use for /compliance-os:iso13485-audit-prep, or before an ISO 13485 internal audit or DHF closure."
 category: "Business"
 repo: "alirezarezvani/claude-skills"
-stars: 31644
+stars: 31676
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/compliance-os/skills/iso13485-audit-prep/SKILL.md"
 path: "compliance-os/skills/iso13485-audit-prep/SKILL.md"
 is_collection: false

@@ -6,7 +6,7 @@ category: "Other Tools and Integrations"
 repo: "punkpeye/fastmcp"
 stars: 3295
 url: "https://github.com/punkpeye/fastmcp"
-body_length: 94677
+body_length: 94894
 license: "MIT"
 language: "TypeScript"
 homepage: "https://glama.ai/mcp/servers"
@@ -1017,6 +1017,7 @@ Custom routes use the underlying [Hono](https://hono.dev/) app returned by `serv
 - JSON, text, form, and other body helpers from `c.req`
 - Custom status codes and headers
 - Middleware and route groups through Hono
+- A custom 404 response with `app.notFound()`, sent when no route or built-in endpoint answers
 
 Routes are matched in the order they are registered, allowing you to define specific routes before catch-all patterns.
 
@@ -1344,7 +1345,8 @@ default. Declare `$schema` to use another draft, such as
 `"http://json-schema.org/draft-07/schema#"` for draft-07's array form of
 `items`.
 A draft-04 schema is converted to draft-07, and advertised that way: its
-boolean `exclusiveMinimum` and `exclusiveMaximum` become numbers.
+boolean `exclusiveMinimum` and `exclusiveMaximum` become numbers, and
+its `id`s are removed, or become `$id` if a `$ref` needs one of them.
 
 Works for `outputSchema` too. Note that FastMCP advertises input schemas with
 `additionalProperties: false`, whatever your schema said — the same treatment
@@ -1453,6 +1455,8 @@ server.addTool({
 ```
 
 When `outputSchema` is provided, FastMCP validates `structuredContent` before sending the tool result. Invalid structured output is returned to the client as a tool error instead of silently violating the advertised schema.
+
+`EdgeFastMCP` tools accept `outputSchema` too.
 
 #### Tool Authorization
 

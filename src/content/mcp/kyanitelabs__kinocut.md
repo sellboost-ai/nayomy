@@ -3,9 +3,9 @@ name: "kinocut"
 description: "Local, guardrailed video editing: FFmpeg edits, captions, audio, effects, Hyperframes, repurposing, resumable workflows, quality gates and provenance receipts."
 category: "Multimedia Process"
 repo: "KyaniteLabs/kinocut"
-stars: 331
+stars: 333
 url: "https://github.com/KyaniteLabs/kinocut"
-body_length: 18651
+body_length: 22688
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://kinocut.dev/"
@@ -61,7 +61,7 @@ Kinocut needs [FFmpeg](https://ffmpeg.org/) on your `PATH` (`brew install ffmpeg
 Add it to Claude Code:
 
 ```bash
-claude mcp add kinocut -- uvx --from kinocut==2.4.0 kino --mcp
+claude mcp add kinocut -- uvx --from kinocut==2.5.0 kino --mcp
 ```
 
 Or to any MCP client that reads a JSON config (Claude Desktop, Cursor, Windsurf, Zed):
@@ -71,7 +71,7 @@ Or to any MCP client that reads a JSON config (Claude Desktop, Cursor, Windsurf,
   "mcpServers": {
     "kinocut": {
       "command": "uvx",
-      "args": ["--from", "kinocut==2.4.0", "kino", "--mcp"]
+      "args": ["--from", "kinocut==2.5.0", "kino", "--mcp"]
     }
   }
 }
@@ -80,14 +80,14 @@ Or to any MCP client that reads a JSON config (Claude Desktop, Cursor, Windsurf,
 Or install the package and check your machine:
 
 ```bash
-pip install kinocut==2.4.0
+pip install kinocut==2.5.0
 kino doctor
 ```
 
 `kino doctor` lists which features are ready and what each missing one needs. Optional
 features install as extras; the [install matrix](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/INSTALL.md) lists them all.
 
-- **One-click & multi-platform setup:** <a href="https://github.com/KyaniteLabs/kinocut/tree/HEAD/vscode:mcp/install?%7B%22name%22%3A%22kinocut%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22kinocut%3D%3D2.4.0%22%2C%22kino%22%2C%22--mcp%22%5D%7D">Install in VS Code</a> · <a href="https://github.com/KyaniteLabs/kinocut/tree/HEAD/cursor://anysphere.cursor-deeplink/mcp/install?name=kinocut&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJraW5vY3V0PT0yLjQuMCIsImtpbm8iLCItLW1jcCJdfQ%3D%3D">Install in Cursor</a> · [All platforms](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/INSTALL_PLATFORMS.md) (Codex CLI, Windsurf, Zed, Cline/Roo Code, OpenCode, Hermes, Gemini CLI, Chrome Companion).
+- **One-click & multi-platform setup:** <a href="https://github.com/KyaniteLabs/kinocut/tree/HEAD/vscode:mcp/install?%7B%22name%22%3A%22kinocut%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22kinocut%3D%3D2.5.0%22%2C%22kino%22%2C%22--mcp%22%5D%7D">Install in VS Code</a> · <a href="https://github.com/KyaniteLabs/kinocut/tree/HEAD/cursor://anysphere.cursor-deeplink/mcp/install?name=kinocut&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJraW5vY3V0PT0yLjUuMCIsImtpbm8iLCItLW1jcCJdfQ%3D%3D">Install in Cursor</a> · [All platforms](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/INSTALL_PLATFORMS.md) (Codex CLI, Windsurf, Zed, Cline/Roo Code, OpenCode, Hermes, Gemini CLI, Chrome Companion).
 
 For Claude Desktop extension installs, `python3 scripts/build-mcpb.py` builds a local `.mcpb`
 from `mcpb/`. It is unsigned and labeled **user-configured-local-access**: it launches your
@@ -103,7 +103,7 @@ list small and puts the rest one call away.
 | --- | --- | ---: | --- |
 | Default | nothing | 18 | 8 hot-path tools, 8 operation families, `list_operations`, `describe_operation` |
 | Profile | `KINOCUT_TOOLS=profile:editor` (19 profiles) | varies | One job's tools by name, plus the families |
-| Everything | `KINOCUT_TOOLS=all` | 206 | Every tool by its own name |
+| Everything | `KINOCUT_TOOLS=all` | 210 | Every tool by its own name |
 
 The hot path is `video_info`, `video_trim`, `video_merge`, `video_add_text`,
 `video_add_audio`, `video_extract_frame`, `video_shorts` and `video_doctor`.
@@ -115,7 +115,29 @@ in the catalog. The agent calls `list_operations` to see what a family can do an
 code as the named tool, so the results are identical. See
 [MCP operation families](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/MCP_TOOL_FAMILIES.md).
 
-The 18-tool default listing is about 22 KB of JSON. The full catalog is about 178 KB.
+The 18-tool default listing is about 23 KB of JSON. The full 210-tool catalog is about 177 KB (`127 KB` / `-35.2%` with `KINOCUT_COMPACT_SCHEMAS=1` on `2.5.0` candidate, saving `~17.3k` tokens per turn).
+
+## Fast, lean and built for real media (`2.5.0` candidate)
+
+The upcoming `2.5.0` engine replaces buffered FFmpeg/Python loops with `O(1)` streaming sinks,
+vectorized NumPy/SciPy DSP, disk-cached probes, and lazy imports — keeping full quality and
+pure-Python fallbacks intact (measured on Apple Silicon, Python 3.14.6, FFmpeg 9.1):
+
+| Hot path | Before | After | Gain |
+| --- | ---: | ---: | ---: |
+| Highlight discovery PCM RMS sink | `503.77 ms` / `379,016.4 KiB` | `8.04 ms` / `220.8 KiB` | **`62.63x` time · `1,716.79x` RAM** |
+| 3-sink FFmpeg streaming aggregate | `578,291.9 KiB` peak heap | `3,096.5 KiB` peak heap | **`186.76x` less RAM** |
+| Stem recombination (`recombine_stems`) | `327.18 ms` / `22,970.2 KiB` | `3.06 ms` / `4,268.2 KiB` | **`106.79x` faster · `5.38x` less RAM** |
+| 9-kernel DSP & media aggregate | `3,827.36 ms` / `649,105.9 KiB` | `84.67 ms` / `34,839.4 KiB` | **`45.20x` faster · `18.63x` less RAM** |
+| Warm Revideo dependency cache | `109.00 ms` | `0.36 ms` | **`300.20x` faster** |
+| MP4 faststart table (50k chunks) | `11.936 ms` | `0.042 ms` | **`284.2x` faster** |
+| Native POSIX C `process_guardian` | `15.57 ms/spawn` | `4.54 ms/spawn` | **`3.43x` faster** |
+| Cold `Client.trim` encoder probes | `483.5 ms` (4 spawns) | `188.4 ms` (2 spawns) | **`2.57x` faster** |
+| Cold `import kinocut.client` | `190.0 ms` | `91.9 ms` | **`2.07x` faster** |
+
+Plus zero-lag AAC concat joins (`start_time=0.000000`), automatic 10-bit HLG/PQ HDR → `bt709`
+SDR tone-mapping (`KINOCUT_PRESERVE_10BIT=1` keeps 10-bit HEVC), and `-aac_tns 0` FFmpeg 9.1
+true-peak compliance. Full benchmarks: [2.5.0 release notes](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/status/2026-12-26-2.5.0-release-notes.md).
 
 ## Review a cut where you already are
 
@@ -128,6 +150,23 @@ The 18-tool default listing is about 22 KB of JSON. The full catalog is about 17
   it can fetch; Kinocut does not serve one.
 - **Anywhere else.** `kino release-checkpoint clip.mp4` writes a thumbnail, a storyboard
   and a pass/fail quality report next to the clip.
+- **Edit-Bay Cinema-Glass GUI (`2.5.0` candidate on `master`).** Six offline surfaces share one
+  zero-network optical theme system (`kino theme`):
+  - **Projection-gate `review.html` & blinded A/B split-wipe** (`kino review-ui`) — live `<canvas>`
+    video-bleed backlight, sprocket-rail gates (`1.85:1` / `16:9` / `9:16`), interactive wipe seam,
+    and `Bay Inspector` (`B`).
+  - **Audio audition deck** (`kinocut.audio_sync.build_ab_audition`) — per-stem procedural waveforms
+    and equal-step LUFS meters.
+  - **Inline review card** (`video_review_card`) — `< 4 KB` CSS; complete long-path approval bindings require the separate [#946](https://github.com/KyaniteLabs/kinocut/pull/946) fix.
+  - **Hermes Desktop Studio** (`plugins/kinocut/desktop/plugin.js`) — host-token glass, `9:16`
+    safe-zone + `78% / 90% / 92%` caption guides, and live render ETA pane.
+  - **Chrome / Chromium / Brave MV3 Companion** (`extensions/chrome/`) — toolbar popup with
+    `Bay Inspector` and live bidirectional `theme` Native Messaging sync.
+  Pick from three darkroom-calibrated bay grades (**`01 Calcite`**, **`02 Edit Bay`** default,
+  **`03 Safelight`**), Light/Dark polarities, `.kc-solid` opaque mode, or live **`omarchy`**
+  Hyprland/Waybar sync — all with bundled OFL WOFF2 fonts (`-49.7 KB/page` shared stylesheet) and
+  verified `6×11` optical contrast over `#000000` and `#ffffff` frames (`D1..D3 >= 11.75:1`,
+  `D4` glass `>= 5.21:1`). See [design system](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/DESIGN-SYSTEM.md).
 
 ## Just say what you want
 
@@ -219,14 +258,14 @@ benchmark is 64 synthetic clips, not a full episode and not human listening appr
 
 | | Version | Surface |
 | --- | --- | --- |
-| **Published** on PyPI, npm and the MCP Registry | **2.4.0** (2026-12-12) | 210 MCP tools with `KINOCUT_TOOLS=all`, 18 by default, 179 CLI commands, plus Chrome Companion extension and T3 Code plugin |
-| **Development** (no further release candidate yet) | **2.4.0** | 210 MCP tools with `KINOCUT_TOOLS=all`, 18 by default, 179 CLI commands, plus Chrome Companion extension and T3 Code plugin |
-| **Compatibility package** | `mcp-video==1.6.27` | Installs `kinocut==2.4.0` for anyone still on the old name |
+| **Published** on PyPI, npm and the MCP Registry | **2.5.0** (2026-12-26) | 210 MCP tools with `KINOCUT_TOOLS=all`, 18 by default, 180 CLI commands (`kino theme` + 6-surface Edit-Bay Cinema-Glass UI, Omarchy sync, `186.76x` streaming heap reduction, `45.20x` DSP speedup, `300.20x` warm Revideo cache, `-35.2%` compact schemas), plus Chrome Companion extension and T3 Code plugin |
+| **Development** (no further release candidate yet) | **2.5.0** | 210 MCP tools with `KINOCUT_TOOLS=all`, 18 by default, 180 CLI commands, plus Chrome Companion and T3 Code plugins |
+| **Compatibility package** | `mcp-video==1.6.28` | Installs `kinocut==2.5.0` for anyone still on the old name |
 
-Install from PyPI: the published 2.4.0 package includes the optional object-matte extra
-(`kinocut[object-matte]==2.4.0`), which adds no new MCP tool.
+Install from PyPI: the published 2.5.0 package includes the optional object-matte extra
+(`kinocut[object-matte]==2.5.0`), which adds no new MCP tool.
 
-Full notes: [CHANGELOG.md](https://github.com/KyaniteLabs/kinocut/blob/HEAD/CHANGELOG.md) · published [2.4.0 on PyPI](https://pypi.org/project/kinocut/2.4.0/)
+Full notes: [CHANGELOG.md](https://github.com/KyaniteLabs/kinocut/blob/HEAD/CHANGELOG.md) · [2.5.0 release notes](https://github.com/KyaniteLabs/kinocut/blob/HEAD/docs/status/2026-12-26-2.5.0-release-notes.md) · published [2.5.0 on PyPI](https://pypi.org/project/kinocut/2.5.0/)
 
 | | |
 | --- | --- |
@@ -248,12 +287,15 @@ setups should use `kinocut`, `from kinocut import Client` and `kino`. See
 Kinocut es un servidor MCP local para que tu agente de IA edite video con barreras de
 seguridad: recorta, une, subtitula, mezcla audio, crea Shorts y revisa la calidad antes de
 entregarte el corte. Nunca sobrescribe tus archivos sin permiso y no sube nada a la nube.
-La versión publicada es **2.4.0**. Necesitas [FFmpeg](https://ffmpeg.org/) en el `PATH`.
+La versión publicada es **2.5.0**. Necesitas [FFmpeg](https://ffmpeg.org/) en el `PATH`.
+La versión **2.5.0** (en preparación en `master`) añade la interfaz offline **Edit-Bay Cinema-Glass**
+(`kino theme`: `01 Calcite`, `02 Edit Bay`, `03 Safelight` y sincronización `omarchy`), reducción de
+hasta `1,716.79x` en RAM con streaming FFmpeg y aceleración de `45.20x` en DSP vectorizado.
 
 ```bash
-pip install kinocut==2.4.0
+pip install kinocut==2.5.0
 kino doctor
-claude mcp add kinocut -- uvx --from kinocut==2.4.0 kino --mcp
+claude mcp add kinocut -- uvx --from kinocut==2.5.0 kino --mcp
 ```
 
 `kino doctor` te dice qué funciones están listas y qué falta instalar. La documentación
@@ -295,8 +337,10 @@ credited here and in the [CHANGELOG](https://github.com/KyaniteLabs/kinocut/blob
 - **[@AnttonioAzevedo](https://github.com/AnttonioAzevedo)**: caught silence removal writing corrupt MP4s ([#467](https://github.com/KyaniteLabs/kinocut/issues/467), fixed in [#506](https://github.com/KyaniteLabs/kinocut/pull/506)).
 - **[@Mimatovitch](https://github.com/Mimatovitch)**: reported the macOS process-cleanup regression ([#594](https://github.com/KyaniteLabs/kinocut/issues/594)), fixed in 1.16.1 ([#596](https://github.com/KyaniteLabs/kinocut/pull/596)).
 - **[@Zoroassistant23](https://github.com/Zoroassistant23)**: investigated [#594](https://github.com/KyaniteLabs/kinocut/issues/594) and proposed a patch with macOS checks and a regression test ([#595](https://github.com/KyaniteLabs/kinocut/pull/595)).
-- **[@austinwmson](https://github.com/austinwmson)** and **[@ismailkattakath](https://github.com/ismailkattakath)**: reports that closed real gaps, `remotion_still` runtime props ([#306](https://github.com/KyaniteLabs/kinocut/issues/306)) and the self-host reference stack ([#432](https://github.com/KyaniteLabs/kinocut/issues/432)).
-- **[@Dodothereal](https://github.com/Dodothereal)** and **@OyaAIProd** (account since deleted): early external PRs, including ASS PlayRes for vertical burns ([#378](https://github.com/KyaniteLabs/kinocut/pull/378)).
+- **[@austinwmson](https://github.com/austinwmson)**: identified that `remotion_still` lacked a runtime `props` parameter for data-driven still renders ([#306](https://github.com/KyaniteLabs/kinocut/issues/306)).
+- **[@ismailkattakath](https://github.com/ismailkattakath)**: documented the self-hosted Kinocut MCP reference stack behind Tailscale Funnel and OAuth ([#432](https://github.com/KyaniteLabs/kinocut/issues/432)).
+- **[@Dodothereal](https://github.com/Dodothereal)**: early external PR identifying missing ASS `PlayResX`/`PlayResY` headers on authored vertical subtitle burns ([#378](https://github.com/KyaniteLabs/kinocut/pull/378)).
+- **@OyaAIProd** (account since deleted): early external PR contribution during the `mcp-video` to `Kinocut` transition.
 
 ## Want it set up for you?
 

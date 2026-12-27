@@ -3,7 +3,7 @@ name: "anythingmcp"
 description: "Self-hosted MCP gateway turning REST, SOAP and GraphQL APIs and SQL/NoSQL databases into MCP tools without code, with spec import, pre-built adapters and RBAC."
 category: "Aggregators"
 repo: "HelpCode-ai/anythingmcp"
-stars: 895
+stars: 894
 url: "https://github.com/HelpCode-ai/anythingmcp"
 body_length: 32965
 license: "AGPL-3.0"

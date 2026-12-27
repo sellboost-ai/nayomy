@@ -3,7 +3,7 @@ name: "audit"
 description_en: "a user-authored audit skill"
 category: "Development"
 repo: "pbakaus/impeccable"
-stars: 131030
+stars: 131434
 url: "https://github.com/pbakaus/impeccable/blob/HEAD/tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md"
 path: "tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md"
 is_collection: false

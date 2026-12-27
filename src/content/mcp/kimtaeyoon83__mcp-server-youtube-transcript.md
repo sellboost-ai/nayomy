@@ -4,7 +4,7 @@ description: "Fetch YouTube subtitles and transcripts for AI analysis"
 description_tr: "YouTube alt yazıları ve transkriptlerini AI analizi için çekin"
 category: "Browser Automation"
 repo: "kimtaeyoon83/mcp-server-youtube-transcript"
-stars: 621
+stars: 620
 url: "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript"
 body_length: 7424
 license: "MIT"

@@ -4,9 +4,9 @@ description: "Telegram API integration for accessing user data, managing dialogs
 description_tr: "Telegram API entegrasyonu ile kullanıcı verilerine erişim, diyalogları (sohbetler, kanallar, gruplar) yönetme, mesajları alma ve gönderme, okundu durumunu takip etme olanakları sunur."
 category: "Communication"
 repo: "chigwell/telegram-mcp"
-stars: 2299
+stars: 2306
 url: "https://github.com/chigwell/telegram-mcp"
-body_length: 10831
+body_length: 11883
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://telegram-mcp.com"
@@ -526,6 +526,26 @@ Set these options in `.env` or the server process environment. The [example envi
 | Transfer large media over loopback HTTP | [Configure local transfers](https://github.com/chigwell/telegram-mcp/tree/HEAD/docs/configuration.md#local-media-transfers) · [Stream an attachment](https://docs.telegram-mcp.com/reference/prepare_media_stream/) · [Send an MP4 document](https://docs.telegram-mcp.com/reference/send_local_document/) |
 
 The [MCP tool reference](https://docs.telegram-mcp.com/reference/) lists every registered tool with its parameters and input schema.
+
+### Background attachment downloads
+
+For a regular attachment, call `start_media_download(chat_id, message_id)`
+and poll `get_media_download(job_id=...)` with the same account and roots.
+Repeat the start call to retry an interrupted job. Completed downloads are
+reused after path and size checks. For private chats, the server checks both
+participants' saving restrictions before transfer, before publishing the file
+and before returning its path. If Telegram cannot confirm permission, the
+server withholds the file or path. A later restriction does not delete an
+already saved local copy.
+
+The server keeps job records under
+`downloads/.telegram-mcp-media-jobs` in the first allowed root. Use a private
+root per server. Records and downloaded files remain until removed by the
+operator. Run one worker per root. Jobs do not resume automatically on restart.
+
+Two jobs can transfer concurrently. Documents of at least 1 MiB use up to
+four simultaneous part requests shared by the jobs. The existing synchronous
+`download_media` workflow is unchanged.
 
 ## Development
 

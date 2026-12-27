@@ -3,9 +3,9 @@ name: "mcp-scanner"
 description: "DevLab MCP Scanner: an Apache-2.0 security scanner for MCP servers. It reads source code in Go, Python, JavaScript, TypeScript, Java and Rust, npm and PyPI packages, and live remote or stdio servers, traces tool inputs to command, file and network sinks, flags servers that accept requests without authentication and poisoned tool descriptions, and reports what it could not check. JSON and SARIF out"
 category: "Security"
 repo: "devlab-group/mcp-scanner"
-stars: 110
+stars: 114
 url: "https://github.com/devlab-group/mcp-scanner"
-body_length: 10719
+body_length: 10870
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://mcp.devlab.group"
@@ -213,7 +213,8 @@ Treat exit code 3 as a pipeline failure. It means the scan did not finish.
   Java and Rust
 - Mismatch between what a tool says it does and what its handler reaches
 - HTTP endpoints that other machines or web pages can call without credentials,
-  including through DNS rebinding
+  including through DNS rebinding, and through a port that the project's own
+  `docker run` command or compose file publishes
 - Dependency vulnerabilities, read from npm, pnpm and yarn lockfiles among
   others, and package contents, without running install scripts
 - Optional sandboxed confirmation of static findings
@@ -251,6 +252,7 @@ its sandbox.
 - [Release notes for v1.2.0](https://github.com/devlab-group/mcp-scanner/blob/HEAD/docs/release-notes/v1.2.0.md)
 - [Release notes for v1.3.0](https://github.com/devlab-group/mcp-scanner/blob/HEAD/docs/release-notes/v1.3.0.md)
 - [Release notes for v1.4.0](https://github.com/devlab-group/mcp-scanner/blob/HEAD/docs/release-notes/v1.4.0.md)
+- [Release notes for v1.4.1](https://github.com/devlab-group/mcp-scanner/blob/HEAD/docs/release-notes/v1.4.1.md)
 
 ## Development
 

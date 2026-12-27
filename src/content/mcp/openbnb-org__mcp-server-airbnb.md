@@ -4,11 +4,11 @@ description: "Provides tools to search Airbnb and get listing details."
 description_tr: "Airbnb'de arama yapmanızı ve listing detaylarını almanızı sağlayan araçlar sunar."
 category: "Travel & Transportation"
 repo: "openbnb-org/mcp-server-airbnb"
-stars: 583
+stars: 584
 url: "https://github.com/openbnb-org/mcp-server-airbnb"
-body_length: 15102
+body_length: 16062
 license: "MIT"
-language: "TypeScript"
+language: "JavaScript"
 homepage: "https://openbnb.ai"
 body_tr: |-
   [![downloads](https://img.shields.io/npm/dm/@openbnb/mcp-server-airbnb)](https://www.npmjs.com/package/@openbnb/mcp-server-airbnb)
@@ -417,6 +417,13 @@ The extension provides the following user-configurable options:
 - **Description**: Skip the Photon/Nominatim geocoding step and let Airbnb resolve the location string on its own. Enabling this restores the pre-PR behavior — every search goes only to `airbnb.com`, no third-party calls.
 - **Recommendation**: Keep disabled unless you specifically need zero third-party outbound traffic. With it enabled, non-US searches could return incorrect results. See [External Services](#external-services).
 
+### Airbnb base URL
+- **Type**: String
+- **Environment variable**: `AIRBNB_BASE_URL`
+- **Default**: `https://www.airbnb.com`
+- **Description**: Optional Airbnb country-domain origin (for example `https://www.airbnb.co.in` or `https://www.airbnb.co.uk`). When unset, the server starts on `https://www.airbnb.com` and automatically detects Airbnb's country-domain handoff stub (`<form action="https://www.<country-domain>/v2/domain_switch/handoff">`), switches the active domain (and fetches `robots.txt` for that origin if needed), and retries the request. The switch lasts until the server restarts.
+- **Recommendation**: Leave blank unless you want to pin a specific Airbnb country domain. When set, the server never switches domains: if Airbnb hands a request off elsewhere, the tool returns an error naming that domain. Invalid non-empty values are logged and treated as unset, so the server starts on `https://www.airbnb.com` and can still switch automatically.
+
 ## Tools
 
 ### `airbnb_search`
@@ -549,7 +556,7 @@ npm run watch
 npm test
 ```
 
-`npm test` runs the fixture-backed unit suite under `test/*.test.mjs` — no network access, safe for CI and for every install.
+`npm test` runs the offline unit suite under `test/*.test.mjs` — no network access, safe for CI and for every install.
 
 ```bash
 # Build, then drive the built server over stdio against the real site

@@ -3,7 +3,7 @@ name: "bytebase"
 description: "Governed multi-database MCP server backed by the Bytebase platform — query, schema change, and permission management across 30+ database engines, with access control, data masking, SQL review, and audit logging enforced at the MCP boundary."
 category: "Databases"
 repo: "bytebase/bytebase"
-stars: 14814
+stars: 14817
 url: "https://github.com/bytebase/bytebase"
 body_length: 5755
 license: "NOASSERTION"

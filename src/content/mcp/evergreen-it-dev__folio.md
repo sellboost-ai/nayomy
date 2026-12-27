@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "evergreen-it-dev/folio"
 stars: 136
 url: "https://github.com/evergreen-it-dev/folio"
-body_length: 54796
+body_length: 54761
 license: "MIT"
 language: "TypeScript"
 homepage: "https://foliowiki.online"
@@ -1019,7 +1019,7 @@ npm install
 npm run dev                                      # http://localhost:4871
 ```
 
-Node.js 22.12 or newer (22.13 or newer for the assistant). See
+Node.js 22.19 or newer. See
 [CONTRIBUTING.md](https://github.com/evergreen-it-dev/folio/blob/HEAD/CONTRIBUTING.md) — and [AGENTS.md](https://github.com/evergreen-it-dev/folio/blob/HEAD/AGENTS.md) if your
 contributor is an agent.
 

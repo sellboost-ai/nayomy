@@ -3,7 +3,7 @@ name: "mcp"
 description: "Connect MCP clients to apps and actions through Zapier."
 category: "Workplace & Productivity"
 repo: "zapier/mcp"
-stars: 477
+stars: 478
 url: "https://github.com/zapier/mcp"
 body_length: 4635
 license: "MIT"

@@ -3,7 +3,7 @@ name: "altium-designer-mcp"
 description: "Build and maintain Altium Designer component libraries: read and write .PcbLib footprints and .SchLib symbols, with IPC-7351B footprints and STEP models."
 category: "Developer Tools"
 repo: "embedded-society/altium-designer-mcp"
-stars: 113
+stars: 114
 url: "https://github.com/embedded-society/altium-designer-mcp"
 body_length: 30568
 license: "GPL-3.0"

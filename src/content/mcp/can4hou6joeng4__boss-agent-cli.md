@@ -3,7 +3,7 @@ name: "boss-agent-cli"
 description: "BOSS Zhipin recruitment workflow: job search, benefits filtering, recruiter messaging, pipeline tracking and resume optimization."
 category: "Workplace & Productivity"
 repo: "can4hou6joeng4/boss-agent-cli"
-stars: 2410
+stars: 2411
 url: "https://github.com/can4hou6joeng4/boss-agent-cli"
 body_length: 13532
 license: "MIT"

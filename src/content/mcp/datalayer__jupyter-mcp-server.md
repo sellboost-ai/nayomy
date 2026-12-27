@@ -4,9 +4,9 @@ description: "Model Context Protocol (MCP) Server for Jupyter."
 description_tr: "Jupyter için Model Context Protocol (MCP) Sunucusu."
 category: "Data Science Tools"
 repo: "datalayer/jupyter-mcp-server"
-stars: 1351
+stars: 1352
 url: "https://github.com/datalayer/jupyter-mcp-server"
-body_length: 25463
+body_length: 24971
 license: "BSD-3-Clause"
 language: "Python"
 homepage: "https://jupyter-mcp-server.datalayer.tech"
@@ -415,27 +415,16 @@ may touch. An agent can never reach a notebook you cannot.
 Personal access tokens keep working, and remain the simpler path for a CLI or a script.
 → [**OAuth and identity**](https://jupyter-mcp-server.datalayer.tech/security/oauth)
 
-[![Hot fix](https://img.shields.io/badge/%F0%9F%9A%A8%20Hot%20fix-pin%20code--sandboxes-C0392B?style=for-the-badge&labelColor=7B241C)](https://jupyter-mcp-server.datalayer.tech/releases)
+[![1.x is deprecated](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F%20Deprecated-jupyter--mcp--server%201.x-C0392B?style=for-the-badge&labelColor=7B241C)](https://jupyter-mcp-server.datalayer.tech/releases)
 
-**Pin `code-sandboxes` to match your `jupyter-mcp-server`.** The sandbox variant
-`jupyter` was renamed to `jupyter-server` in `code-sandboxes` 1.1.1, and the two packages
-have to agree on the name.
-
-| Your `jupyter-mcp-server` | Install                    |
-| ------------------------- | -------------------------- |
-| **>= 1.5.0**              | `code-sandboxes >= 1.1.1`  |
-| **< 1.5.0**               | `code-sandboxes <= 1.0.9`  |
+**`jupyter-mcp-server` 1.x is deprecated and no longer supported.** It receives no
+fixes, security fixes included: the advisories published for this project are fixed in
+2.x only. Upgrade to the latest 2.x release:
 
 ```bash
-# On 1.5.0 or later
-pip install "jupyter-mcp-server>=1.5.0" "code-sandboxes>=1.1.1"
-
-# Staying on an earlier jupyter-mcp-server
-pip install "jupyter-mcp-server<1.5.0" "code-sandboxes<=1.0.9"
+pip install -U "jupyter-mcp-server>=2"
 ```
 
-An older server with a newer `code-sandboxes` installs cleanly and then fails on the
-first execution with `Unknown sandbox variant: jupyter`.
 → [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases)
 
 ---

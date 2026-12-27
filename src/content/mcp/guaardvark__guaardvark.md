@@ -3,7 +3,7 @@ name: "guaardvark"
 description: "Self-hosted AI studio exposing local image, video and music-video generation, upscaling, RAG and code intelligence, with renders queued on your own GPU."
 category: "Multimedia Process"
 repo: "guaardvark/guaardvark"
-stars: 430
+stars: 434
 url: "https://github.com/guaardvark/guaardvark"
 body_length: 74540
 license: "MIT"

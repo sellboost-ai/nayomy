@@ -3,7 +3,7 @@ name: "mcp"
 description: "Build MCP servers in Laravel applications."
 category: "Developer Tools"
 repo: "laravel/mcp"
-stars: 898
+stars: 899
 url: "https://github.com/laravel/mcp"
 body_length: 1840
 license: "MIT"

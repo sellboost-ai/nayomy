@@ -4,9 +4,9 @@ description: "A JavaScript-driven M5Stack-embedded super-kawaii robot with MCP s
 description_tr: "JavaScript ile çalışan, MCP server işlevselliğine sahip M5Stack tabanlı süper kawaii robot - yapay zeka tarafından kontrol edilen etkileşimler ve duygular için."
 category: "Embedded System"
 repo: "stack-chan/stack-chan"
-stars: 1973
+stars: 1978
 url: "https://github.com/stack-chan/stack-chan"
-body_length: 5972
+body_length: 6118
 license: "Apache-2.0"
 language: "TypeScript"
 body_tr: |-
@@ -171,7 +171,7 @@ The distributed firmware supports M5Stack, M5Stack Core2, M5Stack CoreS3, and M5
 M5StackChan CoreS3 is the standard configuration and the target used for physical-device release validation.
 
 Firmware for Stack-chan RT and Takao Core2 + SG90 can be built from source.
-See the [firmware guide](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/README.md) for target-specific commands and constraints.
+See the [firmware guide](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/moddable/README.md) for target-specific commands and constraints.
 
 To build the hardware yourself, see the [case guide](https://github.com/stack-chan/stack-chan/blob/HEAD/case/README.md) for parts and assembly instructions.
 See the [schematics](https://github.com/stack-chan/stack-chan/blob/HEAD/schematics/README.md) for board information.
@@ -186,10 +186,11 @@ See the [schematics](https://github.com/stack-chan/stack-chan/blob/HEAD/schemati
 
 ## Development
 
-- [Firmware development](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/README.md)
-- [MOD development](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/mods/README.md)
-- [MOD implementation guide](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/docs/mod/implementation-guide.md)
-- [Firmware API](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/docs/mod/api.md)
+- [Firmware development](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/moddable/README.md)
+- [CoreS3 C++ host (experimental)](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/esp_idf/README.md)
+- [MOD development](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/moddable/mods/README.md)
+- [MOD implementation guide](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/moddable/docs/mod/implementation-guide.md)
+- [Firmware API](https://github.com/stack-chan/stack-chan/blob/HEAD/firmware/ports/moddable/docs/mod/api.md)
 - [Contribution guide](https://github.com/stack-chan/stack-chan/blob/HEAD/CONTRIBUTING.md)
 - [Latest release](https://github.com/stack-chan/stack-chan/releases/latest)
 - [Development roadmap](https://github.com/stack-chan/stack-chan/blob/HEAD/docs/ROADMAP.md)

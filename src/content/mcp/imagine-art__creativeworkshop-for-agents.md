@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 99
+stars: 121
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 18467
+body_length: 19009
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -189,6 +189,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/h2non"></a>
 <a href="https://github.com/harfbuzz"></a>
 <a href="https://github.com/heuer"></a>
+<a href="https://github.com/hexgrad"></a>
 <a href="https://github.com/hMatoba"></a>
 <a href="https://github.com/itfoundry"></a>
 <a href="https://github.com/jgm"></a>
@@ -212,8 +213,10 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/pymupdf"></a>
 <a href="https://github.com/pypdfium2-team"></a>
 <a href="https://github.com/python-pillow"></a>
+<a href="https://github.com/pyvista"></a>
 <a href="https://github.com/qpdf"></a>
 <a href="https://github.com/RapidAI"></a>
+<a href="https://github.com/Rikorose"></a>
 <a href="https://github.com/rtmigo"></a>
 <a href="https://github.com/RxLaboratory"></a>
 <a href="https://github.com/sbraz"></a>
@@ -230,7 +233,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/xhtml2pdf"></a>
 </p>
 
-<sub>50 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>53 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

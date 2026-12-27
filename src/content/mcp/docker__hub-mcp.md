@@ -4,7 +4,7 @@ description: "Official MCP server to interact with Docker Hub, providing access 
 description_tr: "Docker Hub ile etkileşim kurmak için resmi MCP sunucusu; repository'lere, hub arama ve Docker Hardened Images'a erişim sağlar."
 category: "Developer Tools"
 repo: "docker/hub-mcp"
-stars: 173
+stars: 174
 url: "https://github.com/docker/hub-mcp"
 body_length: 15452
 license: "Apache-2.0"

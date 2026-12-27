@@ -4,7 +4,7 @@ description: "interact with Keboola Connection Data Platform. This server provid
 description_tr: "Keboola Connection Data Platform ile etkileşim kurun. Bu sunucu, Keboola Storage API'den verileri listelemek ve erişmek için gerekli araçları sağlar."
 category: "Data Platforms"
 repo: "keboola/mcp-server"
-stars: 84
+stars: 83
 url: "https://github.com/keboola/mcp-server"
 body_length: 36284
 license: "MIT"

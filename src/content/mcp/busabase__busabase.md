@@ -3,9 +3,9 @@ name: "busabase"
 description: "Open-source database and workspace for AI agents to manage typed tables, records, docs, files, and search, with ChangeRequests for human review before important writes."
 category: "Databases"
 repo: "busabase/busabase"
-stars: 926
+stars: 927
 url: "https://github.com/busabase/busabase"
-body_length: 15995
+body_length: 15997
 license: "MIT"
 language: "TypeScript"
 homepage: "https://busabase.com"
@@ -81,7 +81,7 @@ Busabase keeps the agents stateless and the work durable: connect any agent, and
 Read https://busabase.com/SETUP_SKILL.md and connect me to Busabase.
 ```
 
-It recommends Busabase Cloud or the desktop app, signs you in through a browser link and installs the Busabase skills — no API key to paste. Running your own server? Point the agent at `http://localhost:15419/SETUP_SKILL.md` instead (see below).
+It recommends Busabase Cloud or the desktop app, signs you in through a browser link and installs the Busabase skills — no Agent key to paste. Running your own server? Point the agent at `http://localhost:15419/SETUP_SKILL.md` instead (see below).
 
 ## Quick Start
 

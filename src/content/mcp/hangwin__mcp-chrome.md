@@ -3,7 +3,7 @@ name: "mcp-chrome"
 description: "Connect an existing Chrome browser to MCP clients."
 category: "Browser Automation"
 repo: "hangwin/mcp-chrome"
-stars: 12603
+stars: 12601
 url: "https://github.com/hangwin/mcp-chrome"
 body_length: 13002
 license: "MIT"

@@ -3,7 +3,7 @@ name: "sysknife"
 description: "Linux system administration via typed actions instead of shell strings, with a signed audit log, one-time approval receipts and automatic rollback."
 category: "Command Line"
 repo: "lacs-project/sysknife"
-stars: 359
+stars: 360
 url: "https://github.com/lacs-project/sysknife"
 body_length: 28426
 license: "MIT"
