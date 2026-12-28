@@ -3,7 +3,7 @@ name: "tdd"
 description_en: "Run a red-green-refactor TDD workflow — generate failing tests first, implement to green, then check coverage gaps. Usage: /tdd <generate|coverage|validate> [target]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31676
+stars: 31705
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/tdd/SKILL.md"
 path: ".gemini/skills/tdd/SKILL.md"
 is_collection: false

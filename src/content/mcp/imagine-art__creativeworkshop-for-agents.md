@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 121
+stars: 132
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 19009
+body_length: 19347
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -179,12 +179,14 @@ Every utility here exists because these people and projects built it first. Than
 
 <p align="left">
 <a href="https://github.com/ArtifexSoftware"></a>
+<a href="https://github.com/blender"></a>
 <a href="https://github.com/colour-science"></a>
 <a href="https://github.com/contentauth"></a>
 <a href="https://github.com/danielgatis"></a>
 <a href="https://github.com/deeplook"></a>
 <a href="https://github.com/facelessuser"></a>
 <a href="https://github.com/FFmpeg"></a>
+<a href="https://github.com/fgnt"></a>
 <a href="https://github.com/fonttools"></a>
 <a href="https://github.com/h2non"></a>
 <a href="https://github.com/harfbuzz"></a>
@@ -233,7 +235,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/xhtml2pdf"></a>
 </p>
 
-<sub>53 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>55 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

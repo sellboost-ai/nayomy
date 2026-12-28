@@ -4,9 +4,9 @@ description: "Model Context Protocol (MCP) Server for Jupyter."
 description_tr: "Jupyter için Model Context Protocol (MCP) Sunucusu."
 category: "Data Science Tools"
 repo: "datalayer/jupyter-mcp-server"
-stars: 1352
+stars: 1353
 url: "https://github.com/datalayer/jupyter-mcp-server"
-body_length: 24971
+body_length: 26965
 license: "BSD-3-Clause"
 language: "Python"
 homepage: "https://jupyter-mcp-server.datalayer.tech"
@@ -415,6 +415,36 @@ may touch. An agent can never reach a notebook you cannot.
 Personal access tokens keep working, and remain the simpler path for a CLI or a script.
 → [**OAuth and identity**](https://jupyter-mcp-server.datalayer.tech/security/oauth)
 
+[![Loro by default in v2.3.0](https://img.shields.io/badge/%F0%9F%94%80%20Loro%20by%20default%20in-v2.3.0-8E44AD?style=for-the-badge&labelColor=5B2C6F)](https://jupyter-mcp-server.datalayer.tech/releases)
+
+**Jupyter Collaboration Is Broken. We Reproduced It. We Fixed It.** Duplicated cells and
+lost edits, reported for years, are reproduced by a public test with as few as two
+clients; on Loro the same tests end on the right notebook. The figures and the reasons
+are in [the blog post](https://datalayer.ai/blog/2026/12/27/jupyter-notebooks-sync-on-loro).
+
+**Since 2.3.0 notebooks are opened in [Loro](https://loro.dev) rooms.** The server joins
+the room of a notebook once and stays in it: a tool call reads the notebook from memory
+and sends what it writes as one update, instead of connecting for every call.
+
+- **Your Jupyter Server needs `jupyter-server-nbmodel` 0.3.0 or later**, which hosts the
+  rooms. `jupyter-collaboration` is no longer needed.
+- **The toolset keeps its name, `notebooks`, and opens shared notebooks in Loro.** A
+  client that asked for `notebooks` changes nothing. `notebooks-yjs` is the same tools
+  on Yjs: a server offers one of the two, the one it is set to.
+- **To stay on Yjs**, install the extra and pick `notebooks-yjs`:
+  `pip install "jupyter-mcp-server[yjs]"`, then `--notebook-toolset notebooks-yjs`
+  (or `JUPYTER_MCP_NOTEBOOK_TOOLSET=notebooks-yjs`). The Jupyter Server must run Yjs too
+  (`jupyter-server-nbmodel`'s `--Extension.collaboration_backend=yjs` with
+  `jupyter-collaboration`).
+- **One backend holds a notebook at a time.** A notebook somebody has open on the other
+  backend refuses the server with close code `4009` ("open elsewhere"); the tool call
+  fails saying so. Close the notebook there, or run both sides on the same backend.
+
+→ [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases) ·
+[**Notebook toolset**](https://jupyter-mcp-server.datalayer.tech/operations/configuration#notebook-toolset)
+
+---
+
 [![1.x is deprecated](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F%20Deprecated-jupyter--mcp--server%201.x-C0392B?style=for-the-badge&labelColor=7B241C)](https://jupyter-mcp-server.datalayer.tech/releases)
 
 **`jupyter-mcp-server` 1.x is deprecated and no longer supported.** It receives no
@@ -545,7 +575,7 @@ For comprehensive setup instructions—including `Streamable HTTP` transport, ru
 ### 1. Set Up Your Environment
 
 ```bash
-pip install jupyterlab jupyter-collaboration jupyter-mcp-tools ipykernel
+pip install jupyterlab "jupyter-server-nbmodel>=0.3.0" jupyter-mcp-tools ipykernel
 ```
 
 ---

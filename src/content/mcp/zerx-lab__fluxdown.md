@@ -3,9 +3,9 @@ name: "FluxDown"
 description: "Control the FluxDown multi-protocol download manager (HTTP, FTP, BitTorrent, HLS): add, list, pause, resume and remove downloads and manage queues."
 category: "Other Tools and Integrations"
 repo: "zerx-lab/FluxDown"
-stars: 6882
+stars: 6895
 url: "https://github.com/zerx-lab/FluxDown"
-body_length: 24832
+body_length: 25200
 license: "AGPL-3.0"
 language: "Rust"
 homepage: "https://fluxdown.com"
@@ -258,7 +258,7 @@ flowchart TD
 
 ## Building from Source
 
-Start with the [Rust toolchain](https://www.rust-lang.org/tools/install) and your platform's native build tools (MSVC on Windows, Xcode command-line tools on macOS). Linux desktop builds also need graphics, audio and tray development libraries; the maintained Ubuntu package list is in [CI](https://github.com/zerx-lab/FluxDown/blob/HEAD/.github/workflows/ci.yml). [Bun](https://bun.sh) is needed for the Web UI. Android uses Android Studio's JBR, Android SDK/NDK and `cargo-ndk`; iOS uses Xcode.
+Start with the [Rust toolchain](https://www.rust-lang.org/tools/install) and your platform's native build tools (MSVC on Windows, Xcode command-line tools on macOS). Linux desktop builds also need graphics, audio and tray development libraries; the maintained Ubuntu package list is in [CI](https://github.com/zerx-lab/FluxDown/blob/HEAD/.github/workflows/ci.yml). The Web UI needs [Bun](https://bun.sh) and the [NSH CLI](https://github.com/longbridge/nsh/releases/tag/v0.11.0) on `PATH` — exactly version 0.11.0, it builds the plugin view runtime. Building the desktop app on Windows also needs [LLVM](https://llvm.org) for `libclang`. Android uses Android Studio's JBR, Android SDK/NDK and `cargo-ndk`; iOS uses Xcode.
 
 ```shell
 # Clone the development branch (main = active development, stable = stable releases)
@@ -339,7 +339,8 @@ Pull requests are welcome! Branch off `main` and target `main` — it is the dev
 
 ```shell
 cargo fmt --check
-cargo clippy --workspace --all-targets -- -D warnings
+cargo clippy --workspace --exclude fluxdown_ui_app --exclude fluxdown_ui_plugin_ui --all-targets -- -D warnings
+cargo clippy -p fluxdown_ui_app -p fluxdown_ui_plugin_ui --all-targets -- -D warnings
 ```
 
 See [CONTRIBUTING.md](https://github.com/zerx-lab/FluxDown/blob/HEAD/CONTRIBUTING.md) for the full workflow.

@@ -4,9 +4,9 @@ description: "MCP server that connects to Microsoft Office and the whole Microso
 description_tr: "Microsoft Office ve Microsoft 365 ekosisteminin tamamına (Outlook, mail, dosyalar, Excel, takvim) Graph API üzerinden bağlanan MCP sunucusu."
 category: "Communication"
 repo: "Softeria/ms-365-mcp-server"
-stars: 1238
+stars: 1241
 url: "https://github.com/Softeria/ms-365-mcp-server"
-body_length: 98087
+body_length: 98426
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -1526,6 +1526,7 @@ Environment variables:
 - `MS365_MCP_GRAPH_BASE_URL=<url>`: Send Graph API requests to this base URL instead of the cloud's `graph.microsoft.com` (e.g. `http://127.0.0.1:10255/tenant-a/graph` for an egress proxy that originates TLS itself). Absolute http(s) URL without query or fragment; a path prefix is kept, so requests go to `<url>/v1.0/...`. The login authority and the On-Behalf-Of token resource are unchanged. Two things bypass it: `get-download-url` returns Graph's pre-authenticated SharePoint URL, and the `302` from `/content` points straight at SharePoint, so whoever follows either connects to SharePoint directly; if you control egress, allow those SharePoint hosts or disable those tools. Not read from `.env`
 - `LOG_LEVEL`: Set logging level (default: 'info')
 - `SILENT=true|1`: Disable console output
+- `MS365_MCP_AUDIT_LOG=false`: Disable structured audit events and leave the audit file untouched. When enabled (the default), the audit file is opened on the first audit event. This setting does not disable operational logging or delete existing audit records.
 - `MS365_MCP_REDACT_PII=false|0`: Disable scrubbing of JWTs, Bearer headers, OAuth token fields, and email addresses from log messages, and log tool parameters, request bodies, URLs, error messages and crash dumps in full instead of by shape only (default: enabled). The server handles live Graph bearer tokens, so redaction is on unless you opt out for fully verbose local debugging.
 - `MS365_MCP_CLIENT_ID`: Custom Azure app client ID (defaults to built-in app)
 - `MS365_MCP_TENANT_ID`: Custom tenant ID (defaults to 'common' for multi-tenant). **Personal Microsoft accounts should set this to `consumers`** - as of June 2026, refresh tokens issued via the default 'common' authority are rejected at the first refresh, so sessions die roughly an hour after login
@@ -1556,7 +1557,8 @@ from its header down (a dated `On … wrote:`, also `>`-quoted, an Outlook
 `-----Original Message-----`). Forwards keep the forwarded
 content: a subject starting `FW:` / `Fwd:` or a localised prefix (`VS:`, `WG:`,
 `TR:`, `RV:`, `I:`, `ENC:`, …, also after tags such as `[EXTERNAL]`), or history
-directly under a `Forwarded message` / `Begin forwarded message:` marker. Links are kept:
+directly under a `Forwarded message` / `Begin forwarded message:` marker. Replies
+written between or under `>`-quoted lines keep the quoted lines too. Links are kept:
 Safe Links, Proofpoint URL Defense and Google redirects are unwrapped to the real
 address, tracking parameters (`utm_*` and similar) are dropped, and only an
 address still longer than 300 characters (a tracking redirect) is shortened to

@@ -3,7 +3,7 @@ name: "mcp"
 description: "Official Taskade MCP server: a hosted remote server (Streamable HTTP, OAuth) and a local stdio package for Taskade projects, tasks, AI agents, automations and Taskade Genesis apps. Works on the Free plan."
 category: "Workplace & Productivity"
 repo: "taskade/mcp"
-stars: 176
+stars: 177
 url: "https://github.com/taskade/mcp"
 body_length: 81990
 license: "MIT"

@@ -3,7 +3,7 @@ name: "solidping"
 description: "Uptime and synthetic monitoring with a built-in MCP server to create, run and diagnose checks, read results and incidents, and manage status pages"
 category: "Monitoring"
 repo: "solidping/solidping"
-stars: 101
+stars: 104
 url: "https://github.com/solidping/solidping"
 body_length: 22364
 license: "AGPL-3.0"
@@ -55,7 +55,7 @@ One command, one open port, and you are monitoring:
 
 ```bash
 docker run --pull always -p 4000:4000 --name solidping --hostname solidping -v solidping-data:/data \
-  -e SP_ADMIN_PASSWORD='solidpass' ghcr.io/fclairamb/solidping
+  -e SP_ADMIN_PASSWORD='solidpass' ghcr.io/solidping/solidping
 ```
 
 > [!IMPORTANT]

@@ -3,7 +3,7 @@ name: "pipeline"
 description_en: "Detect stack and generate CI/CD pipeline configs. Usage: /pipeline <detect|generate> [options]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31676
+stars: 31705
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/pipeline/SKILL.md"
 path: ".gemini/skills/pipeline/SKILL.md"
 is_collection: false

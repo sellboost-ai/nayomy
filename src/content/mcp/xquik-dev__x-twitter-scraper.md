@@ -3,7 +3,7 @@ name: "x-twitter-scraper"
 description: "Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X data. Its hosted MCP server searches tweets and reads profiles, followers, replies and threads. It also posts, likes, follows and sends direct messages through a connected X account. Xquik charges only for delivered, unique, filter-matching results and never pads rows. It needs an Xquik account with credits. Xq"
 category: "Social Media"
 repo: "Xquik-dev/x-twitter-scraper"
-stars: 240
+stars: 241
 url: "https://github.com/Xquik-dev/x-twitter-scraper"
 body_length: 37316
 license: "MIT"
@@ -227,12 +227,12 @@ Use a Guest Wallet or an Xquik API key for search and timeline reads.
 [![X (Twitter) scraper runs on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-runs.json)](https://apify.com/xquik)
 [![X (Twitter) tweet scraper rating on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-rating.json)](https://apify.com/xquik/x-tweet-scraper/reviews)
 
-- 1,500+ installs of this repo's Skills on skills.sh ([source](https://www.skills.sh/xquik-dev/x-twitter-scraper)) <!-- trust:skills-x-twitter-scraper 1591 -->
-- 24,000+ users of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-users 24642 -->
-- 16,000,000+ runs of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-runs 16210023 -->
+- 1,600+ installs of this repo's Skills on skills.sh ([source](https://www.skills.sh/xquik-dev/x-twitter-scraper)) <!-- trust:skills-x-twitter-scraper 1602 -->
+- 27,000+ users of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-users 27891 -->
+- 18,000,000+ runs of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-runs 18599327 -->
 - 4.26 of 5 for the X Tweet Scraper from 20 Apify reviews ([source](https://apify.com/xquik/x-tweet-scraper/reviews)) <!-- trust:apify-rating 4.26 20 -->
 
-Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 

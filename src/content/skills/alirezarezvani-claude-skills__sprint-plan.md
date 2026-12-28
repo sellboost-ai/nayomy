@@ -3,7 +3,7 @@ name: "sprint-plan"
 description_en: "Capacity-gated sprint planning — runs capacity math, carry-over check, and a definition-of-ready gate before committing scope. Usage: /sprint-plan <goal> [capacity]"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31676
+stars: 31705
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/sprint-plan/SKILL.md"
 path: ".gemini/skills/sprint-plan/SKILL.md"
 is_collection: false

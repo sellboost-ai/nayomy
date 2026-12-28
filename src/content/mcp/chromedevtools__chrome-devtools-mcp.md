@@ -3,7 +3,7 @@ name: "chrome-devtools-mcp"
 description: "Control Chrome and use DevTools to debug pages and measure their performance."
 category: "Browser Automation"
 repo: "ChromeDevTools/chrome-devtools-mcp"
-stars: 64825
+stars: 64887
 url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
 body_length: 10537
 license: "BSD-3-Clause"

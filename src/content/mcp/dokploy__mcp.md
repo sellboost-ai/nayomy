@@ -3,7 +3,7 @@ name: "mcp"
 description: "Manage applications and deployments in Dokploy."
 category: "Cloud Platforms"
 repo: "Dokploy/mcp"
-stars: 461
+stars: 460
 url: "https://github.com/Dokploy/mcp"
 body_length: 19788
 license: "NOASSERTION"

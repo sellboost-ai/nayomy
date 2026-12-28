@@ -3,9 +3,9 @@ name: "hippo-memory"
 description: "Local memory for coding agents. What you teach one agent goes into a store in your repo, and your other agents read the same store."
 category: "Knowledge & Memory"
 repo: "kitfunso/hippo-memory"
-stars: 810
+stars: 811
 url: "https://github.com/kitfunso/hippo-memory"
-body_length: 129595
+body_length: 130392
 license: "MIT"
 language: "TypeScript"
 homepage: "https://hippo-memory.com"
@@ -76,6 +76,37 @@ Installing the package alone captures nothing, and what runs after init depends 
 
 `hippo init` creates a `.hippo/` store in the project, adds a short block to an existing `CLAUDE.md` or `AGENTS.md`, installs Claude Code's hooks, schedules a daily run at 6:15am that stores lessons from the day's commits and installs the local embedder for recall by meaning. `--no-hooks`, `--no-schedule` and `--no-embeddings` skip those parts. Codex runs hippo's hooks only once you trust them in `/hooks`. For Claude Code, the plugin (`claude plugin install hippo-memory@hippo-memory`) is an alternative to these hooks: use one, not both. `hippo doctor` checks the install. On a new store it warns that there are no memories yet and no sleep has run; that is normal, and "No failures." means the install works. [What hippo init changes](#what-hippo-init-changes) lists every file it writes, and [llms-install.md](https://github.com/kitfunso/hippo-memory/blob/HEAD/llms-install.md) is the guide the prompt above follows.
 
+### MCP server for Claude Code, Codex and Cursor
+
+After the install above, this gives your agent hippo's 13 memory tools.
+
+Claude Code:
+
+```bash
+claude mcp add hippo-memory -- hippo mcp
+```
+
+Codex:
+
+```bash
+codex mcp add hippo-memory -- hippo mcp
+```
+
+Cursor, in `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "hippo-memory": {
+      "command": "hippo",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Other clients and the tool list: [MCP Server](#mcp-server).
+
 ---
 
 ## Follow one memory
@@ -97,7 +128,7 @@ Installing the package alone captures nothing, and what runs after init depends 
 | **Capture** | Rules and errors from each session, found by word patterns. | `SessionEnd` hook |
 | **Recall** | Keyword search, plus search by meaning when the local embedder is installed. `--why` shows the match. | `hippo recall "why did the deploy break" --why` |
 | **Outcomes** | A bad mark weakens a memory, and each recall keeps it longer. | `hippo outcome --bad` |
-| **Mirror** | A markdown copy of every memory to grep, commit and review. | `.hippo/` |
+| **Mirror** | A markdown copy of every lesson to grep, commit and review. | `.hippo/` |
 | **Dashboard** | Memory health by project, a Lessons tab and a review queue, on localhost. | `hippo dashboard` |
 | **Git history** | Learns from the last 30 days of commits, then each day's. | `hippo learn --git --days 30` |
 | **Sleep** | Merges related memories and stores faded ones, ready to restore. | `hippo sleep` |
@@ -203,6 +234,7 @@ You, your team and your platform lead read the same store.
 | Pi | reads `AGENTS.md` |
 | OpenClaw | plugin |
 | OpenCode | plugin |
+| GitHub Copilot | hooks in `hooks/hippo.json`, the `hippo` server in `mcp-config.json` and a block in `copilot-instructions.md`, written by `hippo init`; with VS Code, also its User `mcp.json` and `prompts/hippo.instructions.md` |
 | Hermes Agent | memory provider plugin in the active profile's `plugins/hippo/`, written by `hippo init` and `hippo setup` |
 | Gemini CLI | extension: `gemini extensions install https://github.com/kitfunso/hippo-memory` |
 | Kiro | power: import `https://github.com/kitfunso/hippo-memory/tree/master/extensions/kiro-power` |
@@ -1127,7 +1159,7 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo import --file <path> --dry-run` | Preview import without writing |
 | `hippo import --file <path> --global` | Write imported memories to `~/.hippo/` |
 | `hippo import --agents [--dry-run]` | Bring in every coding agent's own memories now ([Agent memories](#agent-memories)) |
-| `hippo export [file] [--format markdown]` | Export all memories as JSON (default) or markdown. `hippo import --file` reads the JSON back as new memories, without pins, dates and most tags; to move or back up a store whole, copy its `.hippo/` folder |
+| `hippo export [file] [--format markdown]` | Export all memories as JSON (default) or markdown. `hippo import --file` reads the JSON back as new memories, without pins, dates and most tags; to move or back up a store whole, copy its `.hippo/` folder ([docs/moving-a-project.md](https://github.com/kitfunso/hippo-memory/blob/HEAD/docs/moving-a-project.md)) |
 | `hippo capture --stdin` | Extract memories from piped conversation text |
 | `hippo capture --file <path>` | Extract memories from a file |
 | `hippo capture --dry-run` | Preview extraction without writing |
@@ -1220,7 +1252,6 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo dashboard --global` | Serve the global store, the one `hippo card --global` writes, from any folder; run `hippo init --global` once first |
 | `hippo dashboard --tailscale-host <name.ts.net> --tailscale-login <login>` | Tailscale mode: that login opens the board through `tailscale serve`, with no ticket (see "One memory, three readers") |
 | `hippo mcp` | Start MCP server (stdio transport) |
-| `hippo serve` | Start the HTTP API server for this store on `127.0.0.1:6789` (`--port <n>` or `HIPPO_PORT`; `--host <host>`, which off loopback needs TLS or `--allow-cleartext`). Every request needs an API key, from this machine too (`hippo auth create`, then `Authorization: Bearer <key>`). Each start writes a fresh member key to `.hippo/server.key`, readable by you alone, and the hippo CLI and hooks send it when `HIPPO_API_KEY` is unset (sleep and the quarantine routes need an admin key, and a viewer signed in through an auth resolver can read but not write; a missing role, or one outside admin, member and viewer, reads as viewer and logs one warning without the value, and a team-admin IdP group maps to editor, never admin, until team admin ships, since admin covers the whole tenant; a key minted while editor keeps its role until it is revoked or expires, and a viewer can revoke the keys it minted). Each caller gets 20 requests a second, burst 40 (`HIPPO_CALLER_RPS`; `0` turns it off). See [Security defaults](https://github.com/kitfunso/hippo-memory/tree/HEAD/docs/UPGRADING-2.0.md#security-defaults) |
-| `hippo serve --t
+| `hippo serve` | Start the HTTP API server for this store on `127.0.0.1:6789` (`--port <n>` or `HIPPO_PORT`; `--host <host>`, which off loopback needs TLS or `--allow-cleartext`). Every request needs an API key, from this machine too (`hippo auth create`, then `Authorization: Bearer <key>`). Each start writes a fresh member key to `.hippo/
 
 [TRUNCATED — view full content on GitHub]

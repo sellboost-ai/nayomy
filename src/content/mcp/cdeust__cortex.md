@@ -3,7 +3,7 @@ name: "Cortex"
 description: "Neuroscience-inspired memory for Claude Code on PostgreSQL/pgvector: decay, consolidation, a predictive-coding write gate and lifecycle hooks."
 category: "Knowledge & Memory"
 repo: "cdeust/Cortex"
-stars: 82
+stars: 83
 url: "https://github.com/cdeust/Cortex"
 body_length: 37170
 license: "MIT"

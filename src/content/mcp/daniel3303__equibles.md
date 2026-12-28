@@ -3,9 +3,9 @@ name: "Equibles"
 description: "Self-hosted US-market data for AI agents, built from primary regulatory sources: SEC filings with full-text and semantic search, XBRL fundamentals, 13F institutional holdings, insider and congressional trades, short interest, FRED macro, CFTC and CBOE positioning, and daily prices. No account and no API key. AGPL-3.0."
 category: "Finance & Fintech"
 repo: "daniel3303/Equibles"
-stars: 260
+stars: 261
 url: "https://github.com/daniel3303/Equibles"
-body_length: 42189
+body_length: 42557
 license: "AGPL-3.0"
 language: "C#"
 homepage: "https://equibles.com"
@@ -105,6 +105,7 @@ This starts:
 | Service | Port | Description |
 |---------|------|-------------|
 | **db** | 5432 | ParadeDB (PostgreSQL + pgvector + pg_search) |
+| **migrate** | — | Brings the database up to date, then exits; the services below start once it has succeeded |
 | **web** | 8080 | Web portal for browsing data |
 | **mcp** | 8081 | MCP server for AI assistants |
 | **worker** | — | Scrapers (SEC, FINRA, Congress, FRED, Bank of Canada, Statistics Canada, European Central Bank, Central Reserve Bank of Peru, Equibles account prices, CFTC, CBOE, USAspending, open.canada.ca contracts, FDA, FIRDS, European exchange directories) |
@@ -232,9 +233,9 @@ git pull
 dotnet build Equibles.sln
 ```
 
-Database migrations are applied automatically on startup. Review the [changelog](https://github.com/daniel3303/Equibles/blob/HEAD/CHANGELOG.md) for notable changes before upgrading.
+Database migrations are applied automatically: with Docker Compose by the `migrate` service, which the other services wait for however long it takes (`docker compose logs -f migrate`), and from source by the web portal when it starts. See [Upgrade to the latest release](https://github.com/daniel3303/Equibles/blob/HEAD/docs/guide/how-to-upgrade.md) for the details. Review the [changelog](https://github.com/daniel3303/Equibles/blob/HEAD/CHANGELOG.md) for notable changes before upgrading.
 
-The `db` service runs a pinned ParadeDB image. A database created by a newer image cannot run on an older one (releases up to 1.6.1 ran `paradedb/paradedb:latest`), so the web service stops at startup and names the image to set as `PARADEDB_IMAGE` in `.env`. Set it and run the update command again; your data is untouched.
+The `db` service runs a pinned ParadeDB image. A database created by a newer image cannot run on an older one (releases up to 1.6.1 ran `paradedb/paradedb:latest`), so the `migrate` service stops and names the image to set as `PARADEDB_IMAGE` in `.env`. Set it and run the update command again; your data is untouched.
 
 ## Web Portal
 

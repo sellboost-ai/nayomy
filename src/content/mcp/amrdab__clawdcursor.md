@@ -5,7 +5,7 @@ category: "OS Automation"
 repo: "AmrDab/clawdcursor"
 stars: 414
 url: "https://github.com/AmrDab/clawdcursor"
-body_length: 45404
+body_length: 47243
 license: "MIT"
 language: "TypeScript"
 homepage: "https://clawdcursor.com"
@@ -30,6 +30,7 @@ homepage: "https://clawdcursor.com"
 </p>
 
 <p align="center">
+  <a href="#demo">Demo</a> &middot;
   <a href="#what-it-does">What it does</a> &middot;
   <a href="#realtime-talk-to-it">Realtime</a> &middot;
   <a href="#proof">Proof and speed</a> &middot;
@@ -40,6 +41,36 @@ homepage: "https://clawdcursor.com"
   <a href="#install">Install</a> &middot;
   <a href="https://github.com/AmrDab/clawdcursor/blob/HEAD/CHANGELOG.md">Changelog</a>
 </p>
+
+---
+
+## Demo
+
+You talk, and your own agent works the desktop. These are real recordings of [realtime](#realtime-talk-to-it) on Windows 11,
+clawdcursor 2.6.1, with Codex as the agent.
+
+### "Open Paint and draw a horse"
+
+<a href="https://github.com/AmrDab/clawdcursor/blob/HEAD/docs/media/realtime-draw.webp"></a>
+
+Paint opens with no model call. The agent plans the strokes, draws them with the mouse and checks the result. Done 62 seconds after the request.
+
+<table>
+  <tr>
+    <th width="50%">Answer a question by voice</th>
+    <th width="50%">Hands-free, and "stop"</th>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/AmrDab/clawdcursor/blob/HEAD/docs/media/realtime-card.webp"></a></td>
+    <td><a href="https://github.com/AmrDab/clawdcursor/blob/HEAD/docs/media/realtime-stop.webp"></a></td>
+  </tr>
+  <tr>
+    <td valign="top">"Add a team lunch for Wednesday at noon, and ask me which calendar to use." It fills in the form, asks on a card, hears "the first one" and saves.</td>
+    <td valign="top">"Switch to Chrome", "scroll down", "open Paint and draw a house", then "stop": the drawing stops half done, and realtime keeps listening.</td>
+  </tr>
+</table>
+
+Click a recording to see it larger. A computer voice says the lines, and waiting time is sped up where the picture says so.
 
 ---
 

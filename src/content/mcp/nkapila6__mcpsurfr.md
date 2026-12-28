@@ -3,7 +3,7 @@ name: "mcpsurfr"
 description: "primitive\" RAG-like web search model context protocol (MCP) server that runs locally. No APIs needed."
 category: "Search & Data Extraction"
 repo: "nkapila6/mcpsurfr"
-stars: 153
+stars: 154
 url: "https://github.com/nkapila6/mcpsurfr"
 body_length: 10852
 license: "MIT"

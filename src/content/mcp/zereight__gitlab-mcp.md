@@ -3,9 +3,9 @@ name: "gitlab-mcp"
 description: "GitLab REST/GraphQL API: projects, merge requests, issues, pipelines, wikis, releases and more, for gitlab.com or self-hosted instances."
 category: "Version Control"
 repo: "zereight/gitlab-mcp"
-stars: 2169
+stars: 2171
 url: "https://github.com/zereight/gitlab-mcp"
-body_length: 84574
+body_length: 84833
 license: "MIT"
 language: "TypeScript"
 homepage: "https://zereight.github.io/gitlab-mcp/"
@@ -646,6 +646,7 @@ When using `REMOTE_AUTHORIZATION=true`, the MCP server can support multiple user
 # Start server with remote authorization
 docker run -d \
   -e HOST=0.0.0.0 \
+  -e MCP_ALLOWED_HOSTS="<your-host>:3333" \
   -e STREAMABLE_HTTP=true \
   -e REMOTE_AUTHORIZATION=true \
   -e GITLAB_API_URL="https://gitlab.com/api/v4" \
@@ -654,6 +655,8 @@ docker run -d \
   -p 3333:3002 \
   zereight050/gitlab-mcp
 ```
+
+The example publishes port `3333`. Set `MCP_ALLOWED_HOSTS` to the host and port clients use (or set `MCP_SERVER_URL` to the public URL), otherwise remote `/mcp` requests fail with `403 Host header is not allowed`.
 
 **Client Configuration:**
 

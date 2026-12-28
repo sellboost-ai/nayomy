@@ -3,7 +3,7 @@ name: "crosspaste-desktop"
 description: "Cross-device clipboard manager: search synced clipboard history, read OCR text from copied images and add new clipboard items."
 category: "Workplace & Productivity"
 repo: "CrossPaste/crosspaste-desktop"
-stars: 2813
+stars: 2815
 url: "https://github.com/CrossPaste/crosspaste-desktop"
 body_length: 13528
 license: "AGPL-3.0"

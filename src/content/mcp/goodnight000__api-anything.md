@@ -3,9 +3,9 @@ name: "api-anything"
 description: "Gives agents JSON reads for websites that have no API. It learns a site's own requests, replays them over plain HTTP when it can, falls back to a browser when it has to, and can repair an operation when the site changes. Ships 114 sites and 323 read operations, and runs locally over stdio."
 category: "Search & Data Extraction"
 repo: "goodnight000/api-anything"
-stars: 4728
+stars: 4755
 url: "https://github.com/goodnight000/api-anything"
-body_length: 14567
+body_length: 14577
 license: "MIT"
 language: "TypeScript"
 homepage: "https://apianything.sh"
@@ -99,7 +99,7 @@ Pick your agent, restart it, and ask:
 
 > Find a ramen place in Vancouver with at least 4.7 stars, and the cheapest flight there from SFO on April 15.
 
-Setup knows Claude Code, Codex, Cursor, Claude Desktop, Gemini CLI and VS Code, and Hermes with
+Setup knows Claude Code, Codex, Cursor, Claude Desktop, Gemini CLI, OpenCode and VS Code, and Hermes with
 `--agents hermes`.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=api-anything&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwaS1hbnl0aGluZyIsIm1jcCJdfQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=api-anything&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22api-anything%22%2C%22mcp%22%5D%7D)

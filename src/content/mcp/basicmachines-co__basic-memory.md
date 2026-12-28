@@ -3,9 +3,9 @@ name: "basic-memory"
 description: "Local-first AI memory: a semantic knowledge graph of Markdown files that humans and LLMs both read and write, with optional cloud sync and team workspaces."
 category: "Knowledge & Memory"
 repo: "basicmachines-co/basic-memory"
-stars: 5109
+stars: 5129
 url: "https://github.com/basicmachines-co/basic-memory"
-body_length: 28477
+body_length: 28546
 license: "AGPL-3.0"
 language: "Python"
 homepage: "https://basicmemory.com"
@@ -711,6 +711,7 @@ basic-memory update              # check for and install updates
 
 # Imports
 basic-memory import claude conversations
+basic-memory import claude-code <file-or-directory> --project <name>
 basic-memory import chatgpt
 basic-memory import memory-json
 ```

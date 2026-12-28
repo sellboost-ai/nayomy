@@ -5,7 +5,7 @@ category: "Coding Agents"
 repo: "archcore-ai/archcore"
 stars: 83
 url: "https://github.com/archcore-ai/archcore"
-body_length: 11358
+body_length: 11484
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://archcore.ai/"
@@ -150,7 +150,7 @@ Use the three commands together on one change, or use one alone. The slash comma
 | The change | What plan prepares |
 | --- | --- |
 | A small fix | No documents |
-| A settled choice | A decision record |
+| A settled choice | A rule, or a decision record when you rejected an alternative |
 | A change to existing behavior | A check of the covering spec: update the spec, or fix the code |
 | A sequenced migration | A plan |
 | One new capability | A spec and a plan |
@@ -179,7 +179,7 @@ The agent then implements from the spec, the examples, and the tasks. The open q
 
 With no subject, `/archcore:document` reads the changes on your branch and asks one question about what to record.
 
-A decision can also produce the rule and the guide that follow from it. Each document has a status (`draft`, then `accepted`), and review checks it against the code.
+A decision can also produce the rule and the guide that follow from it. A decision or constraint you settled starts `accepted`; every other document starts `draft`. Review checks each document against the code.
 
 </details>
 
@@ -236,7 +236,7 @@ A change to a document is a diff in a pull request, like a change to code. This 
 | Kinds of context | Mixed in the chat | Mixed in one file | Specs, decisions, rules, plans, and guides, each in its own type |
 | Checked against code | No | No | `/archcore:review` before merge |
 
-The trade-offs are real. The documents are files that your team reviews and keeps current, like code. A small fix gets no documents, so Archcore adds little to a project that has only small fixes. A single `CLAUDE.md` is still enough for a small repo with few rules.
+The trade-offs are real. The documents are files in your repo: the agent corrects them together with the code, and your team reviews both. A small fix gets no documents, so Archcore adds little to a project that has only small fixes. A single `CLAUDE.md` is still enough for a small repo with few rules.
 
 ---
 

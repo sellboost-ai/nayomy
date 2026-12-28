@@ -4,7 +4,7 @@ description: "Search ArXiv research papers"
 description_tr: "ArXiv araştırma makalelerinde arama yapın"
 category: "Search & Data Extraction"
 repo: "blazickjp/arxiv-mcp-server"
-stars: 3362
+stars: 3365
 url: "https://github.com/blazickjp/arxiv-mcp-server"
 body_length: 24166
 license: "Apache-2.0"

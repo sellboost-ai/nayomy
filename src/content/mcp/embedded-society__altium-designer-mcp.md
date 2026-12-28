@@ -3,9 +3,9 @@ name: "altium-designer-mcp"
 description: "Build and maintain Altium Designer component libraries: read and write .PcbLib footprints and .SchLib symbols, with IPC-7351B footprints and STEP models."
 category: "Developer Tools"
 repo: "embedded-society/altium-designer-mcp"
-stars: 114
+stars: 115
 url: "https://github.com/embedded-society/altium-designer-mcp"
-body_length: 30568
+body_length: 30616
 license: "GPL-3.0"
 language: "Rust"
 homepage: "https://github.com/embedded-society/altium-designer-mcp"
@@ -145,7 +145,7 @@ The server exposes **35 tools**, working on both `.PcbLib` (footprints) and
 | [`search_components`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#search_components) | Search across libraries by regex/glob. |
 | [`component_exists`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#component_exists) | Check whether components exist. |
 | [`render_footprint`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#render_footprint) | ASCII-art preview of a footprint. |
-| [`render_symbol`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#render_symbol) | ASCII-art preview of a symbol. |
+| [`render_symbol`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#render_symbol) | Preview a symbol by part and display mode, with an option to show hidden pins. |
 | [`extract_style`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#extract_style) | Extract styling from an existing library. |
 | [`get_layer_pairs`](https://github.com/embedded-society/altium-designer-mcp/tree/HEAD/docs/TOOLS.md#get_layer_pairs) | Read a library's component layer pairs. |
 

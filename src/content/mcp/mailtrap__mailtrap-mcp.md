@@ -3,7 +3,7 @@ name: "mailtrap-mcp"
 description: "Official Mailtrap MCP server. Send transactional and bulk email, manage templates, contacts, domains, webhooks and suppressions, and search email logs and sending stats from AI assistants."
 category: "Communication"
 repo: "mailtrap/mailtrap-mcp"
-stars: 66
+stars: 67
 url: "https://github.com/mailtrap/mailtrap-mcp"
 body_length: 72133
 license: "MIT"

@@ -3,9 +3,9 @@ name: "mcp-ssh-manager"
 description: "MCP server and desktop app for SSH: commands, file transfers, backups and health checks for AI agents and any MCP client, with per-server read-only modes, human approval, an encrypted vault and an audit trail."
 category: "Command Line"
 repo: "bvisible/mcp-ssh-manager"
-stars: 593
+stars: 594
 url: "https://github.com/bvisible/mcp-ssh-manager"
-body_length: 73284
+body_length: 75849
 license: "MIT"
 language: "JavaScript"
 homepage: "https://www.npmjs.com/package/mcp-ssh-manager"
@@ -38,7 +38,7 @@ homepage: "https://www.npmjs.com/package/mcp-ssh-manager"
 [![Desktop app downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbvisible%2Fmcp-ssh-manager%2Fstats%2Fdesktop.json&style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/bvisible/mcp-ssh-manager?style=flat-square&color=c04500)](https://github.com/bvisible/mcp-ssh-manager/stargazers)
 [![MCP Toplist](https://mcptoplist.com/badge/io.github.bvisible%2Fmcp-ssh-manager.svg)](https://mcptoplist.com/server/io.github.bvisible%2Fmcp-ssh-manager)
-[![Version](https://img.shields.io/badge/release-4.6.1-c04500?style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.6.1)
+[![Version](https://img.shields.io/badge/release-4.7.0-c04500?style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.7.0)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-5A67D8?style=flat-square&logo=anthropic)](https://claude.ai/code)
 [![OpenAI Codex](https://img.shields.io/badge/OpenAI_Codex-Compatible-00A67E?style=flat-square&logo=openai)](https://openai.com/codex)
 [![MCP](https://img.shields.io/badge/MCP-Server-orange?style=flat-square)](https://modelcontextprotocol.io)
@@ -71,9 +71,9 @@ An MCP SSH server is the most dangerous tool you can hand an agent: a shell on m
 
 ## Choose your workspace
 
-**Desktop application (`4.6.1`):** one installation with its own runtime,
+**Desktop application (`4.7.0`):** one installation with its own runtime,
 terminal, file browser and server settings. No separate Node.js or npm
-installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.6.1):
+installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.7.0):
 
 | Platform | File | Signature |
 |---|---|---|
@@ -81,7 +81,7 @@ installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases
 | Windows x64 / arm64 | `…-setup.exe` | **Not code-signed yet.** Windows shows *"Windows protected your PC"*: *More info → Run anyway*. Check the file against the SHA-256 in `release-manifest-win32.json` on the release (`ssh-manager app` does it for you). Signing comes in a later release. |
 | Linux x64 | `.deb`, `.AppImage` | Unsigned, as Linux packages usually are |
 
-**Already using npm / the CLI?** `npm update -g mcp-ssh-manager` brings 4.6.1,
+**Already using npm / the CLI?** `npm update -g mcp-ssh-manager` brings 4.7.0,
 and the V4 engine runs without an interface, from your existing `.env`, TOML or
 process variables — no automatic import, no forced wizard, no approval prompt
 unless you enable one per server. The one behaviour that tightens is **SSH
@@ -248,11 +248,13 @@ The `destructive` list is deliberately short. A prompt that cries wolf gets clic
 
 When a request requires approval, a timeout, unreachable socket or disconnected control plane denies it. If nothing is listening, start `ssh-manager control` or the desktop app before retrying. Servers with approval disabled keep working headlessly.
 
+You have two minutes to answer, and each request shows how long is left. If the AI client gives up before that, the request leaves the screen, and approving it late runs nothing. This relies on the client saying that it gave up, as the official MCP SDKs do when a call times out. For a client or a gateway that does not, give the engine a shorter limit than theirs, in milliseconds: `SSH_MANAGER_APPROVAL_TIMEOUT_MS=50000` in the `env` of its MCP configuration. Once a command is running, the client giving up does not stop it.
+
 ### Follow an engine on another machine
 
-> **New in 4.5.0**, in the desktop application only.
+> **New in 4.5.0**, in the desktop application only. Its requests wait in the main *Waiting* screen since 4.7.0.
 
-When the engine runs on a server and you sit elsewhere, the desktop application can follow it over SSH. Its approval requests reach you as notifications on your own machine, and its interface opens in a window of its own, whose title bar names the server.
+When the engine runs on a server and you sit elsewhere, the desktop application can follow it over SSH. Its approval requests reach you as notifications on your own machine and wait in the same *Waiting* screen as your own, with a badge that names the server. Its whole interface opens in a window of its own, whose title bar names the server too.
 
 1. On the server, run `ssh-manager control --port 8722`. It prints a link and keeps running.
 2. On your machine, add that server under *Servers* if it is not there yet.
@@ -753,6 +755,12 @@ The hero animation ships twice, light and dark, swapped by `<picture>` on `prefe
 ---
 
 ## What's new
+
+**[4.7.0](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.7.0) — one Waiting screen for every engine you follow, and the time left to answer.** The requests of an engine followed on another machine now wait next to your own, with a badge that names the server it is on, and you approve or refuse them there. The waiting time counts second by second instead of staying where it was, and the screen shows how long is left before the engine gives up ([#229](https://github.com/bvisible/mcp-ssh-manager/issues/229)).
+
+**[4.6.3](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.6.3) — a security fix for Windows servers in `restricted`, `readonly` or with approval of destructive commands.** `restricted` splits a command as a Linux shell does, and PowerShell runs it: where the two split a line differently, as in `echo hi \; whoami`, a second command ran that no pattern had seen ([GHSA-x8qh-hwx9-qjfg](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-x8qh-hwx9-qjfg), reported by @GPLaider). On these servers `restricted` now accepts only what both read alike. Paths, pipes, quotes and variables still pass; script blocks (`{ … }`) and backticks are refused. Linux servers and unrestricted Windows servers behave as before.
+
+**[4.6.2](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.6.2) — approving a request late no longer runs it when the AI client has given up.** A client, or a gateway such as MCPHub, that reaches its time limit cancels its request. The engine ignored that, so the request stayed on the screen and approving it ran a command nobody was waiting for. It is now withdrawn at once ([#229](https://github.com/bvisible/mcp-ssh-manager/issues/229), reported by @rortonuk). For a client that gives up without saying so, `SSH_MANAGER_APPROVAL_TIMEOUT_MS` shortens the wait. A command already running is not stopped.
 
 **[4.6.1](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.6.1) — four security fixes, reported by @reyyanxahmed.** A MongoDB filter given to `ssh_db_query` could hide code in a regular expression ([GHSA-h8m2-qh43-84r8](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-h8m2-qh43-84r8)): what is sent is now written from the values that were read. On an account whose login shell is **fish**, a crafted value or command could run another one ([GHSA-3rg9-2f73-2843](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-3rg9-2f73-2843)): the quoting now means the same in every login shell. Both also reached `readonly` and `restricted` servers. From a Mac, or with rsync before 3.2.4, a remote path of `ssh_sync` could run a command on the target ([GHSA-5473-m7mp-jw9g](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-5473-m7mp-jw9g)). And three names were read as something else: a MongoDB database `notes.js`, a backup folder `!`, a dump named like an option ([GHSA-r6x9-5q4c-qqmf](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-r6x9-5q4c-qqmf)). Also: the engine's log stays around 20 MB, and a [guide to Docker](https://github.com/bvisible/mcp-ssh-manager/blob/HEAD/docs/DOCKER.md).
 

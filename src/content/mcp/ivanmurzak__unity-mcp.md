@@ -4,7 +4,7 @@ description: "MCP Server for Unity Editor and for a game made with Unity"
 description_tr: "Unity Editor ve Unity ile yapılan oyunlar için MCP Server"
 category: "Gaming"
 repo: "IvanMurzak/Unity-MCP"
-stars: 4898
+stars: 4905
 url: "https://github.com/IvanMurzak/Unity-MCP"
 body_length: 22254
 license: "Apache-2.0"

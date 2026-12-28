@@ -3,7 +3,7 @@ name: "everyinfra-agent-plugins"
 description: "Hosted remote MCP server and agent plugin for structured public web data across 121 platforms (871 endpoints), 17 web search tools, and 52 CAPTCHA types via EveryInfra hosted endpoint."
 category: "Search & Data Extraction"
 repo: "everyinfra/everyinfra-agent-plugins"
-stars: 2344
+stars: 2388
 url: "https://github.com/everyinfra/everyinfra-agent-plugins"
 body_length: 45768
 license: "Apache-2.0"

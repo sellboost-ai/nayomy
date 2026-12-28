@@ -3,9 +3,9 @@ name: "storybook"
 description: "Helps agents write and test Storybook stories for UI components."
 category: "Developer Tools"
 repo: "storybookjs/storybook"
-stars: 92107
+stars: 92111
 url: "https://github.com/storybookjs/storybook"
-body_length: 28102
+body_length: 28080
 license: "MIT"
 language: "TypeScript"
 homepage: "https://storybook.js.org"
@@ -213,13 +213,13 @@ Storybook is organized as a monorepo. Useful scripts include:
 
 > Lets you compile the codebase, run tests, create a sandbox, etc
 
-#### `pnpm --dir code storybook:ui`
+#### `pnpm storybook:ui`
 
 > Runs Storybook's own Storybook with our UI components
 
 - `pnpm task compile` - builds the whole monorepo, needed once before you build --watch
 - `pnpm --dir code build --watch storybook` - lets you rebuild Storybook's core package in the background as you make change
-- `pnpm --dir code storybook:ui` - opens our Storybook and detects file changes made by the build script
+- `pnpm storybook:ui` - opens our Storybook and detects file changes made by the build script
 
 #### `pnpm lint`
 

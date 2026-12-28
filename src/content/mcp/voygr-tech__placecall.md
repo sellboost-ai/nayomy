@@ -3,7 +3,7 @@ name: "placecall"
 description: "VOYGR PlaceCall lets your AI agent call US businesses to book or cancel reservations and appointments, ask about hours, prices and availability, and get quotes. Gets through phone menus and hold, and returns the verified outcome and full transcript. Hosted remote MCP server with OAuth sign-in. First calls free."
 category: "Communication"
 repo: "voygr-tech/placecall"
-stars: 126
+stars: 128
 url: "https://github.com/voygr-tech/placecall"
 body_length: 27036
 license: "MIT"

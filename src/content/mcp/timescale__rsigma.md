@@ -3,7 +3,7 @@ name: "rsigma"
 description: "Author, lint, validate and convert Sigma detection rules with RSigma, evaluate and explain detections against log events, and inspect correlation state."
 category: "Security"
 repo: "timescale/rsigma"
-stars: 208
+stars: 209
 url: "https://github.com/timescale/rsigma"
 body_length: 28491
 license: "MIT"

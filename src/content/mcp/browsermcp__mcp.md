@@ -4,7 +4,7 @@ description: "Automate your local Chrome browser"
 description_tr: "Yerel Chrome tarayıcınızı otomatikleştirin"
 category: "Browser Automation"
 repo: "BrowserMCP/mcp"
-stars: 7552
+stars: 7557
 url: "https://github.com/BrowserMCP/mcp"
 body_length: 6197
 license: "Apache-2.0"

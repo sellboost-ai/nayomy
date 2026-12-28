@@ -3,7 +3,7 @@ name: "busabase"
 description: "Open-source database and workspace for AI agents to manage typed tables, records, docs, files, and search, with ChangeRequests for human review before important writes."
 category: "Databases"
 repo: "busabase/busabase"
-stars: 927
+stars: 929
 url: "https://github.com/busabase/busabase"
 body_length: 15997
 license: "MIT"

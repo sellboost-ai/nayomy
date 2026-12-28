@@ -3,7 +3,7 @@ name: "servo-fetch"
 description: "Chromium-free web content extraction in a single binary: fetch, render, crawl and screenshot pages with the Servo browser engine."
 category: "Search & Data Extraction"
 repo: "konippi/servo-fetch"
-stars: 171
+stars: 172
 url: "https://github.com/konippi/servo-fetch"
 body_length: 11259
 license: "Apache-2.0"

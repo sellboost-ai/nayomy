@@ -4,7 +4,7 @@ description: "MCP Server for Integrating LINE Official Account"
 description_tr: "LINE Resmi Hesabı Entegrasyonu için MCP Server"
 category: "Communication"
 repo: "line/line-bot-mcp-server"
-stars: 822
+stars: 823
 url: "https://github.com/line/line-bot-mcp-server"
 body_length: 9931
 license: "Apache-2.0"

@@ -3,9 +3,9 @@ name: "mcp-memory-service"
 description: "Memory service with semantic search, persistent storage and autonomous memory consolidation."
 category: "Knowledge & Memory"
 repo: "doobidoo/mcp-memory-service"
-stars: 2239
+stars: 2242
 url: "https://github.com/doobidoo/mcp-memory-service"
-body_length: 21008
+body_length: 20995
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://mcpmemory.services"
@@ -393,8 +393,8 @@ Releases, good first issues and new Discussions are announced on our
 [Discord server](https://discord.gg/zrsNMEzmCj), which is also the place for informal chat.
 Claiming an issue, decisions and reviews stay on GitHub.
 
-Who authors this project, who holds copyright, and what every change passes before
-it reaches `main`: [AUTHORSHIP.md](https://github.com/doobidoo/mcp-memory-service/blob/main/AUTHORSHIP.md).
+Who authors this project, who holds copyright, and how changes are reviewed and
+checked: [AUTHORSHIP.md](https://github.com/doobidoo/mcp-memory-service/blob/main/AUTHORSHIP.md).
 
 **Quick Development Setup:**
 ```bash

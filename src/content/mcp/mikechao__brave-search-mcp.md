@@ -4,7 +4,7 @@ description: "Web, Image, News, Video, and Local Point of Interest search capabi
 description_tr: "Brave Search API'sini kullanarak Web, Image, News, Video ve Local Point of Interest arama yetenekleri"
 category: "Search & Data Extraction"
 repo: "mikechao/brave-search-mcp"
-stars: 134
+stars: 135
 url: "https://github.com/mikechao/brave-search-mcp"
 body_length: 22389
 license: "GPL-3.0"

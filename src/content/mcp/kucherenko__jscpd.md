@@ -3,7 +3,7 @@ name: "jscpd"
 description: "Duplicate code detection with jscpd: check snippets and files for copy/paste duplication against a scanned project before committing."
 category: "Developer Tools"
 repo: "kucherenko/jscpd"
-stars: 6755
+stars: 6756
 url: "https://github.com/kucherenko/jscpd"
 body_length: 38968
 license: "MIT"

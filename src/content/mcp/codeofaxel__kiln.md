@@ -3,9 +3,9 @@ name: "Kiln"
 description: "Run 3D printers end to end: design, slice, queue, monitor via camera and recover from failures over OctoPrint, Moonraker/Klipper, PrusaLink or USB."
 category: "Embedded System"
 repo: "codeofaxel/Kiln"
-stars: 330
+stars: 336
 url: "https://github.com/codeofaxel/Kiln"
-body_length: 14076
+body_length: 14118
 license: "AGPL-3.0"
 language: "Python"
 homepage: "https://kiln3d.com/?utm_source=github&utm_medium=repo-about"
@@ -167,7 +167,7 @@ Printing on your own printer is **free forever**. Paid plans add depth:
 | **Business** | $199/mo | Client and custom-order work, 3 printers + 3 seats, fleet tools, assembly manuals, checking customer drawings, team reviews, approval gates, webhooks. |
 | **Enterprise** | Contact us | Large fleets, SSO/SCIM, sign-offs, audit trail, encrypted G-code at rest, 99.9% SLA, on-prem/VPC. |
 
-When Kiln has a part made for you, it charges a **5% orchestration fee** ($0.25 min / $200 max per order; a Free account's first order free, a Pro account's first 3 orders each calendar month free; no fee on Business and Enterprise). The print service is the merchant of record.
+When Kiln has a part made for you, it charges an orchestration fee of **5% of the print price or $1, whichever is more**, capped at $200 per order (a Free account's first order free, a Pro account's first 3 orders each calendar month free; no fee on Business and Enterprise). The print service is the merchant of record.
 
 Founding members get half off for life while spots last, and students get half off for 12 months. Everything, line by line: **[kiln3d.com/pricing](https://kiln3d.com/pricing?utm_source=github&utm_medium=readme)**. Already subscribed? Run `kiln signin`.
 

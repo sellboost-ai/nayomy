@@ -3,7 +3,7 @@ name: "bernstein"
 description: "Deterministic orchestrator for CLI coding agents such as Claude Code, Codex and Aider, with per-agent git worktrees, an audit trail and cost-aware routing."
 category: "Coding Agents"
 repo: "sipyourdrink-ltd/bernstein"
-stars: 1228
+stars: 1229
 url: "https://github.com/sipyourdrink-ltd/bernstein"
 body_length: 32070
 license: "Apache-2.0"

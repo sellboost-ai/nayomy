@@ -3,9 +3,9 @@ name: "folio"
 description: "Open-source (MIT) self-hosted workspace: Markdown docs, data tables and whiteboards stored as plain files in Git. The MCP server is built into every instance (Streamable HTTP at /mcp, OAuth 2.1 or personal access tokens) with 52 tools to search, read and write pages, tables, forms and whiteboards with the connecting user's rights. Listed in the official MCP Registry as io.github.evergreen-it-dev/f"
 category: "Knowledge & Memory"
 repo: "evergreen-it-dev/folio"
-stars: 136
+stars: 137
 url: "https://github.com/evergreen-it-dev/folio"
-body_length: 54761
+body_length: 54966
 license: "MIT"
 language: "TypeScript"
 homepage: "https://foliowiki.online"
@@ -22,6 +22,8 @@ time. AI agents read and write the same pages over MCP. One command to run it
 yourself.
 
 Website: <https://foliowiki.online> · Featured in [Self-Host Weekly (9 Oct 2026)](https://selfh.st/weekly/2026-10-09/)
+
+[![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
 
 ### 👉 [Try the live demo](https://demo.foliowiki.online/?utm_source=github&utm_medium=readme&utm_campaign=repo)
 
@@ -664,7 +666,8 @@ for an OpenAI-compatible connection that is the address you set. Instance
 administrators may use any http or https address, local ones included (a model
 on your own machine); space administrators and members only public https
 addresses, and cloud metadata addresses are refused for everyone. A run that
-uses a space's connection can see only that space, and the panel shows
+uses a space's connection can see only that space and none of its restricted
+pages, and the panel shows
 "model · via host" next to the reply.
 
 **Models without their own safety harness** (MiniMax and OpenAI-compatible
