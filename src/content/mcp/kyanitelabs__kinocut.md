@@ -3,7 +3,7 @@ name: "kinocut"
 description: "Local, guardrailed video editing: FFmpeg edits, captions, audio, effects, Hyperframes, repurposing, resumable workflows, quality gates and provenance receipts."
 category: "Multimedia Process"
 repo: "KyaniteLabs/kinocut"
-stars: 334
+stars: 336
 url: "https://github.com/KyaniteLabs/kinocut"
 body_length: 23045
 license: "Apache-2.0"

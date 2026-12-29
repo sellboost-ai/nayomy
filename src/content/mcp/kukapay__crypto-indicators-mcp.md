@@ -4,7 +4,7 @@ description: "An MCP server providing a range of cryptocurrency technical analys
 description_tr: "MCP sunucusu olarak kripto para teknik analiz göstergeleri ve stratejileri sunar."
 category: "Finance & Fintech"
 repo: "kukapay/crypto-indicators-mcp"
-stars: 133
+stars: 134
 url: "https://github.com/kukapay/crypto-indicators-mcp"
 body_length: 9965
 license: "MIT"

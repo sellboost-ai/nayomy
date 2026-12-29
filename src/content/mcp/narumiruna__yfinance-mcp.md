@@ -4,7 +4,7 @@ description: "An MCP server that uses yfinance to obtain information from Yahoo 
 description_tr: "Yahoo Finance'ten veri almak için yfinance kullanan bir MCP sunucusu."
 category: "Finance & Fintech"
 repo: "narumiruna/yfinance-mcp"
-stars: 214
+stars: 215
 url: "https://github.com/narumiruna/yfinance-mcp"
 body_length: 17793
 license: "MIT"

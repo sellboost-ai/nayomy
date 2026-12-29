@@ -3,7 +3,7 @@ name: "CutVoke"
 description: "Local-first open-source video editor with an MCP server, so AI agents can cut, caption and render on a real timeline you keep editing."
 category: "Multimedia Process"
 repo: "frankShan001/CutVoke"
-stars: 76
+stars: 77
 url: "https://github.com/frankShan001/CutVoke"
 body_length: 35260
 license: "MIT"

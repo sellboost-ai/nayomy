@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 132
+stars: 141
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 19347
+body_length: 22997
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -148,6 +148,28 @@ bin/cw plan image.product.clean-cutout examples/landscape.png
 On Windows, replace `bin/cw` with `.\bin\cw.cmd`. To build your own recipe, start with
 [an existing one](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/recipes/) and follow the [pipeline guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/tree/HEAD/AGENTS.md#3-pipelines).
 
+## Audio and video guides
+
+[@AtomNetw0rk](https://github.com/AtomNetw0rk) contributed these six tools and their guides,
+along with a [fix for exact video crops](https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/385).
+All seven changes shipped together in [#406](https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/406).
+
+- [Find possible clipping in a recording](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/check-audio-clipping.md)
+- [Check the join between two shots](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/check-shot-overlap.md)
+- [Replace a section of picture](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/replace-picture-range.md)
+- [Check the exposure and channel balance of a frame](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/check-video-scopes.md)
+- [Measure picture motion between two cuts](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/measure-picture-motion.md)
+- [Guide the eye with a moving spotlight](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/docs/guides/moving-spotlight.md)
+
+## PDF forms, video privacy and animation
+
+[@Sarim-Khan-err](https://github.com/Sarim-Khan-err) contributed the work behind these tools in [#345](https://github.com/imagine-art/CreativeWorkshop-for-Agents/pull/345).
+
+- [Fill a PDF form](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/spec/capabilities/document/pdf/fill-form.yaml) with a JSON file of field names and values.
+- [Track faces](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/spec/capabilities/video/analyze/track-faces.yaml) and [mask moving areas](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/spec/capabilities/video/effects/hide-areas.yaml). Check the result for missed faces before sharing it.
+- [Inspect a media file](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/spec/capabilities/media/probe/info.yaml) for codecs, frame rate, audio and subtitle tracks.
+- [Render a Lottie animation](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/spec/capabilities/animation/render/frames.yaml) as a ZIP of numbered PNG frames.
+
 ## How it works
 
 - **Local processing.** CreativeWorkshop edits files on your computer. Check your AI assistant's privacy settings before sharing sensitive files with it.
@@ -178,12 +200,15 @@ or read the [contribution guide](https://github.com/imagine-art/CreativeWorkshop
 Every utility here exists because these people and projects built it first. Thank you.
 
 <p align="left">
+<a href="https://github.com/adefossez"></a>
 <a href="https://github.com/ArtifexSoftware"></a>
 <a href="https://github.com/blender"></a>
+<a href="https://github.com/chaiNNer-org"></a>
 <a href="https://github.com/colour-science"></a>
 <a href="https://github.com/contentauth"></a>
 <a href="https://github.com/danielgatis"></a>
 <a href="https://github.com/deeplook"></a>
+<a href="https://github.com/elalish"></a>
 <a href="https://github.com/facelessuser"></a>
 <a href="https://github.com/FFmpeg"></a>
 <a href="https://github.com/fgnt"></a>
@@ -193,11 +218,14 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/heuer"></a>
 <a href="https://github.com/hexgrad"></a>
 <a href="https://github.com/hMatoba"></a>
+<a href="https://github.com/huggingface"></a>
+<a href="https://github.com/inkstitch"></a>
 <a href="https://github.com/itfoundry"></a>
 <a href="https://github.com/jgm"></a>
 <a href="https://github.com/JohannesBuchner"></a>
 <a href="https://github.com/jsvine"></a>
 <a href="https://github.com/laggykiller"></a>
+<a href="https://github.com/letmaik"></a>
 <a href="https://github.com/librosa"></a>
 <a href="https://github.com/linebender"></a>
 <a href="https://github.com/Lymphatus"></a>
@@ -207,11 +235,13 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/meodai"></a>
 <a href="https://github.com/microsoft"></a>
 <a href="https://github.com/mikedh"></a>
+<a href="https://github.com/mozman"></a>
 <a href="https://github.com/open-mmlab"></a>
 <a href="https://github.com/openai"></a>
 <a href="https://github.com/opencv"></a>
 <a href="https://github.com/OpenNMT"></a>
 <a href="https://github.com/pdfcpu"></a>
+<a href="https://github.com/PeterL1n"></a>
 <a href="https://github.com/pymupdf"></a>
 <a href="https://github.com/pypdfium2-team"></a>
 <a href="https://github.com/python-pillow"></a>
@@ -225,6 +255,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/scikit-image"></a>
 <a href="https://github.com/scour-project"></a>
 <a href="https://github.com/Inochi2D"></a>
+<a href="https://github.com/shapely"></a>
 <a href="https://github.com/ShiqiYu"></a>
 <a href="https://github.com/SYSTRAN"></a>
 <a href="https://github.com/Tau-J"></a>
@@ -233,9 +264,11 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/visioncortex"></a>
 <a href="https://github.com/WhyNotHugo"></a>
 <a href="https://github.com/xhtml2pdf"></a>
+<a href="https://github.com/zeux"></a>
+<a href="https://github.com/zxing-cpp"></a>
 </p>
 
-<sub>55 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>66 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

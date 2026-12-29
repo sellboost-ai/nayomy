@@ -4,7 +4,7 @@ description: "A Model Context Protocol (MCP) server implementation that connects
 description_tr: "Model Context Protocol (MCP) sunucusu uygulaması, GIS kütüphaneleri kullanarak Büyük Dil Modellerini (LLM) coğrafi bilgi sistemi (GIS) işlemleriyle bağlayan ve AI asistanlarının doğru mekânsal operasyonlar ve dönüşümler gerçekleştirmesini sağlayan bir çözüm."
 category: "Location Services"
 repo: "mahdin75/gis-mcp"
-stars: 212
+stars: 213
 url: "https://github.com/mahdin75/gis-mcp"
 body_length: 37605
 license: "MIT"

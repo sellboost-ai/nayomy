@@ -3,7 +3,7 @@ name: "mcp"
 description: "Collection of MCP tools and servers for Oracle products."
 category: "Developer Tools"
 repo: "oracle/mcp"
-stars: 497
+stars: 500
 url: "https://github.com/oracle/mcp"
 body_length: 30799
 license: "UPL-1.0"

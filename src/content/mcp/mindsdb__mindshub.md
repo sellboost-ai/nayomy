@@ -3,7 +3,7 @@ name: "mindshub"
 description: "Connect and unify data across various platforms and databases with MindsDB as a single MCP server."
 category: "Aggregators"
 repo: "mindsdb/mindshub"
-stars: 39924
+stars: 39926
 url: "https://github.com/mindsdb/mindshub"
 body_length: 8804
 license: "MIT"

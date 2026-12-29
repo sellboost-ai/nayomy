@@ -3,7 +3,7 @@ name: "dbhub"
 description: "Zero-dependency, token-efficient universal database MCP server for PostgreSQL, MySQL, SQL Server, MariaDB, and SQLite — one connection string, stdio and HTTP transports."
 category: "Databases"
 repo: "bytebase/dbhub"
-stars: 4209
+stars: 4214
 url: "https://github.com/bytebase/dbhub"
 body_length: 9000
 license: "MIT"

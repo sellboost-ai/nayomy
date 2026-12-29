@@ -3,7 +3,7 @@ name: "semgrep"
 description: "Scan code for security vulnerabilities using Semgrep."
 category: "Security"
 repo: "semgrep/semgrep"
-stars: 18564
+stars: 18584
 url: "https://github.com/semgrep/semgrep"
 body_length: 20552
 license: "LGPL-2.1"

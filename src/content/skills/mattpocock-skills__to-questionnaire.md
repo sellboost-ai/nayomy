@@ -3,7 +3,7 @@ name: "to-questionnaire"
 description_en: "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 358946
+stars: 359952
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/to-questionnaire/SKILL.md"
 path: "skills/productivity/to-questionnaire/SKILL.md"
 is_collection: false

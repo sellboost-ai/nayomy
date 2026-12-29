@@ -3,7 +3,7 @@ name: "mcp-server-excel"
 description: "Automate the Excel app on Windows: Power Query, DAX, VBA, PivotTables, tables, charts, ranges and formatting."
 category: "Developer Tools"
 repo: "sbroenne/mcp-server-excel"
-stars: 1007
+stars: 1008
 url: "https://github.com/sbroenne/mcp-server-excel"
 body_length: 6786
 license: "MIT"

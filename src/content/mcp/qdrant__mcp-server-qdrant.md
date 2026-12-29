@@ -3,7 +3,7 @@ name: "mcp-server-qdrant"
 description: "A Qdrant MCP server"
 category: "Databases"
 repo: "qdrant/mcp-server-qdrant"
-stars: 1592
+stars: 1593
 url: "https://github.com/qdrant/mcp-server-qdrant"
 body_length: 26981
 license: "Apache-2.0"

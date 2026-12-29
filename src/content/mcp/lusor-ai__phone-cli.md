@@ -3,7 +3,7 @@ name: "phone-cli"
 description: "Open-source Rust CLI and local stdio MCP server for controlling real iPhones (iOS 27+, zero Xcode) and Android devices from coding agents."
 category: "Command Line"
 repo: "lusor-ai/phone-cli"
-stars: 60
+stars: 115
 url: "https://github.com/lusor-ai/phone-cli"
 body_length: 30226
 license: "MIT"

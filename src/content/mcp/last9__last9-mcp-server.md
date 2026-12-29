@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "last9/last9-mcp-server"
 stars: 64
 url: "https://github.com/last9/last9-mcp-server"
-body_length: 104200
+body_length: 104308
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://last9.io/mcp"
@@ -732,7 +732,7 @@ Returns a per-series summary by default: `points`, `missing_points` (availabilit
 - `lookback_minutes` (float, optional): Default: 60.
 - `start_time_iso` / `end_time_iso` (string, optional)
 
-When no window is given and `match_query` names one metric (`metric{...}` or `{__name__="metric"}`), an empty 60-minute result is retried once over 4 days; a second text block says which window the result covers.
+When no ISO bounds are given, `lookback_minutes` is unset or 60, and `match_query` names one metric (`metric{...}` or `{__name__="metric"}`), an empty 60-minute result is retried once over 4 days; a second text block says which window the result covers.
 
 ### prometheus_labels
 
@@ -740,7 +740,7 @@ When no window is given and `match_query` names one metric (`metric{...}` or `{_
 - `lookback_minutes` (float, optional): Default: 60.
 - `start_time_iso` / `end_time_iso` (string, optional)
 
-Retries an empty single-metric lookup over 4 days, like `prometheus_label_values`.
+Retries an empty single-metric lookup over 4 days, like `prometheus_label_values`. A result holding only `__name__` counts as empty.
 
 ### get_logs
 
@@ -801,7 +801,7 @@ Both thresholds must hold, so a high-volume template whose frequency did not cha
 
 - `query` (string, optional): Name to rank by; adds `similarity` (percent, word order ignored) and sorts by it, then name.
 - `env` / `index` (string, optional): Exact environment and physical index filters.
-- `lookback_minutes` (number, optional): Default: 60. With no window and nothing found, retried once over 4 days (noted).
+- `lookback_minutes` (number, optional): Default: 60. Unset or 60, with no ISO bounds and nothing found, retried once over 4 days (noted).
 - `start_time_iso` / `end_time_iso` (string, optional)
 - `limit` (integer, optional): 1-100, default 10. `total` counts every matching service; `truncated` says `limit` cut the rows.
 - `datasource` (string, optional)
@@ -1303,10 +1303,6 @@ Returns services that have profiling data in the window. Call this before `get_f
 - `limit` (number, optional): Max aggregated stack rows (default 1000, max 10000).
 - `lookback_minutes` / `start_time_iso` / `end_time_iso` / `region` (optional).
 
-Returns a nested flamegraph tree (`name` / `value` / `self` / `children`). `truncated: true` means the API row limit was hit.
-
-### get_top_functions
-
-Same filters as `get_flamegraph`. Returns s
+Returns a nested flamegraph tree (`name` / `value` / `self` / `children`). `truncated
 
 [TRUNCATED — view full content on GitHub]

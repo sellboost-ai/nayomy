@@ -3,7 +3,7 @@ name: "operator-audit"
 description_en: "Run the full Kubernetes Operator audit (CRD + reconcile + capability) on the current repo"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31705
+stars: 31737
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/operator-audit/SKILL.md"
 path: ".gemini/skills/operator-audit/SKILL.md"
 is_collection: false

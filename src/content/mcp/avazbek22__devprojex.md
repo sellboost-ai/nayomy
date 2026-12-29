@@ -3,7 +3,7 @@ name: "DevProjex"
 description: "Build token-efficient codebase context locally, with live preview, Git scopes, secret redaction and syntax-aware compression."
 category: "Developer Tools"
 repo: "Avazbek22/DevProjex"
-stars: 53
+stars: 54
 url: "https://github.com/Avazbek22/DevProjex"
 body_length: 29736
 license: "Apache-2.0"

@@ -4,9 +4,9 @@ description: "An MCP server that indexes local code into a graph database to pro
 description_tr: "Yerel kodu bir graf veritabanına indeksleyen ve AI asistanlarına bağlam sağlayan, insanlar için grafik kod görselleştirmeleri sunan bir MCP sunucusu."
 category: "Coding Agents"
 repo: "CodeGraphContext/CodeGraphContext"
-stars: 4514
+stars: 4513
 url: "https://github.com/CodeGraphContext/CodeGraphContext"
-body_length: 18997
+body_length: 19290
 license: "MIT"
 language: "Python"
 homepage: "https://cgc.codes"
@@ -558,6 +558,10 @@ body_tr: |-
 CodeGraphContext indexes source code into a property graph of files, symbols, calls, imports, and inheritance. Query it from the **CLI**, connect an AI assistant through **MCP**, or use the **HTTP gateway** and interactive graph viewer.
 
 [Website & playground](https://cgc.codes/) · [Documentation](https://codegraphcontext.github.io/) · [CLI reference](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/cli.md) · [MCP tool schemas](https://codegraphcontext.github.io/reference/mcp-catalog/) · [Troubleshooting](https://github.com/CodeGraphContext/CodeGraphContext/blob/HEAD/docs/docs/reference/troubleshooting.md)
+
+## Sponsors
+
+<a href="https://neon.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://neon.com/badges/open-source/sponsored-by-neon-dark.svg"></picture></a>
 
 ## Quick navigation
 

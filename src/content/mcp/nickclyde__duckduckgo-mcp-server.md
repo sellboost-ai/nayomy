@@ -4,7 +4,7 @@ description: "Web search using DuckDuckGo"
 description_tr: "DuckDuckGo kullanarak web araması yapın"
 category: "Search & Data Extraction"
 repo: "nickclyde/duckduckgo-mcp-server"
-stars: 1621
+stars: 1622
 url: "https://github.com/nickclyde/duckduckgo-mcp-server"
 body_length: 17302
 license: "MIT"

@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "kitfunso/hippo-memory"
 stars: 811
 url: "https://github.com/kitfunso/hippo-memory"
-body_length: 130392
+body_length: 134546
 license: "MIT"
 language: "TypeScript"
 homepage: "https://hippo-memory.com"
@@ -423,11 +423,26 @@ After setup, `hippo sleep` runs when a Claude Code, Copilot CLI or Pi session en
 2. **Imports** what your coding agents remember, about this project and about you ([Agent memories](#agent-memories))
 3. **Consolidates** memories (decay, merge, prune)
 4. **Deduplicates** identical memories, keeping the stronger copy
-5. **Shares** high-value lessons to a global store, where `hippo recall` finds them from every project
+5. **Shares** high-value lessons to a global store, where `hippo recall --cross-project` finds them from every project
 
-Automatic context shows this project's own memories and the ones that belong to no project. To add the lessons of your other projects, run `hippo context --cross-project`, or set `{"contextProjectIsolation":false}` in `.hippo/config.json`.
+Automatic context and `hippo recall` show this project's own memories and the ones that belong to no project. When recall leaves out matches of your other projects, its last line gives the count. To add the lessons of your other projects, run `hippo context --cross-project` or `hippo recall "<query>" --cross-project`, or set `{"contextProjectIsolation":false}` in `.hippo/config.json` for both.
 
 To keep a project's lessons in its own store, set `{"autoShareOnSleep":false}` in its `.hippo/config.json`. `hippo sleep --no-share` does it for one run.
+
+### Who sees a memory
+
+| Who | What they see |
+|---|---|
+| A new session, or another agent, in the same project | Every note saved there and, if the folder has a store, what you typed to Claude Code |
+| An agent in another project | Nothing by itself, unless one editor window holds both and only this one has a store: that store then serves the window |
+| You, with `hippo recall` in another project | Nothing of this project but a count. `--cross-project` adds the lessons it shared to the global store |
+| Every project | A note that belongs to no project: saved with `--global` or by an agent over MCP in a folder with no store, a standing rule from a compaction in a folder with no store, or anything a hook saved in a folder with no git, no store and no `.hippo-project.json` (`hippo init` makes it a project) |
+| Two folders with the same name, each with git or a store of its own | Two projects, each with its own notes |
+| An agent in a folder of no project, such as your home folder | Every note in the global store |
+| A person who reads your commits | The Markdown copy of saved notes, also a rule hippo saved from your chat. Never the messages themselves |
+| A session with `HIPPO_READ_ONLY=1` | Your notes, and it saves nothing |
+
+To give an agent a store of its own, start it with `HIPPO_HOME` set to another folder. `hippo setup` names the projects a new agent can read.
 
 ```bash
 # Manual usage
@@ -476,7 +491,7 @@ To leave parts out: `--no-hooks` skips the instruction files and hooks, `--no-sc
 
 Most coding agents now keep their own notes between sessions. Hippo reads them, whatever the tool, so what one agent learned reaches the others. It reads files only and never writes to another tool's folders.
 
-When: `hippo init` (every run), `init --scan`, `init --global`, `hippo setup`, every `hippo sleep` and the daily run. At session end a folder with its own store gets it through sleep; a folder without one sends its project's notes to the global store, marked with the project's name. After a Claude Code compaction, the session's own notes folder is read as well. A shared store (`"sharedStore": true`) takes only the import you start yourself with `hippo import --agents`.
+When: `hippo init` (every run), `init --scan`, `init --global`, `hippo setup`, every `hippo sleep` and the daily run. At session end a folder with its own store gets it through sleep; a folder without one sends its project's notes to the global store, marked with the project's name, or with the mark of a plain folder. After a Claude Code compaction, the session's own notes folder is read as well. A shared store (`"sharedStore": true`) takes only the import you start yourself with `hippo import --agents`.
 
 What is read, per tool (each tool's own environment variables and settings decide where its home is):
 
@@ -977,13 +992,41 @@ hippo projects repair --global                 # set aside note copies, fold old
 ```
 
 A project's name is the `id` in a committed `.hippo-project.json`, else its `origin` remote
-(`github.com/acme/api`), else its folder name. So two repos both called `api` no longer share
-memories in the global store. Rows saved under the old folder name stay visible to the
-project, and `hippo projects repair` folds that name into the id unless two projects claim it.
+(`github.com/acme/api`), else its folder name with a mark of its own (`api~1f0c9a2b`). So two repos
+both called `api`, and two plain folders with one name, never share memories by accident. A plain
+folder here has git or a store; one with neither has no mark, so anything a hook saves there reaches
+every project. A plain folder keeps its mark in `hippo-folder.json`, in `.hippo/` or in `.git/`, so
+a renamed or moved folder keeps its memories, and a copy of it is a project of its own. Git ignores
+the file in both places, so no commit holds it. An `origin` that is a path on a disk names no project, so each clone
+of it counts as a plain folder.
+`hippo sleep` shares a plain folder's notes under that mark, so no other folder of its name reads them
+by itself. The mark is of
+one machine, so on a team server give such a folder an `id`, or each person's copy is a project alone.
+
+To start a new client from a copy of an old folder, delete `.hippo/` and `.git/hippo-folder.json` in
+the copy and run `hippo init`. A copied `.hippo/` still holds the old notes, a copy on another disk
+keeps the old mark once the old folder is gone, and a copied `.hippo-project.json` or `origin`
+remote makes it the same project. A new folder at the path of an old one is a project of its own, but
+Claude Code keeps its notes by path, so hippo takes those in for the new one. A folder put back from a
+backup counts as a copy too:
+`hippo projects merge <old mark> <new mark> --global --apply` gives it the notes that hooks saved.
+
+Older versions saved notes in the global store under the bare folder name. The first recall,
+context or hook in a folder (not the MCP server) takes back the notes it made since the folder was
+made: those whose session ran in it, and the shared copies of its own notes. Notes read
+from a coding agent come back at the folder's next session end. The rest stay in the store, but no
+folder of that name reads them by itself: `hippo doctor` counts them, and
+`hippo projects merge api api~1f0c9a2b --global --apply` gives them all to one folder, so use it only
+when one folder ever had the name. `hippo projects repair --global --apply` moves the whole name to a
+project that has a remote now, so the same holds for it. When a project gets an id or a remote, the rows of its own store
+stay visible to it, and `hippo projects repair` folds the folder name into the id unless two projects
+claim it.
 `hippo sleep` runs that repair once per store after an upgrade, with a backup; in the global store
 it leaves the name folds to you, since only `hippo projects repair --global` lists them for review.
+A note that an older `hippo sync` copied into a folder's own store stays there until you forget it.
 Set `{"projectIdentity":{"remote":false}}` in the global `config.json` to keep folder names.
-A long-running MCP or HTTP server reads a new project file or remote after a restart.
+A long-running MCP or HTTP server reads a new project file, a new remote or a new folder at an old
+path after a restart.
 
 **See what memory costs in tokens.** Every block of memory text hippo hands an agent (the
 per-prompt hook, the block `hippo compact-resume` restores after compaction, `hippo context`,
@@ -1137,7 +1180,8 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo remember "<text>" --global` | Store in global `~/.hippo/` store |
 | `hippo remember "<text>" --lead-in "<text>"` | Save the conversation text just before the memory; recall shows it above the memory |
 | `hippo supersede <id> "<text>"` | Replace a memory with a new version; the old one leaves recall and points at it, and its shared copy leaves your global store |
-| `hippo recall "<query>"` | Retrieve relevant memories (local + global) |
+| `hippo recall "<query>"` | Retrieve relevant memories of this project and of no project (local + global) |
+| `hippo recall "<query>" --cross-project` | Also show the memories of your other projects |
 | `hippo recall "<query>" --budget <n>` | Recall within token limit (default: 4000) |
 | `hippo recall "<query>" --limit <n>` | Cap result count |
 | `hippo recall "<query>" --why` | Show match reasons and source buckets |
@@ -1219,39 +1263,6 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo decide "<decision>" --supersedes <id>` | Supersede a previous decision |
 | `hippo hook list` | Show available framework hooks |
 | `hippo hook install <target>` | Install hook (claude-code also adds its 9 settings.json hook entries: session start and end, each prompt, compaction, failed tool calls, memory notes) |
-| `hippo hook uninstall <target>` | Remove hook |
-| `hippo handoff create --summary "..."` | Create a session handoff |
-| `hippo handoff latest` | Show the most recent handoff |
-| `hippo handoff show <id>` | Show a specific handoff by ID |
-| `hippo session latest` | Show latest task snapshot + events |
-| `hippo session resume` | Re-inject latest handoff as context |
-| `hippo session complete --session <id> --outcome <success\|failure\|partial>` | End a session with its outcome |
-| `hippo current show` | Compact current state (task + session events) |
-| `hippo card create --title "..."` | Create a work-queue card (`--repo`, `--contract`, `--budget`, repeatable `--depends-on <id>`) |
-| `hippo card show <id>` | Show a card, its deps, runs, comments and latest handoff |
-| `hippo card list [--status <status>]` | List cards, newest-updated first. A status is `backlog`, `ready`, `running`, `blocked`, `review`, `done` or `shelved` |
-| `hippo card claim <id> --runtime <name>` | Claim a ready or blocked card; prints its run id and the time its 4-hour lease expires |
-| `hippo card heartbeat <id> --run <n>` | Extend a claimed card's lease |
-| `hippo card block <id> --reason "<why>" [--run <n>]` | Block a running card; the reason is recorded as a comment |
-| `hippo card review <id> [--run <n>]` | Move a running card to review |
-| `hippo card complete <id> --outcome <success\|failure\|partial> [--run <n>]` | Complete a card in review: `success` marks it done and promotes children whose parents are all done; `failure` or `partial` shelves it |
-| `hippo card reclaim` | Sweep every card whose lease has passed and return it to ready |
-| `hippo card comment <id> --body "..."` | Add a comment to a card |
-| `hippo card <sub> --global` | Any card subcommand on the global store, so agents in every folder share one board; run `hippo init --global` once first |
-| `hippo ask create --kind <choice\|text\|gpu> --question "..." --session <id> --session-name <name>` | Put a question to the user on the board ([docs/ask.md](https://github.com/kitfunso/hippo-memory/blob/HEAD/docs/ask.md)); `choice` also takes `--option` (1 or 2) and `--pick`, `gpu` takes `--yes-line` |
-| `hippo ask wait <id>` | Block until the question is answered, then print the answer (`--timeout <seconds>`, default 24 hours) |
-| `hippo ask list` | List the open questions, and the answers that no agent has read |
-| `hippo ask close <id>` | Close a question that you answered in the agent's window |
-| `hippo ask <sub> --global` | Any ask subcommand on the global store, so all projects share one board; run `hippo init --global` once first |
-| `hippo wm push --scope <s> --content "..."` | Push to working memory |
-| `hippo wm read --scope <s>` | Read working memory entries |
-| `hippo wm clear --scope <s>` | Clear working memory |
-| `hippo wm flush --scope <s>` | Same as clear; nothing runs it at session end |
-| `hippo dashboard` | Open web dashboard at localhost:3333 (memory health by project, the card board, lessons and the review queue); open the URL in the `dashboard.url` file the start line names (on Windows it sits in the global hippo folder under your profile, as `dashboard-<port>.url` for a port other than 3333); its one-time ticket opens the dashboard once, within 10 minutes of the start |
-| `hippo dashboard --port <n>` | Use custom port |
-| `hippo dashboard --global` | Serve the global store, the one `hippo card --global` writes, from any folder; run `hippo init --global` once first |
-| `hippo dashboard --tailscale-host <name.ts.net> --tailscale-login <login>` | Tailscale mode: that login opens the board through `tailscale serve`, with no ticket (see "One memory, three readers") |
-| `hippo mcp` | Start MCP server (stdio transport) |
-| `hippo serve` | Start the HTTP API server for this store on `127.0.0.1:6789` (`--port <n>` or `HIPPO_PORT`; `--host <host>`, which off loopback needs TLS or `--allow-cleartext`). Every request needs an API key, from this machine too (`hippo auth create`, then `Authorization: Bearer <key>`). Each start writes a fresh member key to `.hippo/
+| `hippo hook uninstall <target>` | Remove hook 
 
 [TRUNCATED — view full content on GitHub]

@@ -4,9 +4,9 @@ description: "AI image generation & editing MCP server with 1,500+ curated promp
 description_tr: "AI görsel oluşturma ve düzenleme MCP sunucusu, 1.500+ küratörlü prompt kütüphanesi, akıllı prompt geliştirme ve multi-provider routing (yerel ComfyUI, MeiGen Cloud, OpenAI-uyumlu API'ler) ile gelir."
 category: "Art & Culture"
 repo: "jau123/MeiGen-AI-Design-MCP"
-stars: 1842
+stars: 1841
 url: "https://github.com/jau123/MeiGen-AI-Design-MCP"
-body_length: 8570
+body_length: 9897
 license: "MIT"
 language: "JavaScript"
 homepage: "https://www.meigen.ai"
@@ -476,6 +476,20 @@ Search and model/Skill lookups do not spend generation credits. Generation uses 
 | **Edit backgrounds & upscale** | “Remove this background,” “Try a studio setting,” or “Enhance this photo.” |
 
 Provide a source image when needed. Your assistant checks live models, inputs and options before generating. [Explore the five visual Skills →](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/SKILLS_API.md)
+
+### Optional creative Agent Skills
+
+Keep your existing MeiGen connection. If your client discovers these guides through MCP `skills/list`, use them there. Otherwise copy any complete folder from [skills/](https://github.com/jau123/MeiGen-AI-Design-MCP/tree/HEAD/skills/) into your agent’s skills directory, including `references/`. This also works alongside a connected OpenClaw guide. Install each guide once. The npm bridge and your credentials stay unchanged.
+
+| Guide | Try asking |
+|---|---|
+| [Remix](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-remix/SKILL.md) | “Keep my bag and buckle, borrow the light from the second idea. Just give me the prompt.” |
+| [Series](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-series/SKILL.md) | “Make six related travel stills. Show me the first one before continuing.” |
+| [Director](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-director/SKILL.md) | “Plan a six-second reveal from this first frame. No video yet.” |
+| [Marketing](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-marketing/SKILL.md) | “Price one white lead image and three listing images for this lamp.” |
+| [Motion](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-motion/SKILL.md) | “Time the title at three seconds and hold the end card for two seconds.” |
+
+These guides help the agent plan, select tools and review results. `list_skills` still lists the five priced image workflows. A supported image model can generate a short GIF. Frame-accurate editing and video export need a capable host. In chat you can still plan the timing.
 
 ### Pick up where you left off
 

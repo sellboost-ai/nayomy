@@ -3,7 +3,7 @@ name: "semiotic"
 description: "Semiotic React data visualization: suggest charts for a dataset, render validated configs to SVG, diagnose anti-patterns and fetch component schemas."
 category: "Data Visualization"
 repo: "nteract/semiotic"
-stars: 2722
+stars: 2723
 url: "https://github.com/nteract/semiotic"
 body_length: 53145
 license: "Apache-2.0"

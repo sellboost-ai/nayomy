@@ -3,7 +3,7 @@ name: "toolport"
 description: "Desktop app and local gateway that shares your MCP servers with Claude Code, Codex, Cursor, VS Code and 40+ other clients: set up each server once, keep secrets in the OS keychain, and get flagged when a tool definition changes."
 category: "Aggregators"
 repo: "btsouth/toolport"
-stars: 252
+stars: 253
 url: "https://github.com/btsouth/toolport"
 body_length: 11633
 license: "MIT"

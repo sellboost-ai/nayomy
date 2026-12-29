@@ -3,9 +3,9 @@ name: "agentest"
 description: "MCP server that lets a coding agent check recorded AI agent traces offline with deterministic rules, with no LLM judge."
 category: "Developer Tools"
 repo: "srpadmanabhuni/agentest"
-stars: 135
+stars: 136
 url: "https://github.com/srpadmanabhuni/agentest"
-body_length: 49323
+body_length: 49551
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://srpadmanabhuni.github.io/agentest/"
@@ -42,10 +42,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from `agentest demo refill` on agentest-ai 3.10.2, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
+Real output from `agentest demo refill` on agentest-ai 3.11.0, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
 
 ```text
-agentest 3.10.2  ·  bundled sample refill_bot_buggy
+agentest 3.11.0  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -263,10 +263,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.10.2 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.11.0 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.10.2 report (examples mode)
+# agentest 3.11.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -391,7 +391,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.10.2  ·  bundled sample overreach
+agentest 3.11.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -613,7 +613,7 @@ Thank you to everyone who has contributed to agentest. Every merged pull request
 
 Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
-Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk).
+Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk), [@Abdullah-5603](https://github.com/Abdullah-5603), [@zheimon](https://github.com/zheimon), [@Felixaww2](https://github.com/Felixaww2), [@todos125m](https://github.com/todos125m), [@IT-coder-Yy](https://github.com/IT-coder-Yy).
 
 Co-maintainer for the multi-agent check family: Antonín Dospiva ([@tondad80-dev](https://github.com/tondad80-dev)), see [Discussion #102](https://github.com/srpadmanabhuni/agentest/discussions/102).
 

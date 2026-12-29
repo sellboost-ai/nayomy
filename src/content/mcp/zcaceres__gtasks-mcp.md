@@ -4,7 +4,7 @@ description: "An MCP server to Manage Google Tasks"
 description_tr: "Google Tasks'ı yönetmek için bir MCP sunucusu"
 category: "Communication"
 repo: "zcaceres/gtasks-mcp"
-stars: 181
+stars: 182
 url: "https://github.com/zcaceres/gtasks-mcp"
 body_length: 19281
 license: "MIT"

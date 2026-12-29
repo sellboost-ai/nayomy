@@ -3,7 +3,7 @@ name: "crw"
 description: "Self-hostable web crawler and search API (fastCRW): scraping, crawling, site mapping and SearXNG-backed search."
 category: "Search & Data Extraction"
 repo: "fastcrw/crw"
-stars: 1424
+stars: 1425
 url: "https://github.com/fastcrw/crw"
 body_length: 10651
 license: "AGPL-3.0"
@@ -222,9 +222,9 @@ crw is better because of these people. Thank you, all of you:
   <a href="https://github.com/behramcelen" title="behramcelen"></a>
   <a href="https://github.com/paoloantinori" title="paoloantinori"></a>
   <a href="https://github.com/Bewinxed" title="Bewinxed"></a>
+  <a href="https://github.com/rqi14" title="rqi14"></a>
   <a href="https://github.com/WhiteNoise0000" title="WhiteNoise0000"></a>
   <a href="https://github.com/jayhemnani9910" title="jayhemnani9910"></a>
-  <a href="https://github.com/rqi14" title="rqi14"></a>
   <a href="https://github.com/gjija" title="gjija"></a>
   <a href="https://github.com/AsheTheWings" title="AsheTheWings"></a>
   <a href="https://github.com/adambenhassen" title="adambenhassen"></a>

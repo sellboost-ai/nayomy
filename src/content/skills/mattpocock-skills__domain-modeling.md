@@ -3,7 +3,7 @@ name: "domain-modeling"
 description_en: "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR."
 category: "Design"
 repo: "mattpocock/skills"
-stars: 358946
+stars: 359952
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/domain-modeling/SKILL.md"
 path: "skills/engineering/domain-modeling/SKILL.md"
 is_collection: false

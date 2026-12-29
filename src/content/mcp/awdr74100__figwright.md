@@ -3,7 +3,7 @@ name: "figwright"
 description: "Bidirectional Figma bridge: turn selections into framework-aware code reusing your components and tokens, or create frames, text, styles, variables and screens."
 category: "Architecture & Design"
 repo: "awdr74100/figwright"
-stars: 1837
+stars: 1853
 url: "https://github.com/awdr74100/figwright"
 body_length: 24795
 license: "MIT"

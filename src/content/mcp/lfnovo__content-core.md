@@ -6,7 +6,7 @@ category: "Search & Data Extraction"
 repo: "lfnovo/content-core"
 stars: 194
 url: "https://github.com/lfnovo/content-core"
-body_length: 10749
+body_length: 10811
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -477,7 +477,7 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-The MCP server exposes two tools: `extract_content` and `summarize_content`. Both return plain text.
+The MCP server exposes two tools: `extract_content` and `summarize_content`. Both return plain text; a failed call returns the error message with `isError: true`.
 
 For detailed setup, see the [MCP documentation](https://github.com/lfnovo/content-core/blob/HEAD/docs/mcp.md).
 

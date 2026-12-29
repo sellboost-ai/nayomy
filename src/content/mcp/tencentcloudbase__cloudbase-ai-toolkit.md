@@ -4,9 +4,9 @@ description: "One-stop backend services for WeChat Mini-Programs and full-stack 
 description_tr: "WeChat Mini-Program ve full-stack uygulamalar için hepsi-bir-arada backend servisleri. Serverless cloud function'lar, veritabanları ve WeChat ekosistemi üzerinden Çin pazarına erişimle birlikte production'a tek tıklamayla deployment yapılabilen özel MCP araçları sunar."
 category: "Cloud Platforms"
 repo: "TencentCloudBase/CloudBase-AI-Toolkit"
-stars: 1185
+stars: 1187
 url: "https://github.com/TencentCloudBase/CloudBase-AI-Toolkit"
-body_length: 24079
+body_length: 24145
 license: "MIT"
 language: "JavaScript"
 homepage: "https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/"
@@ -761,7 +761,7 @@ Pick the endpoint matching the site your environment lives in—the two sites us
 
 Remote trade-off: local-filesystem features (upload, template download) are unavailable, and the international site does not yet expose NoSQL tools.
 
-Remote URLs also accept `site` (`domestic` / `intl`, only needed for a China-site environment in `ap-singapore`, where the region is ambiguous), plus `enable_plugins` / `disable_plugins` to trim tools. Canonical names live in `mcp/src/server.ts`.
+Remote URLs also accept `site` (`domestic` / `intl`, only needed for a China-site environment in `ap-singapore`, where the region is ambiguous), plus `enable_plugins` / `disable_plugins` to trim tools (for example `disable_plugins=data-model` hides only data models). Canonical names live in `mcp/src/server.ts`.
 
 **Remote MCP E2E** (official SDK client): `npm run test:hosted-mcp:e2e` — see [`tests/hosted-mcp-e2e/README.md`](https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/blob/HEAD/tests/hosted-mcp-e2e/README.md) for apikey/OAuth modes, TLS-insecure staging, and env vars. Missing credentials skip (exit 0).
 

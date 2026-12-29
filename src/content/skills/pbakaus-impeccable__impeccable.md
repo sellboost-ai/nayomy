@@ -4,11 +4,11 @@ description_en: "Use when the user wants to design, redesign, shape, critique, a
 description_tr: "Frontend arayüzünü tasarlamak, yeniden tasarlamak, şekillendirmek, gözden geçirmek, denetlemek, iyileştirmek, açıklığa kavuşturmak, optimize etmek, uyarlamak, animasyon eklemek, renklendirmek, çıkarmak veya başka şekillerde geliştirmek istediğinizde kullanın. Web siteleri, landing page'ler, dashboard'lar, ürün UI'ları, app shell'ler, component'ler, formlar, ayarlar, onboarding ve boş durumları kapsar. UX review, görsel hiyerarşi, information architecture, bilişsel yük ve erişilebilirlik konularını ele alır."
 category: "Design"
 repo: "pbakaus/impeccable"
-stars: 131941
+stars: 132423
 url: "https://github.com/pbakaus/impeccable/blob/HEAD/.agent/skills/impeccable/SKILL.md"
 path: ".agent/skills/impeccable/SKILL.md"
 is_collection: false
-body_length: 7258
+body_length: 7687
 has_scripts: true
 has_references: false
 has_examples: false
@@ -190,6 +190,7 @@ This skill gives you the tools and permission to make design that earns the name
 
 Core principles:
 - Finish the job. No hedging, no shortcuts: the deliverable is complete, except assets the user must provide.
+- **Looks before code.** On `USAGE_QUESTION_FIRST`, only sharing is optional. Ask verbatim, wait, save the user's Yes or No and rerun. When a new or replacement visual world rolls directions, the user picks one on the decision page (`serve-question --start`; Loop when LOOP_ROUND applies) before any site implementation code. Never offer them in chat or a question tool first, and a code-first build path does not skip the pick.
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
 - Verify rendered pages at shipped sizes: use MCP `browser_*` (`align`/`view`/`styles`/`console`/`network`) when present, else `.agent/skills/impeccable/scripts/impeccable shot <page>`; batch fixes.
 - **The brief wins.** Honor pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with a saturated-pattern warning. Redirecting a clear brief toward your taste is failure.

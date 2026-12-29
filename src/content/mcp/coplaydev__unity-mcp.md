@@ -3,7 +3,7 @@ name: "unity-mcp"
 description: "Connect to the Unity Editor to work with scenes, game objects, assets, and scripts."
 category: "Gaming"
 repo: "CoplayDev/unity-mcp"
-stars: 17102
+stars: 17161
 url: "https://github.com/CoplayDev/unity-mcp"
 body_length: 5242
 license: "MIT"

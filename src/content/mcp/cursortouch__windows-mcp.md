@@ -3,7 +3,7 @@ name: "Windows-MCP"
 description: "Inspect and interact with the Windows desktop through MCP."
 category: "OS Automation"
 repo: "CursorTouch/Windows-MCP"
-stars: 13290
+stars: 13322
 url: "https://github.com/CursorTouch/Windows-MCP"
 body_length: 64445
 license: "MIT"

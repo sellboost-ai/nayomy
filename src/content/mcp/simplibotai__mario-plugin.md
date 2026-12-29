@@ -3,7 +3,7 @@ name: "mario-plugin"
 description: "Remote MCP server and Claude Code plugin that list the services and packages a project depends on, report the breaches and serious flaws that affect them, and let the coding agent record the fix. The service needs a free account."
 category: "Security"
 repo: "SimplibotAI/mario-plugin"
-stars: 52
+stars: 51
 url: "https://github.com/SimplibotAI/mario-plugin"
 body_length: 16056
 license: "MIT"

@@ -3,9 +3,9 @@ name: "jscpd"
 description: "Duplicate code detection with jscpd: check snippets and files for copy/paste duplication against a scanned project before committing."
 category: "Developer Tools"
 repo: "kucherenko/jscpd"
-stars: 6756
+stars: 6762
 url: "https://github.com/kucherenko/jscpd"
-body_length: 38968
+body_length: 39206
 license: "MIT"
 language: "Rust"
 homepage: "https://jscpd.dev"
@@ -107,6 +107,7 @@ jscpd v5 is a Rust engine that ships as a self-contained binary — no runtime r
 - **15 reporters**: `console`, `console-full`, `json`, `xml`, `csv`, `html`, `markdown`, `badge`, `sarif`, `codeclimate`, `openmetrics`, `ai`, `xcode`, `threshold`, `silent`
 - **Clone baseline** — gate CI on *new* duplication only. `--baseline .jscpd-baseline.json --fail-on-new-clones[=N]` tolerates legacy clones and fails the build on regressions; `--baseline-from-ref origin/main` does the same without a committed file (see [docs](https://github.com/kucherenko/jscpd/tree/HEAD/docs/rust.md#baseline))
 - **Only the files you changed** — `jscpd --changed .` reports the clones of the files `git status` lists, matched against the whole project, and marks the ones HEAD didn't have as new; `--changed-only` compares the changed files only with one another. The baseline of HEAD is saved on the first run and built again after a commit (see [docs](https://github.com/kucherenko/jscpd/tree/HEAD/docs/rust.md#changed-files))
+- **Recorded pages** — `jscpd --har page.har` finds duplicated code in what a page sends to the browser, from a HAR file of DevTools or Playwright, and lists the responses received more than once (see [docs](https://github.com/kucherenko/jscpd/tree/HEAD/docs/rust.md#recorded-pages))
 - **Exit codes you can gate on** — an unknown `--format`, a missing scan path or a reporter that can't write its file now exit 1 instead of passing with an empty report; `--fail-on-empty` fails a scan that analyzed no files (see [Exit codes](https://github.com/kucherenko/jscpd/tree/HEAD/docs/rust.md#exit-codes))
 - **GitLab-ready reporters** — `codeclimate` (`gl-code-quality-report.json`) and `openmetrics` (`jscpd-metrics.txt`) plug into `artifacts:reports`
 - **Git blame** with side-by-side author comparison (`--blame --reporters console-full`)
@@ -388,7 +389,7 @@ If jscpd is part of your research, cite it via the repository's [`CITATION.cff`]
   title        = {jscpd: copy/paste detector for programming source code},
   author       = {Kucherenko, Andrey},
   year         = {2026},
-  version      = {5.3.0},
+  version      = {5.5.0},
   license      = {MIT},
   url          = {https://github.com/kucherenko/jscpd},
 }

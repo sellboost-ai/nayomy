@@ -6,7 +6,7 @@ repo: "vostride/agent-qa"
 stars: 847
 url: "https://github.com/vostride/agent-qa"
 body_length: 5418
-license: "NOASSERTION"
+license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://vostride.com"
 ---

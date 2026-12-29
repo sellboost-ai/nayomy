@@ -3,7 +3,7 @@ name: "browser-mcp"
 description: "Drives your real, signed-in Chrome through an extension, and stops to ask you on screen for a 2FA code, a CAPTCHA or a decision, then carries on."
 category: "Browser Automation"
 repo: "agent360dev/browser-mcp"
-stars: 73
+stars: 74
 url: "https://github.com/agent360dev/browser-mcp"
 body_length: 54374
 license: "MIT"

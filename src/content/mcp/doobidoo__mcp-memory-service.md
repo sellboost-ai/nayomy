@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "doobidoo/mcp-memory-service"
 stars: 2242
 url: "https://github.com/doobidoo/mcp-memory-service"
-body_length: 20995
+body_length: 21006
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://mcpmemory.services"
@@ -365,7 +365,7 @@ Backends, embedding models, quality scoring and every environment variable:
 - **[Architecture Overview](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/architecture.md)** – How it works under the hood
 - **[Knowledge Graph Dashboard](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/features/knowledge-graph-dashboard.md)** – Interactive graph visualization
 - **[Benchmarks](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/BENCHMARKS.md)** – LongMemEval, DevBench, LoCoMo, xerj agent-memory, with run commands
-- **[Migration Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md)** – Upgrading between major versions
+- **[Migration guides](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/migration/README.md)** – Upgrade clients or move stored data
 - **[Troubleshooting](https://github.com/doobidoo/mcp-memory-service/tree/main/docs/troubleshooting)** – Common issues and solutions
 - **[Wiki](https://github.com/doobidoo/mcp-memory-service/wiki)** – Long-form guides and API reference
 - **[Full documentation index](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/README.md)** – Everything else

@@ -3,7 +3,7 @@ name: "loom"
 description: "Self-hosted MCP server that gives AI agents shared long-term memory, document search with citations and a code index, stored in ClickHouse."
 category: "Knowledge & Memory"
 repo: "ClickHouse/loom"
-stars: 406
+stars: 409
 url: "https://github.com/ClickHouse/loom"
 body_length: 33556
 license: "Apache-2.0"

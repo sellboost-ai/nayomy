@@ -3,9 +3,9 @@ name: "QuoteMem"
 description: "Local long-term memory for AI agents where each memory keeps the exact quote it came from, with versioned updates, history and provenance lookup, and a two-step forget; stdio MCP server from the quotemem npm package."
 category: "Knowledge & Memory"
 repo: "QuoteMem/QuoteMem"
-stars: 88
+stars: 90
 url: "https://github.com/QuoteMem/QuoteMem"
-body_length: 16694
+body_length: 16718
 license: "MIT"
 language: "Python"
 homepage: "https://quotemem.github.io/QuoteMem/"
@@ -18,39 +18,42 @@ homepage: "https://quotemem.github.io/QuoteMem/"
   </picture>
 </p>
 
-[![Website](https://img.shields.io/badge/website-quotemem.github.io-1f4e5f)](https://quotemem.github.io/QuoteMem/) [![npm](https://img.shields.io/npm/v/quotemem)](https://www.npmjs.com/package/quotemem) [![PyPI](https://img.shields.io/pypi/v/quotemem)](https://pypi.org/project/quotemem/) [![CI](https://github.com/QuoteMem/QuoteMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QuoteMem/QuoteMem/actions/workflows/ci.yml) [![QuoteMem MCP server](https://glama.ai/mcp/servers/QuoteMem/QuoteMem/badges/score.svg)](https://glama.ai/mcp/servers/QuoteMem/QuoteMem)
-
-<p align="center">
-  The <strong>Memory web</strong> shows who is connected.<br>
-  <sub>The people you talk about stand on a real square, and the assistant answers from what you told it. Pull back to space and switch the look with one click.</sub>
-  <br>
-  <sub>Five looks, one click each: <strong>Cosmos</strong>, <strong>Comic</strong>, <strong>Cloud Isles</strong>, <strong>Pixel</strong> and <strong>Parallel City</strong>.</sub>
-  <br>
-  <a href="https://quotemem.github.io/QuoteMem/"></a>
-</p>
-
 <h3 align="center">Memory that can quote its source.</h3>
 
 <p align="center">
   One local, long-term memory for Claude Code, Codex, Cursor and your other AI tools.<br>
-  Open a memory to see the words it came from.
+  Each new memory quotes the words it came from and is reviewed before it is saved.
 </p>
 
-[On 0.6.9 or earlier? Update by hand once more.](#quick-start)
+<p align="center">
+  <a href="https://quotemem.github.io/QuoteMem/"></a>
+  <a href="https://www.npmjs.com/package/quotemem"></a>
+  <a href="https://pypi.org/project/quotemem/"></a>
+  <a href="https://github.com/QuoteMem/QuoteMem/actions/workflows/ci.yml"></a>
+  <a href="https://glama.ai/mcp/servers/QuoteMem/QuoteMem"></a>
+</p>
+
+<p align="center">
+  <a href="https://quotemem.github.io/QuoteMem/"></a>
+  <br>
+  <sub>Pick two friends, ask about them, and the assistant answers from what you told it. The <strong>Memory web</strong> has five looks: <strong>Cosmos</strong>, <strong>Comic</strong>, <strong>Cloud Isles</strong>, <strong>Pixel</strong> and <strong>Parallel City</strong>.</sub>
+</p>
 
 ```bash
 npm install -g quotemem
 quotemem setup
 ```
 
-No terminal? Get the [desktop app](#desktop-app) for Windows or Mac.
+Then [connect your tools](#works-with-your-tools). No terminal? Get the
+[desktop app](#desktop-app) for Windows or Mac. On 0.6.9 or earlier?
+[Update by hand once more](#updates).
+
 [Quick start](#quick-start) · [Website](https://quotemem.github.io/QuoteMem/) · [Simplified Chinese](https://quotemem.github.io/QuoteMem/zh/) · [Changelog](https://github.com/QuoteMem/QuoteMem/blob/main/CHANGELOG.md)
 
 ## Ask your memories
 
-Ask the memory assistant a question. It answers from your memories and
-shows which ones it used. Choose **Original text** to see the quoted
-words in context.
+Ask the memory assistant. It links to the memories it cites. Open one and
+choose **Original text** to read the quoted words in context.
 
 <p align="center">
   <sub>Follow the answer back to the recipe in your chat.</sub>
@@ -60,84 +63,37 @@ words in context.
 
 ## Watch your memory grow
 
-The **Memory universe** shows how connections change over time.
-Press play to see when each person joins.
+Press play in the **Memory universe** to see when each person joins and
+how the connections grow.
 
 <p align="center">
-  <sub>Play a year of memories. Each person is a lane, and each memory is a notch.</sub>
+  <sub>A year of memories. Each person is a lane, and each memory is a notch.</sub>
   <br>
   
 </p>
-
-## Walk and drive in Parallel City
-
-In the **Memory web** on your computer, turn on **Free walk** to meet
-the people and pets in your memories. Talk to them or browse recent
-memories in the library. On a touch screen, drag the stick to walk or
-drive. Hold **Run** to run, tap **Jump** to jump or pinch the map to zoom.
-
-<p align="center">
-  
-  
-</p>
-
-| Key | Action |
-|---|---|
-| <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys | Walk, or drive and steer |
-| Hold <kbd>Shift</kbd> | Run, or drive faster |
-| <kbd>Space</kbd> | Jump. Land on a car to ride along. |
-| <kbd>E</kbd> | Talk, get in a car, sit down or buy a coffee |
-| <kbd>M</kbd> | Open the area map |
-| Drag | Look around |
-| <kbd>Esc</kbd> | End the walk |
-
-In a collision, your car can push another car, break a street tree or
-knock over a passer-by who then gets back up. Your car stops for people
-and pets from your memories.
-
-## Build your own square in Parallel City
-
-On a wide screen, choose **Place**, paste the coordinates of a real
-square, and QuoteMem
-builds it on your computer from OpenStreetMap data.
-[How to build a place](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-your-own-place).
-
-| Macao, Largo do Senado | Siena, Piazza Indipendenza |
-|:---:|:---:|
-| ![Friends stand between sunlit pastel buildings and a shaded arcade](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-macao.webp) | ![Friends meet in the morning sun in front of three pale arches](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-siena.webp) |
-| **Shanghai, Old City** | **Trinidad, Plaza Mayor** |
-| ![Friends gather between red shopfronts with upturned eaves](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-shanghai.webp) | ![Friends stand on the lawn and paths in front of a yellow church](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-trinidad.webp) |
-
-<sub>© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)</sub>
-
-<p align="center">
-  <sub>Build a square from the coordinates of a real place.</sub>
-  <br>
-  
-</p>
-
-Lyon's Place Bellecour is one
-[download](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#manage-parallel-city-places)
-away (map data: Métropole de Lyon and IGN). You can also turn 20 to 200
-photos of a statue or a facade into a
-[3D model](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-3d-models-of-places-from-your-photos).
-The photos stay on your computer.
 
 ## What makes it different
 
-- **Check the source.** Each new memory quotes the message it came from.
-  After a forget, a memory you keep may have a shorter quote or a note
-  that the words were removed.
-- **History stays visible.** When a fact changes, the old memory stays,
-  marked past and linked to the new one.
-- **Choose what to forget.** Name a fact, a detail or a person. Check the
-  reply for changes, questions and anything QuoteMem couldn't check.
-- **One memory across tools.** Tell one agent something today and recall
-  it in another tomorrow.
-- **Your store stays local.** Memories, quotes and history live in one
-  data folder on your computer. To [move the data folder](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#move-a-data-folder),
-  quit connected agents and stop the service. Move the whole folder, then
-  start the same release at the new path and let it finish checking the store.
+- **Every new memory has a source.** It quotes the message it came from,
+  and QuoteMem checks that the quoted words are in the saved message. When
+  you say the same thing again, the memory can gain another quote.
+- **Facts are reviewed before they are saved.** QuoteMem compares each new
+  fact with related memories: is it a repeat, an added detail, an update, a
+  correction or something new? By default, a model judges the close calls.
+  To replace or correct a stored memory, two of its answers must agree.
+  You can read the decision under **Why it is remembered**.
+- **History stays visible.** An update marks the old memory as past and
+  links it to the new one. A correction keeps the earlier wording in the
+  history.
+- **You choose what to forget.** Name a fact, a detail or a person. QuoteMem
+  keeps a record of what you forgot and checks later messages against it.
+  If you state the fact again yourself, it can become a new memory.
+- **One memory across tools.** Tell one agent something today and recall it
+  in another tomorrow. Search covers memories and saved messages, and marks
+  each memory as current, past or possibly outdated.
+- **Your store stays on your computer.** Memories, quotes and history live
+  in one data folder, which you can [move](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#move-a-data-folder).
+  QuoteMem sends relevant text to [the model provider you choose](#faq).
 
 ## How it works
 
@@ -149,43 +105,85 @@ A move, a correction and a change of mind:
 |---|---|
 | "I moved from Beijing to Shanghai last month." | Shanghai becomes current. Beijing stays as a past memory, linked to the update. |
 | "Sorry, my cat is called Max, not Bob." | The name becomes Max. The earlier version stays in the history. |
-| "Please forget that I have a dentist appointment." | The appointment leaves Search. Other facts from the same message stay. |
+| "Please forget that I have a dentist appointment." | Search stops returning the appointment. Other facts from the same message stay. |
 
-The memory assistant shows a plan before you confirm. In your agent's
-chat, a clear request can take effect without another confirmation.
+Read [one conversation step by step](https://github.com/QuoteMem/QuoteMem/blob/main/docs/how-it-works.md).
+
+## Forget a detail, keep the rest
+
+Tell the memory assistant what to forget. It shows a plan first, and you
+confirm it. In your agent's chat, a clear request can take effect without
+another confirmation.
 
 <p align="center">
-  <sub>Ask QuoteMem to forget a detail. It shows the plan first.</sub>
+  <sub>QuoteMem withholds the words about the kite and keeps the rest of the message.</sub>
   <br>
   
 </p>
 
-Or forget in **Memories**. Check the reply for other memories that may
-still mention the fact.
+You can also open a memory in **Memories** and choose **Forget this
+memory**. The reply can name other memories that still mention the fact,
+so you can forget those too.
 
 <p align="center">
-  <sub>Forget a memory, and QuoteMem tells you where the fact is still mentioned.</sub>
+  <sub>The reply names other memories that still mention the fact.</sub>
   <br>
   
 </p>
 
-**Known limits.** Forgetting is not perfect: QuoteMem sometimes asks back
+A memory you keep may end up with a shorter quote, or a note that its
+original words were removed. A forget changes what QuoteMem stores. The
+chat history inside each tool stays as it is.
+
+**Known limits.** Forgetting is not perfect. QuoteMem sometimes asks back
 or leaves a memory in place, so look in **Memories** after a forget.
-[Limits and what to do](https://github.com/QuoteMem/QuoteMem/blob/main/docs/forgetting.md#limits).
+Read [how forgetting works](https://github.com/QuoteMem/QuoteMem/blob/main/docs/forgetting.md) and
+[its limits](https://github.com/QuoteMem/QuoteMem/blob/main/docs/forgetting.md#limits).
 
-More: [a conversation step by step](https://github.com/QuoteMem/QuoteMem/blob/main/docs/how-it-works.md) ·
-[forgetting](https://github.com/QuoteMem/QuoteMem/blob/main/docs/forgetting.md).
+## Build your own square in Parallel City
+
+In **Parallel City**, the people and pets in your memories stand together
+in a real square. Turn on **Free walk** to stroll among them.
+
+To build a square you know, choose **Place** on a wide screen and paste its
+coordinates. QuoteMem builds it on your computer from OpenStreetMap data.
+[How to build a place](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-your-own-place).
+
+<p align="center">
+  <sub>Piazza San Marco in Venice, built from its coordinates.</sub>
+  <br>
+  
+</p>
+
+| Macao, Largo do Senado | Siena, Piazza Indipendenza |
+|:---:|:---:|
+| ![Friends stand between sunlit pastel buildings and a shaded arcade](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-macao.webp) | ![Friends meet in the morning sun in front of three pale arches](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-siena.webp) |
+| **Shanghai, Old City** | **Trinidad, Plaza Mayor** |
+| ![Friends gather between red shopfronts with upturned eaves](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-shanghai.webp) | ![Friends stand on the lawn and paths in front of a yellow church](https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/place-trinidad.webp) |
+
+<sub>© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)</sub>
+
+Lyon's Place Bellecour is ready to
+[download](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#manage-parallel-city-places)
+(map data: Métropole de Lyon and IGN). You can also turn 20 to 200 photos
+of a statue or a facade into a
+[3D model](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-3d-models-of-places-from-your-photos).
+The photos stay on your computer.
 
 ## Works with your tools
 
 Claude Code · Codex CLI · Cursor · Gemini CLI · Cline · goose · OpenCode ·
-OpenClaw · DSH · Devin · Continue · WorkBuddy · Claude Desktop ·
-Cherry Studio · any MCP client
+OpenClaw · DSH · Devin · GitHub Copilot CLI · Continue · WorkBuddy ·
+Claude Desktop · Cherry Studio · any MCP client
 
 ```bash
 # Claude Code
 claude plugin marketplace add QuoteMem/QuoteMem --sparse .claude-plugin integrations
 claude plugin install quotemem@quotemem
+
+# GitHub Copilot CLI
+copilot plugin marketplace add QuoteMem/QuoteMem
+copilot plugin install quotemem@quotemem
 
 # Cursor: run in each project, then copy the rule it prints
 quotemem install cursor --write
@@ -194,8 +192,8 @@ quotemem install cursor --write
 quotemem doctor
 ```
 
-By default, connected tools share one memory, so a forget changes what
-every one of them can recall.
+By default, connected tools share one memory. A forget changes what each
+of them can recall from it.
 [Every tool's setup](https://github.com/QuoteMem/QuoteMem/blob/main/docs/agents.md#install-matrix).
 
 ## See your memory
@@ -205,20 +203,21 @@ Run `quotemem open`, or click the QuoteMem icon in the taskbar or menu bar.
 <p align="center"></p>
 
 - **See which agents are active** and what each one did recently.
-- **Inspect memories.** Read their quotes and history. Add, correct or
-  forget a memory by hand.
-- **Bring in past chats** with **Import chats** on the Memories page. It reads
-  ChatGPT, Claude and Telegram exports or
-  [your own JSON or CSV file](https://github.com/QuoteMem/QuoteMem/blob/main/docs/chat-file.md),
-  and shows a preview first.
-- **Pick a figure** for yourself, a person or a pet from the small pictures
-  on their card in the Memory web.
+- **Inspect memories.** Read their quotes, their history and why they were
+  kept. Add, correct or forget a memory by hand.
+- **Bring in past chats.** Choose **Import chats** on the Memories page to
+  read ChatGPT, Claude and Telegram exports or
+  [your own JSON or CSV file](https://github.com/QuoteMem/QuoteMem/blob/main/docs/chat-file.md).
+  You see a preview before anything is saved.
 - **[Merge or split people](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#correct-who-a-memory-is-about).**
-  Merge two cards for the same person, or split one that mixes up two
-  people with the same name. Preview the change and undo it from the card.
-- **Read, search and add memories on your phone.** On a private network
-  you trust, scan the QR code under **Settings → Phone**.
-  The Memory web and Parallel City are on the computer.
+  Merge two cards for the same person, or split a card that mixes up two
+  people. You see a preview first, and you can usually undo the change
+  from the card.
+- **Pick a figure** for yourself, a person or a pet on their card in the
+  Memory web.
+- **Use it on your phone.** Read, search and add memories over a private
+  network you trust. Turn it on under **Settings → Phone** and scan the QR
+  code. The Memory web and Parallel City stay on the computer.
   [How](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#use-quotemem-on-your-phone).
 
 <p align="center">
@@ -226,17 +225,6 @@ Run `quotemem open`, or click the QuoteMem icon in the taskbar or menu bar.
 </p>
 
 ## Quick start
-
-**On 0.6.9 or earlier?** [Update once by hand][update]. Keep your memory
-folder where it is. QuoteMem 0.7.0 [opens folders from 0.6.1 onward][folders].
-
-After that, QuoteMem checks the public version number daily and updates
-when memory is idle. The check sends no personal data. To turn it off,
-open **Settings → Service → Automatic updates**. Each AI tool can also
-keep [its own plugin copy][update].
-
-[update]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/agents.md#update-quotemem
-[folders]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#start-fresh
 
 You need Node.js 20.3 or later and [uv](https://docs.astral.sh/uv/) on
 your `PATH`.
@@ -248,42 +236,59 @@ your `PATH`.
    quotemem setup
    ```
 
-   The default preset uses DeepSeek and Qwen on Alibaba Cloud Model Studio.
-   [Other models](https://github.com/QuoteMem/QuoteMem/blob/main/docs/configuration.md#models-and-providers).
+   The default preset takes one Alibaba Cloud Model Studio key from the
+   China region. You can also use
+   [other models](https://github.com/QuoteMem/QuoteMem/blob/main/docs/configuration.md#models-and-providers).
 2. **Connect an agent.** See [Works with your tools](#works-with-your-tools).
-3. **Say something worth keeping.** Say "I live in Beijing." After a few
-   turns or five idle minutes, run `quotemem memories` to see the quote.
-   Then ask "Where do I live?" in a fresh chat.
+3. **Say something worth keeping.** Tell your agent "I live in Beijing."
+   After a few turns or five idle minutes, run `quotemem memories` and look
+   for the fact and its quote. Then ask "Where do I live?" in a fresh chat.
+   If your tool uses QuoteMem only through MCP, ask it to remember the fact.
 
 ### Desktop app
 
-For WorkBuddy, Claude Desktop, Cherry Studio and Cursor, with no Node.js,
-uv or terminal. Download one file from the
+For WorkBuddy, Claude Desktop, Cherry Studio and Cursor. It needs no
+Node.js, uv or terminal. Download one file from the
 [latest release](https://github.com/QuoteMem/QuoteMem/releases/latest):
 
 - **Windows 10 and 11 (x64):** `QuoteMem-<version>-windows-x64.zip`
 - **Mac with Apple silicon, macOS 13.5 or later:** `QuoteMem-<version>-macos-arm64.dmg`
 
-Windows and macOS warn the first time you open it.
+Windows or macOS may warn you the first time you open it.
 [The desktop app guide](https://github.com/QuoteMem/QuoteMem/blob/main/docs/desktop.md)
 shows what to do.
 
 ### Python
 
-For the HTTP service alone, use Python 3.12 or later: `pip install quotemem`,
-configure the models and run `quotemem serve`. See [Run the memory service](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md).
+To run only the HTTP service, use Python 3.12 or later. Run
+`pip install quotemem`, configure the models and start `quotemem serve`.
+See [Run the memory service](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md).
+
+### Updates
+
+From 0.7.0, QuoteMem checks for a new version once a day and switches to it
+when memory is idle. The check sends none of your messages or memories.
+To turn it off, open **Settings → Service → Automatic updates**. Each AI
+tool can also keep [its own plugin copy][update].
+
+On 0.6.9 or earlier, [update once by hand][update] and keep your memory
+folder where it is. QuoteMem 0.7.2 [opens folders from 0.6.1 onward][folders].
+
+[update]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/agents.md#update-quotemem
+[folders]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#start-fresh
 
 ## FAQ
 
-**Is my data sent anywhere?** Your store lives on your computer. QuoteMem
-sends relevant text to the model providers you choose. By default it masks
+**Is my data sent anywhere?** Your store stays on your computer. QuoteMem
+sends relevant text to the model provider you choose. By default it masks
 the secrets, email addresses and phone numbers it recognizes. It can miss
 some, so keep sensitive information out of the chats you save.
 [Privacy data](https://github.com/QuoteMem/QuoteMem/blob/main/docs/configuration.md#privacy-data).
 
 **Which models can I use?** The default preset uses DeepSeek for chat and
-review, and Qwen for embeddings. You can choose OpenAI-compatible
-endpoints. Embeddings can also run on your computer.
+review and Qwen for embeddings, both through Alibaba Cloud Model Studio.
+You can choose your own OpenAI-compatible endpoints instead. Embeddings
+can also run on your computer.
 
 **Does it start when I sign in?** The desktop app asks you. With npm, the
 service starts when an agent first needs it.

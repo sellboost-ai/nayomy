@@ -5,7 +5,7 @@ category: "Coding Agents"
 repo: "archcore-ai/archcore"
 stars: 83
 url: "https://github.com/archcore-ai/archcore"
-body_length: 11484
+body_length: 11700
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://archcore.ai/"
@@ -65,6 +65,8 @@ irm https://archcore.ai/install.ps1 | iex
 ```
 
 The installer adds the CLI. It also adds the plugins for Claude Code, Codex CLI, GitHub Copilot CLI, and OpenCode when it finds them.
+
+The CLI is open source: [`cli/` on the `dev` branch](https://github.com/archcore-ai/archcore/tree/dev/cli). [SECURITY.md](https://github.com/archcore-ai/archcore/blob/HEAD/SECURITY.md) shows how to verify the binary, what it sends, and how to turn off self-update.
 
 On Codex CLI, open `/hooks` once after the install and approve the Archcore hooks. The approval stays valid after plugin updates. After an update, Codex can ask about the plugin's own copies of these hooks. You can skip that question.
 
