@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 141
+stars: 148
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 22997
+body_length: 23911
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -18,7 +18,7 @@ homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
   </picture>
 </p>
 
-<h1 align="center">200+ creative tools for Claude and AI agents</h1>
+<h1 align="center">400+ creative tools for Claude and AI agents</h1>
 
 <div align="center">
 
@@ -89,7 +89,8 @@ npx skills add imagine-art/CreativeWorkshop-for-Agents --skill creative-workshop
 
 The skill gives your agent instructions. Use the [setup prompt](#claude-code-codex-and-other-ai-agents)
 above to install the local tools, or follow the [MCP guide](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/interfaces/interface-mcp/README.md)
-to connect them directly. Run `npx skills list` in your project to check which agents have the skill.
+to connect them directly. Run `npx skills list` in your project to check which agents have the skill,
+and `npx skills update` to get its newest version.
 
 ### From the command line
 
@@ -200,6 +201,7 @@ or read the [contribution guide](https://github.com/imagine-art/CreativeWorkshop
 Every utility here exists because these people and projects built it first. Thank you.
 
 <p align="left">
+<a href="https://github.com/AcademySoftwareFoundation"></a>
 <a href="https://github.com/adefossez"></a>
 <a href="https://github.com/ArtifexSoftware"></a>
 <a href="https://github.com/blender"></a>
@@ -232,10 +234,12 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/MangoLion"></a>
 <a href="https://github.com/MatthiasValvekens"></a>
 <a href="https://github.com/MediaArea"></a>
+<a href="https://github.com/MeirKriheli"></a>
 <a href="https://github.com/meodai"></a>
 <a href="https://github.com/microsoft"></a>
 <a href="https://github.com/mikedh"></a>
 <a href="https://github.com/mozman"></a>
+<a href="https://github.com/notofonts"></a>
 <a href="https://github.com/open-mmlab"></a>
 <a href="https://github.com/openai"></a>
 <a href="https://github.com/opencv"></a>
@@ -248,6 +252,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/pyvista"></a>
 <a href="https://github.com/qpdf"></a>
 <a href="https://github.com/RapidAI"></a>
+<a href="https://github.com/rastikerdar"></a>
 <a href="https://github.com/Rikorose"></a>
 <a href="https://github.com/rtmigo"></a>
 <a href="https://github.com/RxLaboratory"></a>
@@ -268,7 +273,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/zxing-cpp"></a>
 </p>
 
-<sub>66 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>70 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

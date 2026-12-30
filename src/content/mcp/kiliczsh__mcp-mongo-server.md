@@ -6,7 +6,7 @@ category: "Databases"
 repo: "kiliczsh/mcp-mongo-server"
 stars: 282
 url: "https://github.com/kiliczsh/mcp-mongo-server"
-body_length: 7889
+body_length: 7920
 license: "MIT"
 language: "TypeScript"
 homepage: "https://www.npmjs.com/package/mcp-mongo-server"
@@ -102,7 +102,7 @@ A Model Context Protocol (MCP) server that lets AI assistants work with your Mon
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 20.19 or newer
 
 ## Quick Start
 
@@ -214,7 +214,7 @@ database allowlist.
 
 **Server-side JavaScript.** The operators `$function`, `$where`, and
 `$accumulator` are blocked by default in aggregation pipelines and in the
-filters for `query`, `count`, and `update`. In read-write mode,
+filters for `query`, `count`, and `update`, and in `query` projections. In read-write mode,
 `--allow-server-js` enables these operators.
 
 **Read-only mode** blocks writes, including the `$out` and `$merge`

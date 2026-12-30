@@ -3,7 +3,7 @@ name: "PyMemoryEditor"
 description: "Read, write and scan the memory of running processes, Cheat Engine style: value scans that narrow down as the value changes, pointer chains, and scan results kept server-side behind a handle."
 category: "Security"
 repo: "JeanExtreme002/PyMemoryEditor"
-stars: 232
+stars: 233
 url: "https://github.com/JeanExtreme002/PyMemoryEditor"
 body_length: 7651
 license: "MIT"

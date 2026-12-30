@@ -3,7 +3,7 @@ name: "spree"
 description: "Open-source B2B and marketplace ecommerce platform. New stores include an MCP server for AI agents to manage products, orders, stock, sellers and reports."
 category: "Other Tools and Integrations"
 repo: "spree/spree"
-stars: 15912
+stars: 15915
 url: "https://github.com/spree/spree"
 body_length: 17864
 license: "BSD-3-Clause"

@@ -3,9 +3,9 @@ name: "lusor"
 description: "Control real iPhones and Androids for AI agents. Connect your own phone over Wi-Fi, USB, or Mac WebDriverAgent, or run hosted Cloud Phones via MCP, CLI, or SDK to interact, scrape, map, and crawl mobile apps."
 category: "OS Automation"
 repo: "lusor-ai/lusor"
-stars: 2979
+stars: 3154
 url: "https://github.com/lusor-ai/lusor"
-body_length: 40791
+body_length: 41015
 license: "MIT"
 language: "TypeScript"
 homepage: "https://lusor.ai"
@@ -53,10 +53,11 @@ homepage: "https://lusor.ai"
 - **Local iPhone CLI.** Running `npx lusor-ai` locally on iPhone requires a Mac with Xcode to run the Lusor WebDriverAgent runner over an isolated tunnel (`--wda-url`), USB `iproxy`, or an iOS Simulator.
 - **Personal iPhone pairing on iOS 27.** The TestFlight beta app pairs an iPhone over Wi-Fi without a computer and requires a Lusor account. On iOS 17 to 26, pair through Lusor for Mac.
 - **Lusor Cloud Phones.** Hosted Cloud Android phones ($40/month per phone) need no local hardware and require a Lusor account and plan.
+- **Lusor Earn (pilot waitlist).** Apply at [lusor.ai/earn](https://lusor.ai/earn) if you want to host spare phones or mobile racks in the pilot program. Local CLI tools never enroll a phone.
 - **Opt-in local recordings.** Local CLI runs record video only when you pass `--record` and save `recording.mp4` and `steps.json` on your machine.
 - **AndroidWorld benchmark.** The 9 November 2026 production Lusor build scored 116/116 on AndroidWorld on Mobilerun's grader and 114/116 on Google's original grader, with a 48.2 s median per task and $2.95 total model cost. See [AndroidWorld results](https://lusor.ai/benchmarks/androidworld). The open-source CLI and local runner in this repository have not been benchmarked.
 
-[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [How Lusor compares](#how-lusor-compares)
+[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Earn](https://lusor.ai/earn) · [How Lusor compares](#how-lusor-compares)
 
 Star this repository to follow new releases.
 

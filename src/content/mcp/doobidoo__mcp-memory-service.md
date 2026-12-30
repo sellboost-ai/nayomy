@@ -3,9 +3,9 @@ name: "mcp-memory-service"
 description: "Memory service with semantic search, persistent storage and autonomous memory consolidation."
 category: "Knowledge & Memory"
 repo: "doobidoo/mcp-memory-service"
-stars: 2242
+stars: 2249
 url: "https://github.com/doobidoo/mcp-memory-service"
-body_length: 21006
+body_length: 21419
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://mcpmemory.services"
@@ -243,6 +243,7 @@ For long-lived services, prefer Docker Milvus or Zilliz Cloud over Milvus Lite �
 - **CLI and terminal (MCP):** Claude Code · Gemini CLI · OpenCode · Codex CLI · DeepSeek Harness · Goose · Aider · Amp
 - **Desktop and IDE (MCP):** Claude Desktop · VS Code · Cursor · Windsurf · Raycast · JetBrains · Zed
 - **Chat (MCP):** ChatGPT (Developer Mode) · claude.ai (Remote MCP over HTTPS)
+- **Mobile (REST)** · [SecondBrain Pro](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/integrations/secondbrain-pro.md) lets you save and search memories on your own server from an iPhone or iPad. This mode requires the app’s Premium upgrade. To save directly from the share sheet, use the [iOS Shortcut](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/integrations/ios-shortcut.md).
 
 Full list, plus clients without OAuth such as Home Assistant:
 **[docs/integrations.md](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/integrations.md)**

@@ -3,7 +3,7 @@ name: "MifBlender"
 description: "Free MCP server and Blender add-on with 700+ typed tools that read each result back."
 category: "Art & Culture"
 repo: "mifsopo1/MifBlender"
-stars: 432
+stars: 435
 url: "https://github.com/mifsopo1/MifBlender"
 body_length: 20164
 license: "NOASSERTION"

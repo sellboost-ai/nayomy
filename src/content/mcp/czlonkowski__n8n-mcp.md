@@ -3,7 +3,7 @@ name: "n8n-mcp"
 description: "Look up n8n nodes and their settings, then build, validate, and manage workflows."
 category: "Workplace & Productivity"
 repo: "czlonkowski/n8n-mcp"
-stars: 23473
+stars: 23482
 url: "https://github.com/czlonkowski/n8n-mcp"
 body_length: 30262
 license: "MIT"

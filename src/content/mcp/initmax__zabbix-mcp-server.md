@@ -3,7 +3,7 @@ name: "zabbix-mcp-server"
 description: "Self-hosted server for the complete Zabbix API (Zabbix 5.0 to 8.0): hosts, triggers, problems, graphs, capacity forecasts and PDF reports, with OAuth 2.1 and read-only controls."
 category: "Monitoring"
 repo: "initMAX/zabbix-mcp-server"
-stars: 268
+stars: 269
 url: "https://github.com/initMAX/zabbix-mcp-server"
 body_length: 188625
 license: "AGPL-3.0"

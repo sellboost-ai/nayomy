@@ -4,7 +4,7 @@ description: "MCP for LLM to search and read papers from arXiv"
 description_tr: "LLM'lerin arXiv'den makale araması yapmasını ve okumasını sağlayan MCP"
 category: "Search & Data Extraction"
 repo: "andybrandt/mcp-simple-arxiv"
-stars: 203
+stars: 204
 url: "https://github.com/andybrandt/mcp-simple-arxiv"
 body_length: 3843
 license: "MIT"

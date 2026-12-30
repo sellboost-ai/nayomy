@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "last9/last9-mcp-server"
 stars: 64
 url: "https://github.com/last9/last9-mcp-server"
-body_length: 104308
+body_length: 106460
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://last9.io/mcp"
@@ -100,16 +100,38 @@ Or directly in `settings.json`:
 
 ## Agent Skills
 
-Clients supporting the MCP skills extension discover Last9's bundled investigation, query, dashboard, and alert-authoring skills automatically. Claude Code v2.1.334 or later supports the extension; Team and Enterprise administrators must first enable MCP skills in managed settings. Once enabled, connect the server and use commands such as `/last9:investigate-latency-spike`; no separate skill installation is needed. Skills follow the server's selected toolsets, and write-oriented skills are hidden in read-only mode.
+Install all public Last9 Agent Skills from this single canonical repository:
+
+```bash
+npx skills add last9/last9-mcp-server
+```
+
+Install a single skill or target a specific agent:
+
+```bash
+npx skills add last9/last9-mcp-server --skill telemetry-optimization
+npx skills add last9/last9-mcp-server -a claude-code
+```
+
+| Pack | Skills |
+| --- | --- |
+| **Query & Reference** | `last9-query-languages`, `scoped-log-attribute-discovery`, `last9-cloudwatch`, `last9-logs`, `last9-traces`, `last9-api` |
+| **Investigation & Optimization** | `on-call-runbook`, `investigate-latency-spike`, `diagnose-error-rate`, `exception-root-cause-investigation`, `analyze-slow-queries`, `frontend-performance-investigation`, `telemetry-optimization` |
+| **Dashboards & Alerts** | `last9-dashboards`, `author-alert` |
+| **Instrumentation & Docs** | `otel-instrumentation-audit`, `rum-setup`, `go-agent-install`, `last9-emit-telemetry`, `coding-agent-otel`, `last9-docs` |
+
+Clients supporting the MCP skills extension discover Last9's bundled skills automatically. Claude Code v2.1.334 or later supports the extension; Team and Enterprise administrators must first enable MCP skills in managed settings. Once enabled, connect the server and use commands such as `/last9:investigate-latency-spike`; no separate skill installation is needed. Skills follow the server's selected toolsets, and write-oriented skills are hidden in read-only mode. Standalone skills (`go-agent-install`, `last9-api`, `coding-agent-otel`, `last9-docs`) work even without an MCP server connected and are served under every toolset and read-only mode.
 
 ### Plugins
 
-The generated bundles in [`plugins/`](https://github.com/last9/last9-mcp-server/tree/HEAD/plugins/) combine the Last9 Agent Skills with the hosted MCP connection. Set `LAST9_ORG_SLUG` to the slug in your Last9 URL before installing; if a client does not expand environment variables in MCP URLs, replace `${LAST9_ORG_SLUG}` in its generated `.mcp.json`.
+The generated bundles in [`plugins/`](https://github.com/last9/last9-mcp-server/tree/HEAD/plugins/) combine the Last9 Agent Skills with the hosted MCP connection. The Cursor bundle connects to `https://app.last9.io/api/mcp` with the `investigate` toolset and signs in with OAuth. The Claude Code, Codex, and Amp bundles use your organization's URL: set `LAST9_ORG_SLUG` to the slug in your Last9 URL before installing; if a client does not expand environment variables in MCP URLs, replace `${LAST9_ORG_SLUG}` in its generated `.mcp.json`.
 
 - Claude Code: `claude --plugin-dir ./plugins/claude`
 - Cursor: import the repository as a marketplace, then install the `last9` plugin from **Customize**.
-- Codex: copy `plugins/codex/.agents` into the repository, or install the published skills with `npx skills add last9/agent-skills`.
+- Codex: copy `plugins/codex/.agents` into the repository, or install the published skills with `npx skills add last9/last9-mcp-server`.
 - Amp: import `plugins/amp/last9`; its MCP server loads lazily with only the tools referenced by the bundled skills.
+- Client-agnostic rendered skills: [`plugins/skills/`](https://github.com/last9/last9-mcp-server/tree/HEAD/plugins/skills/) contains every skill with Go template directives pre-rendered and no Go source files, for downstream consumers that fetch skills from this repository.
+- OpenAI: `plugins/openai` is the plugin submission bundle in the portable Agent Plugins layout (root `plugin.json`, `mcp.json` and `skills/`, no hooks). Its `mcp.json` uses the universal OAuth endpoint with the `investigate` toolset, so it needs no `LAST9_ORG_SLUG`, and `skills/` holds only the skills that toolset serves.
 
 The Codex bundle includes an opt-in `PreToolUse` guard for Codex CLI 0.173.0 and newer. After installing the plugin, review and enable its hook when Codex asks you to trust it. The synchronous hook validates Last9 write arguments against schemas generated from `dump-tools` and explicitly denies arguments that fail validation. Read-only tools bypass the guard, and malformed hook events (invalid JSON, a missing or non-string `tool_name`, or a missing or non-object `tool_input`) are ignored without a traceback. Codex may continue a tool call if the hook crashes or exceeds its five-second timeout, so this guard is defense in depth: it does not replace server-side validation, OAuth scopes, or user approval.
 
@@ -933,11 +955,13 @@ Returns the trace service's `investigation-evidence/v1` envelope unchanged; the 
 
 Broad results over 30,000 bytes are refused; narrow the window or add a service, environment, or event-name filter. `lookback_minutes` must be positive when provided.
 
+Each event carries `summary` (its `summary` label, else `title`, else `commit_message`) and `change_comment` (`change_comment`, else `comment`); an event with no summary label has `summary_missing: true`.
+
 ### analyze_change_impact
 
 Pass exactly one of `change_event` or `service` + `timestamp`.
 
-- `change_event` (object, optional): One element of `get_change_events` `change_events[]`, unchanged. Uses `metric.service_name` (falling back to legacy `metric.service`), `metric.deployment_environment` and the earliest `values[].timestamp` as fractional Unix seconds.
+- `change_event` (object, optional): One element of `get_change_events` `change_events[]`, unchanged. Uses `metric.service_name` (falling back to legacy `metric.service`), `metric.deployment_environment` and the earliest `values[].timestamp` as fractional Unix seconds. Its `summary` and `change_comment` (else the same labels) are echoed in the report as `change_summary` and `change_comment`.
 - `service` (string, optional): Required with `timestamp` when `change_event` is omitted.
 - `timestamp` (string, optional): RFC3339 or unix seconds, rounded down to the minute.
 - `env` (string, optional): Exact environment. Default: the event's, else all.
@@ -1259,50 +1283,6 @@ Prefer this over `update_dashboard` for small refinements: unchanged panels are 
   - `remove_panel`: `panel_id`.
   - `move_panel`: `panel_id`, `index` (0-based position after the move).
   - `set_title`: `title` (the dashboard name).
-  - `set_variable`: `variable`; replaces the variable with the same `target`, otherwise appends it.
-
-### delete_dashboard
-
-- `id` (string, required): Dashboard UUID to delete. Readonly system dashboards cannot be deleted.
-
-### set_dashboard_lock
-
-- `id` (string, required): Dashboard UUID.
-- `locked` (boolean, required): `true` locks the dashboard, `false` unlocks it.
-
-Write tool; call it only when the user explicitly asks. Only the dashboard's author or an org admin can lock or unlock it, and built-in dashboards are always read-only. Returns `{"id", "locked"}` with the resulting state. While locked, `update_dashboard`, `patch_dashboard` and `delete_dashboard` send no write and return a recoverable tool error starting `dashboard is locked` that names the author and suggests unlocking or copying the dashboard with `create_dashboard`.
-
-### list_dashboard_snapshots
-
-- `dashboard_id` (string, required): Dashboard UUID whose snapshots to list.
-
-Returns metadata only (`id`, `name`, `expires_at`, etc.). Use `get_dashboard_snapshot` for frozen panel data.
-
-### get_dashboard_snapshot
-
-- `id` (string, required): Snapshot UUID.
-
-Returns the full frozen snapshot including `dashboard_definition`, `panel_data`, `time_range`, and `variables`.
-
-### delete_dashboard_snapshot
-
-- `id` (string, required): Snapshot UUID to delete.
-
-### get_profile_services
-
-- `lookback_minutes` / `start_time_iso` / `end_time_iso` (optional): Window; prefer lookback or explicit ISO bounds (default 60m).
-- `region` (string, optional): Region override.
-
-Returns services that have profiling data in the window. Call this before `get_flamegraph` / `get_top_functions` / `get_profile_summary`.
-
-### get_flamegraph
-
-- `service` (string, required): Service name from `get_profile_services`.
-- `profile_type` (string, optional): `cpu` (default), `alloc`, or `wall`. Pin a type when comparing windows.
-- `env` / `cluster` / `namespace` / `runtime` (string, optional): Scope filters.
-- `limit` (number, optional): Max aggregated stack rows (default 1000, max 10000).
-- `lookback_minutes` / `start_time_iso` / `end_time_iso` / `region` (optional).
-
-Returns a nested flamegraph tree (`name` / `value` / `self` / `children`). `truncated
+  - `set_variable`: `variable`; replaces the variable with
 
 [TRUNCATED — view full content on GitHub]

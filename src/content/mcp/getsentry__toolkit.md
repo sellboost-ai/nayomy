@@ -3,7 +3,7 @@ name: "toolkit"
 description: "Sentry.io integration for error tracking and performance monitoring"
 category: "Monitoring"
 repo: "getsentry/toolkit"
-stars: 1018
+stars: 1021
 url: "https://github.com/getsentry/toolkit"
 body_length: 13389
 license: "NOASSERTION"

@@ -1,10 +1,10 @@
 ---
-name: "agent-qa"
+name: "vostride"
 description: "A source-available, self-improving QA agent for natural-language web and mobile tests. Its MCP server lets coding agents author tests and enqueue runs, inspect evidence, and triage failures with persistent test memory."
 category: "Browser Automation"
-repo: "vostride/agent-qa"
-stars: 847
-url: "https://github.com/vostride/agent-qa"
+repo: "vostride/vostride"
+stars: 848
+url: "https://github.com/vostride/vostride"
 body_length: 5418
 license: "Apache-2.0"
 language: "TypeScript"

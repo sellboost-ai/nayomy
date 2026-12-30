@@ -3,7 +3,7 @@ name: "mcp-gateway"
 description: "MCP gateway with single-port multiplexing and meta-tools that replace individual tool registrations, plus hot-reloadable capabilities and OpenAPI import."
 category: "Aggregators"
 repo: "MikkoParkkola/mcp-gateway"
-stars: 101
+stars: 102
 url: "https://github.com/MikkoParkkola/mcp-gateway"
 body_length: 48142
 license: "NOASSERTION"

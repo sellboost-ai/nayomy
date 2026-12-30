@@ -3,9 +3,9 @@ name: "embody"
 description: "TestMu Embody: lease a real iPhone or Android phone, Android emulator, iOS Simulator, macOS VM or Linux desktop for an AI agent to see, tap, type and run commands on. Hosted over Streamable HTTP with OAuth."
 category: "OS Automation"
 repo: "LambdaTest/embody"
-stars: 130
+stars: 132
 url: "https://github.com/LambdaTest/embody"
-body_length: 10180
+body_length: 14816
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://www.testmuai.com/embody/"
@@ -16,6 +16,8 @@ homepage: "https://www.testmuai.com/embody/"
 ![TestMu Embody: real machines for AI agents. Lease an iPhone, Android, Mac, Linux machine or browser through one MCP server. Wiped after every lease.](https://raw.githubusercontent.com/LambdaTest/embody/HEAD/docs/images/embody-banner.png)
 
 [![LambdaTest/embody MCP server](https://glama.ai/mcp/servers/LambdaTest/embody/badges/score.svg)](https://glama.ai/mcp/servers/LambdaTest/embody)
+[![@testmuai/embody on npm](https://img.shields.io/npm/v/@testmuai/embody?label=%40testmuai%2Fembody)](https://www.npmjs.com/package/@testmuai/embody)
+[![@testmuai/embody-sdk on npm](https://img.shields.io/npm/v/@testmuai/embody-sdk?label=%40testmuai%2Fembody-sdk)](https://www.npmjs.com/package/@testmuai/embody-sdk)
 
 **Give your AI agent its own machine or browser: a real iPhone, a real Android phone, an Android emulator, the iOS Simulator on a macOS VM, a Linux desktop, or a cloud Chrome browser. The agent sees the screen, taps, types, clicks, runs commands, installs builds and reads device logs, like a person would, then releases the machine or closes the browser, and it is wiped for the next user.**
 
@@ -32,6 +34,8 @@ For web-only work, the [browser skill](https://github.com/LambdaTest/embody/blob
 | npm | [`@testmuai/embody`](https://www.npmjs.com/package/@testmuai/embody): `npx @testmuai/embody` adds the MCP server to your AI clients and installs the skills |
 | SDK | [`@testmuai/embody-sdk`](https://www.npmjs.com/package/@testmuai/embody-sdk): lease and drive machines from your own code or CI (TypeScript, [`sdk/`](https://github.com/LambdaTest/embody/blob/HEAD/sdk/README.md)) |
 | Skills | `embody` (machines) and `embody-browser` (cloud Chrome): `npx @testmuai/embody --no-mcp`, or `npx skills add LambdaTest/embody` ([more ways](#install-the-skills)) |
+| Runners | GitHub Actions jobs on TestMu Embody: [set up and run a sample workflow](#testmu-embody-runners-github-actions) |
+| Releases | [Changelog](https://github.com/LambdaTest/embody/blob/HEAD/CHANGELOG.md) and [version tags](https://github.com/LambdaTest/embody/tags) |
 | Marketplace | [TestMu Embody on the TestMu AI marketplace](https://www.testmuai.com/marketplace/embody/) |
 | MCP Registry | `com.testmuai/embody`, hosted at `https://embody-mcp.lambdatest.com/mcp` |
 
@@ -117,6 +121,81 @@ lease_release {lease_id}          → the machine is wiped
 ```
 
 Plus `exec` and `file_transfer` on desktops and the emulator, `simulator` on macOS, `app_upload` / `app_control` for builds, `device_logs` for logcat and the iOS syslog, `record` for screen recordings, `lease_metrics`, `report_issue` for a pre-filled bug report or feature request here, and `guide {topic}` for how-to from the server itself. Leases use TestMu AI credits per minute; see [Credits](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/credits.md).
+
+## TestMu Embody Runners (GitHub Actions)
+
+TestMu Embody Runners runs your GitHub Actions jobs on TestMu Embody machines. GitHub still handles triggers, pull requests and checks.
+
+### Set up runners
+
+You need a GitHub organization and a TestMu AI account. The Free plan works.
+
+1. Open **Runners** in the [TestMu Embody dashboard](https://embody.lambdatest.com) and connect GitHub.
+2. Install the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your organization and choose the repositories it can use. An organization owner has to approve it.
+3. Save [this example](https://github.com/LambdaTest/embody/blob/HEAD/examples/github-actions/embody-check.yml) as `.github/workflows/embody-check.yml` in one of those repositories, and push it:
+
+```yaml
+name: Embody check
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hello:
+    runs-on: embody-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    steps:
+      - name: Show the machine
+        run: |
+          echo "Hello from TestMu Embody" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Runner: $RUNNER_NAME ($(uname -m), $(nproc) vCPUs)" | tee -a "$GITHUB_STEP_SUMMARY"
+```
+
+The run gets a green **hello** check on GitHub, and its summary shows the runner name and size. The Free plan includes this machine.
+
+To move a job you already have, change its `runs-on` to a TestMu Embody label. The dashboard can open a pull request with that change. To undo it, put the old `runs-on` back.
+
+### Runner limits
+
+- **Free plan:** `embody-2vcpu-ubuntu-2404` or `embody-2vcpu-ubuntu-2604` only, one job at a time, 30 minutes a job and 600 minutes in total.
+- **Paid plans:** larger Linux machines, Arm and macOS. The API lists [every label](https://embody-api.lambdatest.com/v1/github/labels).
+- **macOS:** no Homebrew or `sudo` yet.
+- **Not offered:** Windows, and runners for personal GitHub accounts.
+- Jobs use TestMu AI credits. When credits run out, running jobs stop and new ones wait.
+
+See the [Runners documentation](https://www.testmuai.com/support/docs/embody-runners/) and [plans and prices](https://www.testmuai.com/embody/github-actions-runners/#pricing).
+
+### Runners from the command line
+
+`npx @testmuai/embody runners` is the command line for them (Node.js 22.18 or later). It only reads.
+
+```bash
+npx @testmuai/embody runners setup     # signed in? set up? the runs-on line to use
+```
+
+| Command | What it shows |
+|---|---|
+| `embody runners auth login --username NAME --access-key-stdin < FILE` | Checks your username and access key and saves them (`~/.config/embody/config.json`, mode 0600). `auth status`, `auth logout` |
+| `embody runners setup` | Whether TestMu Embody Runners is set up for your organization, and what to do next |
+| `embody runners usage` | Credits left and used today, leases against the plan's limit |
+| `embody runners list`, `embody runners get ID` | Runner sessions, newest first, and one session |
+| `embody runners jobs list` | GitHub jobs, newest first: `--repo`, `--status`, `--conclusion`, `--run`, `--lease`, `--limit`, `--before` |
+| `embody runners jobs view JOB_ID` | A job with its run, runner and steps |
+| `embody runners jobs logs JOB_ID [--follow]` | A finished job's log, or a running job's output as it comes |
+| `embody runners jobs metrics JOB_ID` | How much CPU, memory, disk and network the job used |
+
+Every command takes `--json` and `--api-url`. In CI, skip `auth login` and set `LT_USERNAME` and `LT_ACCESS_KEY` (or `EMBODY_TOKEN`); the environment wins over the saved sign-in. The access key is read from standard input only, never from an argument. Exit codes: 0 done, 1 failed, 2 usage, 3 not signed in. `embody runners --help` lists everything.
+
+From TypeScript, use the [SDK](https://github.com/LambdaTest/embody/blob/HEAD/sdk/README.md). [This example](https://github.com/LambdaTest/embody/blob/HEAD/examples/sdk-runners/runner-report.ts) reports a repository's latest job: steps, log, peak CPU and memory, and credits. The demo uses made-up jobs, so it needs no account (Node.js 22.18 or later):
+
+```bash
+cd examples/sdk-runners && npm install
+npm run demo                       # made-up jobs
+node runner-report.ts OWNER/REPO   # yours, with LT_USERNAME and LT_ACCESS_KEY set
+```
 
 ## Documentation
 

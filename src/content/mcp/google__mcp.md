@@ -3,7 +3,7 @@ name: "mcp"
 description: "Collection of official MCP servers for Google services."
 category: "Other Tools and Integrations"
 repo: "google/mcp"
-stars: 4810
+stars: 4811
 url: "https://github.com/google/mcp"
 body_length: 6472
 license: "Apache-2.0"

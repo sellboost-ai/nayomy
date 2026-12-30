@@ -4,11 +4,11 @@ description_en: "Build with the Supermemory v5 API and SDKs (TypeScript `superme
 description_tr: "Supermemory, AI ajanları için son teknoloji bellek ve bağlam altyapısıdır. Kalıcı bellek, kullanıcı kişiselleştirmesi, uzun dönem bağlam koruması veya bilgi tabanlarında semantik arama gerektiren uygulamalar geliştirirken kullanın. Memory API ile öğrenilen kullanıcı bağlamı, statik/dinamik gerçekler için User Profiles ve semantik arama için RAG sağlar. Chatbotlar ve asistanlar için ideal."
 category: "Document"
 repo: "supermemoryai/supermemory"
-stars: 32357
+stars: 32380
 url: "https://github.com/supermemoryai/supermemory/blob/HEAD/skills/supermemory/SKILL.md"
 path: "skills/supermemory/SKILL.md"
 is_collection: false
-body_length: 12457
+body_length: 12446
 has_scripts: false
 has_references: true
 has_examples: false
@@ -187,7 +187,7 @@ body_tr: |-
 
 Supermemory stores documents, extracts memories from them, and serves three things back: ranked search results, a maintained profile per subject, and the source chunks. Every call is scoped to one **namespace**: a user id, a project id, or any boundary you want isolated.
 
-This skill documents **v5**. The legacy v3 and v4 API is deprecated and shuts down on December 31, 2026. If you see `containerTag`, `customId`, `/v3/`, or `/v4/` in a codebase, it is on the legacy API; `npx supermemory@latest migrate` launches a coding agent that upgrades it.
+This skill documents **v5**. The legacy v3 and v4 API is deprecated and no longer maintained. If you see `containerTag`, `customId`, `/v3/`, or `/v4/` in a codebase, it is on the legacy API; `npx supermemory@latest migrate` launches a coding agent that upgrades it.
 
 ## Versions this skill matches
 

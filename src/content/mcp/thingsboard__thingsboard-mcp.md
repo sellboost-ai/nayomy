@@ -4,7 +4,7 @@ description: "The ThingsBoard MCP Server provides a natural language interface f
 description_tr: "ThingsBoard MCP Server, LLM'ler ve AI ajanlarının ThingsBoard IoT platformunuzla etkileşim kurması için doğal dil arayüzü sunmaktadır."
 category: "Other Tools and Integrations"
 repo: "thingsboard/thingsboard-mcp"
-stars: 100
+stars: 99
 url: "https://github.com/thingsboard/thingsboard-mcp"
 body_length: 18734
 license: "Apache-2.0"

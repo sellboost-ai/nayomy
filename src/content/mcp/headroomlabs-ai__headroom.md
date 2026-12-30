@@ -3,9 +3,9 @@ name: "headroom"
 description: "Context compression layer for AI agents. Compresses tool outputs, logs, RAG chunks, files, and conversation history before they reach the LLM, with reversible retrieval through MCP tools."
 category: "Knowledge & Memory"
 repo: "headroomlabs-ai/headroom"
-stars: 82727
+stars: 82787
 url: "https://github.com/headroomlabs-ai/headroom"
-body_length: 36794
+body_length: 36968
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://docs.headroomlabs.ai/docs"
@@ -518,8 +518,10 @@ Granular extras: `[proxy]`, `[mcp]`, `[ml]` (Kompress-v2-base), `[code]`,
 > separately: `pip install "headroom-ai[langchain]"`, and likewise `[agno]`,
 > `[strands]`, `[anyllm]`, `[bedrock]`.
 
-→ [Installation guide](https://docs.headroomlabs.ai/docs/installation) — Docker
-tags, persistent service, PowerShell, devcontainers.
+→ [Installation guide](https://docs.headroomlabs.ai/docs/installation) — Python,
+npm, Docker tags, PowerShell, and native build prerequisites.
+→ [Persistent installs](https://docs.headroomlabs.ai/docs/persistent-installs) —
+background services, scheduled watchdog tasks, and restartable Docker deployments.
 
 <details>
 <summary><b>uv, pipx, and MCP clients that don't inherit your PATH</b></summary>

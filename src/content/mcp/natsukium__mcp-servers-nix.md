@@ -4,7 +4,7 @@ description: "A Nix-based configuration framework for Model Context Protocol (MC
 description_tr: "Model Context Protocol (MCP) sunucuları için Nix tabanlı bir konfigürasyon framework'ü, kullanıma hazır paketlerle birlikte."
 category: "Developer Tools"
 repo: "natsukium/mcp-servers-nix"
-stars: 322
+stars: 323
 url: "https://github.com/natsukium/mcp-servers-nix"
 body_length: 5544
 license: "Apache-2.0"

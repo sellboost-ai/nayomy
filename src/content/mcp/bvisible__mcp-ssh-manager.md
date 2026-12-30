@@ -3,7 +3,7 @@ name: "mcp-ssh-manager"
 description: "MCP server and desktop app for SSH: commands, file transfers, backups and health checks for AI agents and any MCP client, with per-server read-only modes, human approval, an encrypted vault and an audit trail."
 category: "Command Line"
 repo: "bvisible/mcp-ssh-manager"
-stars: 611
+stars: 614
 url: "https://github.com/bvisible/mcp-ssh-manager"
 body_length: 77723
 license: "MIT"

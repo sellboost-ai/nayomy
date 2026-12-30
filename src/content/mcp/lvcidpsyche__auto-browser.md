@@ -3,7 +3,7 @@ name: "auto-browser"
 description: "Browser agent with human takeover via noVNC, reusable auth profiles, approval and audit controls, and isolated Docker sessions."
 category: "Browser Automation"
 repo: "LvcidPsyche/auto-browser"
-stars: 931
+stars: 933
 url: "https://github.com/LvcidPsyche/auto-browser"
 body_length: 22650
 license: "MIT"

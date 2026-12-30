@@ -4,9 +4,9 @@ description: "MCP server that connects to Microsoft Office and the whole Microso
 description_tr: "Microsoft Office ve Microsoft 365 ekosisteminin tamamına (Outlook, mail, dosyalar, Excel, takvim) Graph API üzerinden bağlanan MCP sunucusu."
 category: "Communication"
 repo: "Softeria/ms-365-mcp-server"
-stars: 1243
+stars: 1244
 url: "https://github.com/Softeria/ms-365-mcp-server"
-body_length: 98426
+body_length: 98910
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -1601,7 +1601,14 @@ JSON overhead; this is character arithmetic, not a tokenizer-specific measuremen
 `download-bytes-to-file` can instead save bytes locally in stdio mode or HTTP with
 `--http-local-file-tools`.
 
-`--enable-attachment-urls` (HTTP mode, off by default) closes that gap. When Graph has no
+Microsoft is retiring pre-authenticated URLs for OneDrive and SharePoint: tenants can turn them
+off already, and they go away everywhere from April 2027. Once a tenant has none,
+`get-download-url` points at the byte tools instead, unless `--enable-attachment-urls` is on.
+The byte tools, minted URLs and `get-upload-url` keep working. `create-upload-session` returns an
+`uploadUrl` that needs a SharePoint token, and older file versions and `?format=`
+conversions cannot be downloaded.
+
+`--enable-attachment-urls` (HTTP mode, off by default) covers both cases. When Graph has no
 URL of its own, `get-download-url` mints one this server serves. With it on,
 `get-download-url` is registered under every `--preset` (except the send-only `teams-write`),
 so a `--preset mail` agent that lists an attachment can mint a URL for it. OneDrive and
@@ -1684,7 +1691,7 @@ through an upload session in 3.75 MiB chunks, so the server never holds more tha
 `target` can also be a OneDrive or SharePoint folder (`/me/drive/root`,
 `/me/drive/items/{folder-id}`, `/drives/{drive-id}/items/{folder-id}`,
 `/sites/{site-id}/drive/items/{folder-id}`); the file is then created there as `name`,
-always through a Graph upload session, with the same 150 MB cap. `conflictBehavior` decides
+streamed to Graph in one request, with the same 150 MB cap. `conflictBehavior` decides
 what happens when the name is taken: `fail` (the default, answered with 409), `replace` or
 `rename`. `contentType` and `contentId` do not apply to drive files.
 

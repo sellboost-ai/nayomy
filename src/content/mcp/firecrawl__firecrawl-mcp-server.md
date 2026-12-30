@@ -3,7 +3,7 @@ name: "firecrawl-mcp-server"
 description: "Official Firecrawl MCP server for web search, scraping, crawling and structured data extraction, with page interaction and an autonomous research agent."
 category: "Search & Data Extraction"
 repo: "firecrawl/firecrawl-mcp-server"
-stars: 8165
+stars: 8172
 url: "https://github.com/firecrawl/firecrawl-mcp-server"
 body_length: 96592
 license: "MIT"

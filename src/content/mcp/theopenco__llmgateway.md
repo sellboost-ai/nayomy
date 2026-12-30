@@ -3,7 +3,7 @@ name: "llmgateway"
 description: "Open-source LLM gateway with a hosted Streamable HTTP MCP server for chatting with any supported model, generating images, listing models with pricing and checking usage and costs."
 category: "Aggregators"
 repo: "theopenco/llmgateway"
-stars: 1799
+stars: 1800
 url: "https://github.com/theopenco/llmgateway"
 body_length: 6600
 license: "NOASSERTION"

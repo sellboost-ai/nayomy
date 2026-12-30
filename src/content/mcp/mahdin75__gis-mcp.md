@@ -6,7 +6,7 @@ category: "Location Services"
 repo: "mahdin75/gis-mcp"
 stars: 213
 url: "https://github.com/mahdin75/gis-mcp"
-body_length: 37605
+body_length: 38433
 license: "MIT"
 language: "Python"
 homepage: "https://gis-mcp.com/"
@@ -597,7 +597,7 @@ It enables AI agents to perform geospatial analysis, spatial data processing, ve
   <br/>
 </div>
 
-> Current version is 0.16.0 (Beta):
+> Current version is 0.17.0 (Beta):
 >
 > We welcome contributions and developers to join us in building this project.
 
@@ -747,7 +747,7 @@ docker build -t gis-mcp .
 2. Run the container (HTTP mode is enabled by default):
 
 ```bash
-docker run -p 9010:9010 gis-mcp
+docker run -e GIS_MCP_AUTH_TOKEN=change-me -p 9010:9010 gis-mcp
 ```
 
 #### Using Dockerfile.local
@@ -763,10 +763,10 @@ docker build -f Dockerfile.local -t gis-mcp:local .
 2. Run the container (HTTP mode is enabled by default):
 
 ```bash
-docker run -p 9010:9010 gis-mcp:local
+docker run -e GIS_MCP_AUTH_TOKEN=change-me -p 9010:9010 gis-mcp:local
 ```
 
-The server will be available at `http://localhost:9010/mcp` in HTTP transport mode.
+The server will be available at `http://localhost:9010/mcp` in HTTP transport mode. Replace `change-me` with your own secret and send it as an `Authorization: Bearer <token>` header.
 
 For more details on Docker configuration and environment variables, see the [Docker installation guide](https://github.com/mahdin75/gis-mcp/blob/HEAD/docs/install/docker.md).
 
@@ -834,6 +834,8 @@ export GIS_MCP_TRANSPORT=http
 export GIS_MCP_PORT=8080
 gis-mcp
 ```
+
+HTTP mode listens on `127.0.0.1` by default. To accept connections from other machines, set `GIS_MCP_HOST=0.0.0.0` and `GIS_MCP_AUTH_TOKEN`.
 
 When running in HTTP or SSE transport mode, the following endpoints are available:
 
@@ -1214,7 +1216,11 @@ This section provides a comprehensive list of all available functions organized 
 
 - `gm_lag` - GM_Lag spatial 2SLS/GMM-IV spatial lag model
 
-### 🔷 Visualization Functions (2 total)
+### 🔷 Visualization Functions (3 total)
+
+**In-Chat Map (MCP Apps):**
+
+- `show_map` – Display vector files or WKT geometries on an interactive map inside MCP Apps clients. Reprojects layers to EPSG:4326 and returns a short summary of layer names, feature counts, and bounds. Included in the default install.
 
 **Static Map Visualization (Matplotlib/GeoPandas):**
 
@@ -1325,6 +1331,18 @@ Parameters: {
     "title": "City Infrastructure Analysis",
     "show_grid": true,
     "add_legend": true
+}
+```
+
+### In-Chat Map
+
+```python
+Tool: show_map
+Parameters: {
+    "layers": [
+        {"data": "districts.geojson", "name": "Districts", "color": "#2563eb"},
+        {"data": "LINESTRING (51.39 35.92, 51.32 35.72)", "name": "Route", "color": "red"}
+    ]
 }
 ```
 

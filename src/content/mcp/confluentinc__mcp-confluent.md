@@ -4,7 +4,7 @@ description: "Confluent integration to interact with Confluent Kafka and Conflue
 description_tr: "Confluent Kafka ve Confluent Cloud REST API'leri ile etkileşime geçmek için Confluent entegrasyonu."
 category: "Databases"
 repo: "confluentinc/mcp-confluent"
-stars: 173
+stars: 172
 url: "https://github.com/confluentinc/mcp-confluent"
 body_length: 37414
 license: "MIT"

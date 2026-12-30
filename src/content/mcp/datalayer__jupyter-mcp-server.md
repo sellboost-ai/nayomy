@@ -4,7 +4,7 @@ description: "Model Context Protocol (MCP) Server for Jupyter."
 description_tr: "Jupyter için Model Context Protocol (MCP) Sunucusu."
 category: "Data Science Tools"
 repo: "datalayer/jupyter-mcp-server"
-stars: 1353
+stars: 1354
 url: "https://github.com/datalayer/jupyter-mcp-server"
 body_length: 25977
 license: "BSD-3-Clause"

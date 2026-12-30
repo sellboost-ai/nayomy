@@ -3,9 +3,9 @@ name: "radar"
 description: "Query Kubernetes cluster topology, resources, events, logs and Helm/GitOps state across clusters via Radar, a Kubernetes visibility tool."
 category: "Developer Tools"
 repo: "skyhook-io/radar"
-stars: 4584
+stars: 4595
 url: "https://github.com/skyhook-io/radar"
-body_length: 49229
+body_length: 49775
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://radarhq.io"
@@ -161,8 +161,8 @@ Append `--json > conclusion.json` to save the result. The **Findings** page show
 
 Radar's investigation tools only read the cluster. Radar applies a fix only with your approval, from an investigation of the affected resource. **The agent's other tools depend on the mode you choose.**
 
-- **Radar safeguards** (Claude Code and Codex) — Radar disables the agent's other MCP servers and blocks writes.
-- **Your agent setup** — The agent keeps its normal tools and permissions, which may allow cluster changes outside Radar's control. **Cursor and OpenCode automatically approve tool requests** during investigations and only support this mode.
+- **Radar safeguards** (Claude Code, Codex, and Cursor CLIs that have permission rules) — Radar limits the agent to Radar's own tools and blocks writes.
+- **Your agent setup** — The agent keeps its normal tools and permissions, which may allow cluster changes outside Radar's control. **Cursor and OpenCode automatically approve tool requests** in this mode. OpenCode and older Cursor CLIs only support this mode.
 
 [AI investigations guide](https://radarhq.io/docs/features/diagnose) · [Agents and isolation](https://radarhq.io/docs/features/diagnose#agents-and-isolation)
 
@@ -303,7 +303,7 @@ radar
 | `--no-mcp` | `false` | Disable all MCP endpoints |
 | `--mcp-read-only` | `false` | Expose only read-only MCP tools; disable `/mcp` (env: `RADAR_MCP_READ_ONLY`) |
 
-<a id="tuning-for-slow-or-high-latency-clusters"></a>The [Configuration Guide](https://github.com/skyhook-io/radar/tree/HEAD/docs/configuration.md#cli-flags) describes every startup flag in the table above and 29 more, plus tuning for slow or high-latency clusters, kubeconfig precedence, and context switching.
+<a id="tuning-for-slow-or-high-latency-clusters"></a>The [Configuration Guide](https://github.com/skyhook-io/radar/tree/HEAD/docs/configuration.md#cli-flags) describes every startup flag in the table above and 29 more, plus tuning for slow or high-latency clusters, kubeconfig precedence, context switching, and a per-context HTTP or SOCKS5 proxy saved in Radar instead of the kubeconfig.
 
 <details>
 <summary>The other 29 flags</summary>
@@ -398,8 +398,10 @@ See which resource changes happened just before a warning or failure. Open any c
 </p>
 
 - Filter by event type (all or warnings only)
-- Resource change diffs showing what changed (replicas, images, etc.)
+- Resource change diffs showing what changed (replicas, images, ConfigMap keys, etc.)
 - Real-time updates as new events occur
+
+Radar skips routine leader renewals but keeps configuration edits even when a ConfigMap is named `distributed-lock` or `session-lease`. The default timeline also shows previously recorded events for resources with these suffixes. Radar still filters updates from frequent status publishers, including `cluster-autoscaler-status` and GKE’s `kube-system/gke-common-webhook-heartbeat` ConfigMap.
 
 ### Helm
 

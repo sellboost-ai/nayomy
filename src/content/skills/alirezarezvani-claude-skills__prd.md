@@ -3,7 +3,7 @@ name: "prd"
 description_en: "Gated PRD generation — interrogates problem, user, and metric before drafting; refuses to draft on unknowns. Usage: /prd <feature-or-problem>"
 category: "Development"
 repo: "alirezarezvani/claude-skills"
-stars: 31737
+stars: 31774
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/prd/SKILL.md"
 path: ".gemini/skills/prd/SKILL.md"
 is_collection: false

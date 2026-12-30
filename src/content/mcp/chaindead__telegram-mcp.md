@@ -4,7 +4,7 @@ description: "Telegram API integration for accessing user data, managing dialogs
 description_tr: "Telegram API entegrasyonu ile kullanıcı verilerine erişim, diyalogları (sohbetler, kanallar, gruplar) yönetim, mesajları alma ve okunma durumunu işleme olanağı sağlar."
 category: "Communication"
 repo: "chaindead/telegram-mcp"
-stars: 356
+stars: 357
 url: "https://github.com/chaindead/telegram-mcp"
 body_length: 9059
 license: "MIT"

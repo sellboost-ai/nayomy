@@ -4,9 +4,9 @@ description: "A MCP Server that enhance your IDE with AI-powered assistance for 
 description_tr: "Intlayer i18n / CMS aracı için yapay zeka destekli yardım ile IDE'nizi geliştiren bir MCP Server: akıllı CLI erişimi, dokümantasyona anında ulaşım."
 category: "Command Line"
 repo: "aymericzip/intlayer"
-stars: 881
+stars: 882
 url: "https://github.com/aymericzip/intlayer"
-body_length: 35356
+body_length: 35349
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://intlayer.org"
@@ -323,7 +323,7 @@ body_tr: |-
 </h1>
 
 <h2 align="center">
-  <strong>Per-component or centralized content. Works with your i18next, next-intl or vue-i18n API.</strong>
+  <strong>Scoped or centralized content. Works with your i18next, next-intl or vue-i18n API.</strong>
 </h2>
 
 <br />

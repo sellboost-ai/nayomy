@@ -3,7 +3,7 @@ name: "unity-mcp"
 description: "Connect to the Unity Editor to work with scenes, game objects, assets, and scripts."
 category: "Gaming"
 repo: "CoplayDev/unity-mcp"
-stars: 17161
+stars: 17207
 url: "https://github.com/CoplayDev/unity-mcp"
 body_length: 5242
 license: "MIT"
@@ -39,11 +39,11 @@ homepage: "https://coplaydev.github.io/unity-mcp/"
 <details>
 <summary><strong>Recent Updates</strong></summary>
 
+* **[v10.4.1](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.4.1)** (2026-12-30)
 * **[v10.4.0](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.4.0)** (2026-12-27)
 * **[v10.3.0](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.3.0)** (2026-10-04)
 * **[v10.2.0](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.2.0)** (2026-09-01)
 * **[v10.1.2](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.1.2)** (2026-08-02)
-* **[v10.1.0](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.1.0)** (2026-07-13)
 
 Full history: [Release Notes](https://coplaydev.github.io/unity-mcp/releases).
 

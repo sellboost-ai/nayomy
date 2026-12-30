@@ -3,7 +3,7 @@ name: "homebutler"
 description: "Homelab management across multiple servers via SSH: system resource monitoring, Docker containers, Wake-on-LAN, network scans, open-port checks and alerts."
 category: "Monitoring"
 repo: "Higangssh/homebutler"
-stars: 450
+stars: 452
 url: "https://github.com/Higangssh/homebutler"
 body_length: 20851
 license: "MIT"

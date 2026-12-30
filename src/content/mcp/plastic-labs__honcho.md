@@ -3,9 +3,9 @@ name: "honcho"
 description: "Memory server for agents that reasons over conversations to build a representation of each user and agent, with a hosted MCP server at mcp.honcho.dev and plugins for Claude Code, Codex, Cursor and OpenCode."
 category: "Knowledge & Memory"
 repo: "plastic-labs/honcho"
-stars: 8633
+stars: 8642
 url: "https://github.com/plastic-labs/honcho"
-body_length: 38815
+body_length: 38813
 license: "AGPL-3.0"
 language: "Python"
 homepage: "https://honcho.dev/docs"
@@ -557,11 +557,11 @@ last may be one role):
   `ILIKE` operators are not leakproof, so under RLS the content indexes cannot
   serve them, and the function reads as its owner, pinned to the bound tenant. If the function was
   created by a role without `BYPASSRLS`, boot fails with the repair:
-  `ALTER FUNCTION message_text_matches_page(...) OWNER TO <the BYPASSRLS role>`
+  `ALTER FUNCTION message_text_search_page(...) OWNER TO <the BYPASSRLS role>`
   (the full signature is in the error);
 - the app role (`DB_CONNECTION_URI`), an ordinary role with no `BYPASSRLS`, which
   every tenant-scoped query runs as. It needs `GRANT EXECUTE ON FUNCTION
-  message_text_matches_page(...) TO <app role>`, which `alembic upgrade head`
+  message_text_search_page(...) TO <app role>`, which `alembic upgrade head`
   grants with the flag on: EXECUTE is revoked from PUBLIC so no other role can
   reach the function's RLS bypass, and boot fails with the exact statement when
   the grant is missing;
