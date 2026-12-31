@@ -3,9 +3,9 @@ name: "unity-mcp"
 description: "Connect to the Unity Editor to work with scenes, game objects, assets, and scripts."
 category: "Gaming"
 repo: "CoplayDev/unity-mcp"
-stars: 17207
+stars: 17246
 url: "https://github.com/CoplayDev/unity-mcp"
-body_length: 5242
+body_length: 5570
 license: "MIT"
 language: "C#"
 homepage: "https://coplaydev.github.io/unity-mcp/"
@@ -92,7 +92,12 @@ See [CONTRIBUTING.md](https://github.com/CoplayDev/unity-mcp/blob/HEAD/CONTRIBUT
 
 ## Star History
 
-[![Star History Chart](https://star-history.dera.page/svg?repos=CoplayDev/unity-mcp&type=Date)](https://star-history.dera.page/#CoplayDev/unity-mcp&Date)
+<a href="https://www.starhistory.link/CoplayDev/unity-mcp">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.starhistory.link/CoplayDev/unity-mcp.svg?style=default&amp;theme=violet">
+    
+  </picture>
+</a>
 
 ## Citation
 

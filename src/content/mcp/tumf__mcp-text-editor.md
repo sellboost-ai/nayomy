@@ -4,7 +4,7 @@ description: "A line-oriented text file editor. Optimized for LLM tools with eff
 description_tr: "Satır odaklı bir metin dosyası editörü. LLM araçları için optimize edilmiş, token kullanımını minimize etmek amacıyla verimli kısmi dosya erişimi sağlar."
 category: "Developer Tools"
 repo: "tumf/mcp-text-editor"
-stars: 202
+stars: 201
 url: "https://github.com/tumf/mcp-text-editor"
 body_length: 10763
 license: "MIT"

@@ -3,9 +3,9 @@ name: "radar"
 description: "Query Kubernetes cluster topology, resources, events, logs and Helm/GitOps state across clusters via Radar, a Kubernetes visibility tool."
 category: "Developer Tools"
 repo: "skyhook-io/radar"
-stars: 4595
+stars: 4606
 url: "https://github.com/skyhook-io/radar"
-body_length: 49775
+body_length: 50472
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://radarhq.io"
@@ -430,7 +430,7 @@ View TLS certificate details and expiry dates across all namespaces — catch ex
 
 ### GitOps
 
-Monitor, diagnose, and manage FluxCD and ArgoCD resources in one place.
+Monitor, diagnose, and manage FluxCD, ArgoCD and Sveltos resources in one place.
 
 <p align="center">
   
@@ -439,6 +439,7 @@ Monitor, diagnose, and manage FluxCD and ArgoCD resources in one place.
 
 - Fleet view + per-app detail page for **ArgoCD** (`Application`, `ApplicationSet`, `AppProject`) and **FluxCD** (`GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `ExternalArtifact`, `ArtifactGenerator`, `Kustomization`, `HelmRelease`, `Alert`)
 - **Flux Operator** — a Flux card on the GitOps page (version, controllers, reconciler counts from `FluxReport`) and views for `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider`
+- **[Sveltos](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#sveltos)** — open a `ClusterProfile` or `Profile` to see the delivery result on each target cluster and why one failed or is held up. Preview dry runs, and pause or resume a profile. A **Clusters** list shows the clusters Sveltos manages and which ones have problems
 - **Diagnosis** — field-level drift, recent events per resource, stuck-drift-loop detection, parsed operation failures, one-click remediation
 - Sync, suspend, resume, reconcile, and rollback from the UI or through MCP
 
@@ -563,6 +564,7 @@ The Helm chart grants read access to common built-in Kubernetes kinds; Secrets, 
 | **GitOps (FluxCD)** | GitRepository, OCIRepository, HelmRepository, ExternalArtifact, ArtifactGenerator, Kustomization, HelmRelease, Alert |
 | **GitOps (Flux Operator)** | FluxInstance, FluxReport, ResourceSet, ResourceSetInputProvider |
 | **GitOps (ArgoCD)** | Application, ApplicationSet, AppProject |
+| **[Sveltos](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#sveltos)** | ClusterProfile, Profile, ClusterSummary, ClusterReport, ClusterConfiguration, SveltosCluster, Set, ClusterSet, Classifier, ManagementClusterClassifier |
 | **Argo Rollouts** | Rollout |
 | **Argo Workflows** | Workflow, WorkflowTemplate |
 | **[Reflector](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#configmap-and-secret-reflection-reflector)** | ConfigMap/Secret reflection details, source and mirror relationships, recorded copy evidence |
@@ -591,6 +593,7 @@ The Helm chart grants read access to common built-in Kubernetes kinds; Secrets, 
 | **Longhorn** | [Volume](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#longhorn): replica health from its Engine, rebuild progress, faulted and degraded Issues |
 | **External Secrets** | ExternalSecret, PushSecret, ClusterExternalSecret, SecretStore, ClusterSecretStore |
 | **CSI Volume Snapshots** | [VolumeSnapshot, VolumeSnapshotContent and VolumeSnapshotClass](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#csi-volume-snapshots): readiness, errors, restore size, source, binding and deletion policy |
+| **Rook Ceph** | [CephCluster and CephBlockPool](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#rook-ceph): Ceph health checks and freshness, failed reconciles, capacity and pool data protection, with Issues |
 | **Secrets Store CSI Driver** | [SecretProviderClass and Pod mounts](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#secrets-store-csi-driver): mount state, object versions and synced Secrets in the Pod drawer |
 | **[Vault](https://github.com/skyhook-io/radar/tree/HEAD/docs/integrations.md#local-runtime-evidence-rabbitmq-nats-and-vault)** | Initialization, seal and standby state - **local collection** |
 | **CloudNativePG** | Cluster, Backup, ScheduledBackup, Pooler, Database, Publication, Subscription, ImageCatalog, ClusterImageCatalog, ObjectStore — plus [dedicated views](https://github.com/skyhook-io/radar/blob/HEAD/docs/cnpg.md) for fleet, protection and declaration triage |

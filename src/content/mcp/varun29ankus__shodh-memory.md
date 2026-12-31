@@ -4,7 +4,7 @@ description: "Cognitive memory for AI agents with Hebbian learning, 3-tier archi
 description_tr: "AI ajanları için Hebbian öğrenme, 3 katmanlı mimari ve bilgi grafikleri içeren bilişsel bellek sistemi. ~15MB boyutundaki tek bir binary dosya olarak gemi görev yapar ve uç cihazlarda çevrimdışı çalışır."
 category: "Knowledge & Memory"
 repo: "varun29ankuS/shodh-memory"
-stars: 339
+stars: 338
 url: "https://github.com/varun29ankuS/shodh-memory"
 body_length: 18902
 license: "Apache-2.0"

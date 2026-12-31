@@ -3,7 +3,7 @@ name: "mcp"
 description: "MCP server for interacting with the Cloudflare API."
 category: "Cloud Platforms"
 repo: "cloudflare/mcp"
-stars: 1332
+stars: 1334
 url: "https://github.com/cloudflare/mcp"
 body_length: 11975
 license: "Apache-2.0"

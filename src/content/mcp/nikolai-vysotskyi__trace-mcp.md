@@ -3,7 +3,7 @@ name: "trace-mcp"
 description: "Precomputed code-intelligence graph for AI agents — symbol search, call graphs, change impact, and test mapping as structured MCP tools instead of whole-file reads."
 category: "Developer Tools"
 repo: "nikolai-vysotskyi/trace-mcp"
-stars: 223
+stars: 224
 url: "https://github.com/nikolai-vysotskyi/trace-mcp"
 body_length: 69124
 license: "MIT"

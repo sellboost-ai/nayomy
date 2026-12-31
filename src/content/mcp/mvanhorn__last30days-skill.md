@@ -3,16 +3,16 @@ name: "last30days-skill"
 description: "Local MCP server and agent skill that researches a topic across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, and the web from the last 30 days and ranks results by real engagement."
 category: "Search & Data Extraction"
 repo: "mvanhorn/last30days-skill"
-stars: 88905
+stars: 89098
 url: "https://github.com/mvanhorn/last30days-skill"
-body_length: 41357
+body_length: 42157
 license: "MIT"
 language: "Python"
 ---
 
 # /last30days
 
-English | [Français](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.fr.md) | [Deutsch](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.de.md) | [Español](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.es.md) | [Português (Brasil)](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.pt-BR.md) | [日本語](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ja.md) | [简体中文](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.zh-CN.md) | [العربية](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ar.md) | [فارسی](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.fa.md) | [Türkçe](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.tr.md) | [Tiếng Việt](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.vi.md) | [Русский](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ru.md) | [Українська](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.uk.md) | [Bahasa Indonesia](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.id.md) | [한국어](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ko.md)
+English | [Français](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.fr.md) | [Deutsch](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.de.md) | [Español](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.es.md) | [Português (Brasil)](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.pt-BR.md) | [日本語](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ja.md) | [简体中文](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.zh-CN.md) | [繁體中文](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.zh-TW.md) | [العربية](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ar.md) | [فارسی](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.fa.md) | [Türkçe](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.tr.md) | [Tiếng Việt](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.vi.md) | [Русский](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ru.md) | [Українська](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.uk.md) | [Bahasa Indonesia](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.id.md) | [한국어](https://github.com/mvanhorn/last30days-skill/blob/HEAD/i18n/README.ko.md)
 
 <p align="center">
   
@@ -328,10 +328,11 @@ These platforms don't have relationships with each other. X doesn't know what Re
 | Threads | Without a ScrapeCreators key · [Chrome / Chromium + (Playwright / `uv`)](https://github.com/mvanhorn/last30days-skill/tree/HEAD/CONFIGURATION.md#threads-official-api) · `INCLUDE_SOURCES=threads` | threads.com |
 | LinkedIn (posts and people) + Amazon reviews (amazon.com) | A treg key: first-run setup offers `treg login --github --source last30days` | Billed per call to your treg team balance: about $0.001-0.004 per LinkedIn lookup or search, $0.0135 per Amazon search, $0.00015 per review pull |
 | TikTok (and Instagram, best effort) without a key | `yt-dlp`, used when no ScrapeCreators key is set; fewer results, no comments | Free |
+| TikTok video reads before `yt-dlp` (optional) | Use [`DATAFORTOK_API_KEY`](https://github.com/mvanhorn/last30days-skill/tree/HEAD/CONFIGURATION.md#datafortok-tiktok-reader) with [DataForTok](https://datafortok.com) in the keyless TikTok fallback. It runs without a ScrapeCreators key or when ScrapeCreators runs out of credits and returns no usable posts. DataForTok tries a limited number of eligible public video URLs before `yt-dlp`. A discovery source and `yt-dlp` are still required. | 2 credits per successful video read. 200 free credits (100 reads) after email confirmation, with no card required. A read may cost credits even if last30days times out. |
 | Xiaohongshu (RED) | Run a logged-in x-mcp browser plugin or `xiaohongshu-mcp` service and opt in with `--search xhs` per run or `INCLUDE_SOURCES=xiaohongshu` in `.env`; last30days auto-probes `http://localhost:18060` then `http://host.docker.internal:18060`, or use `XIAOHONGSHU_API_BASE` for a custom URL | No last30days API key; depends on your local browser-session service |
 | DripStack (premium financial newsletters) | Opt-in: `--search dripstack` per run, or `INCLUDE_SOURCES=dripstack` in `.env` | No key; free public search API |
 | Perplexity Agent API / Search API / Deep Research | Perplexity key, or OpenRouter key as Sonar fallback | Pay as you go; a direct key enables Agent API and background Deep Research |
-| Web search | Brave Search key | 2,000 free queries/month |
+| [Web search](https://github.com/mvanhorn/last30days-skill/tree/HEAD/CONFIGURATION.md#web-search-backend-priority) | Optional: a Brave, Exa, Serper, or Parallel API key. To opt in to Parallel MCP, use `--web-backend=parallel-mcp` | Free keyless options; API pricing varies |
 
 ### macOS Keychain (optional)
 

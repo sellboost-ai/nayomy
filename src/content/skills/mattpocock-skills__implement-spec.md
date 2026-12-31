@@ -3,7 +3,7 @@ name: "implement-spec"
 description_en: "Implement the result of /to-spec and /to-tickets in code."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 361558
+stars: 362987
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/implement-spec/SKILL.md"
 path: "skills/engineering/implement-spec/SKILL.md"
 is_collection: false

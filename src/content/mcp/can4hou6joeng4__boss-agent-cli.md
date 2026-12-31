@@ -3,9 +3,9 @@ name: "boss-agent-cli"
 description: "BOSS Zhipin recruitment workflow: job search, benefits filtering, recruiter messaging, pipeline tracking and resume optimization."
 category: "Workplace & Productivity"
 repo: "can4hou6joeng4/boss-agent-cli"
-stars: 2436
+stars: 2439
 url: "https://github.com/can4hou6joeng4/boss-agent-cli"
-body_length: 13800
+body_length: 13836
 license: "MIT"
 language: "Python"
 homepage: "https://can4hou6joeng4.github.io/boss-agent-cli/"
@@ -28,7 +28,7 @@ homepage: "https://can4hou6joeng4.github.io/boss-agent-cli/"
 [![PyPI Downloads](https://img.shields.io/pypi/dm/boss-agent-cli?style=flat-square)](https://pypi.org/project/boss-agent-cli/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/can4hou6joeng4/boss-agent-cli/pulls)
 
-[快速上手](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/getting-started.md) · [全部文档](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/README.md) · [架构](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/architecture.md) · [Agent 集成](#-agent-集成) · [命令](#-命令) · [排障](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/troubleshooting.md) · [更新日志](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/CHANGELOG.md) · [路线图](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/ROADMAP.md) · **中文** | [English](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/README.en.md)
+[快速上手](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/getting-started.md) · [全部文档](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/README.md) · [架构](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/architecture.md) · [Agent 集成](#-agent-集成) · [命令](#-命令) · [排障](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/troubleshooting.md) · [更新日志](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/CHANGELOG.md) · [历史归档](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/docs/changelog-archive.md) · [路线图](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/ROADMAP.md) · **中文** | [English](https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/README.en.md)
 
 <a href="https://github.com/can4hou6joeng4/boss-agent-cli/blob/HEAD/demo/showcase/boss-agent-cli-showcase.mp4" title="观看 48 秒产品发布会动画">
   

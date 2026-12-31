@@ -5,7 +5,7 @@ category: "Coding Agents"
 repo: "Q00/ouroboros"
 stars: 6468
 url: "https://github.com/Q00/ouroboros"
-body_length: 9876
+body_length: 9738
 license: "MIT"
 language: "Python"
 homepage: "https://ouroboros.page/"
@@ -40,7 +40,6 @@ homepage: "https://ouroboros.page/"
   <a href="https://pypi.org/project/ouroboros-ai/"></a>
   <a href="https://github.com/Q00/ouroboros/actions/workflows/test.yml"></a>
   <a href="https://github.com/Q00/ouroboros/tree/HEAD/LICENSE"></a>
-  <a href="https://github.com/sponsors/Q00"></a>
 </p>
 
 <p align="center">
@@ -143,6 +142,7 @@ agent host. The full command list is in
 [GJC](https://github.com/Q00/ouroboros/blob/HEAD/docs/runtime-guides/gjc.md) ·
 [Antigravity CLI](https://github.com/Q00/ouroboros/blob/HEAD/docs/runtime-guides/antigravity.md) ·
 [Grok Build CLI](https://github.com/Q00/ouroboros/blob/HEAD/docs/runtime-guides/grok.md) ·
+[Grok Bot host](https://github.com/Q00/ouroboros/blob/HEAD/docs/runtime-guides/grok-bot.md) ·
 [DeepSeek Harness](https://github.com/Q00/ouroboros/blob/HEAD/docs/guides/deepseek-harness.md)
 
 The installer connects the ones you have; the console's **Connect** page
@@ -175,13 +175,13 @@ uv run --python 3.13 --no-sync pytest
 
 ## Sponsors
 
-Ouroboros is MIT-licensed and built in the open. If it saves you rework, consider
-sponsoring: it funds maintenance, new runtime integrations, and sponsor-only
-deep-dive content.
-
-<p align="center">
-  <a href="https://github.com/sponsors/Q00"></a>
+<p>
+  <a href="https://www.megacode.ai/"></a>
+  <strong>MEGA Code</strong> by Mind AI<br>
+  Main sponsor · <a href="https://www.megacode.ai/">www.megacode.ai</a>
 </p>
+
+For [company sponsorships and in-kind support](https://ouroboros.page/#sponsorship), contact [sanggyu.lee@ourolabs.ai](mailto:sanggyu.lee@ourolabs.ai).
 
 ## Activity
 

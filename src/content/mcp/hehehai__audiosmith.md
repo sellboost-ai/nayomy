@@ -3,7 +3,7 @@ name: "AudioSmith"
 description: "Local voice studio for macOS on Apple silicon with an MCP server (HTTP and stdio): text to speech, voice cloning and design, audiobooks, dubbing and transcription with speakers, run on the Mac's GPU with MLX."
 category: "Text-to-Speech"
 repo: "hehehai/AudioSmith"
-stars: 299
+stars: 300
 url: "https://github.com/hehehai/AudioSmith"
 body_length: 28592
 license: "AGPL-3.0"

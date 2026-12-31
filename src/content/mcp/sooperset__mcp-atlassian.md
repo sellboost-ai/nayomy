@@ -4,9 +4,9 @@ description: "MCP server for Atlassian products (Confluence and Jira). Supports 
 description_tr: "Atlassian ürünleri (Confluence ve Jira) için MCP sunucusu. Confluence Cloud, Jira Cloud ve Jira Server/Data Center'ı destekler. Atlassian çalışma alanlarında içerik araması, okuma, oluşturma ve yönetimi için kapsamlı araçlar sağlar."
 category: "Support & Service Management"
 repo: "sooperset/mcp-atlassian"
-stars: 6258
+stars: 6261
 url: "https://github.com/sooperset/mcp-atlassian"
-body_length: 4740
+body_length: 5734
 license: "MIT"
 language: "Python"
 homepage: "https://mcp-atlassian.soomiles.com"
@@ -221,6 +221,15 @@ The agent always has the permissions of the account that owns the token. See [Co
 - [Run one server for a team over HTTP](https://mcp-atlassian.soomiles.com/docs/http-transport)
 - [Common workflows](https://mcp-atlassian.soomiles.com/docs/guides/common-workflows)
 - For language models: [`llms.txt`](https://mcp-atlassian.soomiles.com/llms.txt), [`llms-full.txt`](https://mcp-atlassian.soomiles.com/llms-full.txt)
+
+## Sponsors
+
+<p>
+  <a href="https://neon.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://neon.com/badges/open-source/sponsored-by-neon-dark.svg"></picture></a>&nbsp;&nbsp;
+  <a href="https://exa.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=oss_builder_grant&amp;utm_content=oss_f984e3c16d1db2bb26e74af6815ac633"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sooperset/mcp-atlassian/main/docs/images/sponsors/exa-dark.svg"></picture></a>
+</p>
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](https://github.com/sooperset/mcp-atlassian/tree/HEAD/<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_f984e3c16d1db2bb26e74af6815ac633>)
 
 ## Contributing
 

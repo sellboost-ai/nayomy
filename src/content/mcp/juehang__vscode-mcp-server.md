@@ -4,7 +4,7 @@ description: "A MCP Server that allows AI such as Claude to read from the direct
 description_tr: "Claude gibi yapay zeka sistemlerinin VS Code çalışma alanındaki dizin yapısını okuymasını, linter ve language server tarafından tespit edilen sorunları görmesini, kod dosyalarını okumasını ve düzenlemeler yapmasını sağlayan bir MCP Server."
 category: "Coding Agents"
 repo: "juehang/vscode-mcp-server"
-stars: 397
+stars: 396
 url: "https://github.com/juehang/vscode-mcp-server"
 body_length: 12445
 license: "MIT"

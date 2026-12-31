@@ -4,7 +4,7 @@ description: "Access Chess.com player data, game records, and other public infor
 description_tr: "Chess.com oyuncu verilerini, oyun kayıtlarını ve diğer halka açık bilgileri standartlaştırılmış MCP arayüzleri aracılığıyla erişin; AI asistanlarının satranç bilgilerini araştırması ve analiz etmesine olanak tanıyın."
 category: "Gaming"
 repo: "pab1it0/chess-mcp"
-stars: 98
+stars: 99
 url: "https://github.com/pab1it0/chess-mcp"
 body_length: 3930
 license: "MIT"

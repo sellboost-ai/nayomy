@@ -3,7 +3,7 @@ name: "basic-memory"
 description: "Local-first AI memory: a semantic knowledge graph of Markdown files that humans and LLMs both read and write, with optional cloud sync and team workspaces."
 category: "Knowledge & Memory"
 repo: "basicmachines-co/basic-memory"
-stars: 5158
+stars: 5163
 url: "https://github.com/basicmachines-co/basic-memory"
 body_length: 28546
 license: "AGPL-3.0"

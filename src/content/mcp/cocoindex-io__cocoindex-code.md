@@ -3,7 +3,7 @@ name: "cocoindex-code"
 description: "AST/tree-sitter code search MCP server that indexes a codebase and returns compact, relevant snippets to reduce coding-agent context usage."
 category: "Coding Agents"
 repo: "cocoindex-io/cocoindex-code"
-stars: 3030
+stars: 3029
 url: "https://github.com/cocoindex-io/cocoindex-code"
 body_length: 45287
 license: "Apache-2.0"

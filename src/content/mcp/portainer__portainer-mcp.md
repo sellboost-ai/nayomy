@@ -4,7 +4,7 @@ description: "A powerful MCP server that enables AI assistants to seamlessly int
 description_tr: "Portainer örnekleriyle sorunsuz iletişim kuran, doğal dil aracılığıyla container yönetimi, deployment işlemleri ve altyapı izleme yeteneklerine erişim sağlayan güçlü bir MCP server."
 category: "Cloud Platforms"
 repo: "portainer/portainer-mcp"
-stars: 244
+stars: 245
 url: "https://github.com/portainer/portainer-mcp"
 body_length: 11263
 license: "MIT"

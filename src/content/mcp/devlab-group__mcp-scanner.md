@@ -3,9 +3,9 @@ name: "mcp-scanner"
 description: "DevLab MCP Scanner: an Apache-2.0 security scanner for MCP servers. It reads source code in Go, Python, JavaScript, TypeScript, Java and Rust, npm and PyPI packages, and live remote or stdio servers, traces tool inputs to command, file and network sinks, flags servers that accept requests without authentication and poisoned tool descriptions, and reports what it could not check. JSON and SARIF out"
 category: "Security"
 repo: "devlab-group/mcp-scanner"
-stars: 111
+stars: 110
 url: "https://github.com/devlab-group/mcp-scanner"
-body_length: 10870
+body_length: 11838
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://mcp.devlab.group"
@@ -40,6 +40,9 @@ go install github.com/devlab-group/mcp-scanner/cmd/mcp-scanner@latest
 mcp-scanner source ./my-mcp-server
 mcp-scanner package npm:@example/mcp-server@1.0.0
 ```
+
+To check every pull request of your MCP server, add the
+[GitHub Action](#github-actions).
 
 This repository is the open-source Community edition. DevLab's audits run on a
 private Audit edition that gets new detection first. See [Editions](#editions).
@@ -201,6 +204,37 @@ on a high or critical finding. Pass `--fail-on none` to report without
 gating.
 
 Treat exit code 3 as a pipeline failure. It means the scan did not finish.
+
+### GitHub Actions
+
+[mcp-scanner-action](https://github.com/devlab-group/mcp-scanner-action) runs
+the released scanner on your repository:
+
+```yaml
+name: MCP Scanner
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write # the Security tab
+  actions: read # needed for that in a private repository
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: devlab-group/mcp-scanner-action@v1
+```
+
+It reads the code and does not run it. The findings appear in the job summary,
+in the Security tab of a public repository and next to the changed lines of a
+pull request. The action only reports until you set `fail-on: high` or another
+severity. It lists what the scan could not check. That fails the job when
+nothing could be checked at all, or when you set `fail-on-incomplete: true`.
 
 ## What it checks
 

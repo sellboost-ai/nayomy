@@ -3,7 +3,7 @@ name: "wigolo"
 description: "Local web search, fetching, crawling, extraction and research, with multi-engine search, local ML reranking, a SQLite cache and JavaScript rendering."
 category: "Search & Data Extraction"
 repo: "KnockOutEZ/wigolo"
-stars: 5756
+stars: 5758
 url: "https://github.com/KnockOutEZ/wigolo"
 body_length: 33692
 license: "NOASSERTION"

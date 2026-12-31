@@ -3,9 +3,9 @@ name: "web-api-mcp"
 description: "Official Oxylabs Web API MCP server, remote or self-hosted. Gives agents live web search, any page as Markdown or JSON, and dedicated scrapers for e-commerce and search engines."
 category: "Search & Data Extraction"
 repo: "oxylabs/web-api-mcp"
-stars: 133
+stars: 135
 url: "https://github.com/oxylabs/web-api-mcp"
-body_length: 34609
+body_length: 34755
 license: "MIT"
 language: "Python"
 ---
@@ -20,6 +20,8 @@ language: "Python"
   <a href="https://discord.gg/Pds3gBmKMH"></a>
   <a href="https://www.youtube.com/@oxylabs"></a>
 </p>
+
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
 <!-- mcp-name: io.oxylabs/web-api-mcp -->
 

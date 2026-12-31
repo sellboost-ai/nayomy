@@ -3,9 +3,9 @@ name: "gflow-cli"
 description: "Drive Google Flow with your Google account: Veo text-to-video, image-to-video and clip extension, Imagen text-to-image, reusable characters and scenes."
 category: "Multimedia Process"
 repo: "ffroliva/gflow-cli"
-stars: 2707
+stars: 2728
 url: "https://github.com/ffroliva/gflow-cli"
-body_length: 61767
+body_length: 62047
 license: "MIT"
 language: "Python"
 homepage: "https://ffroliva.github.io/gflow-cli/"
@@ -37,8 +37,6 @@ uv run --frozen gflow setup
 ```
 
 If you connect an MCP client this way, keep the checkout and its `.venv` in place. If you move the checkout, recreate the environment with `uv sync` and edit the client’s `gflow` server command to point to the new absolute path to `.venv/bin/gflow` (`.venv\Scripts\gflow.exe` on Windows). Restart the client. Setup preserves existing entries.
-
-> **PyPI v0.124.0** does not include `gflow setup`. On a fresh install of that version, the scripts below install the CLI and then exit with code 11. Use the command above for guided setup.
 
 From the repository root, choose the command for your system.
 
@@ -80,7 +78,7 @@ Which commands open a browser, with the default `GFLOW_CLI_BROWSER_VISIBILITY=au
 
 **Headless** (direct HTTP; the browser only mints the reCAPTCHA token)
 
-| Command | Browser mode in v0.124.0 | Why |
+| Command | Browser mode in v0.125.0 | Why |
 |---|---|---|
 | `image t2i` | headless | Text-to-image with `nano2` (count 1-4) or `nano3` (count 1) at one of the five classic measured aspects, or `nano2-lite` at 9:16, count 1, no reference; no `--thinking-level`; `--resolution 1k` or `--resolution 2k` (`nano3` only) uses Flow’s headed UI. These are the measured image shapes (the nine dropdown ratios use Flow’s headed UI) |
 | `image generate` | headless | Resolves to `t2i` or `i2i`; the same rules apply to the resolved command |
@@ -113,7 +111,7 @@ Which commands open a browser, with the default `GFLOW_CLI_BROWSER_VISIBILITY=au
 
 **Headed** (Flow's UI)
 
-| Command | Browser mode in v0.124.0 | Why |
+| Command | Browser mode in v0.125.0 | Why |
 |---|---|---|
 | `auth login` | headed | Interactive sign-in; needs a display once |
 | `auth accept-upload-terms` | headed | The account owner records Flow's video upload terms once per profile, in a terminal; headless persistence of the value is unmeasured |
@@ -137,9 +135,10 @@ Which commands open a browser, with the default `GFLOW_CLI_BROWSER_VISIBILITY=au
 
 **No browser**
 
-| Command | Browser mode in v0.124.0 | Why |
+| Command | Browser mode in v0.125.0 | Why |
 |---|---|---|
 | `video assemble` | none | Local ffmpeg processing |
+| `video seam` | none | Local video analysis |
 | `video captions` | none | Local ffmpeg processing |
 | `image pptx` | none | Local SVG to PowerPoint conversion |
 | `video transcribe` | none | Calls the configured transcription endpoint |
@@ -158,6 +157,8 @@ Which commands open a browser, with the default `GFLOW_CLI_BROWSER_VISIBILITY=au
 | `reconcile` | none | Reads the job's Flow project directly to settle a queued job whose outcome is unknown ([#1199](https://github.com/ffroliva/gflow-cli/issues/1199)) |
 | `auth renew` | none or headless | Refreshes saved sessions headlessly, with no sign-in |
 | `credits user` | none or headless | Read directly when the saved session is accepted; otherwise in the profile's browser (also `credits list`) |
+| `collection list` | none or headless | Uses the direct read when available; otherwise a headless flow.google.com page. Also `create`, `move`, `rename` and `delete`; making a new folder (`create`, `move --create-if-missing`) uses the headless page unless `GFLOW_CLI_WIRE_WRITES=1` and the direct write is available |
+| `setup` | none, or headed for sign-in | Diagnostics open no window; choosing Chrome sign-in opens one |
 | `video upscale` | none, else as above | The 270p GIF, the 720p original and an export Flow already holds are read directly with the saved session; anything needing a token runs headless, and so does any failed read ([#1554](https://github.com/ffroliva/gflow-cli/issues/1554)) |
 
 A direct submit that Flow refuses as unusual activity is retried **once** from a new headless browser; a second refusal is final, and a headed window opens only when `--browser-visibility headed` (or `GFLOW_CLI_BROWSER_VISIBILITY=headed`) is set. Measured on Windows; macOS and Linux are unmeasured. The route rule and the conditions that force the UI path: [BROWSER_MODES](https://ffroliva.github.io/gflow-cli/docs/BROWSER_MODES/).

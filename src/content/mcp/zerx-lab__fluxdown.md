@@ -3,7 +3,7 @@ name: "FluxDown"
 description: "Control the FluxDown multi-protocol download manager (HTTP, FTP, BitTorrent, HLS): add, list, pause, resume and remove downloads and manage queues."
 category: "Other Tools and Integrations"
 repo: "zerx-lab/FluxDown"
-stars: 7144
+stars: 7262
 url: "https://github.com/zerx-lab/FluxDown"
 body_length: 25200
 license: "AGPL-3.0"

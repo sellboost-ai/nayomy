@@ -3,9 +3,9 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 148
+stars: 158
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
-body_length: 23911
+body_length: 26549
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://imagine-art.github.io/CreativeWorkshop-for-Agents/"
@@ -205,9 +205,11 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/adefossez"></a>
 <a href="https://github.com/ArtifexSoftware"></a>
 <a href="https://github.com/blender"></a>
+<a href="https://github.com/cdelker"></a>
 <a href="https://github.com/chaiNNer-org"></a>
 <a href="https://github.com/colour-science"></a>
 <a href="https://github.com/contentauth"></a>
+<a href="https://github.com/d2lang"></a>
 <a href="https://github.com/danielgatis"></a>
 <a href="https://github.com/deeplook"></a>
 <a href="https://github.com/elalish"></a>
@@ -215,6 +217,8 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/FFmpeg"></a>
 <a href="https://github.com/fgnt"></a>
 <a href="https://github.com/fonttools"></a>
+<a href="https://github.com/geographiclib"></a>
+<a href="https://github.com/googlefonts"></a>
 <a href="https://github.com/h2non"></a>
 <a href="https://github.com/harfbuzz"></a>
 <a href="https://github.com/heuer"></a>
@@ -232,6 +236,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/linebender"></a>
 <a href="https://github.com/Lymphatus"></a>
 <a href="https://github.com/MangoLion"></a>
+<a href="https://github.com/matplotlib"></a>
 <a href="https://github.com/MatthiasValvekens"></a>
 <a href="https://github.com/MediaArea"></a>
 <a href="https://github.com/MeirKriheli"></a>
@@ -240,12 +245,17 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/mikedh"></a>
 <a href="https://github.com/mozman"></a>
 <a href="https://github.com/notofonts"></a>
+<a href="https://github.com/nvkelso"></a>
+<a href="https://github.com/ocrmypdf"></a>
 <a href="https://github.com/open-mmlab"></a>
 <a href="https://github.com/openai"></a>
 <a href="https://github.com/opencv"></a>
 <a href="https://github.com/OpenNMT"></a>
+<a href="https://github.com/Pacidus"></a>
 <a href="https://github.com/pdfcpu"></a>
 <a href="https://github.com/PeterL1n"></a>
+<a href="https://github.com/psd-tools"></a>
+<a href="https://github.com/PyAV-Org"></a>
 <a href="https://github.com/pymupdf"></a>
 <a href="https://github.com/pypdfium2-team"></a>
 <a href="https://github.com/python-pillow"></a>
@@ -254,6 +264,9 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/RapidAI"></a>
 <a href="https://github.com/rastikerdar"></a>
 <a href="https://github.com/Rikorose"></a>
+<a href="https://github.com/rism-digital"></a>
+<a href="https://github.com/roniemartinez"></a>
+<a href="https://github.com/rosettatype"></a>
 <a href="https://github.com/rtmigo"></a>
 <a href="https://github.com/RxLaboratory"></a>
 <a href="https://github.com/sbraz"></a>
@@ -273,7 +286,7 @@ Every utility here exists because these people and projects built it first. Than
 <a href="https://github.com/zxing-cpp"></a>
 </p>
 
-<sub>70 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
+<sub>83 pioneers · who built what: [PIONEERS.md](https://github.com/imagine-art/CreativeWorkshop-for-Agents/blob/HEAD/PIONEERS.md)</sub>
 <!-- pioneers:end -->
 
 ## License

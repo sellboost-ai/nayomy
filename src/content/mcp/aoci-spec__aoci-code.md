@@ -3,9 +3,9 @@ name: "aoci-code"
 description: "Local-first MCP server and CLI that keeps a persistent, Git-versioned index of the whole codebase and database schema, written by the coding agent and flagged when the code drifts, so Claude Code, Codex, Cursor and opencode start each task with the full system in view."
 category: "Developer Tools"
 repo: "aoci-spec/aoci-code"
-stars: 3436
+stars: 3443
 url: "https://github.com/aoci-spec/aoci-code"
-body_length: 83330
+body_length: 83426
 license: "NOASSERTION"
 language: "Go"
 homepage: "https://www.aoci.ai"
@@ -992,7 +992,7 @@ No. The current capability is a narrow relation projection, not an independent g
 | Database | [Database Evidence](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/database-evidence.md) · [Database Cognition Authoring](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/database-cognition-authoring.md) |
 | Lifecycle | [Getting Started](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/getting-started.md) · [Upgrade](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/upgrading.md) · [Cognition Refresh](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/cognition-refresh.md) |
 | Formats and protocols | [Index Format](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/spec/public/aoci-index-format-v1.txt) · [Cognition Volumes Spec](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/spec/public/aoci-cognition-volumes-v1.txt) · [Object FRAS v2](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/spec/public/aoci-object-fras-v2.txt) |
-| Research and release | [Supply Chain](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/supply-chain.md) |
+| Research and release | [Supply Chain](https://github.com/aoci-spec/aoci-code/blob/v0.2.6/docs/supply-chain.md) · `docs/dora-delivery-benchmark.md` (DORA delivery baseline & A/B benchmark in repository tree) |
 
 > Documentation and public-contract links are pinned to `v0.2.6` so they
 > remain valid when this README is read from a binary Release archive, which

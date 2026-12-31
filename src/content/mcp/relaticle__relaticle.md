@@ -3,7 +3,7 @@ name: "relaticle"
 description: "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks, notes and custom fields. Hosted MCP server at mcp.relaticle.com with OAuth, or self-host with Docker."
 category: "Customer Data Platforms"
 repo: "relaticle/relaticle"
-stars: 1989
+stars: 1990
 url: "https://github.com/relaticle/relaticle"
 body_length: 7720
 license: "AGPL-3.0"

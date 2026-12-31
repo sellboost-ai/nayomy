@@ -4,7 +4,7 @@ description: "Baserow database integration with table search, list, and row crea
 description_tr: "Baserow veritabanı entegrasyonu ile tablo arama, listeleme ve satır oluşturma, okuma, güncelleme ve silme işlemlerini gerçekleştirebilirsiniz."
 category: "Databases"
 repo: "baserow/baserow"
-stars: 6626
+stars: 6633
 url: "https://github.com/baserow/baserow"
 body_length: 5407
 license: "NOASSERTION"
@@ -171,7 +171,7 @@ Why teams choose Baserow:
 [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/baserow/baserow/tree/master)
 
 ```bash
-docker run -v baserow_data:/baserow/data -p 80:80 -p 443:443 baserow/baserow:3.0.2
+docker run -v baserow_data:/baserow/data -p 80:80 -p 443:443 baserow/baserow:3.0.3
 ```
 
 ![Baserow database builder](https://raw.githubusercontent.com/baserow/baserow/HEAD/docs/assets/screenshot.png "Baserow database builder screenshot")
@@ -243,7 +243,7 @@ Created by Baserow B.V. - bram@baserow.io.
 
 Distributes under the MIT license. See `LICENSE` for more information.
 
-Version: 3.0.2
+Version: 3.0.3
 
 The official repository can be found at https://github.com/baserow/baserow.
 

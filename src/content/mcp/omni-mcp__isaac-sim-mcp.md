@@ -4,7 +4,7 @@ description: "A MCP Server and an extension enables natural language control of 
 description_tr: "NVIDIA Isaac Sim, Lab, OpenUSD ve benzeri araçları doğal dil ile kontrol etmenizi sağlayan bir MCP Server ve extension."
 category: "Art & Culture"
 repo: "omni-mcp/isaac-sim-mcp"
-stars: 216
+stars: 217
 url: "https://github.com/omni-mcp/isaac-sim-mcp"
 body_length: 6971
 license: "MIT"

@@ -3,7 +3,7 @@ name: "mcp-shodan"
 description: "MCP server for querying the Shodan API and Shodan CVEDB. This server provides tools for IP lookups, device searches, DNS lookups, vulnerability queries, CPE lookups, and more."
 category: "Security"
 repo: "w0h1v/mcp-shodan"
-stars: 200
+stars: 201
 url: "https://github.com/w0h1v/mcp-shodan"
 body_length: 7176
 license: "MIT"

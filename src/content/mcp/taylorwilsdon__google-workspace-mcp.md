@@ -4,9 +4,9 @@ description: "Comprehensive Google Workspace MCP server with full support for Go
 description_tr: "Google Workspace için kapsamlı MCP sunucusu, Google Calendar, Drive, Gmail, Docs, Forms, Chats, Slides ve Sheets desteğiyle stdio, Streamable HTTP ve SSE taşımaları üzerinde çalışır."
 category: "Workplace & Productivity"
 repo: "taylorwilsdon/google_workspace_mcp"
-stars: 3711
+stars: 3714
 url: "https://github.com/taylorwilsdon/google_workspace_mcp"
-body_length: 38386
+body_length: 38582
 license: "MIT"
 language: "Python"
 homepage: "https://workspacemcp.com"
@@ -431,6 +431,8 @@ body_tr: |-
 
 By leveraging native OAuth 2.1, stateless deployment capability and external auth server & gateway passthrough auth support, it's also the only way to self-host secure, telemetry-free Workspace access for yourself or your whole company, for use with any AI client or tool! Supports all free Google accounts & Google Workspace plans with expanded app options like Chat & Spaces.
 
+Want to skip Google Cloud & OAuth setup with a managed cloud instance? [**That can be arranged!**](https://workspacemcp.com/workspace-mcp-cloud?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=hero-cloud) (starting at $5/mo).
+
 </div>
 
 <p align="center">
@@ -445,10 +447,6 @@ By leveraging native OAuth 2.1, stateless deployment capability and external aut
 <a href="https://www.pulsemcp.com/servers/taylorwilsdon-google-workspace">
 
 </a>
-</div>
-<br />
-<div align="center">
-<a href="https://workspacemcp.com/workspace-mcp-cloud?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=hero-cloud"></a>
 </div>
 
 ---
@@ -577,6 +575,8 @@ Each page lists every tool with its tier, parameters, required scopes, and examp
 > Set credentials → pick a launch command → connect your client. Full walkthrough with screenshots: **[workspacemcp.com/quick-start](https://workspacemcp.com/quick-start?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=quickstart-hero)**
 
 You'll need an OAuth client from [Google Cloud Console](https://console.cloud.google.com/) in a project with the Google APIs enabled for the services you plan to use. The docs have [one-click enable links for every API](https://workspacemcp.com/docs?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=quickstart-enable-apis#authentication) plus a single `gcloud services enable` command that covers them all, and the [quick start guide](https://workspacemcp.com/quick-start?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=quickstart-inline) walks through the whole setup in about five minutes.
+
+> Want to skip GCP/OAuth setup altogether? **[Workspace MCP Cloud](https://workspacemcp.com/workspace-mcp-cloud?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=quickstart-cloud)** gives you a private managed instance starting at $5/mo.
 
 <details>
 <summary><b>Let your coding agent do the setup</b> - paste this prompt into Claude Code or any agent with shell access</summary>

@@ -4,7 +4,7 @@ description: "Kubernetes cluster operations through MCP"
 description_tr: "Kubernetes cluster işlemleri için MCP aracılığıyla yönetim ve kontrol."
 category: "Cloud Platforms"
 repo: "strowk/mcp-k8s-go"
-stars: 384
+stars: 383
 url: "https://github.com/strowk/mcp-k8s-go"
 body_length: 6707
 license: "MIT"

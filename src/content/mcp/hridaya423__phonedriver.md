@@ -3,7 +3,7 @@ name: "phonedriver"
 description: "MCP server and CLI that lets AI agents see and operate Android and iOS devices. The screen is a numbered text list, each reply holds only the lines that changed, and payment taps wait for approval."
 category: "Developer Tools"
 repo: "hridaya423/phonedriver"
-stars: 517
+stars: 520
 url: "https://github.com/hridaya423/phonedriver"
 body_length: 34358
 license: "AGPL-3.0"

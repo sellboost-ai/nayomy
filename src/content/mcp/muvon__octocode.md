@@ -3,7 +3,7 @@ name: "octocode"
 description: "Semantic code indexer with a GraphRAG knowledge graph: index a codebase and search it in natural language to understand its architecture."
 category: "Developer Tools"
 repo: "Muvon/octocode"
-stars: 538
+stars: 539
 url: "https://github.com/Muvon/octocode"
 body_length: 12422
 license: "Apache-2.0"

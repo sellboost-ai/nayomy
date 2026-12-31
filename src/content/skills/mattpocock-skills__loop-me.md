@@ -3,7 +3,7 @@ name: "loop-me"
 description_en: "Grill me about specs for the workflows I want to build, within this workspace."
 category: "Design"
 repo: "mattpocock/skills"
-stars: 361558
+stars: 362987
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/loop-me/SKILL.md"
 path: "skills/in-progress/loop-me/SKILL.md"
 is_collection: false

@@ -4,9 +4,9 @@ description: "Searches captured screen text and audio history for agent recall t
 description_tr: "Ekran ve ses kaydını zaman damgasıyla indeksleyen, SQL/embedding storage kullanan, semantic search ve LLM tabanlı geçmiş analizi yapan local-first sistem. NextJS plugin ekosistemi aracılığıyla bağlam farkında AI ajanlar oluşturmayı ve event-triggered aksiyonları destekler."
 category: "Other Tools and Integrations"
 repo: "screenpipe/screenpipe"
-stars: 22905
+stars: 22920
 url: "https://github.com/screenpipe/screenpipe"
-body_length: 28251
+body_length: 22795
 license: "NOASSERTION"
 language: "Rust"
 homepage: "https://screenpipe.com"
@@ -346,8 +346,6 @@ body_tr: |-
 <h1 align="center"><a href="https://screenpipe.com/how-to-install?download=1">DOWNLOAD SCREENPIPE</a></h1>
 
 
-
-
 <p align="center">
    <a href ="https://screenpi.pe">
       
@@ -359,8 +357,8 @@ body_tr: |-
 
 
 
-<p align="center">Screenpipe finds the work worth automating</p>
-<p align="center">Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.</p>
+<p align="center">24/7 screen recording for AI</p>
+<p align="center">Continuously record computer work locally, and hand the result to any agent you already use, so your AI can automate your business.</p>
 
 
 
@@ -376,9 +374,6 @@ body_tr: |-
   <a href="https://twitter.com/screenpipe">
     
   </a>
-  <a href="https://www.youtube.com/@screen_pipe">
-    
-  </a>
 </p>
 
 
@@ -392,56 +387,24 @@ https://github.com/user-attachments/assets/70fe94eb-6d2a-47ca-b7c3-c8ead13a5b7f
 
 
 
-
-
-
-
 ---
 
 ## what is this?
 
-screenpipe records computer work locally and turns it into workflows you can review and hand off.
+screenpipe records computer work locally and let your AI know what you're doing.
 
-```
-┌──────────────────────────────────────────────┐
-│  capture → discover → review → run anywhere  │
-└──────────────────────────────────────────────┘
-```
-
-- **discover workflows** - find repeated work, its steps, decisions and exceptions, with links back to the source captures (instead of interviewing people or hiring consultants)
-- **validate** - correct the workflow, agree the exceptions and acceptance checks, then decide what runs
-- **run it anywhere** - hand a reviewed workflow to your existing agents and automation tools through MCP, the REST API, the SDK or a pipe
-
-
-
+- **measure** - measure your work and business operations so you can allocate humans and agents optimally 
+- **discover workflows** - find repeated work, its steps, decisions and exceptions (instead of interviewing people or hiring consultants)
+- **turn human activity into agents** - hand a workflow to your existing agents and automation tools
 - **remember everything** - never forget what you did, saw, heard
 - **search with ai** - find anything using natural language
-- **local-first** - capture history stays on your device by default. Cloud AI, sync, integrations, and managed team storage have separate data paths; see [Privacy and security](#privacy-and-security).
-- **source-available** - inspect, modify, audit ([LICENSE.md](https://github.com/screenpipe/screenpipe/blob/HEAD/LICENSE.md))
+- **local-first** - capture history stays on your device by default
 
 <p align="center">
    <a href ="https://screenpi.pe">
       
    </a>
 </p>
-
-
-
-## workflow discovery
-
-Find the work worth automating by observing a few real runs of it. A discovery report names the trigger, the systems and handoffs, repeated steps and decisions, frequency and active time, friction and exceptions, one candidate improvement with a human owner, and the evidence gaps that need another observation.
-
-Use **Automate My Work** on Home, or create a manual discovery task under Scheduled tasks → My tasks → NEW. See [workflow discovery](https://docs.screenpi.pe/workflow-discovery), [workflow handoff](https://docs.screenpi.pe/workflow-handoff) and [automation prioritization](https://docs.screenpi.pe/automation-prioritization).
-
-## off-platform automation
-
-Screenpipe maps and documents the workflow. You choose where the automation runs.
-
-- **Any harness**: Screenpipe Cloud, Zapier, n8n, Claude Code, Codex, or an agent you run yourself
-- **Any model**: cloud or open source, including a local model through Ollama
-- **Any interface**: the MCP server, the REST API on localhost:3030, the JavaScript SDK, or pipes (scheduled AI agents as markdown files)
-
-You do not have to run the automation inside Screenpipe. Keep human review over consequential actions and keep source captures behind every derived instruction. See the [enterprise page](https://screenpi.pe/enterprise) for how teams choose where a workflow runs.
 
 ## install
 
@@ -463,26 +426,6 @@ claude mcp add screenpipe -- npx -y screenpipe-mcp@latest
 
 then ask claude `what did i see in the last 5 mins?`, `summarize today conversations`, or `create a pipe that updates linear every time i work on task X`
 
-For workflow discovery, ask for a bounded report instead: `list the workflows i repeated this week, with steps, repetitions, exceptions and evidence`. See [workflow discovery](https://docs.screenpi.pe/workflow-discovery) and [workflow handoff](https://docs.screenpi.pe/workflow-handoff).
-
-<details>
-<summary>🤖 CLI-only setup for coding agents</summary>
-
-If Claude Code, Codex, Gemini CLI, Cursor, or another coding agent is working from this repository, give it this instruction:
-
-> Read the [screenpipe CLI skill](https://github.com/screenpipe/screenpipe/blob/HEAD/crates/screenpipe-core/assets/skills/screenpipe-cli/SKILL.md) before operating screenpipe. Set up always-on local capture, verify capture freshness and storage, then query my history without relying on the desktop app.
-
-To install the screenpipe skills and MCP configuration into every supported agent detected on your computer, run:
-
-```bash
-npx screenpipe setup
-```
-
-The skill covers the recorder-first service default, explicit API-only server mode, human and JSON status, local search, safe read-only SQLite access, pipes, and connections.
-
-</details>
-
-
 ## specs
 
 - captures full accessibility tree, OCR as fallback, transcription, speakers, keyboard inputs, app switches
@@ -496,45 +439,13 @@ The skill covers the recorder-first service default, explicit API-only server mo
 ---
 
 <p align="center">
+    <a href="https://screenpi.pe/pricing">pricing</a> ·
     <a href="https://docs.screenpi.pe">docs</a> ·
-    <a href="https://screenpi.pe/team">enterprise</a> ·
     <a href="https://discord.gg/screenpipe">discord</a> ·
     <a href="https://twitter.com/screenpipe">x</a> ·
     <a href="https://www.youtube.com/@screen_pipe">youtube</a> ·
     <a href="https://www.reddit.com/r/screen_pipe">reddit</a>
 </p>
-
-## Repository guide
-
-Start with [CONTRIBUTING.md](https://github.com/screenpipe/screenpipe/blob/HEAD/CONTRIBUTING.md) for development setup and contribution
-requirements. Agents should also read [AGENTS.md](https://github.com/screenpipe/screenpipe/blob/HEAD/AGENTS.md); [CLAUDE.md](https://github.com/screenpipe/screenpipe/blob/HEAD/CLAUDE.md)
-points to the same instructions.
-
-| Directory | Contents |
-| --- | --- |
-| `apps/` | Desktop app and the Workflows web host |
-| `crates/` | Rust capture, storage, engine, and service crates |
-| `packages/` | SDK, CLI distribution, MCP server, browser extension, and shared UI |
-| `docs/` | Contributor guides, product/design guidance, testing, and architecture specs |
-| `evals/` | Coding-agent regression evaluations |
-| `infra/` | Build runners and deployment infrastructure |
-| `scripts/` | Repository development and maintenance tools |
-
-### Documentation for humans and agents
-
-- [Onboarding](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/ONBOARDING.md): walkthrough from setup to a first contribution.
-- [Vision](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/VISION.md): product priorities and scope.
-- [Design](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/DESIGN.md): interface principles and visual conventions.
-- [Testing](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/TESTING.md): regression checklists and validation guidance.
-- [Coverage](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/COVERAGE.md): generated E2E and core engine coverage summary.
-- [Native builds](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/macos-dev-builds.md): supported build and test commands.
-- [App publication](https://github.com/screenpipe/screenpipe/blob/HEAD/docs/human-only-app-publication.md): release and publication boundaries.
-
-The root [package.json](https://github.com/screenpipe/screenpipe/blob/HEAD/package.json) exposes `@screenpipe/workflows-ui` for projects
-that install this repository as a Git dependency. It forwards exports to
-[`packages/workflows-ui`](https://github.com/screenpipe/screenpipe/tree/HEAD/packages/workflows-ui), where the implementation lives;
-it is not a root JavaScript workspace or app. In-repo apps depend on that package
-directly. Keep the two manifests' exports and dependencies aligned.
 
 ## Contributing
 

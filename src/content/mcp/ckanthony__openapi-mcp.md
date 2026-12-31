@@ -4,7 +4,7 @@ description: "OpenAPI-MCP: Dockerized MCP Server to allow your AI agent to acces
 description_tr: "OpenAPI-MCP: API dokümentasyonunuz olan herhangi bir API'ye AI agentzlerinizin erişmesini sağlayan Docker'lanmış MCP Server'ı."
 category: "Code Execution"
 repo: "ckanthony/openapi-mcp"
-stars: 199
+stars: 200
 url: "https://github.com/ckanthony/openapi-mcp"
 body_length: 13923
 language: "Go"

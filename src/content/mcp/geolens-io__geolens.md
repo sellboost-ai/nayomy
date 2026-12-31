@@ -3,7 +3,7 @@ name: "geolens"
 description: "Read-only access to a self-hosted GeoLens geospatial catalog: dataset search, schemas, GeoJSON features, saved maps and sandboxed SQL over PostGIS."
 category: "Location Services"
 repo: "geolens-io/geolens"
-stars: 336
+stars: 337
 url: "https://github.com/geolens-io/geolens"
 body_length: 21222
 license: "Apache-2.0"

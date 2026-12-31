@@ -3,7 +3,7 @@ name: "nhost"
 description: "Official Nhost MCP server, bundled with the Nhost CLI. Lets AI agents read your GraphQL schema, run the queries you allow, and manage permissions and migrations."
 category: "Databases"
 repo: "nhost/nhost"
-stars: 9421
+stars: 9423
 url: "https://github.com/nhost/nhost"
 body_length: 6651
 license: "MIT"

@@ -3,7 +3,7 @@ name: "agent-lsp"
 description: "Orchestrates language servers (gopls, rust-analyzer, pyright, jdtls, etc.) into agent-native workflows. 65 code intelligence tools across 30 CI-verified languages: blast-radius analysis, find references/callers, rename, speculative editing, and token-optimized GCF output. Single Go binary."
 category: "Developer Tools"
 repo: "blackwell-systems/agent-lsp"
-stars: 202
+stars: 203
 url: "https://github.com/blackwell-systems/agent-lsp"
 body_length: 30908
 license: "MIT"

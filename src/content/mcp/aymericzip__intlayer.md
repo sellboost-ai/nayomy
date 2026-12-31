@@ -4,10 +4,10 @@ description: "A MCP Server that enhance your IDE with AI-powered assistance for 
 description_tr: "Intlayer i18n / CMS aracı için yapay zeka destekli yardım ile IDE'nizi geliştiren bir MCP Server: akıllı CLI erişimi, dokümantasyona anında ulaşım."
 category: "Command Line"
 repo: "aymericzip/intlayer"
-stars: 882
+stars: 883
 url: "https://github.com/aymericzip/intlayer"
-body_length: 35349
-license: "Apache-2.0"
+body_length: 36306
+license: "MIT"
 language: "TypeScript"
 homepage: "https://intlayer.org"
 body_tr: |-
@@ -650,6 +650,14 @@ You can also follow us on :
 For more detailed guidelines on contributing to this project, please refer to the [`CONTRIBUTING.md`](https://github.com/aymericzip/intlayer/blob/main/CONTRIBUTING.md) file. It contains essential information on our development process, commit message conventions, and release procedures. Your contributions are valuable to us, and we appreciate your efforts in making this project better!
 
 Contribute on [GitHub](https://github.com/aymericzip/intlayer), [GitLab](https://gitlab.com/ay.pineau/intlayer), or [Bitbucket](https://bitbucket.org/intlayer/intlayer/).
+
+### License
+
+The packages are under the [MIT License](https://github.com/aymericzip/intlayer/blob/main/LICENSE): free to use, in commercial projects too.
+
+[Studio](https://github.com/aymericzip/intlayer/blob/main/apps/studio/LICENSE.md), its [backend](https://github.com/aymericzip/intlayer/blob/main/apps/backend/LICENSE.md), the [GitHub App](https://github.com/aymericzip/intlayer/blob/main/apps/github-app/LICENSE.md) and the [marketplace](https://github.com/aymericzip/intlayer/blob/main/apps/marketplace/LICENSE.md) are under the Apache License 2.0 with the [Commons Clause](https://commonsclause.com/): you can read, review, edit, share and self-host their code for free, inside your company too, but you cannot sell them, nor a service built on them, without a written agreement. For a commercial license, write to [contact@intlayer.org](mailto:contact@intlayer.org).
+
+What was published before December 30, 2026 stays under the Apache License 2.0.
 
 ### Thank You for the Support
 
