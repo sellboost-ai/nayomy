@@ -3,7 +3,7 @@ name: "wait-what"
 description_en: "Stop. That last message did not land: re-pitch it."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 362987
+stars: 364018
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/wait-what/SKILL.md"
 path: "skills/productivity/wait-what/SKILL.md"
 is_collection: false

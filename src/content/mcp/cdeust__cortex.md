@@ -8,7 +8,7 @@ url: "https://github.com/cdeust/Cortex"
 body_length: 37170
 license: "MIT"
 language: "Python"
-homepage: "https://ai-architect.tools"
+homepage: "https://ai-architect.tools/cortex"
 ---
 
 <!-- mcp-name: io.github.cdeust/hypermnesia-mcp -->

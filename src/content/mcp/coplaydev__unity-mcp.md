@@ -3,9 +3,9 @@ name: "unity-mcp"
 description: "Connect to the Unity Editor to work with scenes, game objects, assets, and scripts."
 category: "Gaming"
 repo: "CoplayDev/unity-mcp"
-stars: 17246
+stars: 17272
 url: "https://github.com/CoplayDev/unity-mcp"
-body_length: 5570
+body_length: 5687
 license: "MIT"
 language: "C#"
 homepage: "https://coplaydev.github.io/unity-mcp/"
@@ -66,7 +66,7 @@ Control the Unity Editor in natural language from any MCP client — create scen
 
 1. **Install** — Unity → Package Manager → Add from git URL:
    `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` &nbsp;_(replace `#main` with `#v10.4.0` to pin a release, or use `openupm add com.coplaydev.unity-mcp`)_
-2. **Configure** — `Window → MCP for Unity → Configure All Detected Clients`.
+2. **Configure** — Open `Window → MCP for Unity → Toggle MCP Window`, then select **Connect → Configure all…**. Review the client list before confirming. This can replace custom launch commands.
 3. **Prompt** — *"Create a cube at the origin and add a Rigidbody."* The cube appears in seconds.
 
 ---

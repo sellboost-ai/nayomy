@@ -4,7 +4,7 @@ description: "Built into the PlanetScale CLI: direct access to your PlanetScale 
 description_tr: "PlanetScale Database için CLI aracı."
 category: "Databases"
 repo: "planetscale/cli"
-stars: 678
+stars: 679
 url: "https://github.com/planetscale/cli"
 body_length: 4403
 license: "Apache-2.0"

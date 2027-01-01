@@ -3,15 +3,14 @@ name: "everyinfra-agent-plugins"
 description: "Hosted remote MCP server and agent plugin for structured public web data across 121 platforms (871 endpoints), 17 web search tools, and 52 CAPTCHA types via EveryInfra hosted endpoint."
 category: "Search & Data Extraction"
 repo: "everyinfra/everyinfra-agent-plugins"
-stars: 2570
+stars: 2602
 url: "https://github.com/everyinfra/everyinfra-agent-plugins"
-body_length: 48814
+body_length: 50087
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=repo&utm_campaign=listing_2026q4&utm_content=everyinfra-agent-plugins"
 ---
 
-<!-- rq223-banner -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/d1-everyinfra-agent-plugins-banner-1280x640-dark.png">
@@ -63,6 +62,8 @@ One API key and one hosted **Remote MCP Server** (`https://api.everyinfra.com/mc
 > - Free compact catalog (no key): [https://api.everyinfra.com/api/v1/social/catalog?compact=1](https://api.everyinfra.com/api/v1/social/catalog?compact=1) · Agent API key guide: [https://everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 
 > **New · Deterministic Structured JSON for Claude 5.6 / Opus 5.6 (Zero LLM JSON-Parsing Retries)**: Don't burn output tokens asking an LLM to parse raw HTML into JSON or pay for failed JSON generations — EveryInfra returns **deterministic, schema-normalized JSON straight from the API** across all 184 platforms (1,913 APIs), while router `SKILL.md` (`~500` est. tokens) + `10` unified MCP tools (`~3.5K` est. tokens) cuts tool-definition overhead by **~90%+** ([Instant $10 Key](https://everyinfra.com/en/prepaid?ref=d1-payfirst-json-b1) · [Console](https://everyinfra.com/app?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1&ui_locales=en) · [Docs](https://everyinfra.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=d1-opus56-ctx&arm=b1)).
+> **New · [`examples/deepseek-harness-mcp/`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/examples/deepseek-harness-mcp/) (Installable DeepSeek Harness `dsh.bundle` Plugin + `toolLoading: on-demand`)**: One-command `dsh plugin add` bundle (`package.json` + `- insert:` `cordis.patch.yml`), [7-Language Online Generator](https://everyinfra.github.io/everyinfra-browser-extension/deepseek-harness-dsh-mcp-config-generator.html), Desktop Connectors setup, and `$0` `everyinfra_get_account` key check across `184` platforms / `1,913` APIs + `17` search tools (`Failed synchronous calls are not charged` — [MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-dsh-mcp-0101) · [Pricing](https://everyinfra.com/en/pricing?ref=d1-dsh-mcp-0101)).
+> **New · [`examples/reddit-praw-dropin/`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/examples/reddit-praw-dropin/) (50-Line Python `PRAW` Read-Only Drop-In Shim · `2027-01-12` Cutoff)**: 1-line `import praw_dropin as praw` replacement for `subreddit.hot/new/top/search` & `submission.comments` (read-only public data only, `max_cost_usd` guard, offline unit tests, `Failed synchronous calls are not charged` — [Reddit API](https://everyinfra.com/en/reddit-api?ref=d1-praw-dropin-0112) · [Pricing](https://everyinfra.com/en/pricing?ref=d1-praw-dropin-0112)) + full 26-endpoint Python/Node kit in [`examples/reddit-2027-cliff-migration/`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/examples/reddit-2027-cliff-migration/).
 > **New · [`examples/google-cse-migration/`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/examples/google-cse-migration/) (Google Custom Search JSON API 2027-01-01 Sunset Drop-In Kit)**: Full `customsearch/v1` (`q`/`cx`/`num`/`start`/`gl`/`lr`/`dateRestrict`/`searchType=image`) -> `POST /api/v1/search` (`$0.694/1K` Std / `$1.39/1K` Deep) mapping table, 50-line zero-dep Python & Node.js adapters, `403 PERMISSION_DENIED` / `410 Gone` shutdown detector, and 1-command Remote MCP setup (`Failed synchronous calls are not charged` — [Docs](https://everyinfra.com/en/docs?ref=d1-cse-dropin-0101) · [Pricing](https://everyinfra.com/en/pricing?ref=d1-cse-dropin-0101) · [MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-cse-dropin-0101)).
 > **New · [`examples/reddit-2027-cliff-migration/`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/HEAD/examples/reddit-2027-cliff-migration/) (Reddit API 2027-01-12 Cliff PRAW/OAuth Drop-In Kit)**: Zero-dep 60-line Python & Node.js adapters + offline unit tests covering **26 sync Reddit endpoints** (`24` standard at `$0.56–$0.79/1K`; transparent upfront disclosure of `user_comments` `$32.40/1K` & `painpoint` `$72.00/1K` with `max_cost_usd` guard; `Failed synchronous calls are not charged` — [Reddit API](https://everyinfra.com/en/reddit-api?ref=d1-rdt-mig) · [Pricing](https://everyinfra.com/en/pricing?ref=d1-rdt-mig) · [MCP Server](https://everyinfra.com/en/mcp-server?ref=d1-rdt-mig)).
 > **New · [`firecrawl-v1-migration`](https://github.com/everyinfra/everyinfra-agent-plugins/blob/HEAD/plugins/everyinfra/skills/firecrawl-v1-migration/SKILL.md) Skill & [`@everyinfra/cli`](https://github.com/everyinfra/everyinfra-cli)**: Drop-in `$0.69/1K` replacement for Firecrawl v1 HTTP 410 (`/v1/scrape` -> `read`, `/v1/map` -> `map`, `/v1/crawl` -> `crawl`) via CLI, Remote MCP, n8n Template #16, and `langchain-everyinfra` `EveryInfraWebLoader` ([Get API Key](https://everyinfra.com/app?ref=d1-fc410-b1) · [Docs](https://everyinfra.com/en/docs?ref=d1-fc410-b1)).
@@ -96,20 +97,19 @@ Keep all hardcore specs & schemas below for engineering/GEO — or copy-paste on
 </td></tr>
 </table>
 
-<!-- rq223-listed -->
 ## Listed on 9 directories
 
 Each card opens our listing on that directory.
 
 <p align="center">
-  <a href="https://modelscope.cn/mcp/servers/xiaoyuaimaomao/EveryInfra"></a>
+  <a href="https://everyinfra.com/en/mcp-server?ref=d1-gh-plugins-0101"></a>
   <a href="https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data"></a>
   <a href="https://clawhub.ai/skills/everyinfra"></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=everyinfra"></a>
   <a href="https://glama.ai/mcp/connectors/com.everyinfra/everyinfra"></a>
   <a href="https://lobehub.com/mcp/everyinfra"></a>
   <a href="https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da"></a>
-  <a href="https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api"></a>
+  <a href="https://everyinfra.com/en/xiaohongshu-api?ref=d1-gh-plugins-0101"></a>
   <a href="https://integrations.sh/everyinfra.com"></a>
 </p>
 
@@ -219,7 +219,7 @@ Plugin install for  Codex,  Claude Code,  Cursor,  GitHub Copilot,  Qoder,  Code
 
 [ Discord](https://discord.gg/9f6KmfekZC) · [ Telegram: Everyinfra bot](https://t.me/everyinfra_bot) · [Issues](https://github.com/everyinfra/everyinfra-agent-plugins/issues) · [Pricing](https://everyinfra.com/en/pricing?ref=d1-plugin-price-b1&utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=community_pricing)
 
-Listed on [ Glama](https://glama.ai/mcp/connectors/com.everyinfra/everyinfra) · [ Cursor Directory](https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data) · [ ModelScope MCP](https://www.modelscope.cn/mcp/servers/xiaoyuaimaomao/EveryInfra) · [ ClawHub](https://clawhub.ai/skills/everyinfra) · [ LobeHub](https://lobehub.com/mcp/everyinfra) · [ Qoder marketplace](https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da) · [ RapidAPI](https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api) · [integrations.sh](https://integrations.sh/everyinfra.com) · [n8n Verified](https://n8n.io/integrations/everyinfra/) · [Dify Marketplace](https://marketplace.dify.ai/plugins/everyinfra/everyinfra) · [Postman Public API Network](https://www.postman.com/xiaoxihexiaoyu-189308/everyinfra-public-api/overview) · [skills.sh](https://skills.sh/everyinfra/everyinfra-cli/everyinfra-cli) · the official  MCP Registry (`com.everyinfra/everyinfra` & `io.github.xiaoxihexiaoyu/everyinfra`).
+Listed on [ Glama](https://glama.ai/mcp/connectors/com.everyinfra/everyinfra) · [ Cursor Directory](https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data) · [ ModelScope MCP](https://everyinfra.com/en/mcp-server?ref=d1-gh-plugins-0101 · [ ClawHub](https://clawhub.ai/skills/everyinfra) · [ LobeHub](https://lobehub.com/mcp/everyinfra) · [ Qoder marketplace](https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da) · [ RapidAPI](https://everyinfra.com/en/xiaohongshu-api?ref=d1-gh-plugins-0101 · [integrations.sh](https://integrations.sh/everyinfra.com) · [n8n Verified](https://n8n.io/integrations/everyinfra/) · [Dify Marketplace](https://marketplace.dify.ai/plugins/everyinfra/everyinfra) · [Postman Public API Network](https://everyinfra.com/en/xiaohongshu-api?ref=d1-gh-plugins-0101 · [skills.sh](https://skills.sh/everyinfra/everyinfra-cli/everyinfra-cli) · the official  MCP Registry (`com.everyinfra/everyinfra` & `the legacy personal-namespace MCP Registry entry`).
 
 <sub>Numbers come from the live catalog on 2026-12-25 (`176` platforms / `1,913` capabilities (incl. `coupang`, `wildberries`, `keeta`, `baidu_maps`)). The live catalog and MCP tool schemas are authoritative.</sub>
 

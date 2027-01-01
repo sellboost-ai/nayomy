@@ -4,7 +4,7 @@ description: "Interacting with Obsidian via REST API"
 description_tr: "Obsidian ile REST API aracılığıyla etkileşim kurma"
 category: "Other Tools and Integrations"
 repo: "MarkusPfundstein/mcp-obsidian"
-stars: 4597
+stars: 4599
 url: "https://github.com/MarkusPfundstein/mcp-obsidian"
 body_length: 5926
 license: "MIT"

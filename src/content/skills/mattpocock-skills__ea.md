@@ -3,7 +3,7 @@ name: "ea"
 description_en: "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 362987
+stars: 364018
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/in-progress/ea/SKILL.md"
 path: "skills/in-progress/ea/SKILL.md"
 is_collection: false

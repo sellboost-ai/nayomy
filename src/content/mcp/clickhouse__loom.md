@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "ClickHouse/loom"
 stars: 414
 url: "https://github.com/ClickHouse/loom"
-body_length: 34606
+body_length: 34885
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://loom.clickhouse.com/docs"
@@ -176,6 +176,14 @@ unless `LOOM_ADOPTION_TELEMETRY_ENABLED=true`.
 [npm launcher guide](https://github.com/ClickHouse/loom/blob/HEAD/lite/npm/README.md) ·
 [Local memory server without Docker](https://github.com/ClickHouse/loom/blob/HEAD/docs/guides/local-memory-server-without-docker.md) ·
 [Loom Lite architecture](https://github.com/ClickHouse/loom/blob/HEAD/docs/architecture/loom-lite.md)
+
+Homebrew installs Python and the `loom` CLI with Lite on Apple silicon (macOS 14 or later) and Linux (x86_64 or arm64, glibc 2.28 or later).
+
+```bash
+brew tap clickhouse/loom https://github.com/ClickHouse/loom.git
+brew install clickhouse/loom/clickhouse-loom-lite
+loom lite
+```
 
 **Try in the browser (nothing installed):**
 

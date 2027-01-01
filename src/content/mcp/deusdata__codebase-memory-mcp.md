@@ -4,9 +4,9 @@ description: "High-performance code intelligence MCP server. Indexes codebases i
 description_tr: "Yüksek performanslı kod zekası MCP sunucusu. Codebase'leri kalıcı bir knowledge graph'e indeksler — ortalama repo milisaniyeler içinde. 66 dil desteği, sub-ms sorgular, %99 daha az token. Tek statik binary, hiç bağımlılık yok."
 category: "Developer Tools"
 repo: "DeusData/codebase-memory-mcp"
-stars: 50516
+stars: 50530
 url: "https://github.com/DeusData/codebase-memory-mcp"
-body_length: 129122
+body_length: 132289
 license: "MIT"
 language: "C"
 homepage: "https://deusdata.github.io/codebase-memory-mcp/"
@@ -729,6 +729,7 @@ The install script placed beside the binary is **reported, not deleted**: uninst
 - **Runtime observations**: `ingest_traces` adds observed call relationships from separately collected traces alongside static analysis; static call paths alone do not show what ran
 - **Call graph**: Resolves function calls across files and packages (import-aware, type-inferred)
 - **Dead code candidates**: use `query_graph` with `MATCH (f:Function) WHERE NOT EXISTS { (f)<-[:CALLS]-() } RETURN f.name, f.file_path` to find functions with no indexed `CALLS` callers (repeat for `Method` as needed). Check entry points, callbacks, dynamic dispatch, coverage gaps, and framework conventions before removing code. `search_graph(max_degree=0, exclude_entry_points=true)` finds isolated symbols instead: its degree includes both incoming and outgoing calls, references, and type relationships, so it omits uncalled functions that call other code.
+- **Costly loops**: functions and methods carry `orm_call_in_loop` (calls in the body of a loop that look like a database query), `linear_scan_in_loop` and `alloc_in_loop`. For N+1 query candidates, use `query_graph` with `MATCH (f) WHERE f.orm_call_in_loop > 0 AND f.is_test = false RETURN f.qualified_name, f.file_path, f.orm_call_in_loop ORDER BY f.orm_call_in_loop DESC LIMIT 20`. Calls are matched by name, so read the loop before changing it.
 - **Cypher-like queries**: `MATCH (f:Function)-[:CALLS]->(g) WHERE f.name = 'main' RETURN g.name`
 
 ### Search
@@ -736,7 +737,9 @@ The install script placed beside the binary is **reported, not deleted**: uninst
   Supply keywords or short phrases, e.g. `semantic_query: ["handle", "scan"]`. Each array element is split into the index's words (snake_case, camelCase, case) and composed from the words the index knows; a node scores the minimum cosine across elements. That ranking is fused (reciprocal rank) with a BM25 ranking of the elements' words over names, paths and docstrings, so a symbol asked for by name comes first. An element neither ranking can use is left out and named in the answer's `hint`. The rows of one answer come in two groups, first code, then tests (by the same rule as `trace_path`'s `include_tests`), each ordered by its `score`; a keyword that asks for tests (`test`, `tests`, `testing`, `unittest`, `spec`, `specs`) keeps them in one group. The `score` is not comparable between answers: it is the cosine when the vector ranking answers alone, and the fused reciprocal-rank value otherwise. For BM25 text search use `query`; a non-empty `semantic_query` cannot be combined with it in the same request. An empty `semantic_query` array is ignored.
 - **BM25 full-text search** via SQLite FTS5 with `cbm_camel_split` tokenizer (camelCase / snake_case aware)
 - **Structural search** (`search_graph`): regex name patterns, label filters, min/max degree, file scoping
+  Use `min_in_degree` and `max_in_degree` to bound incoming links independently of total degree. For example, `search_graph(label="Function", max_in_degree=0)` includes functions that call other code but have no incoming links. Both counts use `CALLS`, `USAGE`, `CALL_REFERENCE`, `INHERITS` and `IMPLEMENTS`. Bounds are inclusive and apply before pagination. Omit the BM25 `query` parameter when using these filters.
 - **Code search** (`search_code`): graph-augmented grep over indexed files only
+- **Test callers** — `search_graph(exclude_test_callers=true)` ignores incoming links from nodes marked as tests, test suites or test helpers. The displayed incoming count and degree filters use that count. Test symbols remain searchable and outgoing counts stay unchanged. This option applies to structural searches with no BM25 `query`.
 
 ### Documentation connected to code
 
@@ -846,10 +849,10 @@ Share a compressed graph snapshot so teammates can reuse an indexed baseline.
 - **Format**: SQLite database, indexes stripped, `VACUUM INTO` compacted, then zstd 1.5.7 compressed (8 to 13:1 ratio typical)
 - **Two tiers**:
   - **Best** (`zstd -9` + index strip + `VACUUM INTO`); written by `index_repository` with `persistence: true`
-  - **Fast** (`zstd -3`); refreshes an existing artifact on every other index, including the watcher's low-latency incremental updates
+  - **Fast** (`zstd -3`); refreshes an existing artifact on other indexes. A full rebuild always refreshes it; an incremental update does once 10 files changed or were deleted since the last export, once that export is an hour old, or when the project's ADR changed. Set `CBM_ARTIFACT_EXPORT_MIN_CHANGES` (`0` exports on every update) and `CBM_ARTIFACT_EXPORT_MAX_AGE_S` to change these limits. A skipped export is logged as `artifact.export_skipped`
 - **Bootstrap**: when no local DB exists but the artifact is present, `index_repository` imports the artifact first, then runs incremental indexing, reusing the shared baseline where possible
 - **Merge policy**: the first export creates `.codebase-memory/.gitattributes` with `merge=ours`. Check your repository's Git merge-driver setup before relying on it for concurrent artifact updates.
-- **Commit it deliberately**: the artifact is rewritten on every index, including the watcher's Fast tier, and git stores each rewrite as a full new blob. Committing every refresh is what turns a 20 MB file into gigabytes of history; one team reached ~6 GB across ~350 commits of this single path. Pick a cadence (a release, a milestone, a nightly job) rather than committing every save.
+- **Commit it deliberately**: the artifact is rewritten often, also by the watcher's Fast tier, and git stores each rewrite as a full new blob. Committing every refresh is what turns a 20 MB file into gigabytes of history; one team reached ~6 GB across ~350 commits of this single path. Pick a cadence (a release, a milestone, a nightly job) rather than committing every save.
 - **Git LFS, if it must move on every commit**: track it from the **repo-root** `.gitattributes` and leave the auto-created `.codebase-memory/.gitattributes` in place; the nearer file goes on supplying `merge=ours`, and only `filter` comes from the root:
   ```gitattributes
   .codebase-memory/graph.db.zst filter=lfs diff=lfs merge=lfs -text
@@ -948,6 +951,19 @@ irm https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/scripts/
 ```
 
 </details>
+
+### Homebrew (macOS and Linux)
+
+The formula lives in this repository, so the tap needs the explicit URL:
+
+```bash
+brew tap deusdata/codebase-memory-mcp https://github.com/DeusData/codebase-memory-mcp
+brew trust deusdata/codebase-memory-mcp   # Homebrew 6 and newer
+brew install codebase-memory-mcp
+codebase-memory-mcp install               # configure your coding agents
+```
+
+There is no separate UI formula: the release archive it installs includes [CBM Lens](#cbm-lens-beta-code-visualization-and-source-navigation). Update with `brew update && brew upgrade codebase-memory-mcp`.
 
 ### AUR (Arch Linux)
 
@@ -1394,17 +1410,6 @@ mode. `index_status` keeps describing the published graph and its freshness.
 
 | Tool | Description |
 |------|-------------|
-| `search_graph` | Structural, BM25, and semantic search. Page structural rows with `offset`/`limit` and ranked semantic rows independently with `semantic_offset`/`semantic_limit`. |
-| `trace_path` | Trace callers, callees, data flow, or cross-service paths (alias: `trace_call_path`). Depth 1 to 15; tests are excluded by default. `mode`: `calls` (default), `data_flow`, `cross_service` (service edges; also lists the other side in linked projects: inbound the callers as `remote_callers`, outbound the functions that serve the calls as `remote_callees`, each with project, function and file), `topology` (Kubernetes objects, routes, controllers and what they deploy; start at a Resource or Route), `deploy` (what a CI job, script or Make rule runs and deploys; outbound from the job, inbound from a chart), `run` (what a Service or workload runs: workload → `Image` → Dockerfile → the program its container starts, with the environment each container is given; outbound from a Service, workload or compose service). |
-| `detect_changes` | Map git diff to affected symbols + blast radius with risk classification. |
-| `query_graph` | Execute Cypher-like graph queries (read-only). |
-| `get_graph_schema` | Node/edge counts, relationship patterns, property definitions per label. Run this first. |
-| `compare_graphs` | Compare two indexed snapshots: node/edge additions and removals between a base and a target. |
-| `get_code_snippet` | Read source code for a function by qualified name. |
-| `get_file_outline` | Declaration outline of one repository-relative file in source order, with optional label filter and paging. |
-| `get_architecture` | Codebase overview: languages, packages, routes, hotspots, clusters, ADR. |
-| `search_code` | Grep-like text search within indexed project files. |
-| `manage_adr` | CRUD for Architecture Decision Records (`outline`, the default, pages the headings with their line ranges; `get` reads, `update` replaces the whole document, `set_sections` rewrites only the named sections and leaves every other byte untouched, `sections` lists headings). Query modes do not wait behind a same-project reindex; writes remain serialized. |
-| `ingest_traces` | Store observed call paths or c
+| `search_graph` | Structural, BM25, and semantic search. Page structural rows with `offset`/`limit` and ranked semantic ro
 
 [TRUNCATED — view full content on GitHub]

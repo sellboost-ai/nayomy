@@ -3,9 +3,9 @@ name: "agent-device"
 description: "Discovery router for the agent-device CLI: status, install guidance, version-matched help and prompts for iOS, Android, tvOS, macOS and Linux automation."
 category: "Developer Tools"
 repo: "callstack/agent-device"
-stars: 5953
+stars: 5963
 url: "https://github.com/callstack/agent-device"
-body_length: 16952
+body_length: 16975
 license: "MIT"
 language: "TypeScript"
 homepage: "https://agent-device.dev"
@@ -50,7 +50,7 @@ Works with Claude Code, Codex, Cursor, Windsurf, Cline, Goose, and any agent tha
 Install the CLI and check setup. It requires Node.js 22.12 or newer; web automation requires Node.js 24 or newer. See [Installation](https://agent-device.dev/docs/installation) for target requirements.
 
 ```bash
-npm install -g agent-device@nightly-0.22
+npm install -g agent-device@latest
 agent-device doctor
 agent-device help workflow
 ```
@@ -59,7 +59,7 @@ Run `doctor` yourself before you hand the CLI to an agent. `help workflow` links
 
 ### Cursor plugin manifest
 
-The [Cursor-format manifest](https://github.com/callstack/agent-device/blob/HEAD/.cursor-plugin/plugin.json) points to four [skills](https://github.com/callstack/agent-device/tree/HEAD/skills/): device automation, iOS simulators, Android emulators, and exploratory testing. Install the agent-device CLI separately where the agent runs. Loading the plugin in Cursor and Grok Build is unverified.
+The [Cursor-format manifest](https://github.com/callstack/agent-device/blob/HEAD/.cursor-plugin/plugin.json) points to five [skills](https://github.com/callstack/agent-device/tree/HEAD/skills/): device automation, iOS simulators, Android emulators, exploratory testing, and multi-device Android checks. Install the agent-device CLI separately where the agent runs. Loading the plugin in Cursor and Grok Build is unverified.
 
 With your app installed on a local simulator, try this prompt:
 

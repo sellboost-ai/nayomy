@@ -3,7 +3,7 @@ name: "mcp"
 description: "Interact with physical iOS and Android devices."
 category: "OS Automation"
 repo: "phone-harness/mcp"
-stars: 883
+stars: 884
 url: "https://github.com/phone-harness/mcp"
 body_length: 23831
 license: "MIT"

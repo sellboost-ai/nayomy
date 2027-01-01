@@ -3,9 +3,9 @@ name: "openscreen"
 description: "Free, open-source screen recorder and video editor that agents drive over stdio (the desktop app's own executable started with `mcp`): record the screen, trim, zoom, caption, annotate and export demo videos, and add custom WGSL shader effects that export exactly as previewed."
 category: "Multimedia Process"
 repo: "getopenscreen/openscreen"
-stars: 10305
+stars: 10339
 url: "https://github.com/getopenscreen/openscreen"
-body_length: 17471
+body_length: 17562
 license: "MIT"
 language: "TypeScript"
 homepage: "https://getopenscreen.com/"
@@ -16,6 +16,10 @@ homepage: "https://getopenscreen.com/"
 </p>
 
 # <p align="center">OpenScreen</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="https://github.com/getopenscreen/openscreen/blob/HEAD/README.zh-CN.md">简体中文</a>
+</p>
 
 <p align="center"><strong>Make a demo video with one sentence in your AI agent:</strong></p>
 

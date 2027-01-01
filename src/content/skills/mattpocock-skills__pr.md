@@ -3,7 +3,7 @@ name: "pr"
 description_en: "Use when writing a PR body."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 362987
+stars: 364018
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/pr/SKILL.md"
 path: "skills/engineering/pr/SKILL.md"
 is_collection: false

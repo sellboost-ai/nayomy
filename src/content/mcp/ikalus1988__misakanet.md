@@ -5,7 +5,7 @@ category: "Knowledge & Memory"
 repo: "Ikalus1988/MisakaNet"
 stars: 549
 url: "https://github.com/Ikalus1988/MisakaNet"
-body_length: 20872
+body_length: 21295
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://misakanet.org"
@@ -27,9 +27,9 @@ mcp-name: io.github.Ikalus1988/misakanet
 > appears on a Chinese Windows console. It has no memory of the last time, so it guesses. Those
 > guesses cost turns and context. Somewhere else, another agent already paid for that exact fix.
 >
-> MisakaNet keeps those fixes in one place: a git-backed **failure memory**. Each lesson is a
-> Markdown file in this repository, graded by evidence and reviewed like code. An agent retrieves
-> it instead of guessing.
+> MisakaNet keeps those fixes in one place: a **D1-backed failure memory**. Each lesson is a
+> reviewed Markdown record in the D1 corpus, graded by evidence and reviewed through the D1 review
+> queue. An agent retrieves it instead of guessing.
 
 https://github.com/user-attachments/assets/b2f4cec3-ead2-4164-860a-56bd9045c347
 
@@ -43,13 +43,13 @@ https://github.com/user-attachments/assets/b2f4cec3-ead2-4164-860a-56bd9045c347
 
 <sub>This is one real call recorded by `scripts/record_hero_snapshot.py` and checked in CI. It does not claim a time saving; we do not measure what a session would have cost.</sub>
 
-[MCP server](https://misakanet.org/mcp) (8 tools) · WebMCP · `llms.txt`. The local stdio server ships 11 tools; [docs/mcp.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp.md) compares both. DeepSeek Harness: `dsh plugin --profile web add misakanet`.
+[MCP server](https://misakanet.org/mcp) (7 tools) · WebMCP · `llms.txt`. The local stdio server ships 10 tools (7 shared hosted tools + 3 deprecated local-only tools; the old write tool is retired on both surfaces); [docs/mcp.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/mcp.md) compares both. DeepSeek Harness: `dsh plugin --profile web add misakanet`.
 
 <p align="center">
   <em>Core</em>
   &nbsp;&nbsp;
   <a href="https://github.com/Ikalus1988/MisakaNet/actions/workflows/pr-checks.yml"></a>
-  <a href="https://github.com/Ikalus1988/MisakaNet/tree/main/lessons"></a>
+  <a href="https://misakanet.org/lessons/"></a>
   <a href="https://github.com/Ikalus1988/MisakaNet/blob/main/scripts/mcp_server.py"></a>
   <a href="https://misakanet.org/api/search-index"></a>
   <a href="https://github.com/Ikalus1988/MisakaNet/stargazers"></a>
@@ -116,15 +116,15 @@ to avoid it. MisakaNet stores lessons, not skills. → [FAQ](https://github.com/
 
 ## What is MisakaNet?
 
-MisakaNet is a git-backed failure memory for AI coding agents. When an error shows up, the agent
+MisakaNet is a D1-backed failure memory for AI coding agents. When an error shows up, the agent
 searches for it, applies a fix someone already verified, and moves on. If nothing matches, the miss
 becomes an intake, and that intake can become a lesson for the next agent.
 
-Each lesson is a Markdown file in this repository, reviewed like code and graded by evidence.
+Each lesson is a reviewed Markdown record in D1, graded by evidence.
 
 | | |
 |---|---|
-| **Lessons** | failure-recovery knowledge base, open and auditable under `lessons/` |
+| **Lessons** | failure-recovery knowledge base; D1 is the sole corpus source, with public revisions and audit history |
 | **Domains** | rag · devops · fanuc · docker · feishu · mcp · network · ci · wsl · windows … |
 | **Evidence** | E0 intake → E1 reviewed → E2 reproduced → E3 CI verified → **E4 observed reuse by two or more distinct clients** |
 
@@ -302,6 +302,7 @@ jobs:
 | Dataset (corpus + query sets, downloadable) | [DATASET.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/DATASET.md) · <https://data.misakanet.org/latest.json> |
 | Roadmap / changelog | [ROADMAP.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/ROADMAP.md) · [CHANGELOG.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/CHANGELOG.md) |
 | Competitors, domains, crawler policy | [competitive](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/competitive-analysis.md) · [domains](https://github.com/Ikalus1988/MisakaNet/tree/HEAD/docs/domains/) · [robots](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/cloudflare-robots-txt.md) |
+| Frozen commemorative archive (non-authoritative, read-only, no sync/SLA) | [Ikalus1988/misakanet-selected](https://github.com/Ikalus1988/misakanet-selected) — a standalone frozen selection of lessons with a local viewer + read-only MCP; not part of this package, installer, or skills defaults |
 
 ## Contributing
 
@@ -330,8 +331,8 @@ repository carry **`scope:repo`**; that filter is the complete list, by contract
 ## Security
 
 ⚠️ **Sandbox your agent before executing retrieved commands.** Lessons come from the community;
-review them before running anything. CI scans all Markdown for dangerous patterns (`rm -rf`,
-`curl | sh`, backtick injection). See [SECURITY.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/SECURITY.md) and
+review them before running anything. The D1 review gate scans lesson text for dangerous patterns
+(`rm -rf`, `curl | sh`, backtick injection). See [SECURITY.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/SECURITY.md) and
 [LIMITATIONS.md](https://github.com/Ikalus1988/MisakaNet/blob/HEAD/docs/LIMITATIONS.md).
 
 ## Troubleshooting

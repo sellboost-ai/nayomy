@@ -3,9 +3,9 @@ name: "Equibles"
 description: "Self-hosted US-market data for AI agents, built from primary regulatory sources: SEC filings with full-text and semantic search, XBRL fundamentals, 13F institutional holdings, insider and congressional trades, short interest, FRED macro, CFTC and CBOE positioning, and daily prices. No account and no API key. AGPL-3.0."
 category: "Finance & Fintech"
 repo: "daniel3303/Equibles"
-stars: 261
+stars: 262
 url: "https://github.com/daniel3303/Equibles"
-body_length: 43143
+body_length: 43203
 license: "AGPL-3.0"
 language: "C#"
 homepage: "https://equibles.com"
@@ -407,8 +407,8 @@ This self-hosted build exposes 74 tools over MCP. The hosted server at `https://
 - GetInstitutionPortfolio — an institution's 13F portfolio, with how long each position has been held and its estimated cost per share
 - SearchInstitutions — strict-first tokenized name/CIK search with filing date, 13F AUM, position count, and holder type
 - GetTopInstitutionalBuyersSellers — biggest adds/reductions on a stock this quarter
-- GetMarketWide13FActivity — market-wide 13F leaderboards
-- GetMostHeldStocks — stocks by institutional breadth, conviction or crowding
+- GetMarketWide13FActivity — market-wide 13F leaderboards of stocks and ETFs
+- GetMostHeldStocks — stocks and ETFs by institutional breadth, conviction or crowding
 - GetInstitutionSummary — filer summary (value, concentration, turnover, holder profile, style bands)
 - GetInstitutionStyleHistory — a filer's measured style, turnover and horizon bands quarter by quarter
 - GetInstitutionSectorAllocation — allocation by sector
@@ -458,7 +458,7 @@ This self-hosted build exposes 74 tools over MCP. The hosted server at `https://
 - GetEconomicIndicator — read history by stored ID or a standard name such as `core CPI`, `ECB deposit rate`, `ECB refi rate`, `ECB marginal lending rate` or `€STR`
 - GetLatestEconomicIndicators — read one stored country or area at a time, excluding discontinued series. The default is `US`. Use `EZ` for euro-area series, `DE` for Germany or `PE` with `Commodities` for gold and silver. Available codes depend on imports.
 - SearchEconomicIndicators — find IDs across countries. Try `ECB policy rates`, `euro area AAA yield curve` (daily 2, 3, 5, 7, 10 and 30-year spot rates) or `Germany 10Y yield`. `Bund` finds Germany’s monthly 10-year convergence yield only. Use the returned ID for history. Exact IDs take priority. A missing named series or unsupported qualifier gives no match. Other searches try all words before broadening to any word.
-- GetEconomicCalendar — US and Canadian macro release calendar
+- GetEconomicCalendar — US and Canadian macro release calendar with actual and previous values
 
 **Futures (CFTC COT)**
 

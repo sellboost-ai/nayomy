@@ -3,7 +3,7 @@ name: "lastsaas"
 description: "MCP server for SaaS administration. Manage users, subscriptions, billing (Stripe), system logs, and multi-tenant operations through natural language. Built with Go and React."
 category: "Developer Tools"
 repo: "metavert-io/lastsaas"
-stars: 198
+stars: 199
 url: "https://github.com/metavert-io/lastsaas"
 body_length: 42343
 license: "MIT"

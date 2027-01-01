@@ -4,7 +4,7 @@ description: "Run any command with run_command and run_script tools."
 description_tr: "run_command ve run_script araçlarıyla herhangi bir komutu çalıştırabilirsiniz."
 category: "Command Line"
 repo: "g0t4/mcp-server-commands"
-stars: 238
+stars: 237
 url: "https://github.com/g0t4/mcp-server-commands"
 body_length: 5584
 license: "MIT"

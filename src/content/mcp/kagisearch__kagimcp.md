@@ -4,7 +4,7 @@ description: "Official Kagi Search MCP Server"
 description_tr: "Kagi Search'in Resmi MCP Sunucusu"
 category: "Search & Data Extraction"
 repo: "kagisearch/kagimcp"
-stars: 589
+stars: 591
 url: "https://github.com/kagisearch/kagimcp"
 body_length: 7685
 license: "MIT"

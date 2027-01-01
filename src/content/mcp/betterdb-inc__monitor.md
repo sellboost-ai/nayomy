@@ -3,7 +3,7 @@ name: "monitor"
 description: "Valkey and Redis observability: query real-time metrics, analyze slow commands, detect hot keys and investigate performance issues."
 category: "Developer Tools"
 repo: "BetterDB-inc/monitor"
-stars: 2011
+stars: 2012
 url: "https://github.com/BetterDB-inc/monitor"
 body_length: 32560
 license: "NOASSERTION"

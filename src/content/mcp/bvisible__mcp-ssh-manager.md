@@ -3,9 +3,9 @@ name: "mcp-ssh-manager"
 description: "MCP server and desktop app for SSH: commands, file transfers, backups and health checks for AI agents and any MCP client, with per-server read-only modes, human approval, an encrypted vault and an audit trail."
 category: "Command Line"
 repo: "bvisible/mcp-ssh-manager"
-stars: 619
+stars: 621
 url: "https://github.com/bvisible/mcp-ssh-manager"
-body_length: 77723
+body_length: 79636
 license: "MIT"
 language: "JavaScript"
 homepage: "https://www.npmjs.com/package/mcp-ssh-manager"
@@ -38,7 +38,7 @@ homepage: "https://www.npmjs.com/package/mcp-ssh-manager"
 [![Desktop app downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbvisible%2Fmcp-ssh-manager%2Fstats%2Fdesktop.json&style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/bvisible/mcp-ssh-manager?style=flat-square&color=c04500)](https://github.com/bvisible/mcp-ssh-manager/stargazers)
 [![MCP Toplist](https://mcptoplist.com/badge/io.github.bvisible%2Fmcp-ssh-manager.svg)](https://mcptoplist.com/server/io.github.bvisible%2Fmcp-ssh-manager)
-[![Version](https://img.shields.io/badge/release-4.9.0-c04500?style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.9.0)
+[![Version](https://img.shields.io/badge/release-4.10.0-c04500?style=flat-square)](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.10.0)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-5A67D8?style=flat-square&logo=anthropic)](https://claude.ai/code)
 [![OpenAI Codex](https://img.shields.io/badge/OpenAI_Codex-Compatible-00A67E?style=flat-square&logo=openai)](https://openai.com/codex)
 [![MCP](https://img.shields.io/badge/MCP-Server-orange?style=flat-square)](https://modelcontextprotocol.io)
@@ -71,9 +71,9 @@ An MCP SSH server is the most dangerous tool you can hand an agent: a shell on m
 
 ## Choose your workspace
 
-**Desktop application (`4.9.0`):** one installation with its own runtime,
+**Desktop application (`4.10.0`):** one installation with its own runtime,
 terminal, file browser and server settings. No separate Node.js or npm
-installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.9.0):
+installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.10.0):
 
 | Platform | File | Signature |
 |---|---|---|
@@ -81,7 +81,7 @@ installation. [Download it](https://github.com/bvisible/mcp-ssh-manager/releases
 | Windows x64 / arm64 | `…-setup.exe` | **Not code-signed yet.** Windows shows *"Windows protected your PC"*: *More info → Run anyway*. Check the file against the SHA-256 in `release-manifest-win32.json` on the release (`ssh-manager app` does it for you). Signing comes in a later release. |
 | Linux x64 | `.deb`, `.AppImage` | Unsigned, as Linux packages usually are |
 
-**Already using npm / the CLI?** `npm update -g mcp-ssh-manager` brings 4.9.0,
+**Already using npm / the CLI?** `npm update -g mcp-ssh-manager` brings 4.10.0,
 and the V4 engine runs without an interface, from your existing `.env`, TOML or
 process variables — no automatic import, no forced wizard, no approval prompt
 unless you enable one per server. The one behaviour that tightens is **SSH
@@ -234,8 +234,15 @@ The agent pauses and waits. You see the machine, the user, the tool, and the com
 Approval is switched on **from the interface, per server** — not from a file:
 
 ```
-Servers → the server → Approval → never (default) | destructive | always
+Servers → the server → Approval → Off (default) | Destructive requests | Everything but reads | Every request
 ```
+
+| Choice | What waits for you |
+|---|---|
+| **Off** | Nothing |
+| **Destructive requests** | A short list: `rm`, `systemctl stop`, an upload, a deployment, a tunnel… Everything else runs |
+| **Everything but reads** | Everything that is not recognized as a read: a write, a script, a program or an option it does not know. `df -h`, `journalctl -u nginx`, `docker ps \| grep web` run at once ([what counts as a read](https://github.com/bvisible/mcp-ssh-manager/tree/HEAD/docs/SECURITY_MODES.md#approval-for-everything-but-reads)) |
+| **Every request** | Every request that reaches a server |
 
 Approval is stored in the vault and cannot be overridden by `.env` or process
 variables. Editing connection details preserves it. This prevents accidental
@@ -388,7 +395,7 @@ The agent is told why and which tool to use instead (`ssh_execute`, `ssh_upload`
 ## Questions people ask
 
 **Can I let an AI agent SSH into my servers safely?**
-Yes, if you decide how far it can go. Per server you can make it read-only, allow only commands that match a pattern, or hold every request (or only the destructive ones) until you approve it in the control plane; credentials can live in an encrypted vault instead of a clear-text `.env`; and every command and decision is logged. See [Safe by default](#safe-by-default).
+Yes, if you decide how far it can go. Per server you can make it read-only, allow only commands that match a pattern, or hold every request (or only the destructive ones, or all but the reads) until you approve it in the control plane; credentials can live in an encrypted vault instead of a clear-text `.env`; and every command and decision is logged. See [Safe by default](#safe-by-default).
 
 **How do I use Claude Code or Codex with SSH?**
 `npm install -g mcp-ssh-manager`, add a server with `ssh-manager server add`, then `claude mcp add ssh-manager mcp-ssh-manager`. Codex is [set up here](#up-and-running-with-npm). Then ask in plain words: *"why is production slow?"*, *"tail the nginx error log on staging"*.
@@ -757,6 +764,10 @@ The hero animation ships twice, light and dark, swapped by `<picture>` on `prefe
 ---
 
 ## What's new
+
+**[4.10.0](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.10.0) — a security fix for servers in `restricted` or `readonly` mode, and a new approval choice.** A shell reads some quoted text a second time and runs the `$(…)` in it: `ls $[ '$(touch x)' ]` runs `touch x` in bash, and the check took it for plain text ([GHSA-p5gf-4c5c-7r7w](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-p5gf-4c5c-7r7w)). It is checked now. The new choice, *Everything but reads*, lets the commands recognized as reads run at once and asks you about everything else ([discussion #262](https://github.com/bvisible/mcp-ssh-manager/discussions/262), asked for by @rortonuk). It is off until you choose it on a server.
+
+**[4.9.1](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.9.1) — a security fix for servers in `restricted` or `readonly` mode.** On a server whose `sh` is `dash`, as on Debian and Ubuntu, `ls &>/dev/null touch x` runs `touch x` as well, and the check had only seen `ls` ([GHSA-mcgc-94j8-mw95](https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-mcgc-94j8-mw95)). Both readings are checked now, and `ls &>/dev/null` works as before. The npm package is also a third lighter ([#268](https://github.com/bvisible/mcp-ssh-manager/pull/268), by @JaviCKP).
 
 **[4.9.0](https://github.com/bvisible/mcp-ssh-manager/releases/tag/v4.9.0) — every server shows *Edit* and *Delete*, and deleting asks first.** Both were behind a pencil without a word ([#261](https://github.com/bvisible/mcp-ssh-manager/issues/261)), and one click deleted a server with its credentials. The question names the server, and says when a `.env` or a TOML file still declares it: agents keep reaching it through that file, without approval, until you remove it there too. `ssh-manager vault remove` says the same.
 

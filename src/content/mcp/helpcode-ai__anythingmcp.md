@@ -3,7 +3,7 @@ name: "anythingmcp"
 description: "Self-hosted MCP gateway turning REST, SOAP and GraphQL APIs and SQL/NoSQL databases into MCP tools without code, with spec import, pre-built adapters and RBAC."
 category: "Aggregators"
 repo: "HelpCode-ai/anythingmcp"
-stars: 901
+stars: 904
 url: "https://github.com/HelpCode-ai/anythingmcp"
 body_length: 32965
 license: "AGPL-3.0"
@@ -34,7 +34,7 @@ homepage: "https://anythingmcp.com"
 <p align="center">
   <strong>AnythingMCP is an open-source, self-hosted MCP gateway that connects Claude, ChatGPT, Copilot and Gemini to the software your company runs and to the documents on your file servers, without writing an MCP server.</strong><br/>
   On top of the gateway it keeps your company brain: a knowledge graph of how your systems connect, AI skills and company memory, shared by every AI client and limited by each user's role.<br/>
-  1023 ready connectors with 12,000+ tools, among them SAP, Odoo, weclapp and Amazon Seller; 57 need no API key.
+  1024 ready connectors with 12,000+ tools, among them SAP, Odoo, weclapp and Amazon Seller; 57 need no API key.
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ Tools register at runtime, without a restart. Per-connector `{{VAR}}` values are
 
 ## Connector catalog
 
-1023 adapters, exposing 12,000+ tools. Every one has a setup guide on [anythingmcp.com/guides](https://anythingmcp.com/guides), in seven languages. The [full catalog by category](https://github.com/HelpCode-ai/anythingmcp/blob/HEAD/docs/catalog/README.md) lists every Cloud connector with links to its guides for Claude, ChatGPT, Copilot, Cursor and Gemini, and the [connector marketplace](https://anythingmcp.com/marketplace) has a page for each one.
+1024 adapters, exposing 12,000+ tools. Every one has a setup guide on [anythingmcp.com/guides](https://anythingmcp.com/guides), in seven languages. The [full catalog by category](https://github.com/HelpCode-ai/anythingmcp/blob/HEAD/docs/catalog/README.md) lists every Cloud connector with links to its guides for Claude, ChatGPT, Copilot, Cursor and Gemini, and the [connector marketplace](https://anythingmcp.com/marketplace) has a page for each one.
 
 | Category | Examples |
 |---|---|

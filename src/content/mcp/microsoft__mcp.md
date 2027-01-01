@@ -3,7 +3,7 @@ name: "mcp"
 description: "Access Azure services including Storage, Cosmos DB and Azure Monitor."
 category: "Other Tools and Integrations"
 repo: "microsoft/mcp"
-stars: 3967
+stars: 3968
 url: "https://github.com/microsoft/mcp"
 body_length: 48170
 license: "MIT"

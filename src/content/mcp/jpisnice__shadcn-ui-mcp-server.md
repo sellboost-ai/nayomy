@@ -4,9 +4,9 @@ description: "MCP server that gives AI assistants seamless access to shadcn/ui v
 description_tr: "shadcn/ui v4 bileşenlerine, blokları, demoları ve metadatalarına yapay zeka asistanlarının sorunsuzca erişmesini sağlayan MCP server."
 category: "Developer Tools"
 repo: "Jpisnice/shadcn-ui-mcp-server"
-stars: 3139
+stars: 3140
 url: "https://github.com/Jpisnice/shadcn-ui-mcp-server"
-body_length: 12122
+body_length: 12405
 license: "MIT"
 language: "TypeScript"
 body_tr: |-
@@ -516,6 +516,14 @@ claude mcp add --scope user --transport http shadcn-mcp-server http://localhost:
 See [Claude Code Integration Guide](https://github.com/Jpisnice/shadcn-ui-mcp-server/blob/HEAD/docs/integration/claude-code.md) for framework-specific commands (React, Svelte, Vue, React Native).
 
 > **Reference:** [Claude Code MCP Documentation](https://code.claude.com/docs/en/mcp)
+
+## 💻 Other AI Agent Integration
+
+Use [Agent Add](https://github.com/pea3nut/agent-add) to install the existing MCP configuration, then select your client:
+
+```bash
+npx -y agent-add --global --mcp https://raw.githubusercontent.com/Jpisnice/shadcn-ui-mcp-server/master/.mcp.json
+```
 
 ## 🎯 Use Cases
 

@@ -3,7 +3,7 @@ name: "safari-mcp"
 description: "Native Safari browser automation for AI agents via AppleScript — 80 tools, zero overhead, keeps logins, runs silently in background. macOS only."
 category: "Browser Automation"
 repo: "achiya-automation/safari-mcp"
-stars: 261
+stars: 262
 url: "https://github.com/achiya-automation/safari-mcp"
 body_length: 58094
 license: "MIT"

@@ -5,7 +5,7 @@ category: "OS Automation"
 repo: "LambdaTest/embody"
 stars: 133
 url: "https://github.com/LambdaTest/embody"
-body_length: 14816
+body_length: 15005
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://www.testmuai.com/embody/"
@@ -120,7 +120,7 @@ wait_for {lease_id, text}         → verify; never assume an action worked
 lease_release {lease_id}          → the machine is wiped
 ```
 
-Plus `exec` and `file_transfer` on desktops and the emulator, `simulator` on macOS, `app_upload` / `app_control` for builds, `device_logs` for logcat and the iOS syslog, `record` for screen recordings, `lease_metrics`, `report_issue` for a pre-filled bug report or feature request here, and `guide {topic}` for how-to from the server itself. Leases use TestMu AI credits per minute; see [Credits](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/credits.md).
+Plus `exec` and `file_transfer` on desktops and the emulator, `simulator` on macOS, `app_upload` / `app_control` for builds, `device_logs` for logcat and the iOS syslog, `record` for screen recordings, `lease_metrics`, `report_issue` for a pre-filled bug report or feature request here, and `guide {topic}` for how-to from the server itself. [Tools, prompts and instructions](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/tools.md) lists every tool. Leases use TestMu AI credits per minute; see [Credits](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/credits.md).
 
 ## TestMu Embody Runners (GitHub Actions)
 
@@ -170,7 +170,7 @@ See the [Runners documentation](https://www.testmuai.com/support/docs/embody-run
 
 ### Runners from the command line
 
-`npx @testmuai/embody runners` is the command line for them (Node.js 22.18 or later). It only reads.
+`npx @testmuai/embody runners` is the command line for them (Node.js 22.18 or later). It only reads. With the MCP server connected, your agent can read jobs and logs with `runner_jobs` and `runner_job_logs`.
 
 ```bash
 npx @testmuai/embody runners setup     # signed in? set up? the runs-on line to use
@@ -204,7 +204,7 @@ node runner-report.ts OWNER/REPO   # yours, with LT_USERNAME and LT_ACCESS_KEY s
 | [AGENTS.md](https://github.com/LambdaTest/embody/blob/HEAD/AGENTS.md) | Full instructions for agents: every client's setup, CI, tools, limits, errors |
 | [Agent skill](https://github.com/LambdaTest/embody/blob/HEAD/.claude/skills/embody/SKILL.md) | The TestMu Embody skill for Claude Code (mirrored in [`.agents/skills`](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody/SKILL.md) for other agents) |
 | [Browser skill](https://github.com/LambdaTest/embody/blob/HEAD/.claude/skills/embody-browser/SKILL.md) | A cloud Chrome over the Chrome DevTools Protocol for web-only work, used alongside the TestMu Embody skill (mirrored in [`.agents/skills`](https://github.com/LambdaTest/embody/blob/HEAD/.agents/skills/embody-browser/SKILL.md)) |
-| [docs/guide](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/README.md) | The server's guide topics: getting started, choosing a machine, look and act, apps, desktop, simulator, real phones, errors, limits, security, credits, plans |
+| [docs/guide](https://github.com/LambdaTest/embody/blob/HEAD/docs/guide/README.md) | The server's guide topics: getting started, choosing a machine, look and act, apps, desktop, simulator, real phones, errors, limits, security, credits, plans, runners |
 | [Use cases](https://github.com/LambdaTest/embody/blob/HEAD/docs/use-cases/README.md) | What agents do with machines and with cloud Chrome, with a prompt to try for each |
 
 ### Install the skills

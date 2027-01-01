@@ -4,7 +4,7 @@ description: "Enhanced graph-based memory with a focus on AI role-play and story
 description_tr: "Yapay zeka rol oyunu ve hikaye üretimi için optimize edilmiş, grafik tabanlı bellek sistemi"
 category: "Knowledge & Memory"
 repo: "CheMiguel23/MemoryMesh"
-stars: 358
+stars: 357
 url: "https://github.com/CheMiguel23/MemoryMesh"
 body_length: 11211
 license: "MIT"

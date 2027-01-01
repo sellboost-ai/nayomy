@@ -6,7 +6,7 @@ category: "Other Tools and Integrations"
 repo: "punkpeye/fastmcp"
 stars: 3296
 url: "https://github.com/punkpeye/fastmcp"
-body_length: 98444
+body_length: 98477
 license: "MIT"
 language: "TypeScript"
 homepage: "https://glama.ai/mcp/servers"
@@ -2444,7 +2444,7 @@ server.addResource({
 
 > [!NOTE]
 >
-> `load` can return multiple resources. This could be used, for example, to return a list of files inside a directory when the directory is read.
+> `load` can return multiple resources. This could be used, for example, to return a list of files inside a directory when the directory is read. `EdgeFastMCP` supports this too.
 >
 > ```ts
 > async load() {

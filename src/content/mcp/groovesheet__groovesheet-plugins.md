@@ -3,7 +3,7 @@ name: "groovesheet-plugins"
 description: "Hosted MCP server for sheet music, MIDI and isolated stems. Search GrooveSheet's library of AI song transcriptions and get the score, PDF and Guitar Pro links."
 category: "Art & Culture"
 repo: "groovesheet/groovesheet-plugins"
-stars: 174
+stars: 175
 url: "https://github.com/groovesheet/groovesheet-plugins"
 body_length: 16951
 license: "MIT"

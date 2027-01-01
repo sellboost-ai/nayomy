@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "last9/last9-mcp-server"
 stars: 64
 url: "https://github.com/last9/last9-mcp-server"
-body_length: 107775
+body_length: 111800
 license: "Apache-2.0"
 language: "Go"
 homepage: "https://last9.io/mcp"
@@ -269,6 +269,35 @@ The NPM route is easier on Windows — no path management.
 
 </details>
 
+### Deep-Link Targets (`/open/v1`)
+
+`get_resource_link` builds offline versioned `/v2/organizations/{org}/open/v1` URLs from a `target` and typed fields (with `service`, `env`, and RFC3339 `start_time_iso`/`end_time_iso` or `lookback_minutes` top-level, and surface parameters under `params`). Legacy `resource_type` links remain supported unchanged.
+
+| Target | Required | Optional |
+| --- | --- | --- |
+| `service.overview`, `service.operations` | `service` | `env`, `params.cluster`, time window |
+| `service.chart` | `service`, `params.chart` | `params.signal`, `params.series`, `env`, `params.cluster`, time window |
+| `operation.detail` | `service`, `params.operation` | `params.operation_type`, `params.operation_name`, `params.operation_value`, `params.net_peer_name`, `env`, `params.cluster`, time window |
+| `operation.chart` | `service`, `params.operation`, `params.chart` | `params.signal`, `params.series`, operation identity params, `env`, `params.cluster`, time window |
+| `exceptions.overview`, `exceptions.chart` | none (`params.chart` for chart) | `service`, `env`, `params.operation`, `params.operation_type`, `params.exception_type`, `params.exception_type_ref`, `params.signal`, `params.series`, `params.cluster`, time window |
+| `database.detail`, `database.chart` | `params.db_system`, `params.host`, `params.source` (`params.chart` for chart) | `params.signal`, `params.series`, `params.cluster`, time window |
+| `synthetic.detail`, `synthetic.chart` | `params.check_id` (`params.chart` for chart) | `params.signal`, `params.series`, `params.cluster`, time window |
+| `llm.overview`, `llm.chart` | none (`params.chart` for chart) | `env`, `params.signal`, `params.series`, `params.cluster`, time window |
+| `coding_agents.overview`, `coding_agents.chart` | none (`params.chart` for chart) | `params.agent`, `params.signal`, `params.series`, `params.cluster`, time window |
+
+Example:
+
+```json
+{
+  "target": "service.chart",
+  "service": "checkout",
+  "env": "prod",
+  "params": { "chart": "response_time", "signal": "response_time_p95", "cluster": "c1" },
+  "start_time_iso": "2026-12-14T10:40:00Z",
+  "end_time_iso": "2026-12-28T10:40:00Z"
+}
+```
+
 ### Environment Variables
 
 | Variable                     | Default              | Description |
@@ -282,7 +311,7 @@ The NPM route is easier on Windows — no path management.
 | `LAST9_API_HOST`             | `app.last9.io`       | Override the API host, also used for dashboard deep links. A bare `host[:port]`; a scheme or path is a startup error |
 | `LAST9_EVENTS_CURSOR_KEY`    | random per process   | Signs event cursors. Standard base64 of exactly 32 bytes (`openssl rand -base64 32`); anything else is a startup error. Use a different value for each key. Unset, cursors stop working when the server restarts |
 | `LAST9_EVENTS_WEBHOOK_KEY`   | random per process   | Encrypts the caller token stored with a webhook subscription. Same format. To keep deliveries working after a restart, set `LAST9_EVENTS_CURSOR_KEY` too; otherwise they stop until the client subscribes again |
-| `LAST9_CONFIRMATION_KEY`     | random per process   | Signs confirmation prompts (deletes and switching a loop to live) and service choices. Same format |
+| `LAST9_CONFIRMATION_KEY`     | random per process   | Signs confirmation prompts (deletes and switching a loop to live) and service choices. Same format. Set the same value on every replica, so a prompt can be answered on any of them. Unset, open prompts stop working when the server restarts |
 | `LAST9_TOOLSETS`             | all tools            | Comma-separated toolsets to expose (`logs`, `traces`, `metrics`, `alerts`, `dashboards`, `loops`, `profiles`, `rum`, `grafana`, `investigate`, `all`). Alias: `LAST9_MCP_TOOLSETS` |
 | `LAST9_MCP_READ_ONLY`        | `false`              | Set `true` to serve only read-only tools; see [Read-only mode](#read-only-mode). A value that is not a boolean is a startup error. Alias: `LAST9_READ_ONLY` |
 | `LAST9_MCP_ALLOW_WRITE_TOOLS`| —                    | Comma-separated write tools still served in read-only mode. Alias: `LAST9_ALLOW_WRITE_TOOLS` |
@@ -348,9 +377,9 @@ last9-mcp --read-only --allow-write-tools=acknowledge_alert,mute_alert_group
 - `--http` mode and `dump-tools` honor the same flags and env vars: `go run . dump-tools --read-only` prints the read-only surface, with the server instructions it serves in `instructions`.
 - Read tools' descriptions, schemas and results, and the server instructions, never name a hidden write tool. An allowed write tool can still name its hidden siblings (`create_alert` creates a disabled rule that `patch_alert` enables), so allow such pairs together.
 
-Clients that advertise MCP form elicitation are asked to confirm destructive `delete_*` calls, and `set_loop_lifecycle` calls that switch a loop to live, before Last9 is changed. Declining or dismissing the prompt changes nothing. The confirmation state is signed and bound to the tool arguments. For `delete_*`, clients without form elicitation continue to rely on tool annotations and the calling agent's approval flow, and `--disable_elicitation` / `LAST9_DISABLE_ELICITATION=true` disables the prompt when the client already provides its own. For `set_loop_lifecycle`, switching a loop to `action_mode=live` requires form elicitation: clients without it (including pre-2026-07-28 clients over `--http`) or servers started with `--disable_elicitation` refuse the change even when `confirm_live: true` and return the Last9 UI link so the user can switch it there. In `--http` mode only 2026-07-28 clients, which send capabilities with each request, are asked. A confirmation is one-time and held in the issuing process: behind a load balancer with several replicas, route a client's calls to one replica, or a confirmation answered on another replica is rejected and nothing is changed.
+Clients that advertise MCP form elicitation are asked to confirm destructive `delete_*` calls, and `set_loop_lifecycle` calls that switch a loop to live, before Last9 is changed. Declining or dismissing the prompt changes nothing. The confirmation state is signed and bound to the tool arguments. For `delete_*`, clients without form elicitation continue to rely on tool annotations and the calling agent's approval flow, and `--disable_elicitation` / `LAST9_DISABLE_ELICITATION=true` disables the prompt when the client already provides its own. For `set_loop_lifecycle`, switching a loop to `action_mode=live` requires form elicitation: clients without it (including pre-2026-07-28 clients over `--http`) or servers started with `--disable_elicitation` refuse the change even when `confirm_live: true` and return the Last9 UI link so the user can switch it there. In `--http` mode only 2026-07-28 clients, which send capabilities with each request, are asked. A confirmation lasts 15 minutes and works only for the same person, tool and arguments. On servers that do not verify user tokens, all callers count as the same person. Within that time it can be used again, even after a decline. An answer to the go-live question works only while the loop is unchanged since the question; after any change the user is asked again. It works on any replica with the same `LAST9_CONFIRMATION_KEY`.
 
-When `get_service_logs` finds no data for a non-exact service name and the catalog returns two or three close matches, clients that advertise MCP form elicitation are asked to choose the intended service or “None of these.” Accepting a service retries the read with that exact name. Declining, dismissing, or choosing “None of these” runs no additional query. The choice state is signed, one-time, expiring, and bound to the original arguments; clients without form elicitation receive the existing empty-result guidance unchanged. The same `--disable_elicitation` flag disables these questions.
+When `get_service_logs` finds no data for a non-exact service name and the catalog returns two or three close matches, clients that advertise MCP form elicitation are asked to choose the intended service or “None of these.” Accepting a service retries the read with that exact name. Declining, dismissing, or choosing “None of these” runs no additional query. The choice state is signed, valid for 15 minutes, and bound to the person (as described above) and the original arguments; clients without form elicitation receive the existing empty-result guidance unchanged. The same `--disable_elicitation` flag disables these questions.
 
 ---
 
@@ -358,7 +387,7 @@ When `get_service_logs` finds no data for a non-exact service name and the catal
 
 ### Orientation
 
-- **`get_workspace_overview`** — Recommended first call when a request names no service or tool (one that does goes straight to its tool): environments, which signals (logs, traces, metrics) were seen in the last hour, service and alert-group counts, firing alerts, and the current time in one cheap call. A signal not seen in that hour can still have older data, so it stays queryable. A failed sub-call leaves its field `null` and adds an `errors[]` entry. Served under every toolset
+- **`get_workspace_overview`** — Recommended first call when a request names no service or tool (one that does goes straight to its tool): environments, which signals (logs, traces, metrics) were seen in the last hour, service and alert-group counts, the RUM applications that sent data, firing alerts, and the current time in one cheap call. A signal not seen in that hour can still have older data, so it stays queryable. A failed sub-call leaves its field `null` and adds an `errors[]` entry. Served under every toolset
 - **`get_current_time`** — Current time, plus absolute bounds for `last 2h`, `yesterday` or `since yesterday 9am IST`, in any IANA zone or common abbreviation. Served under every toolset
 - **`send_feedback`** — Lets the agent report a clear MCP server defect or missing capability straight to the Last9 team after checking the tool's inputs and guidance; routine query errors, empty results and usage uncertainty are not reported. The server version and, when the client reports it, the client's name and version are attached (over `--http`, from per-request `_meta` clientInfo or the `Mcp-Session-Id` returned by `initialize`). Served under every named toolset and in `--read-only` mode; left out of `investigate`
 
@@ -422,7 +451,7 @@ Point these at a different datasource/cluster than the default by setting `LAST9
 - **`analyze_change_impact`** — Did a change break anything? Compares a service and its direct callers before and after a change: golden signals, APM and trace-attribute deviations, new firing alerts, and a verdict (`regression likely` / `no significant change` / `insufficient data`)
 - **`get_alert_groups`** — Configured Compass alert groups with metadata labels, team, tier, and rule counts — including groups with zero rules and groups that are not firing
 - **`get_alert_coverage`** — What you are not alerting on: uncovered golden signals, fully disabled or unrouted alert groups, and rules muted too long, each with a suggested fix tool. Read-only.
-- **`get_alert_config`** — Alert rule configurations — searchable by name, severity, type, tags
+- **`get_alert_config`** — Alert rule configurations — searchable by name, severity, type, tags, and paged under 32 KB
 - **`get_entity_kpis`** — Every KPI (id, name, PromQL, unit) on one alert group, including KPIs no rule uses yet — the ids `create_alert` and `validate_alert_expression` need
 - **`create_kpi`** — Create a KPI (PromQL + unit) on an alert group when no existing KPI fits. Create once and keep the returned id
 - **`get_alerts`** — Currently firing alerts within a time window
@@ -627,7 +656,7 @@ LAST9_HTTP=true ./last9-mcp-server
 
 ### get_workspace_overview
 
-No parameters. Probes the last 60 minutes concurrently, each sub-call with a short timeout, and returns `current_time`, `lookback_minutes`, `environments`, `telemetry` (`logs`/`traces`/`metrics` booleans), `service_count` (distinct services `get_service_summary` ranks, every env), `alert_group_count`, `firing_alert_count` and `errors` (`[{field, error}]`). A field whose sub-call failed is `null` (unknown), never `0` or `false`. The probes are not narrowed by `--toolsets`: toolsets filter which tools are served, and the API token scopes what the server can read.
+No parameters. Probes the last 60 minutes concurrently, each sub-call with a short timeout, and returns `current_time`, `lookback_minutes`, `environments`, `telemetry` (`logs`/`traces`/`metrics` booleans), `service_count` (distinct services `get_service_summary` ranks, every env), `rum_application_count` (distinct RUM application names, every env), `rum_applications` (`[{name, env, platform}]`, one entry per app, env and platform; pass `name` as `app` to the RUM tools), `alert_group_count`, `firing_alert_count` and `errors` (`[{field, error}]`). A field whose sub-call failed is `null` (unknown), never `0` or `false`. The probes are not narrowed by `--toolsets`: toolsets filter which tools are served, and the API token scopes what the server can read.
 
 ### get_current_time
 
@@ -1010,8 +1039,12 @@ Returns compact JSON `{scope, generated_at, complete, summary, counts, groups}`.
 - `rule_type` (string, optional): `static` or `anomaly`.
 - `alert_group_name` / `alert_group_type` / `data_source_name` (string, optional)
 - `tags` (array, optional): All must match (AND logic).
+- `limit` (integer, optional): Rules per page, 1–25. Default: 25.
+- `cursor` (string, optional): The cursor from the previous page, with the same filters. Omit for the first page.
 
-Each rule lists `Recent Evaluations`: 5 one-minute samples, newest first, each labelled by the UTC minute it ends; the newest ends 1–2 minutes before the call, since the monitor fills the latest minute late. `firing`; `ok` = the monitor reported the rule not firing (normal, resolved, pending or empty state, as `is_firing=0` in `get_alert_rule_state`); `unknown` = no monitor row for the rule (not evaluated yet, or that minute's lookup failed, noted at the top of the response), or a row whose state is none of firing, normal, resolved, pending or empty (e.g. `no_data`, `silenced`). Disabled rules show none. When more than 25 enabled rules match, history is omitted for all of them and the response says so.
+The response starts with the total number of matching rules and lists them in rule ID order. A page ends at `limit` rules, or earlier to stay under 32 KB (a single larger rule is still returned whole), and then gives the `cursor` for the next page. Paging resumes after the last rule ID listed, so patching or deleting listed rules between pages does not skip the rest. A cursor used with different filters is refused.
+
+Each rule lists `Recent Evaluations`: 5 one-minute samples, newest first, each labelled by the UTC minute it ends; the newest ends 1–2 minutes before the call, since the monitor fills the latest minute late. `firing`; `ok` = the monitor reported the rule not firing (normal, resolved, pending or empty state, as `is_firing=0` in `get_alert_rule_state`); `unknown` = no monitor row for the rule (not evaluated yet, or that minute's lookup failed, noted at the top of the response), or a row whose state is none of firing, normal, resolved, pending or empty (e.g. `no_data`, `silenced`). Disabled rules show none.
 
 ### get_entity_kpis
 
@@ -1044,14 +1077,14 @@ No MCP tool deletes or edits a KPI (use the Last9 UI), so confirm name, query an
 
 - `start_time` (integer or string, required): Start of the range (inclusive): Unix epoch seconds (`1718000000`) or RFC3339 (`2024-06-10T06:13:20Z`). Epoch milliseconds, microseconds and nanoseconds are converted to seconds; values before 2000-01-01 are rejected. There is no default window: a call without `start_time` or `end_time` returns an error naming them.
 - `end_time` (integer or string, required): End of the range (inclusive), in the same formats.
-- `step` (integer or duration string such as `"5m"`, optional): Resolution in seconds between samples. When omitted, the step gives about 25 samples (at least 60s, or the whole span when it is under a minute), but no more than 3600s unless the 100-sample cap needs a wider one, and always ends with a sample at `end_time`. An explicit `0` is rejected. The number of samples `(floor((end_time - start_time) / step) + 1)` is capped at 100: a finer step is raised to `floor((end_time - start_time) / 100) + 1` and a note says so. Each sample is one upstream call for the rule's state at its timestamp (lookback `min(step, 3600)` seconds), so a firing that starts and resolves between two samples is missed, and any step over 3600s adds a note that the range should be split; to answer "did it fire", use the smallest allowed step, `floor((end_time - start_time) / 100) + 1`. Samples are fetched 5 at a time. If they take longer than 60s, the fetched samples are returned with a partial-result note and unfetched timestamps are omitted; if none were fetched, the tool returns an error with retry guidance.
+- `step` (integer or duration string such as `"5m"`, optional): Resolution in seconds between samples. When omitted, the step gives about 25 samples (at least 60s, or the whole span when it is under a minute), but no more than 3600s unless the 100-sample cap needs a wider one, and always ends with a sample at `end_time`. An explicit `0` is rejected. Samples run from `start_time` every `step` seconds and always end with one at `end_time`, so there are `ceil((end_time - start_time) / step) + 1` of them, capped at 100: a finer step is raised to `ceil((end_time - start_time) / 99)` and a note says so. Each sample is the rule's state at its timestamp (lookback `min(step, 3600)` seconds), so a firing that starts and resolves between two samples is missed, and any step over 3600s adds a note that the range should be split; to answer "did it fire", use the smallest allowed step, `ceil((end_time - start_time) / 99)`. Ranges up to 7 days are fetched in one request to the alert history API. Longer ranges, and backends without that API (HTTP 404, 405 or 501), fall back to one request per sample, 5 at a time; if those take longer than 60s, the fetched samples are returned with a partial-result note and unfetched timestamps are omitted; if none were fetched, the tool returns an error with retry guidance.
 - `alert_group_id` (string, optional): Filter by alert group ID.
 - `rule_name` (string, optional): Regex filter on rule name.
 - `alert_group_name` (string, optional): Regex filter on alert group name.
 - `label_filters` (string, optional): Exact label matches as comma-separated `key=value` pairs, e.g. `cluster=prod,env=staging` (`key:value` is also accepted). Regex (`=~`), negation (`!=`, `!~`) and alternatives (`a|b`) are rejected: make one call per value.
 - `state` (string, optional): Filter by state (e.g. `firing`).
 
-Returns a JSON map of `rule_id -> [{timestamp, is_firing}]`. A timestamp at which a rule is absent from the upstream response is reported as `is_firing=0` — this means "not observed as firing", not a confirmed normal state. Filters that match no rule return `{}` without an error. Adjustments (a coarsened step, an `end_time` up to 15 minutes in the future clamped to now), lookback gaps and partial results are reported in a second `Note:` text block.
+Returns a JSON map of `rule_id -> [{timestamp, is_firing}]`. A timestamp at which a rule is absent from the upstream response is reported as `is_firing=0` — this means "not observed as firing", not a confirmed normal state. With `state`, the history API omits samples in the other state instead. Filters that match no rule return `{}` without an error. Adjustments (a coarsened step, an `end_time` up to 15 minutes in the future clamped to now), lookback gaps and partial results are reported in a second `Note:` text block.
 
 ### get_notification_channels
 
@@ -1172,10 +1205,12 @@ Hands an alert that already has an owner to another user; acknowledge it first i
 Creates a channel; it routes nothing until attached with `attach_notification_channel`. Create once and keep the id; there is no update tool. Returns only `id`, `name`, `type`, and `send_resolved`.
 
 - `name` (string, required): Unique per type; no colon.
-- `type` (string, required): `slack`, `pagerduty`, `opsgenie`, `email`, or `generic_webhook`.
-- `destination` (string, required): Slack Incoming Webhook URL (or channel ID with `slack_app_mode`), PagerDuty routing key, Opsgenie API key, comma-separated work email addresses on any domain, not only the org's (the API rejects personal-provider addresses such as Gmail, and an org on a personal login accepts only its admin's address), or an HTTPS webhook URL.
+- `type` (string, required): `slack`, `msteams`, `pagerduty`, `opsgenie`, `email`, or `generic_webhook`.
+- `destination` (string, required): Slack Incoming Webhook URL (or channel ID with `slack_app_mode`), Microsoft Teams workflow webhook URL on `*.logic.azure.com`, `*.api.powerplatform.com` or `*.webhook.office.com` (or a `19:...@thread.tacv2` / `19:...@thread.skype` channel ID with `msteams_app_mode`), PagerDuty routing key, Opsgenie API key, comma-separated work email addresses on any domain, not only the org's (the API rejects personal-provider addresses such as Gmail, and an org on a personal login accepts only its admin's address), or an HTTPS webhook URL.
 - `slack_app_mode` (boolean, optional): Slack only. Default: false.
-- `mention_handles` (string, optional): Comma-separated, e.g. `user|U123ABC|name`, `special|here`, `special|channel`.
+- `msteams_app_mode` (boolean, optional): `msteams` only. Default: false.
+- `msteams_team_id` (string, optional): `msteams` with `msteams_app_mode` only.
+- `mention_handles` (string, optional): Comma-separated, e.g. `user|U123ABC|name`, `special|here`, `special|channel`. For `msteams`: `user|<Entra user object GUID>|name` or `tag|<id>|name`.
 - `webhook_headers` (object, optional): `generic_webhook` only.
 - `webhook_ca_certificate` (string, optional): `generic_webhook` only; one PEM CA certificate up to 64 KiB.
 - `send_resolved` (boolean, optional): Default: true.
@@ -1236,47 +1271,6 @@ To alert on a panel, see `last9://reference/alerting`.
 
 ### validate_dashboard
 
-Read-only. Never creates or updates dashboards. Accept exactly one of `dashboard_id` or `dashboard_definition`.
-
-- `dashboard_id` (string, optional): Saved dashboard UUID to validate.
-- `dashboard_definition` (object, optional): Inline unsaved dashboard body (true dry run). A `{dashboard, metadata}` create envelope is unwrapped to its `dashboard` object.
-- `start_time_iso` / `end_time_iso` (string, optional): Validation window (RFC3339). Must be ≤ 24h.
-- `region` (string, optional): Region for panel query execution.
-
-Returns `dashboard_validation/v1`: per-panel lint + execute classification (`data` / `no_data` / `invalid` / `error`). Day-1 empty results classify as `valid_no_data` without diagnose probes. A dashboard with no panels returns `success: false` with `error: "no_panels"`. Panel fields from other formats (Grafana `gridPos`, `title`, `type`, and `targets` on panels that need queries) and mistyped fields are listed per panel in `shape_problems`, counted in `summary.panels_invalid_shape`, and make `overall` `fail`.
-
-### preview_dashboard
-
-Read-only client-side preview. Pass either `dashboard` (the unsaved dashboard object from a create request) or `id` plus `ops` (the same ordered operations as `patch_dashboard`). Required `start_time_iso` and `end_time_iso` are RFC3339 timestamps spanning at most 24 hours. Optional `variables` contains scalar overrides; otherwise dashboard values and built-in defaults apply.
-
-```json
-{
-  "id": "dashboard-id",
-  "ops": [{"op": "update_panel", "panel_id": "panel-id", "fields": {"name": "Request latency"}}],
-  "start_time_iso": "2026-10-01T08:00:00Z",
-  "end_time_iso": "2026-10-01T09:00:00Z"
-}
-```
-
-Returns `saved: false`, a definition/query `validation` summary (including `definition_error` for a create-schema mismatch), and `panels` with `ok` / `empty` / `error` status, resolved queries and target diagnostics. PromQL and LogJSON execute; unsupported query types and unresolved variables make the panel an error. Valid non-query panels are `ok`; invalid panel definitions are `error`. Patch `diff` includes net `panels_added`, `panels_changed` (including moves) and `panels_removed`, plus ordered operation changes. IDs and zero-based indices identify panels; removed indices refer to the original dashboard. Saved panels must have distinct, nonempty IDs.
-
-Limits: 50 panels, 100 queries, 100 operations, 65536 JSON bytes each for input and candidate dashboard, and a 60-second execution deadline. Resolved queries over 65536 JSON bytes are rejected before execution. Evidence keeps at most three samples and 1024 JSON bytes per target, with `truncated: true` when samples are omitted. A JSON report over 262144 bytes fails with guidance to reduce the input.
-
-No dashboard is created or updated. This checks the candidate against the create schema and queries using the existing validator; it does not guarantee backend acceptance or rendering. Backend-assigned IDs, defaults, discarded fields or concurrent edits can change the saved result. The preview uses the same local patch operations and panel-version defaults as a write.
-
-### create_dashboard
-
-Net-new only. After this call returns `dashboard.id`, edit panels with `patch_dashboard` (or restructure with `update_dashboard`) — do not create again to add, trim, or fix panels.
-
-- `dashboard` (object, required): Dashboard definition with `name` and `panels[]`. Each panel requires `name`, `version`, `layout` (`x`, `y`, `w`, `h`), `visualization.type`, and `queries[]`.
-- `metadata` (object, optional): Dashboard metadata — `_category` and `_type` fields (e.g. `{"_category":"custom","_type":"metrics"}`).
-
-### update_dashboard
-
-Use only to restructure most of a dashboard; for adding, editing, removing or moving individual panels use `patch_dashboard`. Full replacement by id (same body as create): every panel must be re-sent exactly.
-
-- `id` (string, required): Dashboard UUID to update.
-- `dashboard` (object, required): Full replacement dashboard body (same shape as create).
-- `metadata` (object, optional): Replacement metadata. Readonly system dashboards re
+Read-only. Never creates or updates dashboards. Accept exactly one of 
 
 [TRUNCATED — view full content on GitHub]

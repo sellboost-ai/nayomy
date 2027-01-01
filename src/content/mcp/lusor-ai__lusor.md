@@ -3,18 +3,22 @@ name: "lusor"
 description: "Control real iPhones and Androids for AI agents. Connect your own phone over Wi-Fi, USB, or Mac WebDriverAgent, or run hosted Cloud Phones via MCP, CLI, or SDK to interact, scrape, map, and crawl mobile apps."
 category: "OS Automation"
 repo: "lusor-ai/lusor"
-stars: 3239
+stars: 3354
 url: "https://github.com/lusor-ai/lusor"
-body_length: 45460
+body_length: 45742
 license: "MIT"
 language: "TypeScript"
 homepage: "https://lusor.ai"
 ---
 
-[![Lusor: Bring agents to mobile. Real Cloud iPhones and Androids. Open Source.](https://raw.githubusercontent.com/lusor-ai/lusor/HEAD/.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
+[![Lusor: Bring agents to mobile. Real Cloud iPhones and Androids. Open Source.](https://raw.githubusercontent.com/lusor-ai/lusor/HEAD/.github/assets/lusor-readme-header.png)](https://youtu.be/lK5igqFrYGY)
 
 <p align="center">
-  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>Watch the product video</strong></a>
+  <a href="https://trendshift.io/repositories/401314?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-401314" target="_blank" rel="noopener noreferrer"></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/lK5igqFrYGY"><strong>Watch the product video</strong></a>
 </p>
 
 <p align="center">

@@ -3,7 +3,7 @@ name: "headroom"
 description: "Context compression layer for AI agents. Compresses tool outputs, logs, RAG chunks, files, and conversation history before they reach the LLM, with reversible retrieval through MCP tools."
 category: "Knowledge & Memory"
 repo: "headroomlabs-ai/headroom"
-stars: 82841
+stars: 82883
 url: "https://github.com/headroomlabs-ai/headroom"
 body_length: 36968
 license: "Apache-2.0"

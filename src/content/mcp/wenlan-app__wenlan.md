@@ -3,7 +3,7 @@ name: "wenlan"
 description: "Local-first, source-backed AI knowledge base and LLM wiki. Distills agent work into maintained, citation-gated wiki pages served over MCP to Claude Code, Codex, Cursor and other clients. Apache 2.0. `npx -y wenlan setup`"
 category: "Knowledge & Memory"
 repo: "wenlan-app/wenlan"
-stars: 471
+stars: 472
 url: "https://github.com/wenlan-app/wenlan"
 body_length: 13793
 license: "Apache-2.0"

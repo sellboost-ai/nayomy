@@ -4,7 +4,7 @@ description: "MCP server providing accurate information about NixOS packages, sy
 description_tr: "NixOS paketleri, sistem ayarları, Home Manager konfigürasyonları ve nix-darwin macOS ayarları hakkında doğru bilgi sağlayan, yapay zeka yanılsamalarını önleyen MCP sunucusu."
 category: "Developer Tools"
 repo: "utensils/mcp-nixos"
-stars: 916
+stars: 918
 url: "https://github.com/utensils/mcp-nixos"
 body_length: 6078
 license: "MIT"
@@ -418,11 +418,11 @@ Host, port, path, and stateless mode: see [environment variables](https://mcp-ni
 
 ## What It Covers
 
-- **NixOS** - 130K+ packages, 23K+ options ([search.nixos.org](https://search.nixos.org))
+- **NixOS** - 150K+ packages, 26K+ options ([search.nixos.org](https://search.nixos.org))
 - **Home Manager** - 5K+ options
 - **nix-darwin** - 1K+ options
 - **Nixvim** - 18K+ options via [NuschtOS search](https://github.com/NuschtOS/search)
-- **NVF** - 2.4K+ options from its [unstable docs](https://nvf.notashelf.dev/options.html)
+- **NVF** - 2.6K+ options from its [unstable docs](https://nvf.notashelf.dev/options.html)
 - **FlakeHub** - 1K+ flakes from [flakehub.com](https://flakehub.com)
 - **Noogle** - 2K+ Nix functions via [noogle.dev](https://noogle.dev)
 - **NixOS Wiki** and **nix.dev** docs

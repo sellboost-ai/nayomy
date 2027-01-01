@@ -3,7 +3,7 @@ name: "proxy-workbench"
 description: "Local MCP server with 18 tools (4 read-only by default) that collects free HTTP/SOCKS proxies, checks each with a real request to a chosen site and serves working ones through one rotating local proxy address."
 category: "Search & Data Extraction"
 repo: "DavidVoitenko/proxy-workbench"
-stars: 55
+stars: 56
 url: "https://github.com/DavidVoitenko/proxy-workbench"
 body_length: 77307
 license: "AGPL-3.0"

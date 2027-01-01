@@ -3,7 +3,7 @@ name: "convex-backend"
 description: "Convex database integration to introspect tables and functions and run one-off queries."
 category: "Databases"
 repo: "convex/convex-backend"
-stars: 12891
+stars: 12893
 url: "https://github.com/convex/convex-backend"
 body_length: 4131
 license: "NOASSERTION"

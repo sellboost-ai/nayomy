@@ -4,7 +4,7 @@ description: "Web search using free multi-engine search (NO API KEYS REQUIRED) �
 description_tr: "Ücretsiz çoklu arama motoru kullanarak web araması yapın (API ANAHTARI GEREKMEZ) — Bing, Baidu, DuckDuckGo, Brave, Exa ve CSDN'yi destekler."
 category: "Search & Data Extraction"
 repo: "Aas-ee/open-webSearch"
-stars: 1963
+stars: 1965
 url: "https://github.com/Aas-ee/open-webSearch"
 body_length: 32050
 license: "Apache-2.0"

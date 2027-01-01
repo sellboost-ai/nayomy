@@ -5,7 +5,7 @@ category: "Developer Tools"
 repo: "embedded-society/altium-designer-mcp"
 stars: 116
 url: "https://github.com/embedded-society/altium-designer-mcp"
-body_length: 30616
+body_length: 30695
 license: "GPL-3.0"
 language: "Rust"
 homepage: "https://github.com/embedded-society/altium-designer-mcp"
@@ -508,6 +508,7 @@ session's changes. Older backups are automatically removed to prevent unbounded 
 - `manage_schlib_footprints`
 - `write_pcblib` / `write_schlib` (when appending to or replacing an existing library)
 - `import_library` (when overwriting)
+- `write_libpkg` (with `overwrite: true`, when updating an existing `.LibPkg`)
 - `restore_backup` (the current file, before the chosen backup replaces it)
 
 **Managing backups:** Use `list_backups` to view available backups and `restore_backup` to

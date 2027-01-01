@@ -3,9 +3,9 @@ name: "phone-cli"
 description: "Open-source Rust CLI and local stdio MCP server for controlling real iPhones (iOS 27+, zero Xcode) and Android devices from coding agents."
 category: "Command Line"
 repo: "lusor-ai/phone-cli"
-stars: 413
+stars: 585
 url: "https://github.com/lusor-ai/phone-cli"
-body_length: 44520
+body_length: 44539
 license: "MIT"
 language: "Rust"
 ---
@@ -59,11 +59,11 @@ You can also run without installing globally via `npx -y phone-cli devices`. Glo
 
 **Fast repeat calls.** Per-command `npx phone-cli` adds roughly 3.5 s of package resolution on every invocation, which can miss auto-hiding overlays such as 2 to 3 s video player controls. Install globally with `npm install -g phone-cli` (about 12 ms binary startup) and run `phone daemon start` with `--daemon` (or `PHONE_CLI_DAEMON=1`) to keep device sessions warm (about 500 ms snapshots).
 
-Prebuilt npm and GitHub Release binaries ship for macOS (`arm64`, `x64`) and Linux (`x64`). Windows and Linux (`arm64`) require building from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
+Prebuilt npm and GitHub Release binaries ship for macOS (`arm64`, `x64`), Linux (`x64`), and Windows (`x64`). Linux (`arm64`) requires building from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
 
-## Included in v0.7.5
+## Included in v0.7.7
 
-`phone-cli` `v0.7.5` on [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) ships all 28 flat CLI commands, `--format <compact|markdown|json>` (alias `md`), all 4 embedded skill files, and all 16 MCP tool names (over stdio or loopback Streamable HTTP):
+`phone-cli` `v0.7.7` on [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) ships all 28 flat CLI commands, `--format <compact|markdown|json>` (alias `md`), all 4 embedded skill files, and all 16 MCP tool names (over stdio or loopback Streamable HTTP):
 
 - **Dedicated `phone no-thanks` command (`v0.7.1`).** Uninstalls Claude (`com.anthropic.claude`) from the selected local iPhone or Android device via Android Settings App Info or iOS SpringBoard Home Screen hold (with multi-page discovery across 25+ languages and strict identity and safety refusals) and verifies removal; pass `--direct` (`--confirm`) to confirm direct OS uninstall.
 
@@ -82,7 +82,7 @@ Prebuilt npm and GitHub Release binaries ship for macOS (`arm64`, `x64`) and Lin
 
 | Target | Connection and OS | Screen reading and input | Browser inspection | Account and cost |
 | --- | --- | --- | --- | --- |
-| Real iPhone (iOS 27+) | USB, Wi-Fi, or Tailscale built directly into the single `phone` binary (with automatic CLI Wi-Fi enablement on paired USB iPhones, authenticated RemotePairing via `phone devices pair-remote <host[:port]>` and `--ios-host <host[:port]>` without `usbmuxd` or Bonjour, and embedded `usbmuxd` on Linux when `/var/run/usbmuxd` is absent, or `--embedded-usbmuxd`). Prebuilt binaries ship for macOS (`arm64`, `x64`) and Linux (`x64`); build from source with Rust on Windows and Linux (`arm64`). No Xcode, WebDriverAgent, Apple Developer signing, or separate `phone-ios` binary required. | Reads the iOS accessibility tree directly with native HID touch and keyboard input (plus optional local `--read hybrid` and `--som` vision overlays), without capturing a Mac iPhone Mirroring window. | Safari and WebView WebKit Inspector with optional `--cdp-compat` bridge. | Free locally, no account, no model API key, no telemetry. |
+| Real iPhone (iOS 27+) | USB, Wi-Fi, or Tailscale built directly into the single `phone` binary (with automatic CLI Wi-Fi enablement on paired USB iPhones, authenticated RemotePairing via `phone devices pair-remote <host[:port]>` and `--ios-host <host[:port]>` without `usbmuxd` or Bonjour, and embedded `usbmuxd` on Linux when `/var/run/usbmuxd` is absent, or `--embedded-usbmuxd`). Prebuilt binaries ship for macOS (`arm64`, `x64`), Linux (`x64`), and Windows (`x64`); build from source with Rust on Linux (`arm64`). No Xcode, WebDriverAgent, Apple Developer signing, or separate `phone-ios` binary required. | Reads the iOS accessibility tree directly with native HID touch and keyboard input (plus optional local `--read hybrid` and `--som` vision overlays), without capturing a Mac iPhone Mirroring window. | Safari and WebView WebKit Inspector with optional `--cdp-compat` bridge. | Free locally, no account, no model API key, no telemetry. |
 | Real iPhone (pre-iOS 27) & Xcode Simulator | On macOS with Xcode, `phone wda start` (or `phone wda start --simulator`) auto-builds, launches, and forwards Lusor's `apps/ios-wda` runner in-process (`usbmuxd`, zero `iproxy`) for pre-iOS 27 iPhones and booted iOS/iPhone Simulators. `phone devices` preserves `simctl` `deviceTypeIdentifier` to classify renamed iPhone, iPad, Apple TV, Apple Watch, and Vision Pro Simulators. `--wda-url <url>` connects to Lusor's `apps/ios-wda` runner (which exposes `/state` and `/inputs/launch`, not stock Appium WebDriverAgent) over an isolated tunnel, USB `iproxy`, or Simulator. | Reads the iOS accessibility tree with `{ ref, seq }` refs, tap, type, swipe, scroll, combined `snapshot --screenshot`, and optional local `--read hybrid` / `--som`. | Use native iOS 27+ or Android for browser/CDP inspection. | Free locally, no account, no model API key, no telemetry. |
 | Local `vphone-cli` 3.x virtual Apple device | On Apple Silicon Macs with Full SIP enabled and zero Xcode, `phone devices` discovers running `vphone-cli` 3.x VMs from `~/.vphone/machines/*/vphone.sock` (and Launchpad sockets) automatically, or connects via `--vphone-sock <path>` or loopback `--vphone-url http://127.0.0.1:<port>` (`VPHONE_API_TOKEN`). | Reads the native iOS accessibility tree (`ui.tree`) with generational `{ ref, seq }` refs, HID touch, Unicode typing, hardware keys, FrontBoard URL open, and PNG screenshots. | Use physical iOS 27+ or Android for browser/CDP inspection. | Free locally, no account, no model API key, no telemetry. |
 | Linux `x86sim` Apple Simulator (optional external tool) | On x86_64 Linux, if you install `x86sim` separately, `phone devices` auto-discovers iOS, iPadOS, tvOS, watchOS, and visionOS simulators via `X86SIM_BIN` or `x86sim` on `PATH` (or `--x86sim-bin`, loopback `--x86sim-url`, or `--x86sim-sock`), skipping cleanly when `x86sim` is absent. Invoked strictly out-of-process with zero GPL code linked or bundled. | Reads the simulator accessibility tree with generational `{ ref, seq }` refs, tap, type, swipe, scroll, TV remote and Watch crown keys, app/URL open, and PNG screenshots. | Use physical iOS 27+ or Android for browser/CDP inspection. | Free locally, no account, no model API key, no telemetry. |
@@ -290,7 +290,7 @@ Local mode runs on your own iPhone, Android device, or emulator with no account 
 
 ## Good to know
 
-- **Prebuilt binaries vs source builds.** Prebuilt archives ship for macOS (`arm64`, `x64`) and Linux (`x64`). On Windows and Linux (`arm64`), build from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
+- **Prebuilt binaries vs source builds.** Prebuilt archives ship for macOS (`arm64`, `x64`), Linux (`x64`), and Windows (`x64`). On Linux (`arm64`), build from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
 - **iOS 27+ vs older iOS and Simulators.** Real iPhones on iOS 27+ work over USB, Wi-Fi, or Tailscale with zero Xcode and zero WebDriverAgent. Pre-iOS 27 iPhones (such as iOS 26) and booted iOS/iPhone Simulators use `phone wda` on macOS with Xcode, or `--wda-url <url>` against Lusor's `apps/ios-wda` runner (which exposes `/state` and `/inputs/launch`, not stock Appium WebDriverAgent). `phone devices` also discovers and classifies booted iPad, Apple TV, Apple Watch, and Vision Pro Simulators on macOS.
 - **Local privacy by default.** Local commands require no Lusor account, no model API key, and emit no telemetry. Cloud calls run only when you pass `--cloud` with `LUSOR_API_KEY`.
 

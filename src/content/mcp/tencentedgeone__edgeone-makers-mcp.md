@@ -3,7 +3,7 @@ name: "edgeone-makers-mcp"
 description: "An MCP service for deploying HTML content to EdgeOne Pages and obtaining a publicly accessible URL."
 category: "Developer Tools"
 repo: "TencentEdgeOne/edgeone-makers-mcp"
-stars: 441
+stars: 442
 url: "https://github.com/TencentEdgeOne/edgeone-makers-mcp"
 body_length: 1710
 license: "MIT"

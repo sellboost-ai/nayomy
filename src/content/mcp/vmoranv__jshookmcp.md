@@ -3,7 +3,7 @@ name: "jshookmcp"
 description: "Search-first runtime reverse-engineering workspace for AI agents: 735 tools across 36 domains covering cross-domain correlation, V8/WASM inspection, native memory scanning, Unicorn JNI emulation, and Frida bridges with a 3K-token profile ladder."
 category: "Security"
 repo: "vmoranv/jshookmcp"
-stars: 2202
+stars: 2204
 url: "https://github.com/vmoranv/jshookmcp"
 body_length: 18554
 license: "AGPL-3.0"

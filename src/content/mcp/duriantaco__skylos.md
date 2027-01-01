@@ -4,9 +4,9 @@ description: "Dead code detection, security scanning, and code quality analysis 
 description_tr: "Python, TypeScript ve Go için ölü kod tespiti, güvenlik taraması ve kod kalitesi analizi. %98 recall oranıyla Vulture'den daha az yanlış pozitif sonuç verir. AI destekli düzeltme özellikleri içerir."
 category: "Security"
 repo: "duriantaco/skylos"
-stars: 1111
+stars: 1120
 url: "https://github.com/duriantaco/skylos"
-body_length: 28112
+body_length: 27965
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://skylos.dev/"
@@ -454,9 +454,9 @@ Use the [Skylos plugin](https://github.com/duriantaco/skylos/blob/HEAD/plugins/s
 or Antigravity to scan a project, review a diff or run the Done check.
 Installing the plugin leaves automatic hooks off.
 
-Stop coding agents from breaking things **while they work** and **before they claim "done"**:
-
 ### Real-time agent hooks
+
+[Agent hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md) check edits, secret reads, package installs and Git commands while your agent works. Choose the command for your agent. If you use Claude Code `/steward`, [set up PR watches first](https://github.com/duriantaco/skylos/tree/HEAD/docs/hooks/install.md#claude-code-pr-watches).
 
 ```bash
 skylos agent install-hooks            # Claude Code
@@ -464,13 +464,9 @@ skylos agent install-hooks --codex    # Codex
 skylos agent install-hooks --cursor   # Cursor
 ```
 
-- **After each edit:** checks changed lines for security bugs, secrets, and AI-code mistakes.
-- **Before a file read:** blocks reading files containing hard-coded secrets.
-- **Before a package install** (`pip`, `uv`, `npm`, `pnpm`, `bun`, `go`, ...): blocks fake or typosquatted packages.
-- **Before a git command:** blocks `--no-verify` and git-hook bypasses.
-- **At stop:** blocks "done" while issues introduced by the agent are still open.
+Run `skylos doctor` to [check the installation](https://github.com/duriantaco/skylos/tree/HEAD/docs/hooks/install.md#check-the-hooks). In Codex, trust the entries in `/hooks`.
 
-Review what hooks caught with `skylos agent recap`, harden agent permissions with `skylos agent harden`, or expose Skylos tools via `skylos mcp`. See [Agent Hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/agent-hooks.md).
+[Fix a blocked edit](https://github.com/duriantaco/skylos/blob/HEAD/docs/hooks/edits.md) · [Review a blocked install](https://github.com/duriantaco/skylos/blob/HEAD/docs/hooks/packages.md) · [Harden agent settings](https://github.com/duriantaco/skylos/tree/HEAD/docs/hooks/config.md#harden-agent-settings) · [Troubleshoot hooks](https://github.com/duriantaco/skylos/blob/HEAD/docs/hooks/troubleshooting.md)
 
 ### Verify the agent is really done
 
@@ -478,23 +474,13 @@ Review what hooks caught with `skylos agent recap`, harden agent permissions wit
 skylos done --base main
 ```
 
-`skylos done` compares your branch against `main`, runs your test suite itself, writes a receipt to `.skylos/receipts/`, and blocks:
+The [Done gate](https://github.com/duriantaco/skylos/blob/HEAD/docs/done-gate.md) compares your branch with `main` and runs your tests. It checks for deleted or skipped tests, weaker settings and code that hard-codes test answers. Run `skylos done receipt` to see [what passed and what blocked](https://github.com/duriantaco/skylos/blob/HEAD/docs/done/receipts.md).
 
-- deleted or skipped tests, and tests left with no asserts
-- loosened test configs or CI steps
-- code that special-cases tests to fake a pass
-- code left without callers (advisory)
+Done reads settings from `main`. It detects pytest automatically. For other runners, [set the test command and JUnit report path](https://github.com/duriantaco/skylos/tree/HEAD/docs/done/settings.md#test-results). If tests read expected answers from files, [protect those fixtures](https://github.com/duriantaco/skylos/blob/HEAD/docs/done/fixtures.md).
 
-To run this check alone on every pull request, use the [Skylos Done action](https://github.com/duriantaco/skylos-done).
+To check each PR, use the [Skylos Done action](https://github.com/duriantaco/skylos-done) or [copy the workflow](https://github.com/duriantaco/skylos/blob/HEAD/docs/done/ci.md).
 
-Settings are read from `main` so a branch cannot weaken its own check. pytest runs automatically; other runners need one line in `pyproject.toml` or `skylos.toml`:
-
-```toml
-[tool.skylos.done]
-test_command = "npm test"
-```
-
-Also in this group: `skylos verify` (static AI-code checks, no LLM), `skylos done replay` (prove a test catches a regression), `skylos stack` (verify stacked PRs), and `skylos contract` (project hallucination contracts). See [Done Gate](https://github.com/duriantaco/skylos/blob/HEAD/docs/done-gate.md) and [All Commands — Group 3](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#3-coding-agent-guardrails).
+[More agent commands](https://github.com/duriantaco/skylos/tree/HEAD/docs/commands.md#3-coding-agent-guardrails) · `skylos verify` for static AI-code checks · [`skylos done replay`](https://github.com/duriantaco/skylos/blob/HEAD/docs/regression-replay-prototype.md) for regression tests · `skylos stack` for stacked PRs · `skylos contract` for project contracts
 
 ---
 

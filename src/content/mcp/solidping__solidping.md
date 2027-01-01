@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "solidping/solidping"
 stars: 107
 url: "https://github.com/solidping/solidping"
-body_length: 22364
+body_length: 22418
 license: "AGPL-3.0"
 language: "Go"
 homepage: "https://docs.solidping.io/"

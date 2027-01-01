@@ -3,9 +3,9 @@ name: "wigolo"
 description: "Local web search, fetching, crawling, extraction and research, with multi-engine search, local ML reranking, a SQLite cache and JavaScript rendering."
 category: "Search & Data Extraction"
 repo: "KnockOutEZ/wigolo"
-stars: 5758
+stars: 5760
 url: "https://github.com/KnockOutEZ/wigolo"
-body_length: 33692
+body_length: 33777
 license: "NOASSERTION"
 language: "TypeScript"
 homepage: "https://wigolo.app"
@@ -57,6 +57,9 @@ wigolo gives an AI agent one surface for everything web-related: **search, fetch
 
 
 </div>
+
+<!-- sponsor-banner:start (npm run readme:sponsors) -->
+<!-- sponsor-banner:end -->
 
 ## Quickstart
 
@@ -263,7 +266,7 @@ docker run -p 3333:3333 -v wigolo-data:/data \
   ghcr.io/knockoutez/wigolo serve --host 0.0.0.0
 ```
 
-The slim image lazy-loads models into the volume; `ghcr.io/knockoutez/wigolo:latest-full` preinstalls the browser engine. Versioned releases use the same `-full` suffix (for example, `0.4.0-full`). Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](https://github.com/KnockOutEZ/wigolo/blob/HEAD/docs/installation.md)
+The slim image lazy-loads models into the volume; `ghcr.io/knockoutez/wigolo:latest-full` preinstalls the browser engine. Versioned releases use the same `-full` suffix (for example, `0.4.1-full`). Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](https://github.com/KnockOutEZ/wigolo/blob/HEAD/docs/installation.md)
 
 ### Agent skills
 
