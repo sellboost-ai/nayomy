@@ -3,7 +3,7 @@ name: "thoughtdag"
 description: "Search local AI-agent conversation history by file or exact phrase and recall original source turns through four read-only tools."
 category: "Knowledge & Memory"
 repo: "chenxiachan/thoughtdag"
-stars: 878
+stars: 880
 url: "https://github.com/chenxiachan/thoughtdag"
 body_length: 9666
 license: "MIT"

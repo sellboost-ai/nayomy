@@ -3,7 +3,7 @@ name: "clipy-mcp"
 description: "Search your Clipy screen recordings and read their transcripts, summaries, key moments and frames from any MCP client."
 category: "Multimedia Process"
 repo: "clipy-recorder/clipy-mcp"
-stars: 1191
+stars: 1190
 url: "https://github.com/clipy-recorder/clipy-mcp"
 body_length: 24954
 license: "MIT"

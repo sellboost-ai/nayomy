@@ -3,7 +3,7 @@ name: "mcp-for-blender"
 description: "MCP server for working with Blender"
 category: "Art & Culture"
 repo: "ahujasid/mcp-for-blender"
-stars: 42984
+stars: 43184
 url: "https://github.com/ahujasid/mcp-for-blender"
 body_length: 46973
 license: "GPL-3.0"

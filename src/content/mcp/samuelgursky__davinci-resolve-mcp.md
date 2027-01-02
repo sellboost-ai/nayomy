@@ -4,9 +4,9 @@ description: "MCP server integration for DaVinci Resolve providing powerful tool
 description_tr: "DaVinci Resolve için MCP server entegrasyonu, video düzenleme, renk grading, medya yönetimi ve proje kontrolü için güçlü araçlar sunuyor."
 category: "Art & Culture"
 repo: "samuelgursky/davinci-resolve-mcp"
-stars: 5059
+stars: 5075
 url: "https://github.com/samuelgursky/davinci-resolve-mcp"
-body_length: 37526
+body_length: 38297
 license: "MIT"
 language: "Python"
 body_tr: |-
@@ -181,7 +181,7 @@ body_tr: |-
 
 English | [简体中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/README.zh-CN.md) | [繁體中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/README.zh-TW.md)
 
-[![Version](https://img.shields.io/badge/version-11.19.1-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
+[![Version](https://img.shields.io/badge/version-11.19.3-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
 [![npm](https://img.shields.io/npm/v/davinci-resolve-mcp.svg?label=npm&color=CB3837)](https://www.npmjs.com/package/davinci-resolve-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20Coverage-100%25-brightgreen.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/reference/api-coverage.md)
 [![Tools](https://img.shields.io/badge/MCP%20Tools-37%20(390%20full)-blue.svg)](#server-modes)
@@ -196,6 +196,8 @@ A Model Context Protocol (MCP) server that lets AI assistants control DaVinci Re
 [![Local control panel](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/images/control-panel/01-overview.png)](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/guides/control-panel.md)
 
 A local browser control panel ships with the server for inspecting Resolve state, running source-safe analysis, drilling into analyzed clips and shots, and editing analysis output inline. See the [Control Panel Guide](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/guides/control-panel.md) for the full tour.
+
+**Need help in a facility?** [Bradford Operations](https://www.bradfordoperations.com) can set this up, support it and build workflows on it for your team: [hello@bradfordoperations.com](mailto:hello@bradfordoperations.com).
 
 ## Quick Start
 
@@ -658,6 +660,7 @@ For method-by-method status, see [API Coverage and Test Results](https://github.
 | [Color Decision Guide](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/guides/color-decision-guide.md) | Project-owned color correction guidance and Resolve color API boundaries |
 | [Contributing and Project Layout](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/contributing.md) | Contribution workflow, platform support, security notes, repository structure |
 | [Security Policy](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/SECURITY.md) | Local stdio trust boundary, tool metadata, confirmation guidance, reporting |
+| [Sponsorship and Provider Policy](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/sponsorship.md) | What a sponsor gets, what is never for sale, and how model providers come to be named |
 | [Release Process](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/process/release-process.md) | Maintainer release checklist, version surfaces, validation, tags, and release notes |
 | [Changelog](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/CHANGELOG.md) | Historical release notes |
 
@@ -695,6 +698,10 @@ venv/bin/python scripts/audit_api_parity.py
 ```
 
 Release and validation rules are in [docs/process/release-process.md](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/process/release-process.md). AI agents working in this repository should start with [AGENTS.md](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/AGENTS.md); Claude Code users can also read [CLAUDE.md](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/CLAUDE.md), which points to the same canonical instructions.
+
+## Sponsors
+
+This project is open to sponsorship from companies whose products are useful to people working in DaVinci Resolve. Sponsors are listed here and labelled as sponsors; they never appear in the product, and provider presets are not for sale. See the [Sponsorship and Provider Policy](https://github.com/samuelgursky/davinci-resolve-mcp/blob/HEAD/docs/sponsorship.md), or write to [hello@bradfordoperations.com](mailto:hello@bradfordoperations.com).
 
 ## License
 

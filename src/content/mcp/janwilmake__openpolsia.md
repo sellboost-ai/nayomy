@@ -3,7 +3,7 @@ name: "openpolsia"
 description: "Firmkit, a remote MCP server (Streamable HTTP, OAuth) that lets an AI run a company: website and app hosting, own domain, company email, Stripe payments, analytics and Git repos. Hosted at firmkit.cc."
 category: "Workplace & Productivity"
 repo: "janwilmake/openpolsia"
-stars: 67
+stars: 66
 url: "https://github.com/janwilmake/openpolsia"
 body_length: 8464
 license: "AGPL-3.0"

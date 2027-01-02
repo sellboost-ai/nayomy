@@ -5,7 +5,7 @@ category: "Databases"
 repo: "busabase/busabase"
 stars: 930
 url: "https://github.com/busabase/busabase"
-body_length: 15781
+body_length: 15953
 license: "MIT"
 language: "TypeScript"
 homepage: "https://busabase.com"
@@ -44,6 +44,7 @@ The open-source context database &amp; workspace where Claude Code, Codex, Curso
 <a href="https://github.com/busabase/busabase/tree/main/packages/busabase-core/tests"></a>
 <a href="https://busabase.com/download"></a>
 <a href="https://glama.ai/mcp/connectors/com.busabase/busabase"></a>
+<a href="https://www.opensourcealternatives.to"></a>
 <a href="https://opensource.org/licenses/MIT"></a>
 <a href="https://github.com/busabase/busabase/stargazers"></a>
 </p>

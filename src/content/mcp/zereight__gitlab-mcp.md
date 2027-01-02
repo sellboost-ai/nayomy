@@ -3,7 +3,7 @@ name: "gitlab-mcp"
 description: "GitLab REST/GraphQL API: projects, merge requests, issues, pipelines, wikis, releases and more, for gitlab.com or self-hosted instances."
 category: "Version Control"
 repo: "zereight/gitlab-mcp"
-stars: 2178
+stars: 2179
 url: "https://github.com/zereight/gitlab-mcp"
 body_length: 40233
 license: "MIT"

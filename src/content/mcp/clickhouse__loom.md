@@ -3,9 +3,9 @@ name: "loom"
 description: "Self-hosted MCP server that gives AI agents shared long-term memory, document search with citations and a code index, stored in ClickHouse."
 category: "Knowledge & Memory"
 repo: "ClickHouse/loom"
-stars: 414
+stars: 416
 url: "https://github.com/ClickHouse/loom"
-body_length: 34885
+body_length: 34904
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://loom.clickhouse.com/docs"
@@ -28,7 +28,7 @@ homepage: "https://loom.clickhouse.com/docs"
 
 <p align="center">
   <!-- languages -->
-  English · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/zh-CN/README.md">简体中文</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/ja/README.md">日本語</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/ko/README.md">한국어</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/es/README.md">Español</a> · Русский
+  English · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/zh-CN/README.md">简体中文</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/ja/README.md">日本語</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/ko/README.md">한국어</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="https://github.com/ClickHouse/loom/blob/HEAD/i18n/es/README.md">Español</a> · Русский · हिन्दी · العربية
   <!-- /languages -->
 </p>
 

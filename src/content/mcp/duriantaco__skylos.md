@@ -4,7 +4,7 @@ description: "Dead code detection, security scanning, and code quality analysis 
 description_tr: "Python, TypeScript ve Go için ölü kod tespiti, güvenlik taraması ve kod kalitesi analizi. %98 recall oranıyla Vulture'den daha az yanlış pozitif sonuç verir. AI destekli düzeltme özellikleri içerir."
 category: "Security"
 repo: "duriantaco/skylos"
-stars: 1120
+stars: 1127
 url: "https://github.com/duriantaco/skylos"
 body_length: 27965
 license: "Apache-2.0"

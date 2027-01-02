@@ -3,7 +3,7 @@ name: "membase"
 description: "Long-term memory for AI agents. One memory that Claude Code, Cursor, Codex, ChatGPT and your own agents share over MCP, hosted or local, with the source on every search result."
 category: "Knowledge & Memory"
 repo: "membaseai/membase"
-stars: 223
+stars: 224
 url: "https://github.com/membaseai/membase"
 body_length: 9021
 license: "MIT"

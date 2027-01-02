@@ -6,7 +6,7 @@ category: "Art & Culture"
 repo: "jau123/MeiGen-AI-Design-MCP"
 stars: 1840
 url: "https://github.com/jau123/MeiGen-AI-Design-MCP"
-body_length: 9897
+body_length: 10292
 license: "MIT"
 language: "JavaScript"
 homepage: "https://www.meigen.ai"
@@ -447,6 +447,8 @@ Bring MeiGen into the AI tool you already use:
 |---|---|
 | **ChatGPT** | [Install from the official ChatGPT store](https://chatgpt.com/plugins/plugin_asdk_app_6ab66d24f56481919361b6c33f7c1928), then sign in to MeiGen. |
 | **Claude** | [Connect remote MCP](#remote-mcp) and sign in; no dedicated Claude plugin is needed. |
+| **Grok Bot** | [Add a custom connector](https://docs.meigen.ai/en/mcp/remote#grok-bot) using Remote HTTPS and sign in. |
+| **Muse** | [Add MeiGen Create in chat](https://docs.meigen.ai/en/mcp/remote#muse) and approve creation access with OAuth. |
 | **Cursor / VS Code / Codex** | [Add the remote MCP URL](#remote-mcp) and sign in. [Client setup →](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/SETUP.md) |
 | **OpenClaw** | [Install from ClawHub](#openclaw) and connect your MeiGen account. |
 | **Other MCP clients** | Use [remote MCP](#remote-mcp), or the [npm bridge](#npm-bridge) if your client requires stdio. |
@@ -483,6 +485,7 @@ Keep your existing MeiGen connection. If your client discovers these guides thro
 
 | Guide | Try asking |
 |---|---|
+| [Create with MeiGen](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/create-with-meigen/SKILL.md) | “Show me three ideas and estimate the cost of making one image. Wait for my pick.” |
 | [Remix](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-remix/SKILL.md) | “Keep my bag and buckle, borrow the light from the second idea. Just give me the prompt.” |
 | [Series](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-series/SKILL.md) | “Make six related travel stills. Show me the first one before continuing.” |
 | [Director](https://github.com/jau123/MeiGen-AI-Design-MCP/blob/HEAD/skills/meigen-director/SKILL.md) | “Plan a six-second reveal from this first frame. No video yet.” |

@@ -4,7 +4,7 @@ description: "Beelzebub is a honeypot framework that lets you build honeypot too
 description_tr: "Beelzebub, MCP kullanarak honeypot araçları oluşturmanızı sağlayan bir framework'tür. Prompt injection ve kötü niyetli agent davranışlarını tespit etmek için tasarlanmıştır. Temel konsept, agente normal çalışmasında asla kullanmayacağı araçlar sunarak tehditli aktiviteleri yakalamaktır."
 category: "Security"
 repo: "beelzebub-labs/beelzebub"
-stars: 2352
+stars: 2356
 url: "https://github.com/beelzebub-labs/beelzebub"
 body_length: 8710
 license: "GPL-3.0"
@@ -582,7 +582,7 @@ Deploy realistic decoys. Observe attacker behavior. Turn interactions into secur
 
 [![CI](https://github.com/beelzebub-labs/beelzebub/actions/workflows/main.yml/badge.svg)](https://github.com/beelzebub-labs/beelzebub/actions/workflows/main.yml)
 [![Coverage](https://codecov.io/gh/beelzebub-labs/beelzebub/graph/badge.svg?token=8XTK7D4WHE)](https://codecov.io/gh/beelzebub-labs/beelzebub)
-[![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-6930c3.svg)](https://github.com/beelzebub-labs/beelzebub/tree/HEAD/LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-000000.svg)](https://github.com/beelzebub-labs/beelzebub/tree/HEAD/LICENSE)
 [![Go Reference](https://pkg.go.dev/badge/github.com/beelzebub-labs/beelzebub/v3.svg)](https://pkg.go.dev/github.com/beelzebub-labs/beelzebub/v3)
 [![Mentioned in Awesome Go](https://awesome.re/mentioned-badge.svg)](https://github.com/avelino/awesome-go)
 

@@ -3,7 +3,7 @@ name: "new-hire-onboarding"
 description_en: "Use when someone new is joining a team and the first day, first week or first 90 days need to go right: a 30/60/90-day onboarding plan for a new hire, a preboarding checklist before the start date (laptop, accounts, signed contract, I-9 or right-to-work check, a named buddy), or a check on how a new employee's ramp-up is going against their plan. Works from a small JSON file with stdlib scripts."
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31824
+stars: 31862
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/new-hire-onboarding/skills/new-hire-onboarding/SKILL.md"
 path: "business-operations/new-hire-onboarding/skills/new-hire-onboarding/SKILL.md"
 is_collection: false

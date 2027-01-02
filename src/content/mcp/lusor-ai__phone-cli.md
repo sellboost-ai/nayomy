@@ -3,9 +3,9 @@ name: "phone-cli"
 description: "Open-source Rust CLI and local stdio MCP server for controlling real iPhones (iOS 27+, zero Xcode) and Android devices from coding agents."
 category: "Command Line"
 repo: "lusor-ai/phone-cli"
-stars: 585
+stars: 746
 url: "https://github.com/lusor-ai/phone-cli"
-body_length: 44539
+body_length: 44961
 license: "MIT"
 language: "Rust"
 ---
@@ -61,9 +61,9 @@ You can also run without installing globally via `npx -y phone-cli devices`. Glo
 
 Prebuilt npm and GitHub Release binaries ship for macOS (`arm64`, `x64`), Linux (`x64`), and Windows (`x64`). Linux (`arm64`) requires building from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
 
-## Included in v0.7.7
+## Included in v0.7.10
 
-`phone-cli` `v0.7.7` on [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) ships all 28 flat CLI commands, `--format <compact|markdown|json>` (alias `md`), all 4 embedded skill files, and all 16 MCP tool names (over stdio or loopback Streamable HTTP):
+`phone-cli` `v0.7.10` on [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) ships all 28 flat CLI commands, `--format <compact|markdown|json>` (alias `md`), all 4 embedded skill files, and all 16 MCP tool names (over stdio or loopback Streamable HTTP):
 
 - **Dedicated `phone no-thanks` command (`v0.7.1`).** Uninstalls Claude (`com.anthropic.claude`) from the selected local iPhone or Android device via Android Settings App Info or iOS SpringBoard Home Screen hold (with multi-page discovery across 25+ languages and strict identity and safety refusals) and verifies removal; pass `--direct` (`--confirm`) to confirm direct OS uninstall.
 
@@ -218,7 +218,7 @@ phone browser tabs
 
 ### Generational refs and `StaleRefError`
 
-`phone snapshot` (alias `phone tree`, pass `-i` for interactive elements only) assigns a monotonic `seq` number and `e0..eN` element refs to the current screen. Session state is stored automatically per device under `~/.phone-cli/sessions/` (override with `--session` or `--id`).
+`phone snapshot` (alias `phone tree`, pass `-i` for interactive elements only) assigns a monotonic `seq` number and `e0..eN` element refs to the current screen. Pass `--diff` after an action to see whether the screen actually changed since the last snapshot. Session state is stored automatically per device under `~/.phone-cli/sessions/` (override with `--session` or `--id`).
 
 Passing `--seq <n>` on `phone tap` or `phone type --ref` rejects stale refs when the snapshot sequence has advanced after prior actions or waits, returning a fresh screen instead of acting on an outdated ref. You can also target elements live by 0-based selector (`--text`, `--desc`, or `--res`, with optional `--index`) or by coordinates (`phone tap 540 1200`).
 
@@ -258,13 +258,13 @@ All 28 flat CLI commands:
 | `devices` | `phone devices [rename <id-or-name> <alias> \| rename <id-or-name> --clear \| unname <id-or-name> \| wifi [id-or-name] \| pair-remote <host[:port]> [--pin <6-digits> \| --pin-env <ENV_VAR>] [--udid <id>] [--usb] \| unpair-remote <id-or-host>]` | List connected local Apple devices (iPhones, iPads, Simulators with preserved `simctl` `deviceTypeIdentifier`, `vphone-cli` 3.x virtual iOS/iPadOS/tvOS/watchOS/visionOS guests, saved iOS 27+ RemotePairing endpoints, and out-of-process Linux `x86sim` simulators), Android devices (phones, tablets, Android TV, Fire TV, Wear OS), or workspace devices with `--cloud`, including `formFactor` and `deviceOs` metadata in compact, Markdown, and JSON output; save custom aliases (`~/.phone-cli/devices.json`); enable iPhone Wi-Fi lockdown access; or explicitly pair and unpair iOS 27+ RemotePairing Wi-Fi or Tailscale hosts (`~/.phone-cli/ios-remote-pairings/`). |
 | `doctor` | `phone doctor [ios\|android\|macos\|cloud]` | Check driver health, transport readiness (including Direct ADB, embedded `usbmuxd`, macOS Accessibility and Screen Recording permissions, local vision backends, and `phone wda start` hints on macOS), and credentials for `ios`, `android`, `macos`, or `cloud`. |
 | `wda` | `phone wda setup [--simulator] [--team <id>] [--bundle-prefix <id>] [--wda-source <dir>] [--rebuild] [--timeout-s <n>]` / `phone wda start [--port <n>] [--simulator] [--team <id>] [--bundle-prefix <id>] [--wda-source <dir>] [--rebuild] [--foreground] [--timeout-s <n>]` / `phone wda stop [--port <n>] [--timeout-s <n>]` / `phone wda status [--port <n>]` | macOS Xcode WebDriverAgent auto-setup and lifecycle manager for pre-iOS 27 iPhones (with in-process `usbmuxd` forwarding) and booted iOS/iPhone Simulators. Local-only, CLI-only. |
-| `snapshot` | `phone snapshot [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]` (alias `phone tree`) | Read the active UI accessibility tree and stamp `seq` plus `e0..eN` element refs. Pass `-i` for interactive elements only, `--read hybrid` to fuse zero-key local vision detections, `--som` (or `--som-out <path>`) for a Set-of-Mark `e0..eN` PNG overlay (implies `--read hybrid` unless `--read tree` is set; local-only), and `--screenshot` to capture a PNG in the same call. |
+| `snapshot` | `phone snapshot [-i] [--diff] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]` (alias `phone tree`) | Read the active UI accessibility tree and stamp `seq` plus `e0..eN` element refs. Pass `-i` for interactive elements only, `--diff` to report what changed since the last snapshot the session saw (no extra device read), `--read hybrid` to fuse zero-key local vision detections, `--som` (or `--som-out <path>`) for a Set-of-Mark `e0..eN` PNG overlay (implies `--read hybrid` unless `--read tree` is set; local-only), and `--screenshot` to capture a PNG in the same call. |
 | `read` | `phone read [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]` | Read the active screen as clean Markdown by default (override with `--format compact` or `--json`), with optional `--read hybrid`, `--som` overlay (local-only), and `--screenshot` capture. |
 | `tap` | `phone tap <ref> [--seq <n>]` / `phone tap <x> <y>` / `phone tap --text\|--desc\|--res <val> [--index <n>]` | Tap a snapshot ref with optional `seq` guard, exact coordinates, or a live 0-based selector. |
-| `type` | `phone type <text> [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | Enter ASCII or Unicode text into the focused field or a targeted element, with optional `seq` guard, 0-based selector `--index`, clear, and submit. |
+| `type` | `phone type [<text>] [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | Enter ASCII or Unicode text into the focused field or a targeted element, with optional `seq` guard, 0-based selector `--index`, clear, and submit. Omit `<text>` or pass `""` with `--clear` to clear the field and type nothing. |
 | `swipe` | `phone swipe <x1> <y1> <x2> <y2> [--ms <n>]` / `phone swipe <up\|down\|left\|right> [--ms <n>]` | Perform a coordinate swipe or a directional swipe, with optional duration in milliseconds (`--ms`, `1` to `60000`, default `300`) and optional `--humanize`. |
 | `swipe-catch` | `phone swipe-catch <up\|down\|left\|right\|x1 y1 x2 y2> [--ms <1..5000>] [--catch-after-ms <0..300>] [--catch-hold-ms <100..300>] [--catch-back-px <0..5000>]` | Perform a guarded flick swipe followed by a catch stop to brake scroll momentum cleanly inside screen bounds (local-only; uses on-device Helper DEX `swipe_catch` on Android, native stop-before-lift hold or WDA catch on iOS, and host-side fallback elsewhere; supports `--humanize`). |
-| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | Scroll in a direction by a screen fraction (recommended `0.05` to `0.95`, accepted `(0.0, 1.0]`, default `0.6`, optional `--humanize`). |
+| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | Scroll in a direction by a screen fraction (recommended `0.05` to `0.95`, accepted `(0.0, 1.0]`, default `0.6`, optional `--humanize`). When a cached snapshot is available, the gesture stays inside the largest visible scrollable if the default start or end would miss it. |
 | `press` | `phone press <key>` | Send a core key (`home`, `back`, `enter`, `backspace`, `tab`, `escape`, `up`, `down`, `left`, `right`, `recent`, `search`, `volume-up`, `volume-down`, `power`), TV D-pad or media remote key (`dpad_up`, `dpad_down`, `dpad_left`, `dpad_right`, `dpad_center`/`select`/`ok`, `menu`, `play_pause`, `media_play`, `media_pause`, `media_next`, `media_prev`, `rewind`, `fast_forward`, `channel_up`, `channel_down`, `mute`, `captions`, `guide`, `info`), or Wear OS / Watch key (`stem_primary`/`crown`/`watch_button`, `stem_1`, `stem_2`, `stem_3`, `sleep`, `wakeup`). |
 | `open` | `phone open <app-or-url>` | Launch an app by bundle ID, package name, app alias, or URL. |
 | `no-thanks` | `phone no-thanks [--direct]` | Uninstall Claude (`com.anthropic.claude`) from the connected iPhone or Android phone via Settings or Home Screen hold (pass `--direct` to confirm direct uninstall) and verify removal. |

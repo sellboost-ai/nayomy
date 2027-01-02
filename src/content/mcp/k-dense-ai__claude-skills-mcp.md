@@ -4,7 +4,7 @@ description: "Intelligent search capabilities to let every model and client use 
 description_tr: "Claude Agent Skills'i her model ve client tarafından doğal şekilde kullanabilmek için yapay zeka destekli arama yetenekleri."
 category: "Aggregators"
 repo: "K-Dense-AI/claude-skills-mcp"
-stars: 409
+stars: 410
 url: "https://github.com/K-Dense-AI/claude-skills-mcp"
 body_length: 8467
 license: "Apache-2.0"

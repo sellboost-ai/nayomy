@@ -4,9 +4,9 @@ description: "A JavaScript-driven M5Stack-embedded super-kawaii robot with MCP s
 description_tr: "JavaScript ile çalışan, MCP server işlevselliğine sahip M5Stack tabanlı süper kawaii robot - yapay zeka tarafından kontrol edilen etkileşimler ve duygular için."
 category: "Embedded System"
 repo: "stack-chan/stack-chan"
-stars: 1989
+stars: 1990
 url: "https://github.com/stack-chan/stack-chan"
-body_length: 6118
+body_length: 6335
 license: "Apache-2.0"
 language: "TypeScript"
 body_tr: |-
@@ -118,6 +118,10 @@ This repository provides firmware with M5StackChan CoreS3 as its standard config
 
 If this is your first Stack-chan, start with a preassembled M5StackChan and the browser tools.
 
+<p align="center">
+  
+</p>
+
 ### 1. Get an M5StackChan
 
 The standard M5StackChan AI Desktop Robot (K151) package is enough to get started.
@@ -218,3 +222,7 @@ See [LICENSE](https://github.com/stack-chan/stack-chan/tree/HEAD/LICENSE).
   note         = {Open-source hardware and software.},
 }
 ```
+
+<p align="center">
+  
+</p>

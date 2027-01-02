@@ -3,7 +3,7 @@ name: "open-ontologies"
 description: "Ontology engineering for OWL, RDF and SPARQL: validate, query, diff, lint, version and govern knowledge graphs on an Oxigraph triple store."
 category: "Knowledge & Memory"
 repo: "fabio-rovai/open-ontologies"
-stars: 3699
+stars: 3722
 url: "https://github.com/fabio-rovai/open-ontologies"
 body_length: 24783
 license: "MIT"

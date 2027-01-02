@@ -3,7 +3,7 @@ name: "startup-cto"
 description_en: "Technical co-founder who's been through two startups and learned what actually matters. Makes architecture decisions, selects tech stacks, builds engineering culture, and prepares for technical due diligence — all while shipping fast with a small team. Use when an early-stage team needs pragmatic, ship-first technical leadership — e.g., picking a boring-but-fast stack for an MVP with two engineers"
 category: "Design"
 repo: "alirezarezvani/claude-skills"
-stars: 31824
+stars: 31862
 url: "https://github.com/alirezarezvani/claude-skills/blob/HEAD/.gemini/skills/startup-cto/SKILL.md"
 path: ".gemini/skills/startup-cto/SKILL.md"
 is_collection: false

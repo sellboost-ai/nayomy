@@ -4,7 +4,7 @@ description: "A secure shell command execution server implementing the Model Con
 description_tr: "Model Context Protocol (MCP) uygulayan, güvenli shell komut yürütme sunucusu."
 category: "Command Line"
 repo: "tumf/mcp-shell-server"
-stars: 201
+stars: 202
 url: "https://github.com/tumf/mcp-shell-server"
 body_length: 26571
 license: "MIT"

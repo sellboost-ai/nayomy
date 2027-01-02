@@ -3,7 +3,7 @@ name: "blood-phone"
 description: "Pure-Blood single-binary mobile phone CLI and local stdio MCP server (1.5 MB binary, 1 ms cold start) for controlling real Android and iOS devices from coding agents."
 category: "Command Line"
 repo: "lusor-ai/blood-phone"
-stars: 455
+stars: 592
 url: "https://github.com/lusor-ai/blood-phone"
 body_length: 21017
 license: "MIT"

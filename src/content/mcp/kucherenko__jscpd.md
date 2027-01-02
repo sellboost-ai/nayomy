@@ -3,9 +3,9 @@ name: "jscpd"
 description: "Duplicate code detection with jscpd: check snippets and files for copy/paste duplication against a scanned project before committing."
 category: "Developer Tools"
 repo: "kucherenko/jscpd"
-stars: 6770
+stars: 6774
 url: "https://github.com/kucherenko/jscpd"
-body_length: 39206
+body_length: 39019
 license: "MIT"
 language: "Rust"
 homepage: "https://jscpd.dev"
@@ -84,7 +84,7 @@ Uploads SARIF results to GitHub Code Scanning by default. See [CI & Pre-Commit H
 | [Editors](https://github.com/kucherenko/jscpd/blob/HEAD/docs/editors.md) | `jscpd --lsp`, the language server: setup for Neovim, Helix, Sublime Text, Emacs and JetBrains IDEs |
 | [Programming API](https://github.com/kucherenko/jscpd/blob/HEAD/docs/api.md) | Rust API (`cpd-finder` crate) |
 | [CI & Pre-Commit Hooks](https://github.com/kucherenko/jscpd/blob/HEAD/docs/ci-and-hooks.md) | GitHub Action, Docker image, pre-commit hooks |
-| [Monorepos](https://github.com/kucherenko/jscpd/blob/HEAD/docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo and Nx task settings |
+| [Monorepos](https://github.com/kucherenko/jscpd/blob/HEAD/docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo, Nx and moon task settings |
 | [Packages](https://github.com/kucherenko/jscpd/blob/HEAD/docs/packages.md) | npm packages and crates that make up a release |
 | [Supported formats](https://github.com/kucherenko/jscpd/blob/HEAD/FORMATS.md) | All 225 formats with their file extensions |
 | [Runnable demos](https://github.com/kucherenko/jscpd/tree/HEAD/fixtures) | One `fixtures/<feature>-demo/` directory per feature, each README lists the commands with their expected output |
@@ -171,7 +171,6 @@ The `jscpd` npm package is downloaded **10M+ times per month**, and [6,000+ repo
 
 | Project | How it runs jscpd |
 | --- | --- |
-| [JetBrains IntelliJ IDEA](https://github.com/JetBrains/intellij-community/blob/master/tools/jscpd.MODULE.bazel) | Bazel pins jscpd 5.4.2 and runs it as the copy-paste test of several areas |
 | [Microsoft MSTest](https://github.com/microsoft/testfx/blob/main/.github/workflows/dedup-analysis.yml) | A workflow scans the C# sources and has a model review the top findings |
 | [AWS Toolkit for VS Code](https://github.com/aws/aws-toolkit-vscode/blob/master/.github/workflows/node.js.yml) | Every pull request runs jscpd and keeps the clones that touch the diff |
 | [Google Cloud Document AI samples](https://github.com/GoogleCloudPlatform/document-ai-samples/blob/main/.github/linters/.jscpd.json) | Super Linter with a jscpd config of its own |

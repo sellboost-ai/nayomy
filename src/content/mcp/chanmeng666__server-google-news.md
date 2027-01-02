@@ -4,7 +4,7 @@ description: "Google News integration with automatic topic categorization, multi
 description_tr: "Google News entegrasyonu otomatik konu kategorileştirmesi, çok dillendirme desteği ve SerpAPI üzerinden başlıklar, hikayeler ve ilgili konuları kapsayan kapsamlı arama yetenekleriyle birlikte gelir."
 category: "Search & Data Extraction"
 repo: "ChanMeng666/server-google-news"
-stars: 133
+stars: 134
 url: "https://github.com/ChanMeng666/server-google-news"
 body_length: 2841
 license: "MIT"

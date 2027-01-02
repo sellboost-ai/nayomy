@@ -3,9 +3,9 @@ name: "geolens"
 description: "Read-only access to a self-hosted GeoLens geospatial catalog: dataset search, schemas, GeoJSON features, saved maps and sandboxed SQL over PostGIS."
 category: "Location Services"
 repo: "geolens-io/geolens"
-stars: 337
+stars: 338
 url: "https://github.com/geolens-io/geolens"
-body_length: 21222
+body_length: 22518
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://getgeolens.com"
@@ -28,7 +28,7 @@ homepage: "https://getgeolens.com"
   <a href="https://demo.getgeolens.com"><b>Live demo</b></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="https://docs.getgeolens.com">Documentation</a> ·
-  <a href="#use-the-data-from-anywhere">Connect QGIS or code</a> ·
+  <a href="#use-the-data-from-anywhere">GIS apps and code</a> ·
   <a href="https://github.com/geolens-io/geolens/discussions">Discussions</a>
 </p>
 
@@ -61,8 +61,8 @@ homepage: "https://getgeolens.com"
 GeoLens is for teams whose spatial data is spread across file shares, databases, web services and
 STAC catalogs. It puts that data in one searchable catalog and records where each dataset came
 from. Teams build maps, stories and dashboards in the browser and share them with groups or the
-public, and QGIS, scripts and AI agents read the same data through OGC API and STAC. It runs on
-your own servers with Docker Compose, sends no telemetry and is licensed under Apache 2.0.
+public. QGIS, scripts and AI agents can read vector features through OGC API Features. GeoLens
+runs on your own servers with Docker Compose and is licensed under Apache 2.0.
 
 The [demo](https://demo.getgeolens.com) needs no install or account; sign in with Google, GitHub
 or Microsoft to use the map builder. Demo data may be wiped at any time.
@@ -76,11 +76,12 @@ For installation, make 8 GB of memory available to Docker. Before running in pro
 ```sh
 curl -fsSL https://getgeolens.com/install.sh | sh    # clone, generate secrets, start the stack
 cd geolens
-grep '^GEOLENS_ADMIN_PASSWORD=' .env                  # the generated admin password
+grep -E '^GEOLENS_ADMIN_(USERNAME|PASSWORD)=' .env    # first sign-in only
 ```
 
-Open http://localhost:8080 and sign in as `admin` with that password. [Install](#install) covers
-verifying the script, building from source and running in production.
+Open http://localhost:8080 and sign in with the username you chose (default `admin`). Change the
+generated password when prompted. [Install](#install) covers verifying the script, building from
+source and running in production.
 
 ## A closer look
 
@@ -184,9 +185,9 @@ schema changes before they reach your maps. If a service disappears, the importe
 
 ## Use the data from anywhere
 
-Vector datasets are OGC API Features collections, the catalog is OGC API Records and STAC, and
-every layer has a tile URL. You can try this against the demo without an account (the second
-command needs `jq`):
+Search the catalog through OGC API Records and query vector data through OGC API Features. STAC
+lists published rasters and mosaics. You can try these commands on the demo without an account.
+The second command needs `jq`.
 
 ```sh
 # Search the catalog (OGC API Records)
@@ -209,14 +210,24 @@ private datasets and edits that sync back to GeoLens.
   <sub>QGIS reading the demo over OGC API Features, without a plugin.</sub>
 </p>
 
+In [GeoLibre](https://docs.getgeolens.com/guides/api/geolibre/), search the public demo for `volcanic eruptions` without signing in.
+On your own GeoLens server, publish a GeoLibre project as a map. [RustGIS](https://rustgis.app/user-guide/sharing/#publishing-to-geolens) publishes
+a feature layer from the **To GeoLens** pane and whole maps from the Script pane, CLI or Python.
+
+To try [publishing with manifest v2](https://docs.getgeolens.com/guides/api/publishing-from-desktop-gis/) (preview), open
+[City Parks](https://github.com/geolens-io/geolens/blob/HEAD/examples/manifests/first-catalog/city-parks.geojson) in either app and use an API key that allows uploads to your own server.
+Review any style or basemap warnings and publish privately. In RustGIS, save the project
+after **Analyze** and before **Publish**. In GeoLibre, save it after publishing. Change a
+park’s `category` and publish again from the same project. The dataset keeps its URL.
+
 | Standard | Where | Use it with |
 |---|---|---|
 | OGC API Features, with CQL2 filtering and queryables | `/api/collections/{id}/items` | QGIS, ArcGIS, GDAL/OGR and other OGC API clients |
 | OGC API Records | `/api/collections/datasets/items` | Catalog search from other portals and tools |
 | STAC API 1.0 | `/api/stac/` | STAC clients such as pystac-client and STAC Browser |
 | DCAT 3, DCAT-US 3.0 and GeoDCAT-AP as JSON-LD | `/api/datasets/dcat/`, `/api/datasets/dcat-us/3.0/`, `/api/datasets/geodcat-ap/` | Harvesting into national and EU open-data portals |
-| Vector tiles and COG raster tiles | a tile URL on every layer | MapLibre, OpenLayers, Leaflet |
-| 3D Tiles and COPC | each 3D dataset's page | CesiumJS, QGIS, Potree |
+| Vector tiles and COG raster tiles | `rel="tiles"` · `/api/collections/{id}` | MapLibre, OpenLayers, Leaflet |
+| [3D Tiles and COPC](https://docs.getgeolens.com/guides/user/3d-datasets/) | each 3D dataset's page | CesiumJS, QGIS, Potree |
 
 Data exports as GeoJSON, Shapefile, GeoPackage, CSV, FlatGeobuf, GeoParquet, PMTiles or
 Cloud-Optimized GeoTIFF.
@@ -283,19 +294,23 @@ geolens publish examples/manifests/first-catalog/city-parks.geojson --name "City
 a `geolens.yaml` manifest and run `geolens apply`; [`examples/manifests/`](https://github.com/geolens-io/geolens/tree/HEAD/examples/manifests/) has
 templates.
 
-To load the demo's maps and datasets, export `GEOLENS_ADMIN_PASSWORD` from `.env` and run
-`python scripts/seed-showcase.py --username admin`. The script needs Python 3.10+ and `httpx` and
-downloads public data from about a dozen sources; [scripts/README.md](https://github.com/geolens-io/geolens/blob/HEAD/scripts/README.md) has the
-sizes and options.
+To load the demo maps and datasets, [run the demo
+seeder](https://docs.getgeolens.com/guides/quickstart/#run-the-demo-seeder) with your current
+admin username and password. The password in `.env` is for initial setup. The script downloads
+public data from several sites. See [download sizes and options](https://github.com/geolens-io/geolens/blob/HEAD/scripts/README.md).
+
+Use the prompts in the guide. If you pass credentials with the seeder’s
+`--username/--password` flags, your password can appear in shell history or the process list.
 
 ## Privacy and access
 
-- GeoLens sends no telemetry. Apart from the default basemap tiles and the remote services or
-  STAC sources your users register, it makes outbound calls only for features an administrator
-  turns on. [EGRESS.md](https://github.com/geolens-io/geolens/blob/HEAD/EGRESS.md) lists them and explains how to run air-gapped.
-- Your data stays readable without GeoLens. Vector datasets are ordinary PostGIS tables in a
-  `data` schema, rasters are Cloud-Optimized GeoTIFFs in your own storage (local disk, S3/MinIO or
-  Azure Blob), and the catalog exports through OGC API, STAC and DCAT.
+- GeoLens sends no product usage telemetry. A stock `docker compose up` install makes no
+  server-side outbound calls. Browsers can fetch the default basemap from OpenFreeMap,
+  popup images from remote hosts and assets for the interactive API docs. For isolated
+  networks, [review browser requests, remote sources and integrations](https://github.com/geolens-io/geolens/blob/HEAD/EGRESS.md).
+- You can read vector tables directly in PostGIS and open stored Cloud Optimized GeoTIFFs in
+  other GIS tools. If you move to another system, update client URLs and recreate access rules.
+  See [what you can export](https://docs.getgeolens.com/guides/user/portability/).
 - Sign-in uses local accounts or OAuth 2.0/OIDC (Google, Microsoft, GitHub or a generic provider),
   with roles, groups, per-dataset permissions, per-user API keys and an audit log. Self-registration is
   off by default.

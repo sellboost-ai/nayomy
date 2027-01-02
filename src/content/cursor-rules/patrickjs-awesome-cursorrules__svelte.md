@@ -4,7 +4,7 @@ clean_name: "Svelte"
 description: "Svelte best practices and patterns for modern web applications"
 category: "Frontend"
 repo: "PatrickJS/awesome-cursorrules"
-stars: 41285
+stars: 41284
 path: "rules/svelte.mdc"
 url: "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/svelte.mdc"
 body_length: 2149

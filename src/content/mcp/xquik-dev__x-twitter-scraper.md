@@ -3,7 +3,7 @@ name: "x-twitter-scraper"
 description: "Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X data. Its hosted MCP server searches tweets and reads profiles, followers, replies and threads. It also posts, likes, follows and sends direct messages through a connected X account. Xquik charges only for delivered, unique, filter-matching results and never pads rows. It needs an Xquik account with credits. Xq"
 category: "Social Media"
 repo: "Xquik-dev/x-twitter-scraper"
-stars: 243
+stars: 244
 url: "https://github.com/Xquik-dev/x-twitter-scraper"
 body_length: 37960
 license: "MIT"

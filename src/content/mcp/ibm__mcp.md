@@ -3,7 +3,7 @@ name: "mcp"
 description: "Collection of IBM MCP servers, clients, and developer tools."
 category: "Other Tools and Integrations"
 repo: "IBM/mcp"
-stars: 422
+stars: 423
 url: "https://github.com/IBM/mcp"
 body_length: 21742
 license: "Apache-2.0"

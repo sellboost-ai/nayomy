@@ -4,7 +4,7 @@ description: "A Terraform MCP server allowing AI assistants to manage and operat
 description_tr: "Terraform MCP sunucusu, yapay zeka asistanlarına Terraform ortamlarını yönetmek için güç vererek konfigürasyonları okumak, planları analiz etmek, konfigürasyonları uygulamak ve Terraform state'ini yönetmek imkanı tanır."
 category: "Cloud Platforms"
 repo: "nwiizo/tfmcp"
-stars: 371
+stars: 372
 url: "https://github.com/nwiizo/tfmcp"
 body_length: 30072
 license: "MIT"

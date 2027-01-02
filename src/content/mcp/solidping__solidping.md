@@ -5,7 +5,7 @@ category: "Monitoring"
 repo: "solidping/solidping"
 stars: 107
 url: "https://github.com/solidping/solidping"
-body_length: 22418
+body_length: 22580
 license: "AGPL-3.0"
 language: "Go"
 homepage: "https://docs.solidping.io/"
@@ -32,6 +32,7 @@ incidents and on-call escalation, in a single Go binary.
 [![Go Reference](https://pkg.go.dev/badge/github.com/solidping/solidping/server.svg)](https://pkg.go.dev/github.com/solidping/solidping/server)
 [![License](https://img.shields.io/github/license/solidping/solidping?color=blue)](https://github.com/solidping/solidping/tree/HEAD/LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17405/badge)](https://www.bestpractices.dev/projects/17405)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/solidping/solidping/badge)](https://scorecard.dev/viewer/?uri=github.com/solidping/solidping)
 
 <p align="center">
   <a href="https://docs.solidping.io/tour"><b>Tour</b></a> ·
@@ -328,12 +329,12 @@ https://github.com/user-attachments/assets/fe207622-7957-4e85-8a3c-d33281799f4b
 
 The project spans these repositories, all under the same maintainer:
 
-- [terraform-provider-solidping](https://github.com/fclairamb/terraform-provider-solidping) — Terraform / OpenTofu provider
-- [ansible-collection-solidping](https://github.com/fclairamb/ansible-collection-solidping) — Ansible collection
+- [terraform-provider-solidping](https://github.com/solidping/terraform-provider-solidping) — Terraform / OpenTofu provider
+- [ansible-collection-solidping](https://github.com/solidping/ansible-collection-solidping) — Ansible collection
 - [solidping-python](https://github.com/solidping/python), [solidping-typescript](https://github.com/solidping/typescript), [solidping-php](https://github.com/solidping/php) — official SDKs (the Go client is [`server/pkg/client`](https://github.com/solidping/solidping/tree/HEAD/server/pkg/client))
-- [solidping-plugin](https://github.com/fclairamb/solidping-plugin) — plugin for Codex and Claude Code (MCP)
-- [solidping-raycast](https://github.com/fclairamb/solidping-raycast) — [Raycast extension](https://www.raycast.com/solidping/solidping): search checks, handle incidents, menu bar status
-- [solidping-packages](https://github.com/solidping/packages), [solidping-arch](https://github.com/fclairamb/solidping-arch) — signed apt / dnf / zypper / apk and pacman repositories
+- [solidping-plugin](https://github.com/solidping/solidping-plugin) — plugin for Codex and Claude Code (MCP)
+- [solidping-raycast](https://github.com/solidping/solidping-raycast) — [Raycast extension](https://www.raycast.com/solidping/solidping): search checks, handle incidents, menu bar status
+- [solidping-packages](https://github.com/solidping/packages), [solidping-arch](https://github.com/solidping/solidping-arch) — signed apt / dnf / zypper / apk and pacman repositories
 - [homebrew-tap](https://github.com/solidping/homebrew-tap), [scoop-bucket](https://github.com/solidping/scoop-bucket), [nur-packages](https://github.com/solidping/nur-packages), [chocolatey-packages](https://github.com/solidping/chocolatey-packages) — Homebrew, Scoop, Nix and Chocolatey packaging
 
 ## 🤝 Contributing

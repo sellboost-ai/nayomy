@@ -3,7 +3,7 @@ name: "mcp"
 description: "Search Microsoft Learn documentation and fetch code samples."
 category: "Search & Data Extraction"
 repo: "MicrosoftDocs/mcp"
-stars: 2072
+stars: 2073
 url: "https://github.com/MicrosoftDocs/mcp"
 body_length: 19797
 license: "CC-BY-4.0"

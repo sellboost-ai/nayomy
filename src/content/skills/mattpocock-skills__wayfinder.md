@@ -3,7 +3,7 @@ name: "wayfinder"
 description_en: "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear."
 category: "Development"
 repo: "mattpocock/skills"
-stars: 364018
+stars: 365427
 url: "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/wayfinder/SKILL.md"
 path: "skills/engineering/wayfinder/SKILL.md"
 is_collection: false

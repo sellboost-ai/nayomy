@@ -3,7 +3,7 @@ name: "notfair-plugin"
 description: "NotFair Google Ads MCP server. Connects Claude and AI agents to a Google Ads account: diagnose campaign performance (CPA, ROAS, search-term waste, quality scores), recommend optimizations (bids, budgets, negatives, ad copy), and execute approved changes via the Google Ads API with a built-in human-approval gate."
 category: "Marketing"
 repo: "nowork-studio/notfair-plugin"
-stars: 4466
+stars: 4468
 url: "https://github.com/nowork-studio/notfair-plugin"
 body_length: 22697
 license: "MIT"

@@ -4,9 +4,9 @@ description: "A high-level framework for building MCP servers in TypeScript"
 description_tr: "TypeScript'te MCP sunucuları geliştirmek için yüksek seviye bir framework'tür."
 category: "Other Tools and Integrations"
 repo: "punkpeye/fastmcp"
-stars: 3296
+stars: 3297
 url: "https://github.com/punkpeye/fastmcp"
-body_length: 98477
+body_length: 99421
 license: "MIT"
 language: "TypeScript"
 homepage: "https://glama.ai/mcp/servers"
@@ -1188,7 +1188,7 @@ server.addTool({
 export default server;
 ```
 
-Resource templates work as they do in [`FastMCP`](#resource-templates), except that `EdgeFastMCP` has no argument completion:
+Resource templates work as they do in [`FastMCP`](#resource-templates):
 
 ```ts
 server.addResourceTemplate({
@@ -1243,6 +1243,32 @@ server.addResource({
 ```
 
 A prompt's or resource template's `load` receives the context after its arguments.
+
+##### Argument Auto-completion on Edge
+
+An argument of a prompt or resource template can suggest values while the user types. `complete` receives what was typed so far, and the context with the `arguments` that are already filled in. An `enum`, or one `complete` for the whole prompt or template as in `FastMCP`, is not supported:
+
+```ts
+server.addPrompt({
+  name: "onboarding",
+  description: "Write an onboarding plan",
+  arguments: [
+    { name: "country", required: true },
+    {
+      name: "city",
+      complete: async (value, { arguments: { country }, env }) => {
+        const cities = await env.OFFICES.get<string[]>(country, "json");
+
+        return {
+          values: (cities ?? []).filter((city) => city.startsWith(value)),
+        };
+      },
+    },
+  ],
+  load: async ({ city, country }) =>
+    `Plan the first week in ${city}, ${country}`,
+});
+```
 
 ##### Edge Runtime Differences
 
@@ -3700,6 +3726,8 @@ Another way is to use the official [`MCP Inspector`](https://modelcontextprotoco
 ```bash
 npx fastmcp inspect server.ts
 ```
+
+The server gets the environment variables of your shell, except `FASTMCP_TRANSPORT`, because the Inspector talks to it over stdio.
 
 ## FAQ
 

@@ -3,9 +3,9 @@ name: "agent-device"
 description: "Discovery router for the agent-device CLI: status, install guidance, version-matched help and prompts for iOS, Android, tvOS, macOS and Linux automation."
 category: "Developer Tools"
 repo: "callstack/agent-device"
-stars: 5963
+stars: 5975
 url: "https://github.com/callstack/agent-device"
-body_length: 16975
+body_length: 17995
 license: "MIT"
 language: "TypeScript"
 homepage: "https://agent-device.dev"
@@ -59,13 +59,37 @@ Run `doctor` yourself before you hand the CLI to an agent. `help workflow` links
 
 ### Cursor plugin manifest
 
-The [Cursor-format manifest](https://github.com/callstack/agent-device/blob/HEAD/.cursor-plugin/plugin.json) points to five [skills](https://github.com/callstack/agent-device/tree/HEAD/skills/): device automation, iOS simulators, Android emulators, exploratory testing, and multi-device Android checks. Install the agent-device CLI separately where the agent runs. Loading the plugin in Cursor and Grok Build is unverified.
+The [Cursor-format manifest](https://github.com/callstack/agent-device/blob/HEAD/.cursor-plugin/plugin.json) loads the [skills directory](https://github.com/callstack/agent-device/tree/HEAD/skills/). Install the agent-device CLI separately where the agent runs. Loading the plugin in Cursor and Grok Build is unverified.
 
 With your app installed on a local simulator, try this prompt:
 
 > Use agent-device to open my app on the local iOS simulator. Check the sign-in screen and save a screenshot. If no simulator is available, stop.
 
 Local use needs no DeviceRouter account. For paid hosted sessions, see [Cloud devices with DeviceRouter](#cloud-devices-with-devicerouter).
+
+### Test an app without a local device
+
+Install the [cloud-mobile skill](https://github.com/callstack/agent-device/blob/HEAD/skills/cloud-mobile/SKILL.md) to use one hosted iOS simulator or Android emulator. Try this prompt to check your setup without spending credit.
+
+```bash
+npx skills add callstack/agent-device --skill cloud-mobile
+```
+
+> Use /cloud-mobile to plan a test of my iOS app from Linux. Check whether my build works on a simulator. Stop before signing in, uploading a build or booking a device.
+
+### Test iOS and Android apps in parallel
+
+For a coding agent that can delegate tasks, install the [swarm-verify skill](https://github.com/callstack/agent-device/blob/HEAD/skills/swarm-verify/SKILL.md) after the CLI.
+
+```bash
+npx skills add callstack/agent-device --skill swarm-verify
+```
+
+Give the agent a simulator `.app` and bundle ID or an Android APK and package name. Try this prompt with a demo build.
+
+> Use /swarm-verify on two local devices. Have one agent check search and the other check cart updates. Use test data. Stop before checkout. Report any bugs with screenshots.
+
+See [parallel testing setup](https://agent-device.dev/docs/agent-setup#test-apps-in-parallel) for local tools and cloud limits.
 
 ### Drive an app from the CLI
 

@@ -3,7 +3,7 @@ name: "gflow-cli"
 description: "Drive Google Flow with your Google account: Veo text-to-video, image-to-video and clip extension, Imagen text-to-image, reusable characters and scenes."
 category: "Multimedia Process"
 repo: "ffroliva/gflow-cli"
-stars: 2739
+stars: 2755
 url: "https://github.com/ffroliva/gflow-cli"
 body_length: 62047
 license: "MIT"

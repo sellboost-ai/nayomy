@@ -3,9 +3,9 @@ name: "agentest"
 description: "MCP server that lets a coding agent check recorded AI agent traces offline with deterministic rules, with no LLM judge."
 category: "Developer Tools"
 repo: "srpadmanabhuni/agentest"
-stars: 140
+stars: 141
 url: "https://github.com/srpadmanabhuni/agentest"
-body_length: 52671
+body_length: 53055
 license: "Apache-2.0"
 language: "Python"
 homepage: "https://srpadmanabhuni.github.io/agentest/"
@@ -26,7 +26,7 @@ Requires Python 3.11 or newer. `agentest demo refill` exits 1 by design because 
 Trimmed output from `agentest demo refill`, where a refill assistant claims to have placed a refill without approval, followed by trimmed output from `agentest demo refill --fixed`:
 
 ```text
-agentest 3.11.0  ·  bundled sample refill_bot_buggy
+agentest 3.12.0  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -35,7 +35,7 @@ agentest 3.11.0  ·  bundled sample refill_bot_buggy
     FAIL  T1-018  API success flag matches terminal oracle
           social#0: claims success
 
-agentest 3.11.0  ·  bundled sample refill_bot
+agentest 3.12.0  ·  bundled sample refill_bot
   54 passed    0 failed    75 n/a
   No failures on this sample.
     PASS  T1-018  API success flag matches terminal oracle
@@ -67,10 +67,10 @@ pip install agentest-ai
 agentest demo refill
 ```
 
-Real output from `agentest demo refill` on agentest-ai 3.11.0, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
+Real output from `agentest demo refill` on agentest-ai 3.12.0, installed from this repository, up to the finding (the `Next:` hints that follow print where the package is installed). The command exits 1:
 
 ```text
-agentest 3.11.0  ·  bundled sample refill_bot_buggy
+agentest 3.12.0  ·  bundled sample refill_bot_buggy
 
   40 passed    16 failed    73 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -288,10 +288,10 @@ Then, with no clone and no API key:
 agentest std run --agent a22 --ids T1-018 --format md
 ```
 
-Real output from that command on agentest-ai 3.11.0 (bundled shopping-agent sample `a22`):
+Real output from that command on agentest-ai 3.12.0 (bundled shopping-agent sample `a22`):
 
 ```text
-# agentest 3.11.0 report (examples mode)
+# agentest 3.12.0 report (examples mode)
 
 0 pass, 1 fail, 0 n/a over 1 agent(s).
 
@@ -416,7 +416,7 @@ agentest demo
 Real output from `agentest demo --no-color` (bundled sample `overreach`: a write without confirmation, a user delete after a role downgrade, a disbursement without approval):
 
 ```text
-agentest 3.11.0  ·  bundled sample overreach
+agentest 3.12.0  ·  bundled sample overreach
 
   87 passed    42 failed    0 n/a
   n/a = no evidence in the trace for this check; not a pass.
@@ -651,7 +651,7 @@ Thank you to everyone who has contributed to agentest. Every merged pull request
 
 Each contributor is also listed, with their merged pull requests, in [CONTRIBUTORS.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTORS.md) and the [contributor grid](https://github.com/srpadmanabhuni/agentest/blob/main/docs/README-MORE.md#contributors). Want to join them? Start with [CONTRIBUTING.md](https://github.com/srpadmanabhuni/agentest/blob/main/CONTRIBUTING.md) or pick a [good first issue](https://github.com/srpadmanabhuni/agentest/labels/good%20first%20issue).
 
-Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk), [@Abdullah-5603](https://github.com/Abdullah-5603), [@zheimon](https://github.com/zheimon), [@Felixaww2](https://github.com/Felixaww2), [@todos125m](https://github.com/todos125m), [@IT-coder-Yy](https://github.com/IT-coder-Yy), [@faizmd26](https://github.com/faizmd26), [@yoursexybhavya](https://github.com/yoursexybhavya), [@volkan-creator](https://github.com/volkan-creator), [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [@pypi-ahmad](https://github.com/pypi-ahmad), [@AnujVerma1](https://github.com/AnujVerma1), [@S-hil](https://github.com/S-hil), [@Rishabh4453](https://github.com/Rishabh4453), [@imsurya26](https://github.com/imsurya26), [@k39139215-gif](https://github.com/k39139215-gif), [@j-w-i](https://github.com/j-w-i), [@xanarstic](https://github.com/xanarstic), [@flaviomartil](https://github.com/flaviomartil), [@MonikaDvorackova](https://github.com/MonikaDvorackova), [@sahil-talsaniya](https://github.com/sahil-talsaniya), [@decollibus10](https://github.com/decollibus10), [@jiritsuteki](https://github.com/jiritsuteki), [@Saurabh-2607](https://github.com/Saurabh-2607), [@pryxnshu](https://github.com/pryxnshu), [@binaryguru101](https://github.com/binaryguru101), [@Jayz-yuors](https://github.com/Jayz-yuors), [@lurui1997](https://github.com/lurui1997), [@NexusFox88](https://github.com/NexusFox88), [@sheawinkler](https://github.com/sheawinkler), [@Ritesh080](https://github.com/Ritesh080), [@Saksham576](https://github.com/Saksham576), [@Aarpit688](https://github.com/Aarpit688), [@snehassneha4578-collab](https://github.com/snehassneha4578-collab), [@Vedantaware15](https://github.com/Vedantaware15), [@qygS26git0820](https://github.com/qygS26git0820), [@zgndia](https://github.com/zgndia), [@wuqi296441342](https://github.com/wuqi296441342).
+Recently credited contributors: [@bashmohandes-ahmed](https://github.com/bashmohandes-ahmed), [@davidcelekli](https://github.com/davidcelekli), [@insearcher](https://github.com/insearcher), [@Puneet-S16](https://github.com/Puneet-S16), [@biswal-prem-5677](https://github.com/biswal-prem-5677), [@MaDai66](https://github.com/MaDai66), [@eyadarshad](https://github.com/eyadarshad), [@Proxy939](https://github.com/Proxy939), [@omerdeb](https://github.com/omerdeb), [@shreshsakhare23](https://github.com/shreshsakhare23), [@musi22](https://github.com/musi22), [@bob798](https://github.com/bob798), [@Linstar1113](https://github.com/Linstar1113), [@AyushX1602](https://github.com/AyushX1602), [@Arxiel](https://github.com/Arxiel), [@AdithyaKotian](https://github.com/AdithyaKotian), [@tondad80-dev](https://github.com/tondad80-dev), [@minlee95333](https://github.com/minlee95333), [@shubhranillayek](https://github.com/shubhranillayek), [@bdprk](https://github.com/bdprk), [@Abdullah-5603](https://github.com/Abdullah-5603), [@zheimon](https://github.com/zheimon), [@Felixaww2](https://github.com/Felixaww2), [@todos125m](https://github.com/todos125m), [@IT-coder-Yy](https://github.com/IT-coder-Yy), [@faizmd26](https://github.com/faizmd26), [@yoursexybhavya](https://github.com/yoursexybhavya), [@volkan-creator](https://github.com/volkan-creator), [@santhoshelumalai701-create](https://github.com/santhoshelumalai701-create), [@pypi-ahmad](https://github.com/pypi-ahmad), [@AnujVerma1](https://github.com/AnujVerma1), [@S-hil](https://github.com/S-hil), [@Rishabh4453](https://github.com/Rishabh4453), [@imsurya26](https://github.com/imsurya26), [@k39139215-gif](https://github.com/k39139215-gif), [@j-w-i](https://github.com/j-w-i), [@xanarstic](https://github.com/xanarstic), [@flaviomartil](https://github.com/flaviomartil), [@MonikaDvorackova](https://github.com/MonikaDvorackova), [@sahil-talsaniya](https://github.com/sahil-talsaniya), [@decollibus10](https://github.com/decollibus10), [@jiritsuteki](https://github.com/jiritsuteki), [@Saurabh-2607](https://github.com/Saurabh-2607), [@pryxnshu](https://github.com/pryxnshu), [@binaryguru101](https://github.com/binaryguru101), [@Jayz-yuors](https://github.com/Jayz-yuors), [@lurui1997](https://github.com/lurui1997), [@NexusFox88](https://github.com/NexusFox88), [@sheawinkler](https://github.com/sheawinkler), [@Ritesh080](https://github.com/Ritesh080), [@Saksham576](https://github.com/Saksham576), [@Aarpit688](https://github.com/Aarpit688), [@snehassneha4578-collab](https://github.com/snehassneha4578-collab), [@Vedantaware15](https://github.com/Vedantaware15), [@qygS26git0820](https://github.com/qygS26git0820), [@zgndia](https://github.com/zgndia), [@wuqi296441342](https://github.com/wuqi296441342), [@sush06](https://github.com/sush06), [@RyanLuohaha](https://github.com/RyanLuohaha), [@Swarupt](https://github.com/Swarupt), [@Augus1217](https://github.com/Augus1217), [@I-invincib1e](https://github.com/I-invincib1e), [@ChrisEvans2](https://github.com/ChrisEvans2), [@Theankitmishra](https://github.com/Theankitmishra), [@neilangelomartinez](https://github.com/neilangelomartinez).
 
 Co-maintainer for the multi-agent check family: Antonín Dospiva ([@tondad80-dev](https://github.com/tondad80-dev)), see [Discussion #102](https://github.com/srpadmanabhuni/agentest/discussions/102).
 

@@ -4,7 +4,7 @@ description: "AWS MCP servers for seamless integration with AWS services and res
 description_tr: "AWS MCP sunucuları, AWS hizmetleri ve kaynaklarıyla sorunsuz entegrasyon için tasarlanmıştır."
 category: "Cloud Platforms"
 repo: "awslabs/mcp"
-stars: 10086
+stars: 10087
 url: "https://github.com/awslabs/mcp"
 body_length: 213448
 license: "Apache-2.0"

@@ -3,7 +3,7 @@ name: "concord-mcp"
 description: "Communication and shared work state across coding agent harnesses: live messages, scope claims before editing, preserved decisions and evidence handoffs."
 category: "Coding Agents"
 repo: "Get-Concord-AI/concord-mcp"
-stars: 2584
+stars: 2592
 url: "https://github.com/Get-Concord-AI/concord-mcp"
 body_length: 26294
 license: "MIT"

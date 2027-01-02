@@ -3,7 +3,7 @@ name: "lusor"
 description: "Control real iPhones and Androids for AI agents. Connect your own phone over Wi-Fi, USB, or Mac WebDriverAgent, or run hosted Cloud Phones via MCP, CLI, or SDK to interact, scrape, map, and crawl mobile apps."
 category: "OS Automation"
 repo: "lusor-ai/lusor"
-stars: 3354
+stars: 3449
 url: "https://github.com/lusor-ai/lusor"
 body_length: 45742
 license: "MIT"

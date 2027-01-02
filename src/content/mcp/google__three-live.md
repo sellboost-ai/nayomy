@@ -3,9 +3,9 @@ name: "three-live"
 description: "Compile, lint, simulate (60 Hz), and render headless 4-up 3D contact sheets from Three.js to GLB, USDZ, Android (Filament / Jetpack XR), iOS/visionOS (RealityKit), and WebXR."
 category: "Gaming"
 repo: "google/three-live"
-stars: 678
+stars: 681
 url: "https://github.com/google/three-live"
-body_length: 82165
+body_length: 83020
 license: "Apache-2.0"
 language: "TypeScript"
 homepage: "https://google.github.io/three-live/"
@@ -159,9 +159,14 @@ molecules, landscaping, and furniture. All 7 domain kits (`mechanical`,
 work directly in standard
 Three.js apps **and** inside the sandbox—browse all styles live in the
 **[Domain Kits Catalog](https://google.github.io/three-live/kits/)**. For
-domains better served by external tools (robotics, electronics, BIM, molecular
-structures, photo-real vegetation), export glTF 2.0 from that tool and place it
-via `userData.asset` + `AssetResolver` / `three-live-cli convert --asset-dir`
+articulated robots (URDF, MuJoCo MJCF) and robot recordings (ROS 2 & Gemini
+Robotics SDK `safari_sdk` MCAP), use the optional **`three-live/robotics`**
+package and `three-live-robotics` CLI (see [`docs/robotics.md`](https://github.com/google/three-live/blob/HEAD/docs/robotics.md)
+and the live [SO-101 posing](https://google.github.io/three-live/robotics/so101.html)
+& [recording replay](https://google.github.io/three-live/robotics/so101-replay.html)
+demos). For other external domains (electronics, BIM, molecular structures,
+photo-real vegetation), export glTF 2.0 from that tool and place it via
+`userData.asset` + `AssetResolver` / `three-live-cli convert --asset-dir`
 (see [`docs/third-party-plugins.md`](https://github.com/google/three-live/blob/HEAD/docs/third-party-plugins.md)):
 
 ```ts
@@ -447,7 +452,7 @@ the same way without a network:
 
         ```kotlin
         dependencies {
-          implementation("com.github.google.three-live:compiler:v2.2.2")
+          implementation("com.github.google.three-live:compiler:v2.3.1")
           // Host-JS-engine apps (zero bundled Boa): use :runtime + :kernels instead of :compiler
           // Optional adapters: :filament, :arcore, :firebase-ai, :detect-mlkit, :hands-androidxr, :hands-mediapipe
         }
@@ -455,7 +460,7 @@ the same way without a network:
     *   **GitHub Packages Maven
         (`https://maven.pkg.github.com/google/three-live`):** Configure the
         repository in `settings.gradle.kts` and add
-        `implementation("com.google.threelive:compiler:2.2.2")` (plus optional
+        `implementation("com.google.threelive:compiler:2.3.1")` (plus optional
         `:filament`, `:arcore`, `:firebase-ai`, `:detect-mlkit`, `:hands-androidxr`,
         `:hands-mediapipe`).
     *   **Prebuilt AAR:** Download `three-live-compiler-release.aar` (includes
@@ -464,15 +469,15 @@ the same way without a network:
         **[GitHub Releases](https://github.com/google/three-live/releases)**
         into `app/libs/` and add
         `implementation(files("libs/three-live-compiler-release.aar"))`.
-    *   **Maven Local (`com.google.threelive:compiler:2.2.2`):** Run
+    *   **Maven Local (`com.google.threelive:compiler:2.3.1`):** Run
         `./gradlew :mobile:android:publishReleasePublicationToMavenLocal` and
-        add `implementation("com.google.threelive:compiler:2.2.2")`.
+        add `implementation("com.google.threelive:compiler:2.3.1")`.
     *   **From source:** Run `make android` (or
         `bash scripts/build_android_aar.sh`).
 *   **2. iOS, macOS, and visionOS (Swift Package Manager):**
 
     ```swift
-    .package(url: "https://github.com/google/three-live.git", from: "2.2.2")
+    .package(url: "https://github.com/google/three-live.git", from: "2.3.1")
     ```
 
     Swift Package Manager automatically resolves the prebuilt, checksum-pinned
@@ -845,6 +850,7 @@ components, and LLM authoring workflows:
 | :--------------------------------------------- | :------- | :------- |
 | **[`docs/why-three-live.md`](https://github.com/google/three-live/blob/HEAD/docs/why-three-live.md)** | All developers & evaluators | Architectural rationale, technical capabilities specific to Three-Live, comparison across 3D/XR approaches, and trade-offs. |
 | **[`docs/xr.md`](https://github.com/google/three-live/blob/HEAD/docs/xr.md)** | Android, iOS, and XR developers | Complete spatial and native SDK guide: Android (`Filament` + Jetpack XR `SceneCore`), iOS/visionOS (`RealityKit`), canonical `userData.xr` traits, all 15 spatial plugins, the six `three-live/sim` simulation plugins, depth and physics, 25-joint hands, and WebMCP. |
+| **[`docs/robotics.md`](https://github.com/google/three-live/blob/HEAD/docs/robotics.md)** | Robotics & embodied AI developers | Optional articulated robot display, AR, and deterministic `.tlrec` v1 recording replay across Web (`three-live/robotics`), Android (`:robotics:android`), iOS/visionOS (`ThreeLiveRobotics`), and standalone Rust CLI (`three-live-robotics` for URDF, ROS 2 MCAP, and `safari_sdk` MCAP). |
 | **[`docs/prefabs.md`](https://github.com/google/three-live/blob/HEAD/docs/prefabs.md)** | App and game developers | Experimental prefab renderers for web, Android, and iOS: many copies of a few models, positioned by your code every frame. |
 | **[`docs/three-live.md`](https://github.com/google/three-live/blob/HEAD/docs/three-live.md)** | Mobile and web developers | Complete 3D reference: Three.js authoring, `KHR_interactivity`, PBR Next and HDRI, CAD/CSG/Text, animations, 3D hotspots, and sandboxing. |
 | **[`docs/sandbox.md`](https://github.com/google/three-live/blob/HEAD/docs/sandbox.md)** | Three.js & R3F developers | Running untrusted or AI-generated Three.js inside your own Three.js or React Three Fiber `<Canvas>` via `three-live/sandbox` and `three-live/r3f`. |
@@ -853,7 +859,7 @@ components, and LLM authoring workflows:
 | **[`docs/llm-guide.md`](https://github.com/google/three-live/blob/HEAD/docs/llm-guide.md)** | LLMs and agents | Copy-paste system prompt snippet, canonical `userData.xr` and `userData.interactivity` schemas, strict `THREE.*` allowlist, scene quotas, and few-shot templates. |
 | **[`docs/third-party-plugins.md`](https://github.com/google/three-live/blob/HEAD/docs/third-party-plugins.md)** | Plugin & ecosystem authors | Third-party plugin and ecosystem integration contract: external glTF export + `AssetResolver`, in-sandbox `registerPlugin` extensions on Three.js `r171`, `boa_engine`/Worker serialization rules, Rust kernel purity, and cross-platform parity. |
 | **[`AGENTS.md`](https://github.com/google/three-live/blob/HEAD/AGENTS.md)** | Coding agents | Repository rules, three-target cross-platform parity contract, package entry points, build and test commands, and security invariants. |
-| **[`skills/`](https://github.com/google/three-live/tree/HEAD/skills/)** | Agent skills | Progressive-disclosure `SKILL.md` skills for authoring scenes ([`three-live-authoring`](https://github.com/google/three-live/blob/HEAD/skills/three-live-authoring/SKILL.md)), building verified architectural models from 2D drawings ([`three-live-architecture`](https://github.com/google/three-live/blob/HEAD/skills/three-live-architecture/SKILL.md)), and developing plugins ([`three-live-plugin-dev`](https://github.com/google/three-live/blob/HEAD/skills/three-live-plugin-dev/SKILL.md)). |
+| **[`skills/`](https://github.com/google/three-live/tree/HEAD/skills/)** | Agent skills | Progressive-disclosure `SKILL.md` skills for authoring scenes ([`three-live-authoring`](https://github.com/google/three-live/blob/HEAD/skills/three-live-authoring/SKILL.md)), building verified architectural models from 2D drawings ([`three-live-architecture`](https://github.com/google/three-live/blob/HEAD/skills/three-live-architecture/SKILL.md)), robotics URDF/MJCF & MCAP replay ([`three-live-robotics`](https://github.com/google/three-live/blob/HEAD/skills/three-live-robotics/SKILL.md)), and developing plugins ([`three-live-plugin-dev`](https://github.com/google/three-live/blob/HEAD/skills/three-live-plugin-dev/SKILL.md)). |
 | **[`llms.txt`](https://github.com/google/three-live/blob/HEAD/llms.txt) and [`llms-full.txt`](https://github.com/google/three-live/blob/HEAD/llms-full.txt)** | LLM context feeds | Single-file concise index (`llms.txt`) and complete concatenated reference (`llms-full.txt`) for LLM context windows. |
 | **[`CHANGELOG.md`](https://github.com/google/three-live/blob/HEAD/CHANGELOG.md)** | All users | Release notes and architectural summary for Three-Live releases. |
 <!-- mdformat on -->

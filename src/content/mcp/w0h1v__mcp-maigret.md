@@ -3,7 +3,7 @@ name: "mcp-maigret"
 description: "MCP server for maigret, a powerful OSINT tool that collects user account information from various public sources. This server provides tools for searching usernames across social networks and analyzing URLs."
 category: "Security"
 repo: "w0h1v/mcp-maigret"
-stars: 286
+stars: 288
 url: "https://github.com/w0h1v/mcp-maigret"
 body_length: 9428
 license: "MIT"

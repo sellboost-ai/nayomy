@@ -5,7 +5,7 @@ category: "Multimedia Process"
 repo: "frankShan001/CutVoke"
 stars: 81
 url: "https://github.com/frankShan001/CutVoke"
-body_length: 35260
+body_length: 37474
 license: "MIT"
 language: "Python"
 homepage: "https://frankshan001.github.io/CutVoke/"
@@ -30,7 +30,7 @@ homepage: "https://frankshan001.github.io/CutVoke/"
 
 [**English**](https://github.com/frankShan001/CutVoke/blob/HEAD/README.md) | [**简体中文**](https://github.com/frankShan001/CutVoke/blob/HEAD/README.zh-CN.md)
 
-[Download Desktop App](https://github.com/frankShan001/CutVoke/releases) · [What's New in v0.3.7 Preview 1](https://github.com/frankShan001/CutVoke/releases/tag/v0.3.7-preview.1) · [Editing Toolkit](#the-editing-toolkit) · [Watch Showcases](https://github.com/frankShan001/CutVoke/tree/HEAD/examples/showcases/) · [Connect AI Agents](https://github.com/frankShan001/CutVoke/blob/HEAD/docs/user/LOCAL_DELIVERY_MCP.md) · [Contribute Effects](https://github.com/frankShan001/CutVoke/blob/HEAD/CONTRIBUTING.md) · [Save your own effect preset](https://github.com/frankShan001/CutVoke/tree/HEAD/effects/README.md#create-while-editing-no-development-setup) · [Docs](https://frankshan001.github.io/CutVoke/) · [FAQ](#faq)
+[Download Desktop App](https://github.com/frankShan001/CutVoke/releases) · [What's New in v0.3.7 Preview 1](https://github.com/frankShan001/CutVoke/releases/tag/v0.3.7-preview.1) · [Editing Toolkit](#the-editing-toolkit) · [Watch Showcases](https://github.com/frankShan001/CutVoke/tree/HEAD/examples/showcases/) · [Connect AI Agents](https://github.com/frankShan001/CutVoke/blob/HEAD/docs/user/LOCAL_DELIVERY_MCP.md) · [Contribute Effects](https://github.com/frankShan001/CutVoke/blob/HEAD/CONTRIBUTING.md) · [Contributors](#community-contributors) · [Save your own effect preset](https://github.com/frankShan001/CutVoke/tree/HEAD/effects/README.md#create-while-editing-no-development-setup) · [Docs](https://frankshan001.github.io/CutVoke/) · [FAQ](#faq)
 
 </div>
 
@@ -293,6 +293,21 @@ Start with these tools to check the project and review frames without changing t
 ## Community Effects & Open-Source Contributions
 
 One of CutVoke's core design goals is building an **open, reusable ecosystem of video effects, transitions, motion titles, and creative assets**. Instead of locking effects inside compiled binary plugins, CutVoke defines effects as inspectable, parameterized recipes inside [`effects/`](https://github.com/frankShan001/CutVoke/tree/HEAD/effects/) and [`resources/`](https://github.com/frankShan001/CutVoke/tree/HEAD/resources/).
+
+### Community Contributors
+
+Thank you to the community members who have helped improve CutVoke. These selected contributions from the project history are merged into `main`; newer changes may not yet be included in the latest downloadable preview.
+
+| Contributor | Contribution |
+| :--- | :--- |
+| Harsh Raj Singhania (HarshRajSinghania at the time of contribution) | Added a regression test and Agent guidance for distinguishing captions with identical text and timing ([merged #48 commit](https://github.com/frankShan001/CutVoke/commit/9f9ce3145305c8fa21ab921c3ebb878497279044)). This is already in the v0.3.7-preview.1 source tag. |
+|  [@wilsonccccc](https://github.com/wilsonccccc) | Improved the English and Chinese MCP setup guidance and discovery link ([#250](https://github.com/frankShan001/CutVoke/pull/250)). |
+|  [@lawnguyenit](https://github.com/lawnguyenit) | Corrected title color rendering on affected newer FFmpeg builds ([#294](https://github.com/frankShan001/CutVoke/pull/294)). |
+|  [@langrenlibai](https://github.com/langrenlibai) | Preserved motion paths and position bindings in downscaled previews ([#307](https://github.com/frankShan001/CutVoke/pull/307)). |
+
+We also appreciate community testing and reproducible bug reports, including the identical-caption scenario raised by Dev.to reader demovexa ([#46](https://github.com/frankShan001/CutVoke/issues/46)), the [Windows NVENC report (#293)](https://github.com/frankShan001/CutVoke/issues/293) by lawnguyenit and the [external hands-on evaluation](https://github.com/frankShan001/CutVoke/issues/240) by komako-workshop. Feedback and merged fixes are credited separately.
+
+Code, documentation, translations, reusable effects, testing, and actionable feedback are all welcome. See the [contribution guide](https://github.com/frankShan001/CutVoke/blob/HEAD/CONTRIBUTING.md) and [project history](https://github.com/frankShan001/CutVoke/graphs/contributors).
 
 ### Save an effect preset while editing
 

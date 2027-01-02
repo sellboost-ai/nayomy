@@ -3,7 +3,7 @@ name: "CreativeWorkshop-for-Agents"
 description: "Offline creative toolbox for agents covering photo, video, audio, 3D, SVG, PDF and font work through a local MCP server."
 category: "Multimedia Process"
 repo: "imagine-art/CreativeWorkshop-for-Agents"
-stars: 162
+stars: 166
 url: "https://github.com/imagine-art/CreativeWorkshop-for-Agents"
 body_length: 26572
 license: "Apache-2.0"

@@ -3,7 +3,7 @@ name: "Equibles"
 description: "Self-hosted US-market data for AI agents, built from primary regulatory sources: SEC filings with full-text and semantic search, XBRL fundamentals, 13F institutional holdings, insider and congressional trades, short interest, FRED macro, CFTC and CBOE positioning, and daily prices. No account and no API key. AGPL-3.0."
 category: "Finance & Fintech"
 repo: "daniel3303/Equibles"
-stars: 262
+stars: 261
 url: "https://github.com/daniel3303/Equibles"
 body_length: 43203
 license: "AGPL-3.0"
